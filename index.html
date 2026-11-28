@@ -285,6 +285,182 @@ const $=s=>document.querySelector(s),rnd=n=>Math.random()*n|0,pick=a=>a[rnd(a.le
 const oil1=n=>Math.round(Math.max(0,n)*10)/10;
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
+/* ===== v2.7 Audio Engine ===== */
+let mute=false,ac,masterBus,compNode,noiseBuf,activeVoices=0,dr,settingsOpen=false,resetConfirm=false;
+const MAX_VOICES=10;
+function ensureAudio(){
+ try{
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  if(ac.state==="suspended")ac.resume();
+  if(!masterBus){
+   compNode=ac.createDynamicsCompressor();
+   compNode.threshold.value=-14;compNode.knee.value=12;compNode.ratio.value=6;
+   compNode.attack.value=0.003;compNode.release.value=0.15;
+   masterBus=ac.createGain();
+   masterBus.gain.value=mute?0:0.85;
+   masterBus.connect(compNode);compNode.connect(ac.destination);
+  }else{
+   masterBus.gain.setTargetAtTime(mute?0:0.85,ac.currentTime,0.03);
+  }
+  return ac;
+ }catch(e){return null}
+}
+["pointerdown","keydown"].forEach(ev=>window.addEventListener(ev,()=>{
+ if(mute)return;
+ if(!ac){if(ensureAudio())drone()}
+ else if(ac.state==="suspended")ac.resume();
+},{passive:true}));
+function getNoise(){
+ if(!ac)return null;
+ if(noiseBuf)return noiseBuf;
+ const len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),ch=buf.getChannelData(0);
+ for(let i=0;i<len;i++)ch[i]=Math.random()*2-1;
+ return noiseBuf=buf;
+}
+function tone(freq,dur,type="triangle",vol=0.08,delay=0,endFreq=null,filterFreq=0){
+ if(mute||activeVoices>=MAX_VOICES)return;
+ const ctx=ensureAudio();if(!ctx)return;
+ const t0=ctx.currentTime+delay,d=Math.max(0.02,dur);
+ activeVoices++;
+ const o=ctx.createOscillator(),g=ctx.createGain();
+ o.type=type;
+ o.frequency.setValueAtTime(Math.max(25,freq),t0);
+ if(endFreq)o.frequency.exponentialRampToValueAtTime(Math.max(25,endFreq),t0+d);
+ g.gain.setValueAtTime(0.0001,t0);
+ g.gain.linearRampToValueAtTime(vol,t0+Math.min(0.015,d*0.25));
+ g.gain.exponentialRampToValueAtTime(0.0001,t0+d);
+ if(filterFreq>0){
+  const flt=ctx.createBiquadFilter();flt.type="lowpass";flt.frequency.value=filterFreq;
+  o.connect(flt);flt.connect(g);
+ }else o.connect(g);
+ g.connect(masterBus);
+ o.onended=()=>{activeVoices=Math.max(0,activeVoices-1)};
+ o.start(t0);o.stop(t0+d+0.02);
+}
+function burst(dur,vol=0.06,hp=400,lp=3200,delay=0){
+ if(mute||activeVoices>=MAX_VOICES)return;
+ const ctx=ensureAudio(),nb=getNoise();if(!ctx||!nb)return;
+ const t0=ctx.currentTime+delay,d=Math.max(0.02,dur);
+ activeVoices++;
+ const src=ctx.createBufferSource();src.buffer=nb;src.loop=true;
+ const f1=ctx.createBiquadFilter();f1.type="highpass";f1.frequency.value=hp;
+ const f2=ctx.createBiquadFilter();f2.type="lowpass";f2.frequency.value=lp;
+ const g=ctx.createGain();
+ g.gain.setValueAtTime(0.0001,t0);
+ g.gain.linearRampToValueAtTime(vol,t0+0.008);
+ g.gain.exponentialRampToValueAtTime(0.0001,t0+d);
+ src.connect(f1);f1.connect(f2);f2.connect(g);g.connect(masterBus);
+ src.onended=()=>{activeVoices=Math.max(0,activeVoices-1)};
+ src.start(t0,Math.random());src.stop(t0+d+0.02);
+}
+function snd(f,d){tone(f,d||0.15,"triangle",0.06)}
+function toggleMute(){
+ mute=!mute;
+ if(ac&&masterBus)masterBus.gain.setTargetAtTime(mute?0:0.85,ac.currentTime,0.03);
+ drone();render();
+}
+function sfx(name){
+ if(mute)return;
+ switch(name){
+  case"select":tone(480,0.045,"triangle",0.045,0,560);burst(0.025,0.02,1200,4000);break;
+  case"paperClick":burst(0.035,0.035,1400,5200);tone(240,0.03,"triangle",0.03,0,180);break;
+  case"panelOpen":burst(0.08,0.035,900,3600);tone(310,0.09,"sine",0.035,0,420);break;
+  case"panelClose":burst(0.07,0.03,800,3000);tone(380,0.08,"sine",0.03,0,260);break;
+  case"stamp":burst(0.055,0.075,180,1400);tone(115,0.09,"triangle",0.09,0,58);burst(0.03,0.04,1800,6000,0.01);break;
+  case"paperwork":burst(0.09,0.04,1600,5500);burst(0.04,0.05,220,1600,0.06);tone(130,0.07,"triangle",0.06,0.06,70);break;
+  case"coin":tone(1180,0.08,"sine",0.05,0,1220);tone(1560,0.14,"sine",0.045,0.045,1540);break;
+  case"upgrade":tone(330,0.12,"triangle",0.06);tone(440,0.12,"triangle",0.06,0.07);tone(554,0.22,"triangle",0.07,0.14);break;
+  case"promotion":tone(392,0.12,"triangle",0.06);tone(494,0.12,"triangle",0.06,0.08);tone(587,0.14,"triangle",0.06,0.16);tone(784,0.28,"sine",0.07,0.24);break;
+  case"charter":tone(220,0.28,"triangle",0.07);tone(330,0.26,"triangle",0.06,0.1);tone(440,0.28,"triangle",0.06,0.2);tone(659,0.45,"sine",0.07,0.32);burst(0.06,0.06,200,1500,0.35);break;
+  case"achievement":burst(0.04,0.06,200,1800);tone(523,0.14,"triangle",0.06,0.03);tone(659,0.26,"sine",0.07,0.11);break;
+  case"descend":burst(0.05,0.045,120,900);tone(140,0.07,"triangle",0.05,0,95);burst(0.045,0.04,140,950,0.1);tone(118,0.08,"triangle",0.05,0.1,78);break;
+  case"crate":burst(0.05,0.06,250,1800);tone(185,0.08,"triangle",0.07,0,120);tone(420,0.06,"sine",0.035,0.05);break;
+  case"oilRefill":tone(260,0.08,"sine",0.05,0,390);tone(340,0.09,"sine",0.05,0.07,510);burst(0.09,0.025,600,2200,0.02);break;
+  case"oilSlosh":burst(0.14,0.045,500,2600);tone(280,0.12,"sine",0.04,0,160);break;
+  case"oilOut":burst(0.28,0.06,900,4200);tone(160,0.35,"sawtooth",0.05,0.02,52,500);break;
+  case"ambush":tone(196,0.14,"sawtooth",0.07,0,185,900);tone(208,0.22,"sawtooth",0.07,0.1,150,1100);burst(0.14,0.06,300,2000,0.05);break;
+  case"hit":burst(0.09,0.08,160,1800);tone(135,0.12,"triangle",0.09,0,52);break;
+  case"heavyHit":burst(0.14,0.11,100,1400);tone(98,0.2,"sawtooth",0.1,0,38,420);tone(62,0.22,"sine",0.1,0,34);break;
+  case"parry":tone(940,0.09,"triangle",0.06,0,1120);tone(1420,0.15,"sine",0.05,0.02,880);burst(0.04,0.05,1800,6500);break;
+  case"heal":tone(440,0.16,"sine",0.055,0,460);tone(554,0.2,"sine",0.055,0.08,587);break;
+  case"bow":tone(620,0.06,"triangle",0.055,0,260);burst(0.06,0.05,1200,5000,0.02);break;
+  case"darkPact":tone(110,0.32,"sawtooth",0.06,0,82,480);tone(164,0.3,"sine",0.055,0.05,123);burst(0.22,0.03,300,1200,0.04);break;
+  case"victory":tone(392,0.14,"triangle",0.06);tone(494,0.14,"triangle",0.06,0.08);tone(587,0.24,"sine",0.07,0.16);break;
+  case"flee":burst(0.04,0.04,400,2200);burst(0.04,0.04,450,2400,0.08);burst(0.04,0.04,500,2600,0.16);tone(280,0.18,"triangle",0.04,0,170);break;
+  case"talkOpen":tone(370,0.09,"sine",0.045);tone(466,0.12,"sine",0.045,0.06);break;
+  case"talkOk":tone(440,0.12,"triangle",0.055);tone(554,0.18,"sine",0.06,0.07);break;
+  case"talkPart":tone(415,0.11,"triangle",0.05);tone(392,0.16,"triangle",0.045,0.09);break;
+  case"talkFail":tone(260,0.14,"sawtooth",0.06,0,190,800);tone(155,0.22,"triangle",0.065,0.09,105);break;
+  case"talkClash":tone(220,0.14,"sawtooth",0.07,0,140,900);tone(116,0.24,"sawtooth",0.08,0.08,75,700);burst(0.12,0.07,200,1800,0.06);break;
+  case"hurt":burst(0.1,0.08,220,2400);tone(150,0.18,"sawtooth",0.08,0,65,700);break;
+  case"injury":burst(0.14,0.09,280,2800);tone(180,0.24,"sawtooth",0.09,0,58,650);tone(95,0.26,"triangle",0.08,0.04,48);break;
+  case"stressSlip":tone(680,0.06,"triangle",0.045,0,540);tone(710,0.07,"triangle",0.04,0.06,490);burst(0.04,0.025,1800,5200,0.03);break;
+  case"breakdown":tone(311,0.18,"sawtooth",0.06,0,277,1100);tone(293,0.22,"sawtooth",0.06,0.06,220,900);burst(0.16,0.06,600,3200,0.04);break;
+  case"death":tone(196,0.55,"triangle",0.08,0,146,700);tone(98,0.65,"sine",0.09,0.05,55);tone(130,0.45,"sine",0.05,0.18,88);break;
+  case"bankWarn":tone(220,0.16,"triangle",0.06);tone(207,0.24,"triangle",0.065,0.14);break;
+  case"default":tone(160,0.22,"sawtooth",0.07,0,98,600);tone(110,0.32,"triangle",0.08,0.12,68);break;
+ }
+}
+function drone(){
+ try{
+  if(mute||!S||S.screen==="intro"||S.over){
+   if(dr&&ac){
+    dr.g1.gain.setTargetAtTime(0,ac.currentTime,0.2);
+    dr.g2.gain.setTargetAtTime(0,ac.currentTime,0.2);
+    dr.gn.gain.setTargetAtTime(0,ac.currentTime,0.2);
+   }
+   return;
+  }
+  if(!ac)return;
+  if(ac.state==="suspended")ac.resume();
+  if(!masterBus)ensureAudio();
+  if(!dr){
+   const o1=ac.createOscillator(),o2=ac.createOscillator(),lfo=ac.createOscillator();
+   const flt=ac.createBiquadFilter(),nfl=ac.createBiquadFilter();
+   const g1=ac.createGain(),g2=ac.createGain(),gn=ac.createGain(),lg=ac.createGain();
+   o1.type="triangle";o2.type="sine";lfo.type="sine";
+   flt.type="lowpass";flt.frequency.value=180;flt.Q.value=1.5;
+   nfl.type="bandpass";nfl.frequency.value=420;nfl.Q.value=0.9;
+   o1.frequency.value=55;o2.frequency.value=27.5;lfo.frequency.value=0.22;
+   g1.gain.value=0;g2.gain.value=0;gn.gain.value=0;lg.gain.value=28;
+   lfo.connect(lg);lg.connect(flt.frequency);
+   o1.connect(flt);o2.connect(flt);flt.connect(g1);
+   o2.connect(g2);
+   g1.connect(masterBus);g2.connect(masterBus);
+   const nb=getNoise();
+   if(nb){const ns=ac.createBufferSource();ns.buffer=nb;ns.loop=true;ns.connect(nfl);nfl.connect(gn);gn.connect(masterBus);ns.start()}
+   o1.start();o2.start();lfo.start();
+   dr={o1,o2,lfo,flt,nfl,g1,g2,gn};
+  }
+  const t=ac.currentTime;
+  if(S.trip){
+   const T=S.trip,f=Math.max(0,Math.min(1,T.oil/(8+2*S.lamp)));
+   const depthRatio=Math.min(1,(T.depth-1)/14+(S.round-1)*0.1);
+   const baseFreq=46+18*f-8*depthRatio+(T.cb?-4:0);
+   const cutoff=T.cb?240:T.dlg?190:120+140*f;
+   const mainVol=(T.cb?0.022:T.dlg?0.014:0.016)*(0.55+0.45*f);
+   const subVol=0.012+0.012*(1-f)+0.008*depthRatio;
+   const noiseVol=T.oil>0?(0.005+0.01*f):0.009;
+   const noiseFreq=T.oil>0?(380+340*f):220;
+   dr.o1.frequency.setTargetAtTime(baseFreq,t,0.45);
+   dr.o2.frequency.setTargetAtTime(baseFreq*0.5,t,0.45);
+   dr.flt.frequency.setTargetAtTime(cutoff,t,0.45);
+   dr.nfl.frequency.setTargetAtTime(noiseFreq,t,0.45);
+   dr.g1.gain.setTargetAtTime(mainVol,t,0.45);
+   dr.g2.gain.setTargetAtTime(subVol,t,0.45);
+   dr.gn.gain.setTargetAtTime(noiseVol,t,0.45);
+  }else{
+   dr.o1.frequency.setTargetAtTime(58,t,0.5);
+   dr.o2.frequency.setTargetAtTime(29,t,0.5);
+   dr.flt.frequency.setTargetAtTime(110,t,0.5);
+   dr.nfl.frequency.setTargetAtTime(320,t,0.5);
+   dr.g1.gain.setTargetAtTime(0.005,t,0.5);
+   dr.g2.gain.setTargetAtTime(0.003,t,0.5);
+   dr.gn.gain.setTargetAtTime(0.004,t,0.5);
+  }
+ }catch(e){}
+}
+
 const ROLES={
  hauler:{c:"#8a6a3b",cap:4,d:"Carries the most"},
  scout:{c:"#4f7a5a",cap:2,d:"Lowers danger; reads intentions"},
@@ -351,7 +527,6 @@ const MAJOR_PROJECTS=[
  {id:"legal",name:"Legal Department",goldCost:155,minStanding:3,minTrips:5,reqClues:1,reqHeals:0,reqRetired:0,desc:"Requires 1+ record. Reduces daily maintenance by 25% and eases penalties."},
  {id:"pension",name:"Pension Office",goldCost:145,minStanding:4,minTrips:6,reqClues:1,reqHeals:0,reqRetired:1,desc:"Requires 1+ retired veteran. Boosts retired staff bonuses (+2g/retired upkeep)."}
 ];
-
 
 /* ===== THE PERMANENT CHARTER (endgame) ===== */
 const CHARTER_FEE=300;
@@ -511,7 +686,7 @@ function chooseSpeciality(workerId,slot,specId){
  w.pendingSpecs=(w.pendingSpecs||[]).filter(p=>p.slot!==slot);
  const so=specsForRole(w.role).find(x=>x.id===specId)||DEFAULT_SPECS.concat(ADV_SPECS).find(x=>x.id===specId);
  if(so)pushBio(w,`Adopted speciality “${so.name}” — ${so.desc}`);
- snd(580,.16);
+ sfx("promotion");
  render();
 }
 function retiredRoleBonusText(role){
@@ -550,7 +725,7 @@ function retireCrewMember(id){
  });
  modRep("guildStanding",1);
  S.msg=`<span class="stamp">RETIRED</span> ${esc(w.name)} (${esc(w.role)}, Lv.${lvl}) completed the 12g ceremony with three signed copies of Form R-19 and joined Headquarters staff.`;
- snd(620,.2);
+ sfx("stamp");
  render();
 }
 function claimRetiredFavour(retIdx){
@@ -562,7 +737,7 @@ function claimRetiredFavour(retIdx){
  if(roll===0){S.gold+=15;S.total+=15;S.msg=`${esc(r.name)} calls in an old debt from Headquarters: +15g for the company.`}
  else if(roll===1){S.oil=Math.min(8+2*S.lamp,oil1(S.oil+1.5));S.msg=`${esc(r.name)} routes a spare drum of oil to the lamp: +1.5 oil.`}
  else{S.r19Forms=(S.r19Forms||0)+1;S.msg=`${esc(r.name)} countersigns a spare copy of Form R-19: +1 Form R-19.`}
- snd(540,.14);
+ sfx(roll===0?"coin":roll===1?"oilRefill":"paperwork");
  render();
 }
 function computeStanding(){
@@ -605,7 +780,7 @@ function buildProject(id){
  if(id==="hq"){modRep("guildStanding",1)}
  computeStanding();
  S.msg=`<span class="stamp">PROJECT BUILT</span> Completed <b>${esc(p.name)}</b>. ${esc(p.desc)}`;
- snd(600,.22);
+ sfx("upgrade");
  render();
 }
 
@@ -635,7 +810,7 @@ function grantCharter(){
  modRep("bankStanding",1);modRep("guildStanding",1);modRep("settlements",1);
  ensureCharterMod(true);
  S.msg='<span class="stamp">PERMANENT CHARTER</span> The company has become too important to dissolve. The Bank can no longer close it, the Guild cannot operate without it, and the government depends on its services. Postgame unlocked: charter contracts, rotating directives, historic discoveries, advanced specialities, rival seasons and prestige projects.';
- snd(700,.3);render();
+ sfx("charter");render();
 }
 function ensureCharterMod(force){
  if(!S||!S.charter)return null;
@@ -654,9 +829,9 @@ function buildPrestige(id){
  if(id==="p_statue")modRep("settlements",1);
  addLegacy(p.pts,"Prestige project completed: "+p.name+".");
  S.msg='<span class="stamp">PRESTIGE PROJECT</span> Completed <b>'+esc(p.name)+'</b>. '+esc(p.desc);
- snd(640,.22);render();
+ sfx("charter");render();
 }
-function setCharterTier(n){S.charterTier=Math.max(0,Math.min(3,n));render()}
+function setCharterTier(n){S.charterTier=Math.max(0,Math.min(3,n));sfx("paperClick");render()}
 function prestigeHas(id){return !!(S&&S.projects&&S.projects[id])}
 function charterPerk(id){return (S.crew||[]).filter(w=>hasSpec(w,id)).length}
 function seasonPoints(n){if(S.charter&&S.season)S.season.pts+=n}
@@ -794,6 +969,7 @@ function checkStressSlips(phase){
   logIncident(w,"Out-of-Element Slip",txt);
   notes.push(`${esc(w.name)} (${esc(w.role)}) ${esc(txt)}`);
  }
+ if(notes.length)sfx("stressSlip");
  return notes.length?" "+notes.join(" "):"";
 }
 
@@ -809,6 +985,7 @@ function triggerBreakdown(w){
    const msg=`${w.name} nears a full meltdown, but ${rescuer.name} intervenes and restrains them (${w.name} set to 6 stress, ${rescuer.name} +1 stress).`;
    pushBio(rescuer,`Intervened when ${w.name} neared a breakdown.`);
    logIncident(w,"Sabotage Intercepted",msg);
+   sfx("stressSlip");
    return" "+esc(msg);
   }
  }
@@ -904,6 +1081,7 @@ function triggerBreakdown(w){
  for(const item of pool){r-=item.w;if(r<=0){chosen=item;break}}
  const detail=chosen.fn();
  logIncident(w,"Breakdown & Sabotage",detail);
+ sfx("breakdown");
  return` ${esc(w.name)} snaps and ${esc(detail)}`;
 }
 
@@ -933,8 +1111,6 @@ const HOME_TIPS=[
  "Major company projects spend surplus gold on lasting institutional upgrades and facilities."
 ];
 function nextTip(){const pool=HOME_TIPS.filter(x=>x!==S.lastTip);S.lastTip=pick(pool.length?pool:HOME_TIPS);return S.lastTip}
-let mute=false,ac,settingsOpen=false,resetConfirm=false;
-function snd(f,d){if(mute)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type="triangle";g.gain.value=.06;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch(e){}}
 let S,uid=0;
 const TRAITS={
  dark:{n:"Night hauler",d:"Finds +1 crate from depth 3"},
@@ -986,17 +1162,17 @@ function refreshRecruitment(){
  while(chosen.length<3){const options=pool.filter(r=>!chosen.some(x=>x.role===r));if(!options.length)break;const role=pick(options),w=mk(role);chosen.push(w)}
  S.recruitOffers=chosen;S.recruitDay=S.day;
 }
-function toggleRecruitment(){S.deptWin=null;S.recruitShop=!S.recruitShop;if(S.recruitShop){S.favourShop=false;if(!Array.isArray(S.recruitOffers)||S.recruitDay!==S.day)refreshRecruitment()}render()}
+function toggleRecruitment(){S.deptWin=null;S.recruitShop=!S.recruitShop;if(S.recruitShop){S.favourShop=false;if(!Array.isArray(S.recruitOffers)||S.recruitDay!==S.day)refreshRecruitment()}sfx(S.recruitShop?"panelOpen":"panelClose");render()}
 function recruitmentShop(){
  const offers=S.recruitOffers||[];
  const maxCrew=8+((S.projects&&S.projects.hq)?1:0);
  return `<div class="box"><h3>Recruitment office</h3><p class="recruit-intro">The Bank maintains a list of people who have expressed an interest in employment. Some have qualifications. Others have references. A few have both, which has made them difficult to place.</p><p class="tag">Current applicants · Day ${S.day} · Hiring limit: ${Math.max(0,maxCrew-S.crew.length)} place${Math.max(0,maxCrew-S.crew.length)===1?"":"s"}</p>${offers.length?`<div class="recruit-grid">${offers.map(w=>{const tier=RN[w.role]||0,cost=recruitCost(w.role),blocked=S.crew.length>=maxCrew||S.gold<cost;return `<div class="recruit-card"><div class="recruit-tier">${RECRUIT_GRADE[tier]} · ${RANKS[tier]}</div>${card(w,"",null)}<button class="b shop-option" onclick="hireCandidate(${w.id})" ${blocked?"disabled":""}><b>Hire ${esc(w.name)}</b><small>${esc(ROLES[w.role].d)}</small><small>${cost}g · ${blocked?(S.crew.length>=maxCrew?"Company roster full":"Insufficient funds"):"Available immediately"}</small></button></div>`}).join("")}</div>`:`<p>No applicants remain on today's list. Recruitment is a slow process, particularly when conducted by the Bank.</p>`}<p class="tag">New applicants arrive tomorrow. The present ones have already been disappointed.</p><button class="b" onclick="toggleRecruitment()"><b>Close recruitment</b></button></div>`
 }
-function hireCandidate(id){const maxCrew=8+((S.projects&&S.projects.hq)?1:0);const i=(S.recruitOffers||[]).findIndex(w=>w.id===id);if(i<0||S.trip||S.crew.length>=maxCrew)return;const w=S.recruitOffers[i],cost=recruitCost(w.role);if(S.gold<cost)return;S.gold-=cost;S.spent=1;S.sp=(S.sp||0)+cost;S.crew.push(w);S.recruitOffers.splice(i,1);A("hire");S.msg=`${esc(w.name)} has joined the company as ${esc(w.role)}. Their references have been accepted provisionally.`;render()}
+function hireCandidate(id){const maxCrew=8+((S.projects&&S.projects.hq)?1:0);const i=(S.recruitOffers||[]).findIndex(w=>w.id===id);if(i<0||S.trip||S.crew.length>=maxCrew)return;const w=S.recruitOffers[i],cost=recruitCost(w.role);if(S.gold<cost)return;S.gold-=cost;S.spent=1;S.sp=(S.sp||0)+cost;S.crew.push(w);S.recruitOffers.splice(i,1);A("hire");S.msg=`${esc(w.name)} has joined the company as ${esc(w.role)}. Their references have been accepted provisionally.`;sfx("stamp");render()}
 
 const LN=["Bright","Dim","Dark","Pitch black"],LD=["Safer, but the loot is thin.","Balanced.","Richer loot, but riskier and more stressful.","Richest loot, very dangerous. Head home."],light=T=>{const f=T.oil/(8+2*S.lamp);return f>=.6?0:f>.25?1:f>0?2:3};
 const EN=/\brat\b|gargoyle|goblin|\beel\b|\bmoths?\b|bailiff|inspector|golem|sprite|spider|\btroll\b|bogeyman|watchman|\bbats?\b|cultist|skeleton|dragon|mimic|mannequin|choir|agent|ghost|clerk|undertaker|foreman|grandmother|taxidermist|debt collector|bell ringer|cave leech|hollow miner|foreman.s dog|filing cabinet|unfinished man|first receiver|stamping press|representatives/i;
-function flash(){snd(90,.3);const f=$("#fx");f.classList.remove("on");void f.offsetWidth;f.classList.add("on")}
+function flash(){sfx("hurt");const f=$("#fx");f.classList.remove("on");void f.offsetWidth;f.classList.add("on")}
 const LI=`<svg viewBox="0 0 20 28" width="13" height="19" aria-hidden="true" style="vertical-align:-3px"><path d="M5 7q5-8 10 0" stroke="currentColor" fill="none" stroke-width="2"/><rect x="4" y="7" width="12" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="10" cy="16" rx="3" ry="5" fill="#ffb43a"/></svg>`;
 
 const foe=(n,x)=>{let g;
@@ -1016,7 +1192,7 @@ const foe=(n,x)=>{let g;
 
 let LIFE={};try{LIFE=JSON.parse(localStorage.getItem("rel_ach")||"{}")}catch(e){}
 const ACH={first:["First Day on the Job","Complete your first expedition."],hire:["Welcome Aboard","Hire your first recruit."],paid:["Good Standing","Pay off a debt instalment."],d10:["Going Deeper","Reach depth 10."],d20:["There Is No Bottom","Reach depth 20."],dark:["Lights Out","Continue exploring in pitch darkness."],empty:["Property Damage","Return with an empty lantern."],full:["Hoarding Disorder","Return with maximum crate capacity."],one:["Not Worth the Risk","Return with only one crate."],solo:["Short-Staffed","Return with only one adventurer."],team:["Team Building","Return with three different roles."],lost:["Workplace Accident","Lose your first adventurer."],wipe:["The Entire Department","Lose an entire expedition party."],form27:["Form 27B","Cancel an enemy action through paperwork."],review:["Quarterly Performance Review","Make an enemy lose attack through boredom."],union:["Union Break","Make an enemy refuse to fight."],ext:["One More Extension","Extend your deadline for the first time."],def:["Notice of Default","Default on a debt."],final:["The Bank Remembers","Reach the final debt tier."],free:["Debt-Free?","Pay off the entire debt."],fin:["Financially Responsible","Finish a campaign without defaulting."],noturn:["No Turning Back","Reach a depth milestone with almost no oil."],lastday:["Eight Days Later","Return from an expedition on the final day."],found:["We Found Something","Recover your first piece of mislaid departmental equipment."],vet10:["Employee of the Month","Have an adventurer survive 10 expeditions."],vet25:["A Long Service Record","Have an adventurer survive 25 expeditions."],visit:["No Hard Feelings","Visit the Records page after losing a crew member."],penny:["Penny Pincher","Complete an expedition without buying supplies."],upgr:["Money Well Spent","Purchase every available upgrade."],liquid:["Liquid Assets","Spend all your gold on oil."],nightmare:["The Accountant\u2019s Nightmare","Spend more gold than you earn during a campaign."],admin:["Administrative Error","Strip an enemy\u2019s special ability with a filing error."],hold:["Please Hold","Delay an enemy through negotiation."],hse:["Health and Safety Violation","Lose an adventurer to an environmental hazard."],usual:["The Usual Suspects","Complete 10 expeditions with the same three adventurers.",1],flawless:["Excellent Work, Everyone","Complete an expedition where nothing goes wrong.",1],lastthing:["The Last Thing We Need","Have a breakdown while carrying maximum loot.",1],email:["This Could Have Been an Email","Resolve an enemy encounter without fighting."],tech:["Read the Fine Print","Survive a killing blow on a technicality."],fine:["It\u2019s Probably Fine","Return with every adventurer at 1 HP.",1],ratfriend:["Footwear Approved","Earn high favour with the Rat Council."],subcontractor:["Subcontractor","Accept a Debtor Contract from the Collection Agent."]};
-function A(id){if(!ACH[id]||LIFE[id])return;LIFE[id]=S?S.day:1;try{localStorage.setItem("rel_ach",JSON.stringify(LIFE))}catch(e){}const t=$("#toast");if(!t)return;t.innerHTML='<i class="seal"></i>Record filed: '+esc(ACH[id][0]);t.classList.remove("on");void t.offsetWidth;t.classList.add("on");snd(660,.3)}
+function A(id){if(!ACH[id]||LIFE[id])return;LIFE[id]=S?S.day:1;try{localStorage.setItem("rel_ach",JSON.stringify(LIFE))}catch(e){}const t=$("#toast");if(!t)return;t.innerHTML='<i class="seal"></i>Record filed: '+esc(ACH[id][0]);t.classList.remove("on");void t.offsetWidth;t.classList.add("on");sfx("achievement")}
 
 const REP_META=[
  {k:"ratFavour",n:"Rat Council Favour",d:"Shapes rat tolls, safe passages, and council aid."},
@@ -1291,7 +1467,6 @@ const NEGOTIATIONS={
   ]
  }
 };
-
 /* Negotiation tactics: every response is a kind of approach, and crew, traits and the other side's temperament all weigh in */
 const TACT={persuade:"Persuasion",intimidate:"Intimidation",deceive:"Deception",insight:"Reading intentions",physical:"Physical force",financial:"Financial",legal:"Legal",procedural:"Procedure"};
 const TACT_ROLES={persuade:["negotiator","union"],intimidate:["brawler","headsman","occultist"],deceive:["cutpurse","bureaucrat"],insight:["scout","auditor"],physical:["brawler","smith","hauler","headsman"],financial:["accountant","auditor"],legal:["lawyer","bureaucrat"],procedural:["bureaucrat","clerk"]};
@@ -1425,7 +1600,7 @@ function startDialogue(id){
  const P=party();
  const sp=def.speakerHint(P);
  S.trip.dlg={id,speakerId:sp?sp.id:null};
- snd(440,.14);
+ sfx("talkOpen");
  render();
 }
 
@@ -1524,13 +1699,13 @@ function resolveDialogue(idx){
  let tier="fail",pack=opt.fail;
  if(roll>=evInfo.risk){
   tier="ok";pack=opt.ok;
-  snd(560,.16);
+  sfx("talkOk");
  }else if(roll>=evInfo.risk*0.52&&opt.part){
   tier="part";pack=opt.part;
-  snd(340,.16);
+  sfx("talkPart");
  }else{
   tier="fail";pack=opt.fail;
-  snd(120,.25);
+  sfx(pack.clash?"talkClash":"talkFail");
  }
 
  const notes=[];
@@ -1568,7 +1743,7 @@ function resolveDialogue(idx){
   const v=pick(P);
   let dm=pack.hp;
   if(v.k==="tough"||hasSpec(v,"thick_skull"))dm=Math.max(1,dm-1);
-  v.hp-=dm;v.hurt=dm;T.hit=[v.id];T.bad=1;
+  v.hp-=dm;v.hurt=dm;T.hit=[v.id];T.bad=1;sfx("hurt");
   notes.push(`${v.name} −${dm} HP`);
   if(v.hp<=0)notes.push(kill(v));
  }
@@ -1630,12 +1805,12 @@ const journal=()=>{
  <p class="tag">Company Standing: <b>Rank ${st.rank} — ${esc(st.title)}</b> (${esc(st.pressure)}) · Form R-19s: <b class="g">${S.r19Forms||0}</b> · Daily Upkeep: <b class="d">${dailyMaintenanceCost()}g/day</b></p>
  ${repBlock()}
  <div class="jfilt">
-  <button class="b filebtn ${f==="all"?"on":""}" onclick="S.jFilter='all';render()">All Entries (${clues.length+dlgs.length+rivals.length})</button>
-  <button class="b filebtn ${f==="rivals"?"on":""}" onclick="S.jFilter='rivals';render()">Rival Reports (${rivals.length})</button>
-  <button class="b filebtn ${f==="legacy"?"on":""}" onclick="S.jFilter='legacy';render()">Legacy${S.charter?"":" (locked)"}</button>
-  <button class="b filebtn ${f==="retired"?"on":""}" onclick="S.jFilter='retired';render()">Retired Staff (${retired.length})</button>
-  <button class="b filebtn ${f==="dlg"?"on":""}" onclick="S.jFilter='dlg';render()">Negotiation Log (${dlgs.length})</button>
-  <button class="b filebtn ${f==="clues"?"on":""}" onclick="S.jFilter='clues';render()">Recovered Records (${clues.length})</button>
+  <button class="b filebtn ${f==="all"?"on":""}" onclick="S.jFilter='all';sfx('paperClick');render()">All Entries (${clues.length+dlgs.length+rivals.length})</button>
+  <button class="b filebtn ${f==="rivals"?"on":""}" onclick="S.jFilter='rivals';sfx('paperClick');render()">Rival Reports (${rivals.length})</button>
+  <button class="b filebtn ${f==="legacy"?"on":""}" onclick="S.jFilter='legacy';sfx('paperClick');render()">Legacy${S.charter?"":" (locked)"}</button>
+  <button class="b filebtn ${f==="retired"?"on":""}" onclick="S.jFilter='retired';sfx('paperClick');render()">Retired Staff (${retired.length})</button>
+  <button class="b filebtn ${f==="dlg"?"on":""}" onclick="S.jFilter='dlg';sfx('paperClick');render()">Negotiation Log (${dlgs.length})</button>
+  <button class="b filebtn ${f==="clues"?"on":""}" onclick="S.jFilter='clues';sfx('paperClick');render()">Recovered Records (${clues.length})</button>
  </div>
  ${f==="legacy"?legacyBlock():""}
  ${(f==="all"||f==="rivals")?`<div class="box" style="text-align:left"><h3>Rival Company Reports</h3>${rivals.length?rivals.map(r=>`<div class="rival-note"><b>${esc(r.outfit)}</b> <small>(Day ${r.day} · ${esc(r.zone)})</small><p style="margin:4px 0">${esc(r.text)}</p></div>`).join(""):`<p>No rival company dispatches filed yet. Rival outfits appear as expeditions and standing progress.</p>`}</div>`:""}
@@ -1679,7 +1854,7 @@ function applyRetreat(T){
 }
 function retreatEvent(){
  const T=S.trip;if(!T||!T.ev)return;
- T.res=applyRetreat(T);T.ev=null;render();
+ T.res=applyRetreat(T);T.ev=null;sfx("flee");render();
 }
 
 /* Archetypes: not everything underground needs killing */
@@ -1729,7 +1904,7 @@ function takeDeal(){
  if(dl.crate&&Math.random()<dl.crate&&T.crates<cap()){T.crates++;out+=" They also hand over a crate."}
  if(dl.rep)for(const [k,v] of Object.entries(dl.rep))modRep(k,v);
  if(dl.clue){S.clues.push({n:"[Field Record] "+T.ev.n,detail:dl.res,day:S.day,zone:ZONES[S.round-1]});if(S.clues.length>40)S.clues.shift()}
- T.ev=null;T.res=out;snd(500,.12);render();
+ T.ev=null;T.res=out;sfx("paperwork");render();
 }
 const choiceBtn=(c,i)=>{const T=S.trip,lk=T.lockedModes&&T.lockedModes[c.y];return `<button class="b ch" onclick="choose(${i})" ${(c.cost&&S.gold<c.cost)||lk?"disabled":""}><span>${esc(c.t)}</span><small>(${lk?"ruined by stressed crew":c.dlg?`negotiate · ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses: ${dlgTactics(c.dlg)}`:TAGN[c.y]||"gamble"}${c.cost?`; ${c.cost}g`:""}${c.y=="f"&&!c.dlg?", costs ½ oil":""}${itm(c).length?"; using "+itm(c).map(x=>x.n).join(", "):""})</small><small>${c.dlg?`Opens a negotiation: you pick one of ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses.`:esc(stk(c))}</small></button>`};
 function encounterPanel(T,P){
@@ -1767,7 +1942,7 @@ function combatRewards(T,B){
  return notes.join(" ");
 }
 function winClash(T,B,L){
- L.push("It falls.");B.log.push(...L);T.cb=null;
+ L.push("It falls.");B.log.push(...L);T.cb=null;sfx("victory");
  if(B.home)return fin();
  if(T.ev&&T.ev.c[B.i])choose(B.i,true);
  else{T.ev=null;T.res="You drive them off and carry on.";render()}
@@ -1794,17 +1969,17 @@ function enemyTurn(T,B,L){
   else if(fam==="cult"){P.forEach(w=>w.st++);L.push("The chanting gets in your heads. +1 stress for everyone.")}
   else if(fam==="hollow"){if(light(T)>=2){P.forEach(w=>w.st++);L.push("It feeds on the dark. +1 stress for everyone.")}else{pick(P).st++;L.push("It stares at someone for too long. +1 stress.")}}
   else if(fam==="guard"){dm=base+2;verb="strikes hard at"}
-  else if(fam==="thief"){if(T.crates>0&&Math.random()<.5){T.crates--;T.cb=null;T.ev=null;T.res="It snatches a crate and bolts. Professional.";render();return"fled"}dm=base+1;verb="lunges at"}
+  else if(fam==="thief"){if(T.crates>0&&Math.random()<.5){T.crates--;T.cb=null;T.ev=null;T.res="It snatches a crate and bolts. Professional.";sfx("flee");render();return"fled"}dm=base+1;verb="lunges at"}
   else{dm=base+1;verb="lunges at"}
  }
  let v=pick(P);
  const br=P.find(x=>x.role==="brawler");
  if(br&&v!==br&&dm>1&&Math.random()<.5){v=br;dm=Math.max(1,dm-1);L.push("The blow is taken by "+br.name+", who steps in front.")}
- if(v.role==="scout"&&Math.random()<.4){L.push("The blow misses "+v.name+", who is somewhere else.");return}
- if(B.cover>0){dm=Math.max(0,dm-2);B.cover--;L.push("The blow is blocked by the line of sacks.");if(dm<=0)return}
- if(B.shield&&v.hp-dm<=0){B.shield=0;v.hp=1;A("tech");L.push("The blow on "+v.name+" is disputed on a technicality. 1 HP remains.")}
+ if(v.role==="scout"&&Math.random()<.4){L.push("The blow misses "+v.name+", who is somewhere else.");sfx("flee");return}
+ if(B.cover>0){dm=Math.max(0,dm-2);B.cover--;L.push("The blow is blocked by the line of sacks.");sfx("parry");if(dm<=0)return}
+ if(B.shield&&v.hp-dm<=0){B.shield=0;v.hp=1;A("tech");sfx("parry");L.push("The blow on "+v.name+" is disputed on a technicality. 1 HP remains.")}
  else{
-  if(dm>=3){T.oil=Math.max(0,T.oil-.5);L.push("The lamp sloshes. -\u00bd oil.")}
+  if(dm>=3){T.oil=Math.max(0,T.oil-.5);L.push("The lamp sloshes. -\u00bd oil.");sfx("oilSlosh")}
   v.hp-=dm;v.st++;v.hurt=dm;if(B.fx){B.fx.e=1;B.fx.ed=dm;B.fx.t=v.id}T.hit=[v.id];T.bad=1;flash();
   L.push("It "+verb+" "+v.name+" for "+dm+".");
   if(!B.noInj){const ij=inj(v,dm,(B.r<=3?.6:1)*(P.some(w=>w.role==="medic")?.75:1));if(ij)L.push(ij)}else if(dm>=3)L.push("The medic's quick work prevents any lasting injury.");
@@ -1825,23 +2000,24 @@ function clash(a){
  if(a=="v"){
   if(T.oil<=0)return;
   S.gold=Math.max(0,S.gold-15);T.oil=0;P.forEach(w=>w.st++);
+  sfx("oilOut");
   const q="'Uh-uh. Not on company time.' The lamp goes into its face and you vanish into the dark. HR logs a 15g reprimand and replacement fee. The lantern is gone: pitch black. ";
   T.cb=null;if(B.home){T.pre=q;return fin()}T.ev=null;T.res=q;return render();
  }
  if(a=="run"&&B.home){
-  T.cb=null;
+  T.cb=null;sfx("flee");
   const retCut=P.some(w=>hasSpec(w,"quick_escape"))?.075:.15;
   T.crates=Math.max(0,T.crates-Math.ceil(T.crates*retCut));
   T.pre="You fled, leaving a little of the haul behind. The crew is unharmed. ";return fin();
  }
  if(a=="run"&&T.oil<=0){
   const c=8*T.depth;
-  if(S.gold>=c){S.gold-=c;T.res="You bribe your way out in the dark: -"+c+"g."}
-  else{const l=Math.ceil(T.crates*.5);T.crates-=l;T.res="Out of cash, you drop "+l+" crates to scramble out."}
+  if(S.gold>=c){S.gold-=c;T.res="You bribe your way out in the dark: -"+c+"g.";sfx("coin")}
+  else{const l=Math.ceil(T.crates*.5);T.crates-=l;T.res="Out of cash, you drop "+l+" crates to scramble out.";sfx("flee")}
   T.cb=null;T.ev=null;return render();
  }
  if(a=="run"){
-  T.cb=null;T.ev=null;
+  T.cb=null;T.ev=null;sfx("flee");
   T.res=applyRetreat(T);return render();
  }
  if(a[0]=="a"){
@@ -1849,24 +2025,27 @@ function clash(a){
   const lowHpClutch=P.some(w=>hasSpec(w,"last_one_standing")&&(P.length===1||w.hp<=w.max/2))?3:0;
   const knuck=P.some(w=>hasSpec(w,"hard_knuckles"))?2:0;
   dmg=3+rnd(3)+(P.length>=3?1:0)+B.next+(P.some(x=>x.role=="brawler")?1:0)+(itm({y:"f"}).length?2:0)+retBrawler+lowHpClutch+knuck;
-  B.next=0;L.push("The crew hits it for "+dmg+".");
+  B.next=0;L.push("The crew hits it for "+dmg+".");sfx("hit");
  }else{
   const w=P.find(x=>x.id==a.slice(2));
   if(!w)return;
   const r=w.role,lvl=w.level||levelFromXp(w.xp||0);
   const tierBonus=(lvl>=9?3:lvl>=5?1:0)+(hasSpec(w,"field_tactics")?2:0);
   B.used[w.id]=1;B.abl=ABL[r][0];w.clutch=(w.clutch||0)+1;
-  if(r=="hauler"){dmg=3+tierBonus;B.tele=0;B.cover=1+(lvl>=5?1:0);L.push(w.name+" swings the sack for "+dmg+" and braces the line. The next "+B.cover+" hit"+(B.cover>1?"s":"")+" on the crew are reduced by 2, and any wind-up is broken.")}
-  if(r=="scout"){B.next+=3+tierBonus;B.expose=1;L.push(w.name+" finds its weak spot. The next hit gets +"+(3+tierBonus)+" and every hit after gets +1.")}
-  if(r=="brawler"){dmg=5+rnd(3)+tierBonus+(hasSpec(w,"hard_knuckles")?2:0);B.tele=0;L.push(w.name+" lands a heavy blow for "+dmg+", staggering it. Any wind-up is cancelled.")}
-  if(r=="medic"){const h=P.slice().sort((x,y)=>x.hp-y.hp)[0];const healAmt=3+tierBonus+(hasSpec(w,"field_surgery")?2:0);h.hp=Math.min(h.max,h.hp+healAmt);h.st=Math.max(0,h.st-1-(hasSpec(w,"field_surgery")?1:0));B.noInj=1;S.healsCount=(S.healsCount||0)+1;L.push(w.name+" patches "+h.name+" up. +"+healAmt+" HP, -1 stress, and no lasting injuries this round.")}
-  if(r=="accountant"){B.weak=2+(lvl>=5?1:0);B.noSpecial=2;dmg=2;A("review");if(hasSpec(w,"creative_accounting")){T.crates=Math.min(cap(),T.crates+1);L.push(w.name+" audits its last attack as an unauthorised expenditure: a 2 damage penalty, its attacks weaken, its special moves are frozen, and +1 crate is recovered.")}else{L.push(w.name+" audits its last attack as an unauthorised expenditure: a 2 damage penalty. Its attacks weaken for "+B.weak+" rounds and its special moves are frozen for 2.")}}
-  if(r=="clerk"){B.skip=1;B.tele=0;if(lvl>=9)B.weak=Math.max(B.weak,2);if(hasSpec(w,"procedural_delay"))B.weak=Math.max(B.weak,1);A("form27");L.push(w.name+" cites Form 27B. Its next action lacks authorisation.")}
-  if(r=="union"){B.skip=1+(lvl>=9?1:0);B.tele=0;A("union");L.push(w.name+" calls a work stoppage. It refuses to attack next turn.")}
-  if(ABX[r])dmg=ABX[r](w,B,T,L,P)+((r==="debtor"||r==="huntsman"||r==="smith"||r==="headsman"||r==="occultist")?tierBonus:0);
-  if(r=="cutpurse"){dmg=2+tierBonus;T.crates=Math.min(cap(),T.crates+1);L.push(w.name+" lifts a purse off it for "+dmg+" damage and a crate\u2019s worth of coin.")}
-  if(r=="lamplighter"){const oilGain=1+(lvl>=5?.5:0);T.oil=oil1(T.oil+oilGain);L.push(w.name+" trims the wick. +"+oilGain+" oil.")}
-  if(r=="lawyer"){B.shield=1+(lvl>=9?1:0);L.push(w.name+" raises a technicality. The next killing blow will be disputed.")}
+  if(r=="hauler"){dmg=3+tierBonus;B.tele=0;B.cover=1+(lvl>=5?1:0);sfx("parry");L.push(w.name+" swings the sack for "+dmg+" and braces the line. The next "+B.cover+" hit"+(B.cover>1?"s":"")+" on the crew are reduced by 2, and any wind-up is broken.")}
+  if(r=="scout"){B.next+=3+tierBonus;B.expose=1;sfx("hit");L.push(w.name+" finds its weak spot. The next hit gets +"+(3+tierBonus)+" and every hit after gets +1.")}
+  if(r=="brawler"){dmg=5+rnd(3)+tierBonus+(hasSpec(w,"hard_knuckles")?2:0);B.tele=0;sfx("heavyHit");L.push(w.name+" lands a heavy blow for "+dmg+", staggering it. Any wind-up is cancelled.")}
+  if(r=="medic"){const h=P.slice().sort((x,y)=>x.hp-y.hp)[0];const healAmt=3+tierBonus+(hasSpec(w,"field_surgery")?2:0);h.hp=Math.min(h.max,h.hp+healAmt);h.st=Math.max(0,h.st-1-(hasSpec(w,"field_surgery")?1:0));B.noInj=1;S.healsCount=(S.healsCount||0)+1;sfx("heal");L.push(w.name+" patches "+h.name+" up. +"+healAmt+" HP, -1 stress, and no lasting injuries this round.")}
+  if(r=="accountant"){B.weak=2+(lvl>=5?1:0);B.noSpecial=2;dmg=2;A("review");sfx("paperwork");if(hasSpec(w,"creative_accounting")){T.crates=Math.min(cap(),T.crates+1);L.push(w.name+" audits its last attack as an unauthorised expenditure: a 2 damage penalty, its attacks weaken, its special moves are frozen, and +1 crate is recovered.")}else{L.push(w.name+" audits its last attack as an unauthorised expenditure: a 2 damage penalty. Its attacks weaken for "+B.weak+" rounds and its special moves are frozen for 2.")}}
+  if(r=="clerk"){B.skip=1;B.tele=0;if(lvl>=9)B.weak=Math.max(B.weak,2);if(hasSpec(w,"procedural_delay"))B.weak=Math.max(B.weak,1);A("form27");sfx("paperwork");L.push(w.name+" cites Form 27B. Its next action lacks authorisation.")}
+  if(r=="union"){B.skip=1+(lvl>=9?1:0);B.tele=0;A("union");sfx("paperwork");L.push(w.name+" calls a work stoppage. It refuses to attack next turn.")}
+  if(ABX[r]){
+   dmg=ABX[r](w,B,T,L,P)+((r==="debtor"||r==="huntsman"||r==="smith"||r==="headsman"||r==="occultist")?tierBonus:0);
+   sfx(r==="headsman"?"heavyHit":r==="huntsman"?"bow":r==="occultist"?"darkPact":r==="physician"||r==="alchemist"?"heal":r==="debtor"?"coin":r==="smith"?"hit":"paperwork");
+  }
+  if(r=="cutpurse"){dmg=2+tierBonus;T.crates=Math.min(cap(),T.crates+1);sfx("coin");L.push(w.name+" lifts a purse off it for "+dmg+" damage and a crate\u2019s worth of coin.")}
+  if(r=="lamplighter"){const oilGain=1+(lvl>=5?.5:0);T.oil=oil1(T.oil+oilGain);sfx("oilRefill");L.push(w.name+" trims the wick. +"+oilGain+" oil.")}
+  if(r=="lawyer"){B.shield=1+(lvl>=9?1:0);sfx("parry");L.push(w.name+" raises a technicality. The next killing blow will be disputed.")}
  }
  {const P2=party();B.r++;
   if(T.oil<=0){P2.forEach(w=>w.st++);if(dmg>0&&Math.random()<.3){dmg=0;L.push("Swung blindly in zero visibility; clipped "+pick(P2).name+"\u2019s shin instead.")}else L.push("Zero illumination. Stress rising per incident.")}
@@ -1925,18 +2104,18 @@ function boot(){
  }else{S=null;render()}
 }
 
-function continueCollections(){if(!S||!S.over||S.over.t!=="Debt paid")return;S.over=null;S.post=1;S.round=6;S.pres=5;S.debt=Math.round(S.debt*1.6/10)*10;S.due+=8;S.ext=0;S.contract=pick(POST_CONTRACTS).n;S.rec=[];S.storySeen=S.storySeen||[];S.msg=`<span class="stamp">CONTINUING OPERATIONS</span> Collections contract renewed. Current clause: <b>${esc(S.contract)}</b>. ${esc(POST_CONTRACTS.find(x=>x.n===S.contract).d)}`;S.screen="base";render()}
+function continueCollections(){if(!S||!S.over||S.over.t!=="Debt paid")return;S.over=null;S.post=1;S.round=6;S.pres=5;S.debt=Math.round(S.debt*1.6/10)*10;S.due+=8;S.ext=0;S.contract=pick(POST_CONTRACTS).n;S.rec=[];S.storySeen=S.storySeen||[];S.msg=`<span class="stamp">CONTINUING OPERATIONS</span> Collections contract renewed. Current clause: <b>${esc(S.contract)}</b>. ${esc(POST_CONTRACTS.find(x=>x.n===S.contract).d)}`;S.screen="base";sfx("promotion");render()}
 
 function bank(k){
  const D=S.debt;ensureRep();
  if(k=="pay"){
-  if(S.gold<D)return;S.gold-=D;modRep("bankStanding",1);
+  if(S.gold<D)return;S.gold-=D;modRep("bankStanding",1);sfx("promotion");
   if(S.charter&&S.round>=6){S.debt=Math.round(D*1.15/10)*10;S.due+=8;S.ext=0;S.gold+=60;S.total+=60;S.crew.forEach(w=>{w.hp=w.max;w.st=0});addLegacy(1,"Annual Charter Levy of "+D+"g settled. The Bank sent a thank-you card it then billed for.");S.msg=`<span class="stamp">LEVY SETTLED</span> The Bank accepts ${D}g and renews the Charter levy at a new, larger figure. Charter bonus: +60g and a fully rested crew.`}
   else if(S.round>=6){S.over={t:"Debt paid",m:`You settle the sixth account: ${D}g. The Bank acknowledges receipt, then asks whether you would like to continue handling its other accounts. ${S.crew.length} crew members survived to see it.`}}
   else{S.round++;S.pres=Math.min(5,(S.pres||0)+1);S.gold+=50*S.pres;S.crew.forEach(w=>{w.hp=w.max;w.st=0});A("paid");if(S.round===6)A("final");S.debt=Math.round(D*1.6/10)*10;S.due+=8;S.ext=0;S.msg=`<span class="stamp">PAID</span> Debt paid! You are promoted to ${RANKS[Math.min(S.pres,5)]}. Promotion bonus: +${50*S.pres}g, and the crew is rested and fully patched up. The bank lends you more. Welcome to ${ZONES[S.round-1]}. ${MEMO[S.round-1]}`}
  }
- if(k=="ext"&&!S.ext){const f=Math.ceil(D*((S.pres||0)>=5?.05:(S.pres||0)>=2?.1:.2));if(S.gold<f)return;S.gold-=f;S.ext=1;S.due+=4;S.debt=Math.round(D*1.1);A("ext");S.msg="<span class=\"stamp\">EXTENDED</span> Extension granted. Fee "+f+"g, and the balance grows 10%. The bank is understanding in a very specific way."}
- if(k=="def"){S.defs=(S.defs||0)+1;S.pres=Math.max(0,(S.pres||0)-1);modRep("bankStanding",-2);A("def");if(S.defs>2&&!S.charter)S.over={t:"Repossessed",m:`Third default. You owed ${D}g and had ${S.gold}g. The bank takes the crew, the sacks, and the tavern. The lamp, it leaves, out of pity.`};else{const z=Math.floor(S.gold*.6);S.gold-=z;S.debt=Math.round(D*1.25);S.due+=6;S.ext=0;S.msg=`<span class="stamp">DEFAULTED</span> ${S.charter?"The Charter prevents repossession; the Bank files a strongly worded sigh. ":""}Default recorded. The bank seizes ${z}g and restructures the debt to ${S.debt}g. You have 6 more days.`}}
+ if(k=="ext"&&!S.ext){const f=Math.ceil(D*((S.pres||0)>=5?.05:(S.pres||0)>=2?.1:.2));if(S.gold<f)return;S.gold-=f;S.ext=1;S.due+=4;S.debt=Math.round(D*1.1);A("ext");sfx("paperwork");S.msg="<span class=\"stamp\">EXTENDED</span> Extension granted. Fee "+f+"g, and the balance grows 10%. The bank is understanding in a very specific way."}
+ if(k=="def"){S.defs=(S.defs||0)+1;S.pres=Math.max(0,(S.pres||0)-1);modRep("bankStanding",-2);A("def");sfx("default");if(S.defs>2&&!S.charter)S.over={t:"Repossessed",m:`Third default. You owed ${D}g and had ${S.gold}g. The bank takes the crew, the sacks, and the tavern. The lamp, it leaves, out of pity.`};else{const z=Math.floor(S.gold*.6);S.gold-=z;S.debt=Math.round(D*1.25);S.due+=6;S.ext=0;S.msg=`<span class="stamp">DEFAULTED</span> ${S.charter?"The Charter prevents repossession; the Bank files a strongly worded sigh. ":""}Default recorded. The bank seizes ${z}g and restructures the debt to ${S.debt}g. You have 6 more days.`}}
  computeStanding();
  S.screen="base";render();
 }
@@ -1977,10 +2156,11 @@ function rest(){
  computeStanding();
  S.msg=`The crew took a day of leave (paid ${maint}g daily upkeep).`;
  if(S.day>=S.due)S.screen="bank";
+ sfx(S.day>=S.due?"bankWarn":"paperClick");
  render();
 }
 
-const tabs=()=>`<div class="row">${[["roster","Roster"],["ops","Operations"],["journal","Records Office"]].map(t=>`<button class="b tab${(t[0]==="journal"?S.screen==="journal":(S.screen==="base")&&(S.tab||"roster")==t[0])?" on":""}" onclick="${t[0]==="journal"?"S.screen='journal'":`S.tab='${t[0]}';S.inspect=null;S.screen='base'`};render()">${t[1]}</button>`).join("")}</div>`;
+const tabs=()=>`<div class="row">${[["roster","Roster"],["ops","Operations"],["journal","Records Office"]].map(t=>`<button class="b tab${(t[0]==="journal"?S.screen==="journal":(S.screen==="base")&&(S.tab||"roster")==t[0])?" on":""}" onclick="${t[0]==="journal"?"S.screen='journal'":`S.tab='${t[0]}';S.inspect=null;S.screen='base'`};sfx('paperClick');render()">${t[1]}</button>`).join("")}</div>`;
 
 function dock(){
  if(!S||S.screen=="intro"||S.over)return"";
@@ -1995,9 +2175,6 @@ function dock(){
  const deploy=(!S.trip&&S.screen==="base")?`<button class="b dock-deploy" onclick="go()" ${S.sel.length?"":"disabled"}>Deploy ${S.sel.length} worker${S.sel.length==1?"":"s"}</button>`:"";
  return notice+hdr()+deploy;
 }
-
-let dr;
-function drone(){try{if(mute||!S||!S.trip){if(dr)dr.g.gain.value=0;return}ac=ac||new AudioContext();if(ac.state=="suspended")ac.resume();if(!dr){const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=55;g.gain.value=0;o.connect(g);g.connect(ac.destination);o.start();dr={o,g}}const f=Math.max(0,Math.min(1,S.trip.oil/(8+2*S.lamp)));dr.g.gain.setTargetAtTime(.02*f,ac.currentTime,.5);dr.o.frequency.setTargetAtTime(40+25*f,ac.currentTime,.5)}catch(e){}}
 
 function stage(T){const B=T.cb,P=party(),fx=B.fx||{};delete B.fx;
  const pf=P.map((w,i)=>`<g transform="translate(${16+i*64},77) scale(1.3)"><g class="pidle${w.st>=6?" pj":""}" style="animation-delay:-${i*.45}s"><g class="${fx.t==w.id?"hf":""} ${w.hp/w.max<=.5?"slp":""}">${fig(w).replace(/<svg[^>]*>|<\/svg>/g,"")}</g></g></g>`).join("");
@@ -2016,6 +2193,7 @@ function inj(v,d,mult){
  if(d>=3&&v.hp>0&&Math.random()<chance){
   v.inj=(v.inj||0)+1;v.max=Math.max(3,v.max-1);v.hp=Math.min(v.hp,v.max);
   pushBio(v,`Sustained a lasting injury (max HP now ${v.max}).`);
+  sfx("injury");
   return" "+esc(v.name)+" is left with a lasting injury (max HP \u22121).";
  }
  return "";
@@ -2024,9 +2202,8 @@ function inj(v,d,mult){
 const RN={physician:1,huntsman:1,smith:2,negotiator:2,alchemist:2,bureaucrat:3,auditor:3,headsman:3,occultist:3,clerk:1,union:1,cutpurse:2,lamplighter:2,lawyer:3},svL=()=>{try{localStorage.setItem("rel_ach",JSON.stringify(LIFE))}catch(e){}};
 const PK=[["seed","Seed money: start with +30g",3],["rank","Fast-tracked: start at Contractor rank",5],["kit","Starter kit: start with a random item",4]],POST_CONTRACTS=[{n:"Fuel Rationing",d:"Expeditions begin with 1 less oil."},{n:"Hazard Pay",d:"Recovered crates sell for 20% more."},{n:"Compliance Inspection",d:"Choices are 5% more dangerous."},{n:"Overtime Clause",d:"Successful finds at depth 5+ gain an extra crate."}];
 function perks(){LIFE.pk=LIFE.pk||{};return `<p>Prestige points: <b class="g">${LIFE.pp||0}</b>. Perks apply to every future company.</p><div class="row">${PK.map(p=>`<button class="b" onclick="buyPk('${p[0]}')" ${LIFE.pk[p[0]]||(LIFE.pp||0)<p[2]?"disabled":""}><b>${esc(p[1])}${LIFE.pk[p[0]]?" \u2713":""}</b><small>${p[2]} prestige pts${LIFE.pk[p[0]]?" · owned":""}</small></button>`).join("")}</div>`}
-function buyPk(k){const p=PK.find(x=>x[0]==k);LIFE.pk=LIFE.pk||{};if(LIFE.pk[k]||(LIFE.pp||0)<p[2])return;LIFE.pp-=p[2];LIFE.pk[k]=1;svL();render()}
+function buyPk(k){const p=PK.find(x=>x[0]==k);LIFE.pk=LIFE.pk||{};if(LIFE.pk[k]||(LIFE.pp||0)<p[2])return;LIFE.pp-=p[2];LIFE.pk[k]=1;svL();sfx("upgrade");render()}
 const RANKS=["Probationary","Contractor","Associate","Senior Associate","Partner","Managing Partner"];
-
 function init(){
  uid=0;S=null;try{localStorage.removeItem("rel_save")}catch(e){}
  NAMES.splice(0,NAMES.length,"Gary","Brenda","Mortimer","Dolores","Ned","Philippa","Stan","Ottoline","Cuthbert","Wilma");
@@ -2042,7 +2219,7 @@ function init(){
  };
  const pk=LIFE.pk||{};S.pres=pk.rank?1:0;if(pk.seed)S.gold+=30;if(pk.kit){const d=pick(ITEMS.filter(d=>d.rank<=(S.pres||0)));S.items.push({n:d.n,u:d.u})}
  S.sel=S.crew.slice(0,3).map(w=>w.id);
- computeStanding();render();
+ computeStanding();sfx("stamp");render();
 }
 
 const party=()=>S.trip?S.crew.filter(w=>S.trip.party.includes(w.id)):[];
@@ -2059,26 +2236,21 @@ function fig(w){
  const fr=w.hp/w.max,cl=(fr<=.3?"sl2 ":fr<=.6?"sl1 ":"")+(w.st>=9?"sh2":w.st>=6?"sh1":"");
  let h=`<svg class="${cl}" viewBox="0 0 40 56" aria-hidden="true"><g class="breath" style="animation-delay:-${((id*.73)%2.8).toFixed(2)}s">`;
  h+=`<ellipse cx="20" cy="54.6" rx="${heavy?13:11}" ry="2.1" fill="#000" opacity=".28"/>`;
- // back layer: cloak / coat tails
  if(A==="field")h+=`<path d="M10 25l-3 25 6-3 7 4 7-4 6 3-3-25z" fill="#33382a" stroke="${ink}" stroke-width=".8"/>`;
  if(A==="office")h+=`<path d="M11 38l-2 15h22l-2-15z" fill="#3b424b" stroke="${ink}" stroke-width=".8"/><path d="M20 40v13" stroke="${ink}" stroke-width=".6"/>`;
- // legs and boots
  const lx=heavy?[13.5,26.5]:[14,26],lw=heavy?5.2:4;
  h+=`<path d="M${lx[0]} 44v7M${lx[1]} 44v7" stroke="#2b2f2c" stroke-width="${lw}"/><path d="M${lx[0]-3} 52.4q0-2 2.4-2h${lw+.2}q2.4 0 2.4 2v1.4h-${lw+5}zM${lx[1]-3} 52.4q0-2 2.4-2h${lw+.2}q2.4 0 2.4 2v1.4h-${lw+5}z" fill="#3a2a1e" stroke="${ink}" stroke-width=".7"/>`;
- // torso + arms
  if(heavy)h+=`<path d="M4 27l5-3 22 0 5 3-3 13-4 1-1-6v10H11V35l-1 6-4-1z" fill="${coat}" stroke="${ink}" stroke-width=".9" stroke-linejoin="round"/><circle cx="5" cy="40.5" r="2.6" fill="${skin}" stroke="${ink}" stroke-width=".7"/><circle cx="35" cy="40.5" r="2.6" fill="${skin}" stroke="${ink}" stroke-width=".7"/>`;
  else h+=`<rect x="10" y="23" width="20" height="22" rx="3" fill="${coat}" stroke="${ink}" stroke-width=".9"/><path d="M10 27l-4 9 4 2M30 27l4 9-4 2" fill="${coat}" stroke="${ink}" stroke-width="1"/><circle cx="6.4" cy="36.6" r="1.8" fill="${skin}"/><circle cx="33.6" cy="36.6" r="1.8" fill="${skin}"/>`;
  h+=`<path d="M${heavy?24:23} 24h5q3 0 3 3v${heavy?14:18}h-${heavy?8:6}z" fill="#000" opacity=".15"/><path d="M12 25.5h5" stroke="#fff" stroke-width="1" opacity=".22" stroke-linecap="round"/>`;
  h+=`<rect x="17" y="21" width="6" height="4.5" fill="${skin}"/><path d="M17 21h6v1.6q-3 1.6-6 0z" fill="#000" opacity=".16"/>`;
  if(A!=="support")h+=`<path d="M14.5 23.4l5.5 5.4 5.5-5.4" fill="none" stroke="${rc}" stroke-width="1.7" stroke-linejoin="round"/>`;
  if(heavy||A==="field")h+=`<rect x="10" y="40" width="20" height="2.6" fill="#2a2f2c"/><rect x="18.4" y="39.8" width="3.2" height="3" rx=".5" fill="#c9a24a" stroke="${ink}" stroke-width=".4"/>`;
- // head
  h+=`<circle cx="20" cy="15" r="9" fill="${skin}" stroke="${ink}" stroke-width=".8"/><circle cx="11.2" cy="15.5" r="1.7" fill="${skin}" stroke="${ink}" stroke-width=".5"/><circle cx="28.8" cy="15.5" r="1.7" fill="${skin}" stroke="${ink}" stroke-width=".5"/><path d="M25.5 7.6a9 9 0 0 1 0 14.2q4.5-6.6 0-14.2z" fill="#000" opacity=".14"/>`;
  h+=`<path d="M11.2 12q1-8.6 8.8-8.6t8.8 8.6q-3-4.2-8.8-4.2t-8.8 4.2z" fill="${hair}" stroke="${ink}" stroke-width=".5"/>`;
  h+=sc?`<circle cx="16.5" cy="14" r="2.6" fill="#fff"/><circle cx="23.5" cy="14" r="2.6" fill="#fff"/><circle cx="16.5" cy="14" r="1" fill="#000"/><circle cx="23.5" cy="14" r="1" fill="#000"/><path d="M16 20q4-3 8 0" stroke="#000" fill="none"/>`:`<circle cx="17" cy="14" r="1.3" fill="#222"/><circle cx="23" cy="14" r="1.3" fill="#222"/><path d="M17 19h6" stroke="#222"/>`;
  for(let i=0;i<S.sacks;i++)h+=`<circle cx="7" cy="${44-i*9}" r="5" fill="#a98a55" stroke="#6b4f26"/><path d="M5 ${40-i*9}h4" stroke="#6b4f26"/>`;
 
- // role silhouettes
  if(w.role=="hauler")h+=`<circle cx="32" cy="31" r="8" fill="#a98a55" stroke="#6b4f26" stroke-width=".9"/><path d="M28 24q4 3 8 0" fill="none" stroke="#6b4f26"/><path d="M11 8.5q9-7 18 0v2.6H11z" fill="#6b4f26" stroke="${ink}" stroke-width=".7"/><path d="M12 9.5q8-4 16 0" stroke="#c9a56a" stroke-width=".9" fill="none" opacity=".7"/>`;
  if(w.role=="scout")h+=`<path d="M10 17q-1.6-14 10-14t10 14q-3-7.4-10-7.4T10 17z" fill="#33382a" stroke="${ink}" stroke-width=".8"/><circle cx="16.5" cy="14" r="3" fill="none" stroke="#4b4b43" stroke-width="1.2"/><circle cx="23.5" cy="14" r="3" fill="none" stroke="#4b4b43" stroke-width="1.2"/><path d="M19.5 14h1" stroke="#4b4b43"/><path d="M31 25l6 15" stroke="#8a6a3b" stroke-width="1.6"/>`;
  if(w.role==="brawler")h+=`<path d="M11 25q2-3 5-2l4 3 4-3q4-1 5 2l-2 17H13z" fill="#e6dfd0" stroke="#777064" stroke-width=".8"/><path d="M16 24l4 3 4-3M13 41h14" stroke="#a49b89" stroke-width="1" fill="none"/><path d="M10.4 9.4h19.2v2.8H10.4z" fill="${rc}" stroke="${ink}" stroke-width=".6"/>`;
@@ -2110,12 +2282,9 @@ function fig(w){
  if(w.name==="Cuthbert")h+=`<rect x="30" y="34" width="8" height="7" rx="1" fill="#e8dfcb" stroke="#665b4b"/><path d="M38 35q4 0 2 4h-2M32 32q-2-3 0-5M35 32q-1-3 1-5" fill="none" stroke="#8d8170" stroke-width="1"/>`;
  if(w.name==="Wilma")h+=`<rect x="1" y="31" width="8" height="13" rx="2" fill="#718b79" stroke="#344b3b"/><path d="M3 31v-3h4v3M3 35h4M3 39h4" stroke="#344b3b" fill="none"/>`;
 
- // earned rank: chevrons per three levels, gold trim and star at Lv.10
  for(let k=0;k<Math.min(3,Math.floor(lvl/3));k++)h+=`<path d="M11.8 ${38.4-k*2.5}l2.4 1.7 2.4-1.7" stroke="#e0b84a" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
  if(lvl>=10)h+=`<rect x="8.6" y="24" width="5.4" height="2.2" rx=".6" fill="#e0b84a" stroke="${ink}" stroke-width=".4"/><rect x="26" y="24" width="5.4" height="2.2" rx=".6" fill="#e0b84a" stroke="${ink}" stroke-width=".4"/><path d="M15 31.4l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="#e0b84a" stroke="${ink}" stroke-width=".3"/>`;
- // trait pin on the chest
  if(w.k&&TRAITPIN[w.k])h+=`<circle cx="26.2" cy="29.6" r="1.8" fill="${TRAITPIN[w.k]}" stroke="${ink}" stroke-width=".6"/><circle cx="25.6" cy="29" r=".5" fill="#fff" opacity=".7"/>`;
- // condition: lasting injury shows as a sling
  if(w.inj>0)h+=`<path d="M10 26l15 12" stroke="#e8e0cc" stroke-width="3.2"/><path d="M10 26l15 12" stroke="#a8403a" stroke-width=".6" stroke-dasharray="1.5 2.5"/>`;
  const f=w.hp/w.max;
  if(f<=.3)h+=`<circle cx="20" cy="15" r="9" fill="#7a9a7a" opacity=".3"/>`;
@@ -2156,7 +2325,7 @@ function performance(w){
  return notes;
 }
 
-function inspect(id){S.inspect=id;render()}
+function inspect(id){S.inspect=id;sfx("panelOpen");render()}
 
 function personnel(){
  const w=S.crew.find(x=>x.id===S.inspect);
@@ -2183,10 +2352,10 @@ function personnelWindowMarkup(){
  if(!S||S.screen!=="base"||S.trip||S.inspect==null)return "";
  const w=S.crew.find(x=>x.id===S.inspect);
  if(!w)return "";
- return deptShell("Personnel file: "+w.name,`<h3 class="s">Personnel file: ${esc(w.name)}</h3>${personnel()}`,"S.inspect=null;render()","Close file");
+ return deptShell("Personnel file: "+w.name,`<h3 class="s">Personnel file: ${esc(w.name)}</h3>${personnel()}`,"S.inspect=null;sfx('panelClose');render()","Close file");
 }
-function openDeptWin(w){S.deptWin=w;S.favourShop=false;S.recruitShop=false;render()}
-function closeDeptWin(){S.deptWin=null;render()}
+function openDeptWin(w){S.deptWin=w;S.favourShop=false;S.recruitShop=false;sfx("panelOpen");render()}
+function closeDeptWin(){S.deptWin=null;sfx("panelClose");render()}
 function departmentWindowMarkup(){
  if(S&&S.deptWin&&!S.trip&&(S.screen==="base"||(S.screen==="journal"&&S.deptWin==="charter"))){
   const ch=S.deptWin==="charter";
@@ -2197,18 +2366,16 @@ function departmentWindowMarkup(){
  return deptShell(recruitment?"Recruitment office":"Staff favours & equipment loans",recruitment?recruitmentShop():favourShop(),recruitment?"toggleRecruitment()":"toggleFavours()",null);
 }
 
-
-
 function hdr(){
  const T=S.trip,exp=!!T,st=computeStanding(),maint=dailyMaintenanceCost();
  const depth=exp?`<span class="substat">Depth ${T.depth}/${maxD()}</span>`:"";
  const crates=exp?`<span class="top-stat crates"><label>Crates · ${Math.round((18+mktB())*(1+.08*(T.depth-1)))}g each</label><strong>${T.crates}/${cap()}</strong></span>`:"";
  const oil=exp?`<span class="top-stat oil"><label>Lantern oil · light</label><strong>${LI} ${oil1(T.oil)}/${8+2*S.lamp}</strong><span class="substat">${LN[light(T)]} · ${LD[light(T)]}</span></span>`:`<span class="top-stat oil"><label>Lantern oil</label><strong>${LI} ${oil1(S.oil)}/${8+2*S.lamp}</strong><span class="substat">R-19: ${S.r19Forms||0} · Upkeep ${maint}g/d</span></span>`;
- return `<div id="top"><span class="top-stat level"><label>Current location · Rank ${st.rank}</label><strong>${esc(ZONES[S.round-1])}</strong><span class="substat">${esc(st.title)}${depth?" · "+depth.replace(/<[^>]+>/g,""):""}</span></span><span class="top-stat"><label>Company rank</label><strong>${RANKS[Math.min(S.pres||0,5)]}</strong></span><span class="top-stat"><label>Day</label><strong>${S.day} <small style="font:400 .72em Alegreya,Georgia,serif">of ${S.due-1}</small></strong></span><span class="top-stat"><label>Company funds</label><strong class="g">${S.gold}g</strong></span>${crates}<span class="top-oil-tools">${oil}<button class="b top-action settings-cog" aria-label="Settings" title="Company settings" onclick="settingsOpen=!settingsOpen;resetConfirm=false;render()">⚙</button></span><span class="top-stat debt"><label>Outstanding debt · due day ${S.due}</label><strong class="d">${S.debt}g <small style="font:400 .68em Alegreya,Georgia,serif">· ${Math.max(0,S.debt-S.gold)}g still needed · ${S.due-S.day} days left</small></strong><i class="m"><u style="width:${Math.min(100,S.gold/S.debt*100)}%"></u></i></span>${S.trip||S.screen=="bank"?"":`<button class="b top-action" onclick="S.screen=S.screen=='rec'?'base':'rec';render()">Records</button>`}</div>`;
+ return `<div id="top"><span class="top-stat level"><label>Current location · Rank ${st.rank}</label><strong>${esc(ZONES[S.round-1])}</strong><span class="substat">${esc(st.title)}${depth?" · "+depth.replace(/<[^>]+>/g,""):""}</span></span><span class="top-stat"><label>Company rank</label><strong>${RANKS[Math.min(S.pres||0,5)]}</strong></span><span class="top-stat"><label>Day</label><strong>${S.day} <small style="font:400 .72em Alegreya,Georgia,serif">of ${S.due-1}</small></strong></span><span class="top-stat"><label>Company funds</label><strong class="g">${S.gold}g</strong></span>${crates}<span class="top-oil-tools">${oil}<button class="b top-action settings-cog" aria-label="Settings" title="Company settings" onclick="settingsOpen=!settingsOpen;resetConfirm=false;sfx(settingsOpen?'panelOpen':'panelClose');render()">⚙</button></span><span class="top-stat debt"><label>Outstanding debt · due day ${S.due}</label><strong class="d">${S.debt}g <small style="font:400 .68em Alegreya,Georgia,serif">· ${Math.max(0,S.debt-S.gold)}g still needed · ${S.due-S.day} days left</small></strong><i class="m"><u style="width:${Math.min(100,S.gold/S.debt*100)}%"></u></i></span>${S.trip||S.screen=="bank"?"":`<button class="b top-action" onclick="S.screen=S.screen=='rec'?'base':'rec';sfx('paperClick');render()">Records</button>`}</div>`;
 }
 
-function toggleTheme(){const root=document.documentElement;const next=root.getAttribute("data-theme")==="light"?"dark":"light";root.setAttribute("data-theme",next);try{localStorage.setItem("rel_theme",next)}catch(e){}render()}
-function settingsMarkup(){const lightMode=document.documentElement.getAttribute("data-theme")==="light";return `<div id="settings-panel" onclick="if(event.target===this){settingsOpen=false;resetConfirm=false;render()}"><section class="settings-sheet"><div class="row" style="align-items:center;justify-content:space-between"><h2>Company settings</h2><button class="b filebtn" onclick="settingsOpen=false;resetConfirm=false;render()">Close</button></div><div class="settings-row"><div><b>Sound</b><p>Enable or silence game audio</p></div><button class="b settings-choice" onclick="mute=!mute;render()">${mute?"Muted":"Enabled"}</button></div><div class="settings-row"><div><b>Display</b><p>Choose the company's paperwork appearance</p></div><button class="b settings-choice" onclick="toggleTheme()">${lightMode?"Light mode":"Dark mode"}</button></div><div class="settings-row" style="display:block"><b>Company administration</b><p>Close the current company and begin again. Existing progress will be lost.</p><div class="settings-actions" style="margin-top:10px">${resetConfirm?`<button class="b settings-danger" onclick="settingsOpen=false;resetConfirm=false;init()">Confirm: start a new company</button><button class="b" onclick="resetConfirm=false;render()">Cancel</button>`:`<button class="b settings-danger" onclick="resetConfirm=true;render()">Start a new company</button>`}</div></div><div class="settings-version">The Reliables · Version 2.6</div></section></div>`}
+function toggleTheme(){const root=document.documentElement;const next=root.getAttribute("data-theme")==="light"?"dark":"light";root.setAttribute("data-theme",next);try{localStorage.setItem("rel_theme",next)}catch(e){}sfx("paperClick");render()}
+function settingsMarkup(){const lightMode=document.documentElement.getAttribute("data-theme")==="light";return `<div id="settings-panel" onclick="if(event.target===this){settingsOpen=false;resetConfirm=false;sfx('panelClose');render()}"><section class="settings-sheet"><div class="row" style="align-items:center;justify-content:space-between"><h2>Company settings</h2><button class="b filebtn" onclick="settingsOpen=false;resetConfirm=false;sfx('panelClose');render()">Close</button></div><div class="settings-row"><div><b>Sound</b><p>Enable or silence game audio</p></div><button class="b settings-choice" onclick="toggleMute()">${mute?"Muted":"Enabled"}</button></div><div class="settings-row"><div><b>Display</b><p>Choose the company's paperwork appearance</p></div><button class="b settings-choice" onclick="toggleTheme()">${lightMode?"Light mode":"Dark mode"}</button></div><div class="settings-row" style="display:block"><b>Company administration</b><p>Close the current company and begin again. Existing progress will be lost.</p><div class="settings-actions" style="margin-top:10px">${resetConfirm?`<button class="b settings-danger" onclick="settingsOpen=false;resetConfirm=false;init()">Confirm: start a new company</button><button class="b" onclick="resetConfirm=false;sfx('paperClick');render()">Cancel</button>`:`<button class="b settings-danger" onclick="resetConfirm=true;sfx('paperClick');render()">Start a new company</button>`}</div></div><div class="settings-version">The Reliables · Version 2.7</div></section></div>`}
 
 function projectsPanel(){
  const st=computeStanding();
@@ -2220,9 +2387,6 @@ function projectsPanel(){
    return `<div class="proj-card"><div class="proj-head"><div><b>${esc(p.name)}</b> — <span class="g">${p.goldCost}g</span> <small>(${esc(reqs)})</small><br><small>${esc(p.desc)}</small></div><button class="b filebtn" onclick="buildProject('${p.id}')" ${done||!ok?"disabled":""}>${done?"Built":"Commission"}</button></div></div>`;
   }).join("")}`;
 }
-
-
-
 
 function render(){
  render0();
@@ -2295,7 +2459,7 @@ function render0(){
   a.innerHTML=`<div class="box"><h2>The deadline</h2><p>The Bank of Mild Threats has arrived. You owe <b class="d">${D}g</b> and hold <b class="g">${S.gold}g</b>.</p><div class="row"><button class="b" onclick="bank('pay')" ${S.gold<D?"disabled":""}><b>Repay in full</b><small>${D}g${S.round>=6?". Settle the final account.":". Rank up: better item finds."}</small></button><button class="b" onclick="bank('ext')" ${S.ext||S.gold<f?"disabled":""}><b>Extend the deadline</b><small>${f}g fee, +4 days, balance +10%, same rank${S.ext?" (already used)":""}.</small></button><button class="b" onclick="bank('def')"><b>Default</b><small>Lose 60% of your gold, debt +25%, +6 days (${S.defs||0}/2 used).</small></button></div></div>`;
   return;
  }
- if(S.screen=="journal"){a.innerHTML=tabs()+charterOffice()+journal()+`<button class="b" style="margin:8px auto;min-width:240px" onclick="S.screen='base';render()"><b>Back to company</b></button>`+grave();return}
+ if(S.screen=="journal"){a.innerHTML=tabs()+charterOffice()+journal()+`<button class="b" style="margin:8px auto;min-width:240px" onclick="S.screen='base';sfx('paperClick');render()"><b>Back to company</b></button>`+grave();return}
  if(S.screen=="rec"){S.screen="journal";if(S.dead.length)A("visit");a.innerHTML=tabs()+charterOffice()+journal()+grave();return}
  if(S.screen=="base"){
   ensureRep();
@@ -2305,7 +2469,7 @@ function render0(){
   const availContracts=EXP_CONTRACTS.filter(c=>(!c.charter||S.charter)&&st.rank>=c.minStanding&&(S.rep.guildStanding||0)>=c.reqGuild);
   const pickedContract=availContracts.find(c=>c.id===S.selectedContract)||availContracts[0];
   if(pickedContract)S.selectedContract=pickedContract.id;
-  a.innerHTML=tabs()+`<div class="ros"><h2>Your crew (pick up to 3 to send)</h2><p class="tag">Standing: <b>Rank ${st.rank} — ${esc(st.title)}</b> (${esc(st.pressure)}) · Form R-19s: <b class="g">${S.r19Forms||0}</b> · Daily maintenance: <b class="d">${maint}g</b></p><div id="crew">${S.crew.map(w=>card(w,S.sel.includes(w.id)?"sel":"",`tog(${w.id})`)).join("")}</div><div class="contract-bar"><b>Expedition contract &amp; operation type</b><div class="contract-grid">${availContracts.map(c=>`<button class="b contract-opt ${S.selectedContract===c.id?"picked":""}" onclick="S.selectedContract='${c.id}';render()"><span>${esc(c.name)}</span><small>${esc(c.desc)}</small></button>`).join("")}</div></div></div><div class="ops"><h2>Spend wisely, or at all</h2><p class="tag">${esc(rankBenefit())}${S.contract?` Continuing contract: ${esc(S.contract)}.`:""} · Daily maintenance: <b class="d">${maint}g</b></p><h3 class="s">Crew condition</h3><div class="opscrew">${S.crew.map(w=>`<div class="person">${card(w,"",null)}</div>`).join("")}</div>${shopHtml(n,maxCrew)}<h3 class="s">Company offices</h3><div class="row store-shortcuts"><button class="b shop-trigger" onclick="openDeptWin('projects')"><b>Major company projects</b><small>${MAJOR_PROJECTS.filter(p=>S.projects&&S.projects[p.id]).length}/${MAJOR_PROJECTS.length} built</small></button></div></div>
+  a.innerHTML=tabs()+`<div class="ros"><h2>Your crew (pick up to 3 to send)</h2><p class="tag">Standing: <b>Rank ${st.rank} — ${esc(st.title)}</b> (${esc(st.pressure)}) · Form R-19s: <b class="g">${S.r19Forms||0}</b> · Daily maintenance: <b class="d">${maint}g</b></p><div id="crew">${S.crew.map(w=>card(w,S.sel.includes(w.id)?"sel":"",`tog(${w.id})`)).join("")}</div><div class="contract-bar"><b>Expedition contract &amp; operation type</b><div class="contract-grid">${availContracts.map(c=>`<button class="b contract-opt ${S.selectedContract===c.id?"picked":""}" onclick="S.selectedContract='${c.id}';sfx('paperClick');render()"><span>${esc(c.name)}</span><small>${esc(c.desc)}</small></button>`).join("")}</div></div></div><div class="ops"><h2>Spend wisely, or at all</h2><p class="tag">${esc(rankBenefit())}${S.contract?` Continuing contract: ${esc(S.contract)}.`:""} · Daily maintenance: <b class="d">${maint}g</b></p><h3 class="s">Crew condition</h3><div class="opscrew">${S.crew.map(w=>`<div class="person">${card(w,"",null)}</div>`).join("")}</div>${shopHtml(n,maxCrew)}<h3 class="s">Company offices</h3><div class="row store-shortcuts"><button class="b shop-trigger" onclick="openDeptWin('projects')"><b>Major company projects</b><small>${MAJOR_PROJECTS.filter(p=>S.projects&&S.projects[p.id]).length}/${MAJOR_PROJECTS.length} built</small></button></div></div>
   </div><button class="b" style="width:100%;font-size:1.2rem" onclick="go()" ${S.sel.length?"":"disabled"}>Send ${S.sel.length} into the hole</button><div class="ops">`+sat()+`</div>`;
   return;
  }
@@ -2336,10 +2500,9 @@ function render0(){
  }
  P.forEach(w=>delete w.hurt);
 }
-
-function tog(id){const i=S.sel.indexOf(id);if(i>=0)S.sel.splice(i,1);else if(S.sel.length<3)S.sel.push(id);render()}
-function toggleFavours(){S.deptWin=null;S.favourShop=!S.favourShop;if(S.favourShop)S.recruitShop=false;render()}
-function requestFavor(id){const d=ITEMS.find(x=>x.id===id);if(!d||S.trip||S.items.length>=6||(S.pres||0)<d.rank||S.gold<d.cost)return;if(S.items.some(x=>{const q=itd(x.n);return q&&(q.y===d.y||(q.y[0]==="*"&&d.y[0]==="*"))}))return;S.gold-=d.cost;S.spent=1;S.sp=(S.sp||0)+d.cost;S.items.push({n:d.n,u:d.u});S.favourShop=false;S.msg=`${esc(d.approval)} <b>${esc(d.n)}</b> issued: ${esc(d.d)}`;render()}
+function tog(id){const i=S.sel.indexOf(id);if(i>=0)S.sel.splice(i,1);else if(S.sel.length<3)S.sel.push(id);sfx("select");render()}
+function toggleFavours(){S.deptWin=null;S.favourShop=!S.favourShop;if(S.favourShop)S.recruitShop=false;sfx(S.favourShop?"panelOpen":"panelClose");render()}
+function requestFavor(id){const d=ITEMS.find(x=>x.id===id);if(!d||S.trip||S.items.length>=6||(S.pres||0)<d.rank||S.gold<d.cost)return;if(S.items.some(x=>{const q=itd(x.n);return q&&(q.y===d.y||(q.y[0]==="*"&&d.y[0]==="*"))}))return;S.gold-=d.cost;S.spent=1;S.sp=(S.sp||0)+d.cost;S.items.push({n:d.n,u:d.u});S.favourShop=false;S.msg=`${esc(d.approval)} <b>${esc(d.n)}</b> issued: ${esc(d.d)}`;sfx("paperwork");render()}
 
 const UP={
  sack:{max:5,cost:[50,80,125,180,250],nm:["Stitched sacks","Waxed canvas sacks","Frame packs","Hauler's harnesses","Company pack-mule rigs"]},
@@ -2386,17 +2549,18 @@ function buy(k){
   if(k=="tav")S.crew.forEach(w=>w.st=Math.max(0,w.st-4));
   else{S.crew.forEach(w=>w.hp=Math.min(w.max,w.hp+3+infBonus+retMedBonus));S.healsCount=(S.healsCount||0)+1}
   S.svc=S.svc||{};S.svc[k]=S.day;S.msg=k=="tav"?"Everyone feels calmer. Stress reduced.":"Everyone is patched up. HP restored.";
+  sfx("heal");
  }
  if(k=="sur"){
   const w=S.crew.slice().sort((a,b)=>(b.inj||0)-(a.inj||0))[0];
-  if(w&&w.inj){w.inj--;w.max++;w.hp=Math.min(w.max,w.hp+1);S.healsCount=(S.healsCount||0)+1;pushBio(w,"Had a lasting injury surgically resolved.");S.msg=esc(w.name)+" is patched up properly. One injury cured."}
+  if(w&&w.inj){w.inj--;w.max++;w.hp=Math.min(w.max,w.hp+1);S.healsCount=(S.healsCount||0)+1;pushBio(w,"Had a lasting injury surgically resolved.");S.msg=esc(w.name)+" is patched up properly. One injury cured.";sfx("heal")}
   else{S.gold+=c}
  }
- if(k=="oil"){S.oil=8+2*S.lamp;S.msg="Lantern refilled."}
- if(k=="sack")S.sacks++;
- if(k=="mkt")S.mkt++;
- if(k=="dorm"){S.dorm++;S.crew.forEach(w=>{w.max++;w.hp++})}
- if(k=="lamp")S.lamp++;
+ if(k=="oil"){S.oil=8+2*S.lamp;S.msg="Lantern refilled.";sfx("oilRefill")}
+ if(k=="sack"){S.sacks++;sfx("upgrade")}
+ if(k=="mkt"){S.mkt++;sfx("upgrade")}
+ if(k=="dorm"){S.dorm++;S.crew.forEach(w=>{w.max++;w.hp++});sfx("upgrade")}
+ if(k=="lamp"){S.lamp++;sfx("upgrade")}
  if(S.sacks>=3&&S.lamp>=3&&S.mkt>=3&&S.dorm>=3)A("upgr");
  computeStanding();
  S.msg=(k=="tav"||k=="doc"||k=="oil"||k=="sur")?S.msg:"";
@@ -2424,6 +2588,7 @@ function go(){
  S.screen="trip";S.msg="";ev();
  const initSlip=checkStressSlips("go");
  if(initSlip)S.trip.res=initSlip.trim();
+ sfx("descend");
  render();
 }
 
@@ -2447,7 +2612,8 @@ function deeper(){
  const wk=S.items.find(x=>x.n=="Maintenance emergency wick");
  if(wk){T.oil+=.5;wk.u--;if(wk.u<=0)S.items=S.items.filter(i=>i!==wk)}
  T.oil=oil1(T.oil);T.hit=[];T.res="";T.dlg=null;
- if(T.oil<=0){T.dark=true;party().forEach(w=>w.st++);T.res="The lantern gutters. Something in the dark has noticed you. +1 stress for everyone.";snd(80,.4)}
+ sfx("descend");
+ if(T.oil<=0){T.dark=true;party().forEach(w=>w.st++);T.res="The lantern gutters. Something in the dark has noticed you. +1 stress for everyone.";sfx("oilOut")}
  if(S.round===6&&T.depth%3===0){party().forEach(w=>w.st=Math.min(10,w.st+1));T.auditNotice="The Bank's audit catches up with you. +1 stress for everyone."}
  ev();
  const slipMsg=checkStressSlips("deeper");
@@ -2497,7 +2663,7 @@ function choose(i,win){
   if(c.story)S.story[c.story]=1;
   if(T.ev.storyFlag){S.story[T.ev.storyFlag]=1;S.clues=S.clues||[];S.clues.push({n:T.ev.n,detail:c.ok,day:S.day,zone:ZONES[S.round-1]});if(S.clues.length>30)S.clues.shift()}
   if(T.ev.once&&!S.storySeen.includes(T.ev.n))S.storySeen.push(T.ev.n);
-  snd(520,.12);
+  sfx("crate");
   if(!win&&c.y!="f"&&EN.test(T.ev.n))A("email");
   if(c.y=="f"&&EN.test(T.ev.n))flash();
   const extraHauler=P.reduce((a,w)=>a+((hasSpec(w,"extra_capacity")&&T.depth>=2)?1:0),0);
@@ -2506,8 +2672,8 @@ function choose(i,win){
   T.crates+=got;
   P.forEach(w=>{w.clutch=(w.clutch||0)+1;pushBio(w,`Succeeded at “${T.ev.n}” (${c.t}).`)});
   out=`${esc(c.ok)} +${got} crate${got==1?"":"s"}${got<g?" (the rest will not fit)":""}.`;
-  if(c.oil){const add=Math.min(c.oil,8+2*S.lamp-T.oil);T.oil+=Math.max(0,add);if(add>0)out+=` Machinery salvage: +${add} oil.`}
-  if(S.round===4&&T.depth%3===0&&!T.worksSalvaged){const add=Math.min(1,8+2*S.lamp-T.oil);T.oil+=Math.max(0,add);T.worksSalvaged=1;if(add>0)out+=" The old works cough up a usable flask. +1 oil."}
+  if(c.oil){const add=Math.min(c.oil,8+2*S.lamp-T.oil);T.oil+=Math.max(0,add);if(add>0){out+=` Machinery salvage: +${add} oil.`;sfx("oilRefill")}}
+  if(S.round===4&&T.depth%3===0&&!T.worksSalvaged){const add=Math.min(1,8+2*S.lamp-T.oil);T.oil+=Math.max(0,add);T.worksSalvaged=1;if(add>0){out+=" The old works cough up a usable flask. +1 oil.";sfx("oilRefill")}}
   if(S.round===5&&c.y=="t"){T.cityFavors=(T.cityFavors||0)+1;if(T.cityFavors%2===0&&T.crates<cap()){T.crates++;out+=" A city contact settles a small account in your favour. +1 crate."}}
   if(S.contract==="Overtime Clause"&&T.depth>=5&&T.crates<cap()){T.crates++;out+=" Overtime approved. +1 crate."}
  }else{
@@ -2522,16 +2688,16 @@ function choose(i,win){
    const delta=Math.max(0,c.s+(w.k=="panic"?1:0)-(w.k=="steady"?1:0)+(lv>=2?1:0)+(T.depth/5|0)-backRelief-trapRelief);
    w.st=Math.max(0,Math.min(10,w.st+delta));
   });
-  T.hit=[v.id];v.hurt=d;T.bad=1;snd(120,.25);
+  T.hit=[v.id];v.hurt=d;T.bad=1;sfx("hurt");
   if(EN.test(T.ev.n))flash();
   pushBio(v,`Hit by setback during “${T.ev.n}” (−${d} HP).`);
   out=`${esc(c.no)} ${esc(v.name)} loses ${d} HP.`+inj(v,d);
   if(v.hp<=0)out+=" "+kill(v);
  }
  if(/ \+\d+ crate/.test(out)&&Math.random()<.1+.05*(S.pres||0)&&S.items.length<6){const d=pick(ITEMS.filter(q=>q.rank<=(S.pres||0)));if(S.items.some(x=>{const q=itd(x.n);return x.n==d.n||(q&&(q.y==d.y||(q.y[0]==="*"&&d.y[0]==="*")))})){S.gold+=8;out+=" You find a spare departmental issue, already have one, and sell it to Stores for scrap. +8g."}else{S.items.push({n:d.n,u:d.u});A("found");out+=" You also find a mislaid departmental issue: "+esc(d.n)+". Its return date was last Tuesday."}}
- if(/ \+\d+ crate/.test(out)&&Math.random()<.12){T.oil=Math.min(8+2*S.lamp,T.oil+2);out+=" You find a flask of lamp oil. +2 oil."}
+ if(/ \+\d+ crate/.test(out)&&Math.random()<.12){T.oil=Math.min(8+2*S.lamp,T.oil+2);out+=" You find a flask of lamp oil. +2 oil.";sfx("oilRefill")}
  if(c.y=="f"&&!win)T.oil-=.5;
- if(T.oil<=0&&!T.dark){T.dark=true;party().forEach(w=>w.st++);out+=" The lantern gutters out. +1 stress for everyone."}
+ if(T.oil<=0&&!T.dark){T.dark=true;party().forEach(w=>w.st++);out+=" The lantern gutters out. +1 stress for everyone.";sfx("oilOut")}
  T.oil=oil1(T.oil);if(T.oil>0)T.dark=false;
  const gs=S.items.find(x=>x.n=="Stores Department sample sack");
  if(gs&&/ \+\d+ crate/.test(out)){gs.u--;if(gs.u<=0)S.items=S.items.filter(i=>i!==gs)}
@@ -2553,7 +2719,7 @@ function choose(i,win){
 function kill(v){
  A("lost");
  if(S.trip&&S.trip.ev&&/chest|tunnel|bridge|lift|soup|mushroom/i.test(S.trip.ev.n))A("hse");
- snd(60,.6);
+ sfx("death");
  S.dead.push({n:v.name,r:v.role,d:Math.max(v.best||0,S.trip?S.trip.depth:1),g:v.earn||0,day:S.day,by:S.trip&&S.trip.ev?S.trip.ev.n:"an ambush on the way home"});
  S.crew=S.crew.filter(w=>w!==v);
  if(S.trip)S.trip.party=S.trip.party.filter(id=>id!=v.id);
@@ -2568,7 +2734,7 @@ function home(pay){
   if(pay){if(S.gold<xc(T))return;S.gold-=xc(T);S.sp=(S.sp||0)+xc(T);n="Safe extraction paid ("+xc(T)+"g). "}
   else if(Math.random()<amb(T)&&party().length){
    T.ev={n:pick(["A rat council on the stairs","Cultists waiting at the landing","A skeleton guarding the exit","Mannequins that were not there before"]),c:[]};
-   startClash(0);T.cb.home=1;T.cb.log.unshift("Ambush on the way out!");return;
+   sfx("ambush");startClash(0);T.cb.home=1;T.cb.log.unshift("Ambush on the way out!");return;
   }
  }
  ensureRep();
@@ -2623,6 +2789,7 @@ function home(pay){
  A("first");if(!T.bad)A("flawless");if(P.length&&P.every(w=>w.hp==1))A("fine");if(T.crates>=cap())A("full");if(T.crates==1)A("one");if(P.length==1)A("solo");if(new Set(P.map(w=>w.role)).size>=3)A("team");if(T.dark)A("dark");if(T.oil<=0)A("empty");if(!S.spent)A("penny");if(S.day+1==S.due)A("lastday");
  S.oil=oil1(T.oil);
  S.msg=`${esc(n)}Returned from depth ${T.depth} (${esc(ct.name)}) with ${T.crates} crate${T.crates==1?"":"s"}, earning <b class="g">${earn}g</b>${objMet?" (quota met)":""}.${charterNote}`;
+ sfx("coin");
  end(1);
 }
 
@@ -2643,6 +2810,7 @@ function end(ok){
  }
  computeStanding();
  S.screen=S.day>=S.due?"bank":"base";
+ if(S.screen==="bank")sfx("bankWarn");
  render();
 }
 
