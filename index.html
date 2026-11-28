@@ -139,7 +139,7 @@ main{padding-bottom:30vh}
 .repcard{background:var(--card);border:2px solid var(--line);border-radius:3px;padding:6px 10px;font-size:.88rem}
 .repcard b{display:block;font-size:.92rem;margin-bottom:2px}
 .repval{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
-.rep-section,.rep-section *{font-family:"Pirata One",Georgia,serif!important;font-weight:400}
+.rep-section h2,.rep-section h3{font-family:"Pirata One",Georgia,serif;font-weight:400}
 .rep-section .repval{font-size:1.05rem}.rep-section .repcard b{font-size:1.05rem}.rep-section h3{font-size:1.15rem;opacity:1}
 .top-stat .substat{display:block;font:400 .7rem/1.1 Alegreya,Georgia,serif;opacity:.78;margin-top:2px}
 .top-stat.crates strong{font-size:1.16rem}.top-stat.oil strong{font-size:1.1rem}
@@ -212,7 +212,11 @@ main{padding-bottom:30vh}
 @keyframes fl{from{transform:translate(-50%,0)}to{transform:translate(-50%,-36px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.hit,.hit svg,.fl,svg.sh1,svg.sh2,#fx.on,.dust,.lr,.ll,.spark,.fl2,.idle,.hf,.pidle{animation:none!important}}
 
-*, *::before, *::after{font-family:"Pirata One",Georgia,serif!important}
+body,button,input,select,textarea{font-family:Alegreya,Georgia,serif}
+h1,h2,h3,.stamp,.top-stat strong,.shop-trigger>b,.contract-opt>span,.dlgopt>span,.spec-btn>span,.proj-head b{font-family:"Pirata One",Georgia,serif}
+small,p,td,th,li{font-family:Alegreya,Georgia,serif}
+.tag,.note,.dlgquote,.intro .introlead,.intro .introcopy,.recruit-intro{font-family:Alegreya,Georgia,serif!important;font-size:1.08rem}
+.tag{font-size:1.05rem;letter-spacing:0}
 
 #settings-panel{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.58);display:flex;align-items:flex-start;justify-content:center;padding:clamp(12px,5vh,48px) 14px;overflow:auto}
 #settings-panel .settings-sheet{width:min(100%,520px);background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:4px;padding:16px;text-align:left;box-shadow:0 12px 40px rgba(0,0,0,.4)}
@@ -1999,7 +2003,7 @@ function render0(){
  let body;
  if(T.cb){body=""}
  else if(T.dlg){body=renderDialogueBox(T,P)}
- else if(T.ev){body=`<div class="box"><h2>${esc(T.ev.n)}</h2>${T.ev.c.map((c,i)=>{const lk=T.lockedModes&&T.lockedModes[c.y];return `<button class="b ch" onclick="choose(${i})" ${(c.cost&&S.gold<c.cost)||lk?"disabled":""}>${esc(c.t)} <small>(${lk?"ruined by stressed crew":c.dlg?"negotiate · 3 responses":TAGN[c.y]}${c.cost?`; ${c.cost}g`:""}${c.y=="f"&&!c.dlg?", costs ½ oil":""}${itm(c).length?"; using "+itm(c).map(x=>x.n).join(", "):""})</small><br><small>${c.dlg?"Opens a negotiation: you pick one of 3 responses.":esc(stk(c))}</small></button>`}).join("")}</div>`}
+ else if(T.ev){body=`<div class="box"><h2>${esc(T.ev.n)}</h2>${T.ev.c.map((c,i)=>{const lk=T.lockedModes&&T.lockedModes[c.y];return `<button class="b ch" onclick="choose(${i})" ${(c.cost&&S.gold<c.cost)||lk?"disabled":""}>${esc(c.t)} <small>(${lk?"ruined by stressed crew":c.dlg?`negotiate · ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses`:TAGN[c.y]}${c.cost?`; ${c.cost}g`:""}${c.y=="f"&&!c.dlg?", costs ½ oil":""}${itm(c).length?"; using "+itm(c).map(x=>x.n).join(", "):""})</small><br><small>${c.dlg?`Opens a negotiation: you pick one of ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses.`:esc(stk(c))}</small></button>`}).join("")}</div>`}
  else {body=`${T.res?`<div class="note">${T.res}</div>`:""}<div class="row expedition-actions"><button class="b" onclick="deeper()" ${!P.length||T.oil<=0||T.depth>=maxD()||T.stopWorkDepth===T.depth?"disabled":""}><span>${T.stopWorkDepth===T.depth?"Stop-Work Order active":T.depth>=maxD()?"Depth limit reached":"Push deeper"}</span><small>Costs oil. Harder encounters.</small></button><button class="b" onclick="home()"><span>Walk out</span><small>${Math.round(amb(T)*100)}% ambush chance. Keep haul; ambush risks fight or retreat.</small></button><button class="b" onclick="home(1)" ${S.gold<xc(T)?"disabled":""}><span>Safe extraction · ${xc(T)}g</span><small>No ambush. Paid now.</small></button></div><p class="tag">${esc(T.tip||(T.tip=nextTip()))}</p>`}
 
  a.innerHTML=`<div id="crew">${P.map(w=>card(w,(T.hit||[]).includes(w.id)?"hit":"")).join("")}</div>`+sv+body;
