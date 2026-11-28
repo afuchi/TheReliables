@@ -32,7 +32,27 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .box{background:var(--card);border:2px solid var(--line);border-left:6px solid var(--gold);border-radius:3px;padding:10px 14px;margin:8px 0}
 .note{border-left:4px solid var(--gold);padding:4px 10px;margin:8px 0}
 .track{width:100%;height:auto;display:block}
-.ch{display:block;width:100%;text-align:center;margin:6px 0}svg.sl1{rotate:-4deg;translate:0 2px;scale:1 .97;transform-origin:50% 100%}svg.sl2{rotate:-9deg;translate:0 4px;scale:1 .92;transform-origin:50% 100%}svg.sh1{animation:tr .2s infinite}svg.sh2{animation:tr2 .12s infinite}@keyframes tr{50%{transform:translateX(1px)}}@keyframes tr2{25%{transform:translate(-1.5px,.5px)}75%{transform:translate(1.5px,-.5px) rotate(1deg)}}.hit svg.sh1{animation:rc .6s,tr .2s .6s infinite}.hit svg.sh2{animation:rc .6s,tr2 .12s .6s infinite}.row .b{flex:1 1 210px;background:transparent;color:var(--ink);border:2px solid var(--ink);text-align:center;display:flex;align-items:center;justify-content:center}.row .b:hover:not(:disabled){background:var(--btn);color:var(--btnink)}#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--btn);color:var(--btnink);padding:10px 16px;border-radius:3px;font-weight:700;opacity:0;pointer-events:none;z-index:60}#toast.on{animation:tt 3.2s}@keyframes tt{0%{opacity:0}8%,85%{opacity:1}100%{opacity:0}}#fx{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(177,48,42,.34) 100%);opacity:0;z-index:50}#fx.on{animation:edgehit .18s ease-out}@keyframes edgehit{0%{opacity:0}35%{opacity:.72}100%{opacity:0}}:root[data-z="1"]{--bg:#131715;--card:#1d2420;--ink:#d8d2be;--line:#3a4640;--gold:#d6ab45;--blood:#bf4c46;--moss:#6f9a7a;--btn:#d8d2be;--btnink:#131715;color-scheme:dark}:root[data-z="2"]{--bg:#1a1410;--card:#291f18;--ink:#e0d2bc;--line:#5a4332;--gold:#e0a040;--blood:#c8553c;--moss:#9a7a4a;--btn:#e0d2bc;--btnink:#1a1410;color-scheme:dark}:root[data-z="3"]{--bg:#14171a;--card:#21262b;--ink:#dfe3e6;--line:#4a545d;--gold:#c9b57a;--blood:#bf4c56;--moss:#7a8a96;--btn:#dfe3e6;--btnink:#14171a;color-scheme:dark}.box{background-image:repeating-linear-gradient(transparent 0 26px,rgba(127,127,127,.13) 26px 27px)}.g,.d{font-family:ui-monospace,Menlo,Consolas,monospace}.stamp{display:inline-block;border:3px solid var(--blood);color:var(--blood);padding:0 8px;font:700 .9rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;transform:rotate(-5deg);opacity:.85;margin:0 4px}.w .stamp{font-size:.6rem;border-width:2px}#app[data-tab="roster"] .ops{display:none}#app[data-tab="ops"] .ros{display:none}#top .b[onclick*="rec"]{display:none}#app button[onclick="go()"]{display:none}.tab.on{background:var(--btn)!important;color:var(--btnink)!important}#dock{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:2px solid var(--line);z-index:20}#dock:empty{display:none}#dock .b{flex:1 1 0;max-width:260px}.dust{animation:dr 7s ease-in-out infinite alternate}@keyframes dr{from{transform:translateX(-26px)}to{transform:translateX(26px)}}.stage{width:100%;height:auto;display:block;background:var(--card);border:2px solid var(--line);border-radius:3px;margin:8px 0}.lr{animation:lr .5s}@keyframes lr{40%{transform:translateX(70px)}}.ll{animation:ll .5s}@keyframes ll{40%{transform:translateX(-90px)}}.spark{transform-box:fill-box;transform-origin:center;animation:sp .6s forwards}@keyframes sp{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}.fl2{font:700 16px ui-monospace,Menlo,Consolas,monospace;fill:var(--gold);animation:fl2 1s forwards}@keyframes fl2{to{transform:translateY(-26px);opacity:0}}#dock{flex-wrap:wrap;max-height:42vh;overflow:auto}#dock .b{flex:1 1 150px;max-width:none;font-size:.95rem;padding:8px 10px}main{padding-bottom:80px}#dock{background:transparent;border-top:0;pointer-events:none}#dock .b{pointer-events:auto;flex:0 1 240px;max-width:240px;min-height:42px;font-size:.95rem;box-shadow:0 2px 8px rgba(0,0,0,.45)}.seal{display:inline-block;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0675a,#8e231c);box-shadow:0 1px 3px rgba(0,0,0,.6);vertical-align:-6px;margin-right:6px;position:relative}.seal::after{content:"";position:absolute;inset:5px;border:2px solid rgba(0,0,0,.35);border-radius:50%}#toast .seal{margin-right:8px}.idle{transform-box:fill-box;transform-origin:50% 100%;animation:idl 2.4s ease-in-out infinite}@keyframes idl{50%{transform:translateY(-4px) scale(1.025)}}.hf{transform-box:fill-box;transform-origin:50% 100%;animation:hf .5s}@keyframes hf{0%{filter:none}20%{transform:translateX(-12px) rotate(-8deg);filter:brightness(2.2) sepia(1) saturate(8) hue-rotate(-30deg)}100%{transform:none;filter:none}}.slp{rotate:-6deg;translate:0 3px;transform-box:fill-box;transform-origin:50% 100%}.pidle{transform-box:fill-box;transform-origin:50% 100%;animation:pid 2.8s ease-in-out infinite}@keyframes pid{50%{transform:scaleY(1.03) translateY(-1.5px)}}.pj{animation-name:pj;animation-duration:.18s}@keyframes pj{50%{transform:translateX(1.5px)}}.lg{text-align:left;margin:3px 0;padding:3px 8px;border-left:4px solid var(--line)}.lg b{display:inline-block;min-width:58px;font:700 .7rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}.lg.crew{border-color:var(--gold)}.lg.crew b{color:var(--gold)}.lg.foe{border-color:var(--blood)}.lg.foe b{color:var(--blood)}.s{font-size:.95rem;margin:12px 0 0;opacity:.75;font-weight:700}.m{display:block;height:5px;background:var(--line);margin-top:3px}.m u{display:block;height:100%;background:var(--gold)}@keyframes sh{30%{transform:translateX(-2px)}70%{transform:translateX(2px)}}.hit{border-color:var(--blood);animation:sh .22s}.hit svg{animation:rc .22s}.w{position:relative}.person{flex:0 1 170px;display:flex;flex-direction:column;gap:4px}.person .w{width:100%;flex:1}.filebtn{font-size:.82rem!important;min-height:32px!important;padding:4px 6px!important;background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important}.filebtn:hover{background:var(--btn)!important;color:var(--btnink)!important}.opscrew{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0}.opscrew .person{flex:0 1 170px}.opsactions{display:flex;flex-direction:column;gap:4px;margin-top:4px}.opsactions .b{width:100%;min-height:32px;padding:4px 6px;font-size:.82rem}.personnel{max-width:620px;margin:12px auto;text-align:left}.personnel h3{margin:8px 0 2px;font-size:1.05rem}.personnel .box{margin:6px 0}.personnel table{width:100%;border-collapse:collapse;font-size:.92rem}.personnel td{padding:3px 5px;border-bottom:1px solid var(--line)}.personnel td:last-child{text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem}.assessment{font-style:italic;border-left:4px solid var(--gold);padding:5px 10px;margin:8px 0}.fl{position:absolute;top:10px;left:50%;font-size:1.7rem;font-weight:700;color:var(--blood);animation:fl 1.1s forwards;pointer-events:none}@keyframes rc{0%{filter:none}30%{transform:translateX(-2px) rotate(-3deg)}70%{transform:rotate(1deg)}100%{transform:none;filter:none}}@keyframes fl{from{transform:translate(-50%,0)}to{transform:translate(-50%,-36px);opacity:0}}@media (prefers-reduced-motion:reduce){.hit,.hit svg,.fl,svg.sh1,svg.sh2,#fx.on,.dust,.lr,.ll,.spark,.fl2,.idle,.hf,.pidle{animation:none!important}}
+.ch{display:block;width:100%;text-align:center;margin:6px 0}svg.sl1{rotate:-4deg;translate:0 2px;scale:1 .97;transform-origin:50% 100%}svg.sl2{rotate:-9deg;translate:0 4px;scale:1 .92;transform-origin:50% 100%}svg.sh1{animation:tr .2s infinite}svg.sh2{animation:tr2 .12s infinite}@keyframes tr{50%{transform:translateX(1px)}}@keyframes tr2{25%{transform:translate(-1.5px,.5px)}75%{transform:translate(1.5px,-.5px) rotate(1deg)}}.hit svg.sh1{animation:rc .6s,tr .2s .6s infinite}.hit svg.sh2{animation:rc .6s,tr2 .12s .6s infinite}.row .b{flex:1 1 210px;background:transparent;color:var(--ink);border:2px solid var(--ink);text-align:center;display:flex;align-items:center;justify-content:center}.row .b:hover:not(:disabled){background:var(--btn);color:var(--btnink)}#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--btn);color:var(--btnink);padding:10px 16px;border-radius:3px;font-weight:700;opacity:0;pointer-events:none;z-index:60}#toast.on{animation:tt 3.2s}@keyframes tt{0%{opacity:0}8%,85%{opacity:1}100%{opacity:0}}#fx{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(177,48,42,.34) 100%);opacity:0;z-index:50}#fx.on{animation:edgehit .18s ease-out}@keyframes edgehit{0%{opacity:0}35%{opacity:.72}100%{opacity:0}}:root[data-z="1"]{--bg:#131715;--card:#1d2420;--ink:#d8d2be;--line:#3a4640;--gold:#d6ab45;--blood:#bf4c46;--moss:#6f9a7a;--btn:#d8d2be;--btnink:#131715;color-scheme:dark}:root[data-z="2"]{--bg:#1a1410;--card:#291f18;--ink:#e0d2bc;--line:#5a4332;--gold:#e0a040;--blood:#c8553c;--moss:#9a7a4a;--btn:#e0d2bc;--btnink:#1a1410;color-scheme:dark}:root[data-z="3"]{--bg:#14171a;--card:#21262b;--ink:#dfe3e6;--line:#4a545d;--gold:#c9b57a;--blood:#bf4c56;--moss:#7a8a96;--btn:#dfe3e6;--btnink:#14171a;color-scheme:dark}.box{background-image:repeating-linear-gradient(transparent 0 26px,rgba(127,127,127,.13) 26px 27px)}.g,.d{font-family:ui-monospace,Menlo,Consolas,monospace}.stamp{display:inline-block;border:3px solid var(--blood);color:var(--blood);padding:0 8px;font:700 .9rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;transform:rotate(-5deg);opacity:.85;margin:0 4px}.w .stamp{font-size:.6rem;border-width:2px}#app[data-tab="roster"] .ops{display:none}#app[data-tab="ops"] .ros{display:none}#top .b[onclick*="rec"]{display:none}#app button[onclick="go()"]{display:none}.tab.on{background:var(--btn)!important;color:var(--btnink)!important}#dock{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:2px solid var(--line);z-index:20}#dock:empty{display:none}#dock .b{flex:1 1 0;max-width:260px}.dust{animation:dr 7s ease-in-out infinite alternate}@keyframes dr{from{transform:translateX(-26px)}to{transform:translateX(26px)}}.stage{width:100%;height:auto;display:block;background:var(--card);border:2px solid var(--line);border-radius:3px;margin:8px 0}.lr{animation:lr .5s}@keyframes lr{40%{transform:translateX(70px)}}.ll{animation:ll .5s}@keyframes ll{40%{transform:translateX(-90px)}}.spark{transform-box:fill-box;transform-origin:center;animation:sp .6s forwards}@keyframes sp{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}.fl2{font:700 16px ui-monospace,Menlo,Consolas,monospace;fill:var(--gold);animation:fl2 1s forwards}@keyframes fl2{to{transform:translateY(-26px);opacity:0}}#dock{flex-wrap:wrap;max-height:42vh;overflow:auto}#dock .b{flex:1 1 150px;max-width:none;font-size:.95rem;padding:8px 10px}main{padding-bottom:80px}#dock{background:transparent;border-top:0;pointer-events:none}#dock .b{pointer-events:auto;flex:0 1 240px;max-width:240px;min-height:42px;font-size:.95rem;box-shadow:0 2px 8px rgba(0,0,0,.45)}.seal{display:inline-block;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0675a,#8e231c);box-shadow:0 1px 3px rgba(0,0,0,.6);vertical-align:-6px;margin-right:6px;position:relative}.seal::after{content:"";position:absolute;inset:5px;border:2px solid rgba(0,0,0,.35);border-radius:50%}#toast .seal{margin-right:8px}.idle{transform-box:fill-box;transform-origin:50% 100%;animation:idl 2.4s ease-in-out infinite}@keyframes idl{50%{transform:translateY(-4px) scale(1.025)}}.hf{transform-box:fill-box;transform-origin:50% 100%;animation:hf .5s}@keyframes hf{0%{filter:none}20%{transform:translateX(-12px) rotate(-8deg);filter:brightness(2.2) sepia(1) saturate(8) hue-rotate(-30deg)}100%{transform:none;filter:none}}.slp{rotate:-6deg;translate:0 3px;transform-box:fill-box;transform-origin:50% 100%}.pidle{transform-box:fill-box;transform-origin:50% 100%;animation:pid 2.8s ease-in-out infinite}@keyframes pid{50%{transform:scaleY(1.03) translateY(-1.5px)}}.pj{animation-name:pj;animation-duration:.18s}@keyframes pj{50%{transform:translateX(1.5px)}}.lg{text-align:left;margin:3px 0;padding:3px 8px;border-left:4px solid var(--line)}.lg b{display:inline-block;min-width:58px;font:700 .7rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}.lg.crew{border-color:var(--gold)}.lg.crew b{color:var(--gold)}.lg.foe{border-color:var(--blood)}.lg.foe b{color:var(--blood)}.s{font-size:.95rem;margin:12px 0 0;opacity:.75;font-weight:700}.m{display:block;height:5px;background:var(--line);margin-top:3px}.m u{display:block;height:100%;background:var(--gold)}@keyframes sh{30%{transform:translateX(-2px)}70%{transform:translateX(2px)}}.hit{border-color:var(--blood);animation:sh .22s}.hit svg{animation:rc .22s}.w{position:relative}.person{flex:0 1 170px;display:flex;flex-direction:column;gap:4px}.person .w{width:100%;flex:1}.filebtn{font-size:.82rem!important;min-height:32px!important;padding:4px 6px!important;background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important}.filebtn:hover{background:var(--btn)!important;color:var(--btnink)!important}.opscrew{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0}.opscrew .person{flex:0 1 170px}.opsactions{display:flex;flex-direction:column;gap:4px;margin-top:4px}.opsactions .b{width:100%;min-height:32px;padding:4px 6px;font-size:.82rem}.personnel{max-width:620px;margin:12px auto;text-align:left}.personnel h3{margin:8px 0 2px;font-size:1.05rem}.personnel .box{margin:6px 0}.personnel table{width:100%;border-collapse:collapse;font-size:.92rem}.personnel td{padding:3px 5px;border-bottom:1px solid var(--line)}.personnel td:last-child{text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem}.assessment{font-style:italic;border-left:4px solid var(--gold);padding:5px 10px;margin:8px 0}.fl{position:absolute;top:10px;left:50%;font-size:1.7rem;font-weight:700;color:var(--blood);animation:fl 1.1s forwards;pointer-events:none}
+/* Visual-style-aligned negotiation & ledger rules */
+.repgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:8px 0;text-align:left}
+.repcard{background:var(--card);border:2px solid var(--line);border-radius:3px;padding:6px 10px;font-size:.88rem}
+.repcard b{display:block;font-size:.92rem;margin-bottom:2px}
+.repval{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
+.reppos{color:var(--moss)}.repneg{color:var(--blood)}.repneu{color:var(--gold)}
+.dlgbox{border-left-color:var(--gold);text-align:left}
+.dlgbox.disaster{border-left-color:var(--blood)}
+.dlgquote{font-style:italic;padding:6px 10px;margin:8px 0;border-left:4px solid var(--line)}
+.dlgmeta{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.76rem;opacity:.85;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-block;padding:1px 6px;border:1px solid var(--line);border-radius:3px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.74rem}
+.pill.adv{border-color:var(--moss);color:var(--moss);font-weight:700}
+.pill.risk{border-color:var(--blood);color:var(--blood)}
+.pill.gold{border-color:var(--gold);color:var(--gold)}
+.dlgchoices{display:flex;flex-direction:column;gap:8px;margin:8px 0 2px}
+.dlgopt.b{width:100%;background:transparent;color:var(--ink);border:2px solid var(--ink);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.dlgopt.b:hover:not(:disabled){background:var(--btn);color:var(--btnink)}
+.dlgopt.b small{opacity:.82;font-weight:400;line-height:1.25}
+.jfilt{display:flex;justify-content:center;gap:6px;margin:6px 0;flex-wrap:wrap}
+@keyframes rc{0%{filter:none}30%{transform:translateX(-2px) rotate(-3deg)}70%{transform:rotate(1deg)}100%{transform:none;filter:none}}@keyframes fl{from{transform:translate(-50%,0)}to{transform:translate(-50%,-36px);opacity:0}}@media (prefers-reduced-motion:reduce){.hit,.hit svg,.fl,svg.sh1,svg.sh2,#fx.on,.dust,.lr,.ll,.spark,.fl2,.idle,.hf,.pidle{animation:none!important}}
 </style>
 </head>
 <body>
@@ -43,48 +63,213 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </main>
 <script>
 const $=s=>document.querySelector(s),rnd=n=>Math.random()*n|0,pick=a=>a[rnd(a.length)];
-const ROLES={hauler:{c:"#8a6a3b",cap:4,d:"Carries the most"},scout:{c:"#4f7a5a",cap:2,d:"Lowers danger"},brawler:{c:"#a8403a",cap:2,d:"Takes the edge off hits"},accountant:{c:"#7a6aa8",cap:2,d:"Quarterly Review weakens enemies"},clerk:{c:"#a8923a",cap:2,d:"Form 27B cancels an enemy action"},union:{c:"#5a8a8a",cap:2,d:"Work Stoppage halts an enemy"},lawyer:{c:"#8a5a7a",cap:2,d:"Technicality prevents a killing blow"},cutpurse:{c:"#6a6a6a",cap:2,d:"Finds hidden compartments"},lamplighter:{c:"#c9922a",cap:2,d:"Burns less oil"},debtor:{c:"#b08a6a",cap:3,d:"Balanced generalist"},physician:{c:"#6aa88a",cap:2,d:"Heals, halves injury chances"},huntsman:{c:"#7a8a4a",cap:2,d:"Ranged shots, limited arrows"},smith:{c:"#8a7a7a",cap:1,d:"Repairs items; tools take space"},negotiator:{c:"#5a7ab8",cap:2,d:"Budget Meeting delays combat"},bureaucrat:{c:"#a89a6a",cap:2,d:"Filing Error strips an ability"},auditor:{c:"#4a8a9a",cap:2,d:"Inspection reveals weakness and loot"},headsman:{c:"#7a2a2a",cap:2,d:"Devastating single swing"},occultist:{c:"#4a2a6a",cap:2,d:"Strong in the dark, at a price"},alchemist:{c:"#3a8a5a",cap:2,d:"Tonics heal the whole party"},medic:{c:"#6a7fa8",cap:2,d:"Patches 1 HP per stop"}};
+const oil1=n=>Math.round(Math.max(0,n)*10)/10;
+const ROLES={hauler:{c:"#8a6a3b",cap:4,d:"Carries the most"},scout:{c:"#4f7a5a",cap:2,d:"Lowers danger; reads intentions"},brawler:{c:"#a8403a",cap:2,d:"Takes the edge off hits; intimidates"},accountant:{c:"#7a6aa8",cap:2,d:"Quarterly Review; debt disputes"},clerk:{c:"#a8923a",cap:2,d:"Form 27B; procedural checks"},union:{c:"#5a8a8a",cap:2,d:"Work Stoppage; collective bargaining"},lawyer:{c:"#8a5a7a",cap:2,d:"Technicality; contracts & loopholes"},cutpurse:{c:"#6a6a6a",cap:2,d:"Finds hidden compartments"},lamplighter:{c:"#c9922a",cap:2,d:"Burns less oil"},debtor:{c:"#b08a6a",cap:3,d:"Balanced generalist"},physician:{c:"#6aa88a",cap:2,d:"Heals, halves injury chances"},huntsman:{c:"#7a8a4a",cap:2,d:"Ranged shots, limited arrows"},smith:{c:"#8a7a7a",cap:1,d:"Repairs items; tools take space"},negotiator:{c:"#5a7ab8",cap:2,d:"Budget Meeting; general persuasion"},bureaucrat:{c:"#a89a6a",cap:2,d:"Filing Error; administrative obstruction"},auditor:{c:"#4a8a9a",cap:2,d:"Inspection reveals weakness and loot"},headsman:{c:"#7a2a2a",cap:2,d:"Devastating single swing"},occultist:{c:"#4a2a6a",cap:2,d:"Strong in the dark, at a price"},alchemist:{c:"#3a8a5a",cap:2,d:"Tonics heal the whole party"},medic:{c:"#6a7fa8",cap:2,d:"Patches 1 HP per stop"}};
+
+// Role dialogue specialties used by the two-stage negotiation system
+const ROLE_DLG={
+ accountant:{label:"Accountant",domain:"Financial arguments & debt disputes",bonus:.14},
+ lawyer:{label:"Lawyer",domain:"Contracts, loopholes & legal threats",bonus:.15},
+ union:{label:"Union Rep",domain:"Workers, labour disputes & bargaining",bonus:.15},
+ negotiator:{label:"Negotiator",domain:"General persuasion & de-escalation",bonus:.14},
+ bureaucrat:{label:"Bureaucrat",domain:"Forms, procedures & obstruction",bonus:.14},
+ brawler:{label:"Brawler",domain:"Intimidation & physical leverage",bonus:.12},
+ scout:{label:"Scout",domain:"Reading intentions & detecting deception",bonus:.12},
+ auditor:{label:"Auditor",domain:"Variance checks & book scrutiny",bonus:.11},
+ clerk:{label:"Clerk",domain:"Filing protocols & stamp verification",bonus:.10}
+};
+
 const NAMES=["Gary","Brenda","Mortimer","Dolores","Ned","Philippa","Stan","Ottoline","Cuthbert","Wilma"];
 const QUIRKS=["Afraid of the dark, works in one","Insists the rats know him","Calls every wound “a scratch”","Has written his own epitaph","Keeps a spare leg “just in case”","Hums during ambushes","Sues things","Was promised a pension","Refuses to descend without a signed travel voucher","Insists the ghosts are in the wrong department"];
 const EPI=["The company sends its regrets, billed to the estate.","Their boots are returned. Their feet are not.","A moment of silence, then back to work.","Their desk will be reassigned by lunch."];
 const BRK=["eats the map","apologises to a wall","starts a union of one","adopts a rock","recites the safety manual backwards"];
+
+// Two-tier Stress Slip & Expedition Sabotage helpers
+function logIncident(w,title,detail){
+ S.clues=S.clues||[];
+ S.clues.push({n:`[Incident] ${title}`,detail:`${w.name} (${w.role}): ${detail}`,day:S.day,zone:ZONES[S.round-1]});
+ if(S.clues.length>40)S.clues.shift();
+}
+
+function checkStressSlips(phase){
+ const T=S.trip;if(!T)return"";
+ const P=party().filter(w=>w.st>=7&&w.st<10);
+ if(!P.length)return"";
+ const notes=[];
+ for(const w of P){
+  if(Math.random()>=0.28)continue;
+  let txt="";
+  if((w.role==="lamplighter"||w.role==="occultist")&&T.oil>0.5){
+   T.oil=Math.max(0,T.oil-0.5);
+   txt="fiddles nervously with the wick to keep the dark back (−0.5 oil).";
+  }else if(w.role==="accountant"||w.role==="bureaucrat"){
+   T.slipRisk=(T.slipRisk||0)+0.08;
+   const other=P.find(x=>x.id!==w.id)||party().find(x=>x.id!==w.id);
+   if(other)other.st=Math.min(10,other.st+1);
+   txt=`pauses mid-tunnel to audit the crates (+8% next danger${other?", +1 stress to "+other.name:""}).`;
+  }else if(w.role==="scout"||w.role==="cutpurse"){
+   if(phase==="deeper"){
+    T.slipRisk=(T.slipRisk||0)+0.06;
+    txt="bolts ahead blindly without checking the ceiling (+6% danger).";
+   }else{
+    w.st=Math.min(10,w.st+1);
+    txt="flinches at a shadow and bolts ahead, rattling their own nerves (+1 stress).";
+   }
+  }else if((w.role==="brawler"||w.role==="headsman")&&T.ev&&!T.dlg){
+   T.lockedModes=T.lockedModes||{};
+   T.lockedModes.t=1;T.lockedModes.s=1;
+   txt="swings wildly at a noise in the dark, ruining any chance to talk or sneak here.";
+  }else if((w.role==="medic"||w.role==="physician")&&S.items.length){
+   const it=pick(S.items);
+   it.u--;
+   if(it.u<=0)S.items=S.items.filter(x=>x!==it);
+   txt=`over-prescribes supplies to prevent a collapse (uses 1 charge of ${it.n}).`;
+  }else if(w.role==="union"||w.role==="lawyer"){
+   T.lockedAbility=T.lockedAbility||{};
+   T.lockedAbility[w.id]=1;
+   txt="declares an unauthorised recess, locking out their combat ability for the next clash.";
+  }else{
+   txt=`loses composure and ${pick(BRK)}.`;
+  }
+  w.incidents=(w.incidents||0)+1;
+  logIncident(w,"Out-of-Element Slip",txt);
+  notes.push(`${w.name} (${w.role}) ${txt}`);
+ }
+ return notes.length?" "+notes.join(" "):"";
+}
+
+function triggerBreakdown(w){
+ const T=S.trip;if(!T)return"";
+ w.incidents=(w.incidents||0)+1;
+ // Containment: Steady Nerves trait or Brawler/Medic/Physician/Union Rep can intercept one sabotage per expedition
+ if(!T.contained){
+  const rescuer=party().find(x=>x.id!==w.id&&(x.k==="steady"||["brawler","medic","physician","union"].includes(x.role)));
+  if(rescuer){
+   T.contained=1;
+   w.st=6;
+   rescuer.st=Math.min(10,rescuer.st+1);
+   const msg=`${w.name} nears a full meltdown, but ${rescuer.name} intervenes and restrains them (${w.name} set to 6 stress, ${rescuer.name} +1 stress).`;
+   logIncident(w,"Sabotage Intercepted",msg);
+   return" "+msg;
+  }
+ }
+
+ w.st=5;
+ w.sabotages=(w.sabotages||0)+1;
+ if(T.crates>=cap())A("lastthing");
+
+ const pool=[
+  {w:3,fn:()=>{
+   const lost=Math.min(T.crates,1+rnd(2));
+   T.crates-=lost;
+   return`dumps ${lost||"imaginary"} crate${lost===1?"":"s"} down a shaft to lighten the load.`;
+  }},
+  {w:3,fn:()=>{
+   const spill=Math.min(T.oil,1+(rnd(2)*0.5));
+   T.oil=Math.max(0,T.oil-spill);
+   return`smashes the reserve flask, spilling ${spill.toFixed(1)} lantern oil.`;
+  }},
+  {w:3,fn:()=>{
+   party().filter(x=>x.id!==w.id).forEach(x=>x.st=Math.min(10,x.st+2));
+   return`screams into the dark until the echoes answer (+2 stress to teammates).`;
+  }},
+  {w:2,fn:()=>{
+   T.forceAmbush=1;
+   return`pulls the emergency cord, triggering an immediate extraction ambush!`;
+  }},
+  {w:2,fn:()=>{
+   T.forceClash=1;
+   return`bangs a shovel against the iron pipes, drawing a hardened hostile patrol!`;
+  }},
+  {w:2,fn:()=>{
+   const peers=party().filter(x=>x.id!==w.id);
+   const target=peers.length?pick(peers):w;
+   const dmg=2+rnd(2);
+   target.hp-=dmg;target.hurt=dmg;T.hit=[target.id];
+   let extra=target.hp<=0?" "+kill(target):"";
+   return`swings wildly in the dark, hitting ${target.name} for ${dmg} HP.${extra}`;
+  }},
+  {w:2,fn:()=>{
+   if(S.docs&&S.docs.length){
+    const d=S.docs.pop();
+    return`tears up the company's ${d} and scatters the pieces.`;
+   }
+   if(S.items.length){
+    const it=S.items.pop();
+    return`hurls the ${it.n} into a flooded sump, destroying it.`;
+   }
+   const lost=Math.min(T.crates,1);T.crates-=lost;
+   return`rips up the expedition map and tosses ${lost} crate into the dark.`;
+  }},
+  {w:2,fn:()=>{
+   const take=Math.min(S.gold,10+rnd(6));
+   if(take>0){
+    S.gold-=take;
+    return`demands immediate hazard pay at knifepoint, extorting ${take}g from the company purse.`;
+   }
+   const lost=Math.min(T.crates,2);T.crates-=lost;
+   return`demands hazard pay; finding the purse empty, kicks ${lost} crate${lost===1?"":"s"} into a crevice.`;
+  }}
+ ];
+
+ // Role-specific sabotage options
+ if(w.role==="bureaucrat"||w.role==="clerk"){
+  pool.push({w:4,fn:()=>{
+   T.stopWorkDepth=T.depth;
+   return`files an official Stop-Work Order, locking further descent at Depth ${T.depth}.`;
+  }});
+ }
+ if(w.role==="accountant"||w.role==="auditor"){
+  pool.push({w:4,fn:()=>{
+   const dump=Math.max(1,Math.floor(T.crates/2));
+   const actual=Math.min(T.crates,dump);
+   T.crates-=actual;
+   return`liquidates company assets to balance the risk ledger (−${actual} crate${actual===1?"":"s"}).`;
+  }});
+ }
+ if(w.role==="lamplighter"){
+  pool.push({w:4,fn:()=>{
+   T.oil=0;T.dark=true;
+   return`douses the lantern completely (“If we can’t see it, it can’t bill us” — 0 oil).`;
+  }});
+ }
+ if(w.role==="negotiator"||w.role==="lawyer"){
+  pool.push({w:4,fn:()=>{
+   modRep("underRep",-1);
+   T.slipRisk=(T.slipRisk||0)+0.12;
+   return`drafts a unilateral concession to the underground (−1 Underground Reputation, +12% next danger).`;
+  }});
+ }
+
+ const totalW=pool.reduce((a,x)=>a+x.w,0);
+ let r=Math.random()*totalW,chosen=pool[0];
+ for(const item of pool){r-=item.w;if(r<=0){chosen=item;break}}
+ const detail=chosen.fn();
+ logIncident(w,"Breakdown & Sabotage",detail);
+ return` ${w.name} snaps and ${detail}`;
+}
 const EV=[
 {n:"A chest labelled “DO NOT OPEN. Management”",min:1,c:[{t:"Open it",p:.4,g:3,h:3,s:2,ok:"Coins and a mild curse. Mostly coins.",no:"It bites. Chests should not bite."},{t:"Poke it with a stick",p:.1,g:1,h:1,s:1,ok:"One coin rolls out. Cowardice pays modestly.",no:"The stick is eaten. Morale follows."}]},
 {n:"Glowing mushrooms hum a tune you almost know",min:1,c:[{t:"Harvest them",p:.3,g:2,h:2,s:3,ok:"They scream a little, then sell well.",no:"The tune turns out to be a warning."},{t:"Sing along",p:.15,g:1,h:1,s:2,ok:"They drop a few spores of gratitude. Sellable.",no:"You were flat. They take it personally."}]},
-{n:"A rat council is in session and wants a bribe",min:1,c:[{t:"Fight the council",p:.35,g:2,h:3,s:1,ok:"Democracy dies. Loot does not.",no:"Quorum achieved. Teeth, too."},{t:"Negotiate",p:.2,g:1,h:1,s:2,ok:"A fair deal: you leave, they keep their dignity, you keep one crate.",no:"You are fined for speaking out of turn."}]},
 {n:"The tunnel ahead has opinions about being walked through",min:1,c:[{t:"Squeeze through",p:.4,g:3,h:3,s:2,ok:"You pop out the other side, slightly flatter and richer.",no:"The tunnel wins the argument."},{t:"Dig around",p:.2,g:1,h:2,s:1,ok:"Slow, dull, profitable. The tunnel sulks.",no:"Digging is a mistake the ceiling shares."}]},
 {n:"Three cultists worship a vending machine",min:2,c:[{t:"Rob them",p:.35,g:4,h:3,s:2,ok:"Their offering plate was surprisingly full.",no:"Turns out the machine fights back."},{t:"Join the ritual",p:.25,g:2,h:2,s:3,ok:"You are blessed with exact change.",no:"You were not on the guest list."}]},
 {n:"A skeleton asks if you have seen its dentist",min:2,c:[{t:"Lie and loot",p:.3,g:3,h:2,s:2,ok:"The dentist is a lie. The loot is not.",no:"It knows you lied. It has had time to learn."},{t:"Help it search",p:.15,g:1,h:1,s:3,ok:"You find the dentist. He is also a skeleton. Tips are good.",no:"The dentist finds you instead."}]},
 {n:"A vault door with a plaque: “Free samples”",min:3,c:[{t:"Force the door",p:.5,g:5,h:4,s:2,ok:"The samples are gold bars. The sample size is generous.",no:"The door was the sample."},{t:"Pick the lock",p:.3,g:3,h:2,s:1,ok:"Click. Cha-ching. A tidy little profit.",no:"The lock picks back."}]},
 {n:"Your late grandmother appears. She is not yours.",min:4,c:[{t:"Eat her stew",p:.4,g:5,h:4,s:3,ok:"Delicious, haunted, and surprisingly valuable.",no:"The stew had opinions. So did your stomach."},{t:"Listen to her story",p:.2,g:2,h:1,s:4,ok:"It takes four hours. She tips you in jewels.",no:"The story is true. That is the problem."}]}
 ];
-EV.push({n:"A mimic that has been very honest about being a mimic",min:1,c:[{t:"Hug it",p:.3,g:2,h:2,s:2,ok:"It is touched, and parts with some gold.",no:"It is not touched. It is hungry."},{t:"Respect its boundaries",p:.1,g:1,h:1,s:1,ok:"It tips you for being polite.",no:"It was a different kind of boundary."}]},{n:"A foreman ghost demands form 27B",min:2,c:[{t:"Fill it in",p:.2,g:2,h:1,s:3,ok:"Stamped and refunded. Paperwork wins.",no:"Wrong colour ink. The ghost does not forgive."},{t:"Eat the form",p:.4,g:3,h:3,s:1,ok:"The ghost faints. You take the petty cash.",no:"Digestive consequences, and a lawsuit."}]},{n:"A river of warm soup. Nobody asked why.",min:3,c:[{t:"Wade across",p:.4,g:4,h:3,s:2,ok:"Pearls in the soup. Gross, valuable.",no:"The soup is hot and has hands."},{t:"Skim the surface",p:.2,g:2,h:1,s:1,ok:"A ladle of treasure, no questions.",no:"Something skims you back."}]},{n:"The Bank’s collection agent, off the clock, asks for a loan",min:4,c:[{t:"Lend him some",p:.3,g:4,h:2,s:3,ok:"He repays in gems and quiet menace.",no:"He keeps the money and your kneecap."},{t:"Run",p:.35,g:2,h:4,s:2,ok:"You ditch him and find a stash.",no:"He is faster. He always was."}]});
-const ZONES=["The Leaky Cellar","The Gut Mines","The Bank’s Basement"];
+EV.push({n:"A mimic that has been very honest about being a mimic",min:1,c:[{t:"Hug it",p:.3,g:2,h:2,s:2,ok:"It is touched, and parts with some gold.",no:"It is not touched. It is hungry."},{t:"Respect its boundaries",p:.1,g:1,h:1,s:1,ok:"It tips you for being polite.",no:"It was a different kind of boundary."}]},{n:"A river of warm soup. Nobody asked why.",min:3,c:[{t:"Wade across",p:.4,g:4,h:3,s:2,ok:"Pearls in the soup. Gross, valuable.",no:"The soup is hot and has hands."},{t:"Skim the surface",p:.2,g:2,h:1,s:1,ok:"A ladle of treasure, no questions.",no:"Something skims you back."}]});
+const ZONES=["The Leaky Cellar","The Gut Mines","The Bank’s Basement","The Original Works","The Unpaid City","The First Account"];
 const HOME_TIPS=[
  "Light level changes both the danger and the value of what you find. The Bank accepts no responsibility for either.",
- "A Scout lowers the odds of a bad turn. Management calls this 'preventative optimism'.",
+ "A Scout lowers the odds of a bad turn and spots deception during negotiations.",
  "A Lamplighter makes each descent cost less oil. The lantern still expects overtime.",
- "A Brawler can take the edge off a hit aimed at another crew member. Try not to make this a management strategy.",
+ "A Brawler can take the edge off a hit—and adds intimidation weight in tense talks.",
  "The crew left at home recover fully when the expedition returns. They have discovered the benefits of not going down there.",
  "Safe extraction costs gold. Walking out costs nerve. The Bank has priced both accordingly.",
- "The deeper you go, the more dangerous ordinary decisions become. This is not reflected in the job description.",
- "You can take three workers below. The fourth may remain above ground and enjoy having knees.",
- "A full crate is good business. A full crew is generally better business.",
- "The lantern burns oil. The dark burns through the company's remaining goodwill.",
- "Talk, sneak and fight have different risks. Choose according to the crew, not your personal sense of drama.",
- "Permanent injuries reduce maximum health. The clinic calls this 'a pre-existing condition'.",
- "Stress relief and medical treatment cost money. Being miserable is, regrettably, free.",
- "A Cutpurse sometimes finds an extra crate. Finance has asked that this not be described as theft.",
- "The hole has no posted opening hours. It is always open. It is also always hungry.",
- "If the mushrooms start humming, do not harmonise. The last choir was written off as equipment.",
- "The Bank's deadline advances after every expedition. It has never accepted 'we got lost' as an excuse.",
- "Cuthbert has submitted a complaint about the hole. It was returned unopened.",
- "A clipboard is not a weapon. Cuthbert disagrees, and has supporting paperwork.",
- "The stairs are not insured. Neither are you. Please initial both boxes.",
- "The safest route is usually the one you can still afford to leave by.",
- "No overtime has been approved for the dead. Their next of kin may submit Form 27B.",
- "The Bank calls it a loan. The hole calls it lunch. Payroll declines to comment.",
- "Your crew's carrying capacity is the sum of their individual limits, plus any sack upgrades. This is the closest thing to good news."
+ "Accountants, Lawyers, Union Reps, and Bureaucrats each open sharper arguments at the bargaining table.",
+ "Not every Talk option is safer than a fight. Some rooms are already past polite conversation.",
+ "Company reputation persists between expeditions. The Rat Council and the Bank both keep minutes.",
+ "Access Documents and Debtor Contracts earned in dialogue carry tangible value—or future complications."
 ];
 function nextTip(){const pool=HOME_TIPS.filter(x=>x!==S.lastTip);S.lastTip=pick(pool.length?pool:HOME_TIPS);return S.lastTip}
 let mute=false,ac;
@@ -92,29 +277,32 @@ function snd(f,d){if(mute)return;try{ac=ac||new AudioContext();const o=ac.create
 let S,uid=0;
 const TRAITS={
  dark:{n:"Night hauler",d:"Finds +1 crate from depth 3"},
- panic:{n:"Nervy",d:"Gains +1 extra stress on a bad turn"},
+ panic:{n:"Nervy",d:"Gains +1 extra stress on a bad turn; shaky in tense talks"},
  tough:{n:"Hard case",d:"Takes 1 less damage"},
  steady:{n:"Steady nerves",d:"Gains 1 less stress on a bad turn"},
  lucky:{n:"Fortunate",d:"Reduces danger by 5%"},
  frugal:{n:"Oil miser",d:"Uses 0.25 less lantern oil per descent"},
- silver:{n:"Silver tongue",d:"Reduces talk danger by 7%"},
+ silver:{n:"Silver tongue",d:"Reduces talk danger by 7%; unlocks persuasive lines"},
  nimble:{n:"Light-footed",d:"Reduces sneak danger by 7%"},
  sharp:{n:"Sharp-eyed",d:"Finds +1 crate on a successful sneak"},
  opportunist:{n:"Opportunist",d:"Finds +1 crate on a successful fight"}
 },KEY=Object.keys(TRAITS),KD=Object.fromEntries(Object.entries(TRAITS).map(([k,v])=>[k,v.d]));
 const mk=r=>{const i=rnd(QUIRKS.length),m=6+(S?S.dorm:0);return{id:uid++,name:NAMES.length?NAMES.splice(rnd(NAMES.length),1)[0]:"Intern "+uid,role:r,hp:m,max:m,st:0,q:QUIRKS[i],k:pick(KEY)}};
-const MEMO=["","Memo: Thank you for your prompt payment. Should you find anything labelled “LEDGER”, it belongs to us. Do not read it. Previous shift records are not to be copied, discussed, or believed.","Memo: Our founder, Mr Gripe, is buried at the bottom with his favourite pen. Please do not disturb him. Please bring the pen. The Collections Department has requested that all staff avoid the First Receiver."],FIN="At the bottom you find Mr Gripe’s tomb, the Master Ledger, and one line: “Every debt in this hole is owed to the Bank. The Bank is owed by you.” The loan is paid, but the Bank now holds the deed to your name. It tips its hat. The Reliables are promoted to Collections.";
+const MEMO=["","Memo: Thank you for your prompt payment. Should you find anything labelled “LEDGER”, it belongs to us. Do not read it. Previous shift records are not to be copied, discussed, or believed.","Memo: Our founder, Mr Gripe, is buried at the bottom with his favourite pen. Please do not disturb him. Please bring the pen. The Collections Department has requested that all staff avoid the First Receiver.","Memo: The Original Works predate the Bank’s current charter. Do not operate machinery marked PROPERTY OF THE FIRST RECEIVER. The warranty expired before the present accounting system.","Memo: The Unpaid City is not a settlement. It is a temporary accommodation arrangement for former debtors. Residents are not employees, citizens, or customers. Please do not ask which.","Memo: The First Account is not a department. It is a place. The Receiver is not a person. Please use the correct title in all correspondence."],FIN="At the bottom of the First Account you find Mr Gripe’s office, the First Receiver, and the Master Ledger. Its first entry predates the Bank. Its final entry is waiting for your signature. The loan is paid. The Bank now holds the deed to your name. The Reliables are promoted to Collections.";
+const finalText=()=>S.story&&S.story.final_account?FIN:S.story&&S.story.gripe_office?"You find Mr Gripe's office and the original deed, but the Master Ledger's final entry remains blank. The Bank accepts your payment and declines to answer further questions.":S.story&&S.story.receiver_met?"The First Receiver acknowledges your company, but the original account remains incomplete. The Bank accepts your payment without comment.":"The sixth account is settled. The Bank accepts the money, declines to explain the First Account, and offers you another contract.";
 const grave=()=>S.dead.length?`<h2>Graveyard</h2><div class="box">${S.dead.slice().reverse().map(d=>`<p><svg viewBox="0 0 20 24" width="16" height="20" aria-hidden="true"><path d="M2 24V9a8 8 0 0116 0v15z" fill="var(--line)"/><path d="M10 8v8M7 11h6" stroke="var(--bg)" stroke-width="1.6"/></svg> <b>${d.n}</b> the ${d.r}, day ${d.day}. Deepest: ${d.d}. Earned ${d.g}g for the company. Killed by ${d.by}. <span class="stamp">WRITTEN OFF</span></p>`).join("")}</div>`:"";
-const ITEMS=[{n:"Rusty sword",y:"f",r:.08,u:4,d:"fight choices −8% danger, poisoned: +1 crate on a win"},{n:"Silver tongue medal",y:"t",r:.1,u:4,d:"talk choices −10% danger"},{n:"Skeleton key set",y:"s",r:.1,u:4,d:"sneak choices −10% danger"},{n:"Lucky coin",y:"*",r:.04,u:3,d:"every choice −4% danger"}],TAGN={f:"fight",t:"talk",s:"sneak"};
-const itd=n=>ITEMS.find(i=>i.n==n),itm=c=>S.items.filter(x=>{const d=itd(x.n);return d.y==c.y||d.y[0]=="*"}).sort((a,b)=>itd(b.n).r-itd(a.n).r).slice(0,1);
+const ITEMS=[{n:"Rusty sword",y:"f",r:.08,u:4,d:"fight choices −8% danger, poisoned: +1 crate on a win"},{n:"Silver tongue medal",y:"t",r:.1,u:4,d:"talk choices −10% danger"},{n:"Skeleton key set",y:"s",r:.1,u:4,d:"sneak choices −10% danger"},{n:"Lucky coin",y:"*",r:.04,u:3,d:"every choice −4% danger"}];
+ITEMS.push({n:"Oil-soaked wick",y:"o",r:0,u:3,d:"saves oil on the way down"},{n:"Gilded sack",y:"c",r:0,u:3,d:"+1 crate on a win"},{n:"Cursed ring",y:"*x",r:.12,u:5,d:"every choice −12% danger, but +1 stress for everyone"});
+const TAGN={f:"fight",t:"talk",s:"sneak"};
+const itd=n=>ITEMS.find(i=>i.n==n),itm=c=>S.items.filter(x=>{const d=itd(x.n);return d&&(d.y==c.y||d.y[0]=="*")}).sort((a,b)=>itd(b.n).r-itd(a.n).r).slice(0,1);
 const sat=()=>S.items.length?`<h2>Satchel</h2><div class="box">${S.items.map(x=>`<p><b>${x.n}</b> (${x.u} uses): ${itd(x.n).d}</p>`).join("")}</div>`:"";
 const LN=["Bright","Dim","Dark","Pitch black"],LD=["Safer, but the loot is thin.","Balanced.","Richer loot, but riskier and more stressful.","Richest loot, very dangerous. Head home."],light=T=>{const f=T.oil/(8+2*S.lamp);return f>=.6?0:f>.25?1:f>0?2:3};
-const EN=/\brat\b|gargoyle|goblin|\beel\b|\bmoths?\b|bailiff|inspector|golem|sprite|spider|\btroll\b|bogeyman|watchman|\bbats?\b|cultist|skeleton|dragon|mimic|mannequin|choir|agent|ghost|clerk|undertaker|foreman|grandmother|taxidermist|debt collector|bell ringer|cave leech|hollow miner|foreman.s dog|filing cabinet|unfinished man|first receiver/i;function flash(){snd(90,.3);const f=$("#fx");f.classList.remove("on");void f.offsetWidth;f.classList.add("on")}
+const EN=/\brat\b|gargoyle|goblin|\beel\b|\bmoths?\b|bailiff|inspector|golem|sprite|spider|\btroll\b|bogeyman|watchman|\bbats?\b|cultist|skeleton|dragon|mimic|mannequin|choir|agent|ghost|clerk|undertaker|foreman|grandmother|taxidermist|debt collector|bell ringer|cave leech|hollow miner|foreman.s dog|filing cabinet|unfinished man|first receiver|stamping press|representatives/i;function flash(){snd(90,.3);const f=$("#fx");f.classList.remove("on");void f.offsetWidth;f.classList.add("on")}
 const LI=`<svg viewBox="0 0 20 28" width="13" height="19" aria-hidden="true" style="vertical-align:-3px"><path d="M5 7q5-8 10 0" stroke="currentColor" fill="none" stroke-width="2"/><rect x="4" y="7" width="12" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="10" cy="16" rx="3" ry="5" fill="#ffb43a"/></svg>`;
 const foe=(n,x)=>{let g;
  if(/\brat\b/i.test(n))g=`<ellipse cx="0" cy="36" rx="12" ry="8" fill="#8a7a6a"/><circle cx="10" cy="31" r="6" fill="#8a7a6a"/><circle cx="9" cy="25" r="3" fill="#b89a8a"/><circle cx="12" cy="30" r="1.3" fill="#c01818"/><path d="M-12 38q-10 2-12-8" stroke="#b89a8a" stroke-width="2" fill="none"/>`;
  else if(/skeleton|clerk|undertaker/i.test(n))g=`<circle cx="0" cy="18" r="9" fill="#e8e4d0"/><circle cx="-3.5" cy="17" r="2.4" fill="#222"/><circle cx="3.5" cy="17" r="2.4" fill="#222"/><path d="M-4 25h8M-3 25v3M0 25v3M3 25v3" stroke="#222"/><path d="M-6 29v16M6 29v16M-6 33h12M-6 38h12" stroke="#e8e4d0" stroke-width="2"/>`;
- else if(/cultist|agent|foreman/i.test(n))g=`<path d="M0 8L-12 46h24z" fill="#6a2a4a"/><circle cx="0" cy="22" r="6" fill="#1a1a1a"/><circle cx="-2" cy="22" r="1.2" fill="#ff4040"/><circle cx="2" cy="22" r="1.2" fill="#ff4040"/>`;
+ else if(/cultist|agent|foreman|representatives/i.test(n))g=`<path d="M0 8L-12 46h24z" fill="#6a2a4a"/><circle cx="0" cy="22" r="6" fill="#1a1a1a"/><circle cx="-2" cy="22" r="1.2" fill="#ff4040"/><circle cx="2" cy="22" r="1.2" fill="#ff4040"/>`;
  else if(/dragon/i.test(n))g=`<path d="M-14 44q4-20 14-24l14 10-6 4z" fill="#4f7a5a"/><path d="M-4 20l-4-10 8 6zM4 22l2-10 5 8z" fill="#c9b27a"/><circle cx="4" cy="27" r="2" fill="#ffd36b"/><path d="M12 30l8 3" stroke="#ff7a3a" stroke-width="2"/>`;
  else if(/mimic|mannequin/i.test(n))g=`<rect x="-14" y="26" width="28" height="18" rx="3" fill="#8a6a3b"/><path d="M-14 34h28" stroke="#3a2a14" stroke-width="2"/><path d="M-12 34l3 5 3-5 3 5 3-5 3 5 3-5 3 5" fill="#eee" stroke="#eee"/>`;
  else if(/leech/i.test(n))g=`<path d="M-20 34q-3-15 8-19t18 7q8 11-2 20t-18 1q-5-3-6-9z" fill="#7d3e42" stroke="#3b2425" stroke-width="2"/><path d="M-14 25l5 4m3-8 5 5m4-1 5 4M-12 39l4-3m7 6 3-4" stroke="#c27b68" stroke-width="2"/><circle cx="11" cy="29" r="2" fill="#f2d18a"/>`;
@@ -126,12 +314,1074 @@ const foe=(n,x)=>{let g;
  else g=`<path d="M-10 46V20a10 10 0 0120 0v26l-5-4-5 4-5-4z" fill="#cfd8e0" opacity=".85"/><circle cx="-3.5" cy="22" r="2" fill="#222"/><circle cx="3.5" cy="22" r="2" fill="#222"/><ellipse cx="0" cy="30" rx="2.5" ry="3" fill="#222"/>`;
  return `<g transform="translate(${x},4)">${g}</g>`};
 let LIFE={};try{LIFE=JSON.parse(localStorage.getItem("rel_ach")||"{}")}catch(e){}
-const ACH={first:["First Day on the Job","Complete your first expedition."],hire:["Welcome Aboard","Hire your first recruit."],paid:["Good Standing","Pay off a debt instalment."],d10:["Going Deeper","Reach depth 10."],d20:["There Is No Bottom","Reach depth 20."],dark:["Lights Out","Continue exploring in pitch darkness."],empty:["Property Damage","Return with an empty lantern."],full:["Hoarding Disorder","Return with maximum crate capacity."],one:["Not Worth the Risk","Return with only one crate."],solo:["Short-Staffed","Return with only one adventurer."],team:["Team Building","Return with three different roles."],lost:["Workplace Accident","Lose your first adventurer."],wipe:["The Entire Department","Lose an entire expedition party."],form27:["Form 27B","Cancel an enemy action through paperwork."],review:["Quarterly Performance Review","Make an enemy lose attack through boredom."],union:["Union Break","Make an enemy refuse to fight."],ext:["One More Extension","Extend your deadline for the first time."],def:["Notice of Default","Default on a debt."],final:["The Bank Remembers","Reach the final debt tier."],free:["Debt-Free?","Pay off the entire debt."],fin:["Financially Responsible","Finish a campaign without defaulting."],noturn:["No Turning Back","Reach a depth milestone with almost no oil."],lastday:["Eight Days Later","Return from an expedition on the final day."],found:["We Found Something","Discover your first item underground."],vet10:["Employee of the Month","Have an adventurer survive 10 expeditions."],vet25:["A Long Service Record","Have an adventurer survive 25 expeditions."],visit:["No Hard Feelings","Visit the Records page after losing a crew member."],penny:["Penny Pincher","Complete an expedition without buying supplies."],upgr:["Money Well Spent","Purchase every available upgrade."],liquid:["Liquid Assets","Spend all your gold on oil."],nightmare:["The Accountant\u2019s Nightmare","Spend more gold than you earn during a campaign."],admin:["Administrative Error","Strip an enemy\u2019s special ability with a filing error."],hold:["Please Hold","Delay an enemy through negotiation."],hse:["Health and Safety Violation","Lose an adventurer to an environmental hazard."],usual:["The Usual Suspects","Complete 10 expeditions with the same three adventurers.",1],flawless:["Excellent Work, Everyone","Complete an expedition where nothing goes wrong.",1],lastthing:["The Last Thing We Need","Have a breakdown while carrying maximum loot.",1],email:["This Could Have Been an Email","Resolve an enemy encounter without fighting."],tech:["Read the Fine Print","Survive a killing blow on a technicality."],fine:["It’s Probably Fine","Return with every adventurer at 1 HP.",1]};
-function A(id){if(LIFE[id])return;LIFE[id]=S?S.day:1;try{localStorage.setItem("rel_ach",JSON.stringify(LIFE))}catch(e){}const t=$("#toast");t.innerHTML='<i class="seal"></i>Record filed: '+ACH[id][0];t.classList.remove("on");void t.offsetWidth;t.classList.add("on");snd(660,.3)}
-const journal=()=>`<h2>Expedition Journal</h2><p class="tag">Recovered notes, statements, and other information the Bank would prefer you not keep.</p><div class="box">${(S.clues||[]).length?(S.clues||[]).slice().reverse().map(x=>`<div class="note"><b>${x.n}</b><br><small>Day ${x.day} · ${x.zone}</small><p>${x.detail}</p></div>`).join(""):`<p>No story records recovered yet. The hole is keeping its own minutes.</p>`}</div>`;
+const ACH={first:["First Day on the Job","Complete your first expedition."],hire:["Welcome Aboard","Hire your first recruit."],paid:["Good Standing","Pay off a debt instalment."],d10:["Going Deeper","Reach depth 10."],d20:["There Is No Bottom","Reach depth 20."],dark:["Lights Out","Continue exploring in pitch darkness."],empty:["Property Damage","Return with an empty lantern."],full:["Hoarding Disorder","Return with maximum crate capacity."],one:["Not Worth the Risk","Return with only one crate."],solo:["Short-Staffed","Return with only one adventurer."],team:["Team Building","Return with three different roles."],lost:["Workplace Accident","Lose your first adventurer."],wipe:["The Entire Department","Lose an entire expedition party."],form27:["Form 27B","Cancel an enemy action through paperwork."],review:["Quarterly Performance Review","Make an enemy lose attack through boredom."],union:["Union Break","Make an enemy refuse to fight."],ext:["One More Extension","Extend your deadline for the first time."],def:["Notice of Default","Default on a debt."],final:["The Bank Remembers","Reach the final debt tier."],free:["Debt-Free?","Pay off the entire debt."],fin:["Financially Responsible","Finish a campaign without defaulting."],noturn:["No Turning Back","Reach a depth milestone with almost no oil."],lastday:["Eight Days Later","Return from an expedition on the final day."],found:["We Found Something","Discover your first item underground."],vet10:["Employee of the Month","Have an adventurer survive 10 expeditions."],vet25:["A Long Service Record","Have an adventurer survive 25 expeditions."],visit:["No Hard Feelings","Visit the Records page after losing a crew member."],penny:["Penny Pincher","Complete an expedition without buying supplies."],upgr:["Money Well Spent","Purchase every available upgrade."],liquid:["Liquid Assets","Spend all your gold on oil."],nightmare:["The Accountant\u2019s Nightmare","Spend more gold than you earn during a campaign."],admin:["Administrative Error","Strip an enemy\u2019s special ability with a filing error."],hold:["Please Hold","Delay an enemy through negotiation."],hse:["Health and Safety Violation","Lose an adventurer to an environmental hazard."],usual:["The Usual Suspects","Complete 10 expeditions with the same three adventurers.",1],flawless:["Excellent Work, Everyone","Complete an expedition where nothing goes wrong.",1],lastthing:["The Last Thing We Need","Have a breakdown while carrying maximum loot.",1],email:["This Could Have Been an Email","Resolve an enemy encounter without fighting."],tech:["Read the Fine Print","Survive a killing blow on a technicality."],fine:["It’s Probably Fine","Return with every adventurer at 1 HP.",1],ratfriend:["Footwear Approved","Earn high favour with the Rat Council."],subcontractor:["Subcontractor","Accept a Debtor Contract from the Collection Agent."]};
+function A(id){if(!ACH[id]||LIFE[id])return;LIFE[id]=S?S.day:1;try{localStorage.setItem("rel_ach",JSON.stringify(LIFE))}catch(e){}const t=$("#toast");t.innerHTML='<i class="seal"></i>Record filed: '+ACH[id][0];t.classList.remove("on");void t.offsetWidth;t.classList.add("on");snd(660,.3)}
+
+// Reputation helpers & company interface display
+const REP_META=[
+ {k:"ratFavour",n:"Rat Council Favour",d:"Shapes rat tolls, safe passages, and council aid."},
+ {k:"bankStanding",n:"Bank Standing",d:"Influences collection agents, fees, and contracts."},
+ {k:"underRep",n:"Underground Reputation",d:"How workers, ghosts, and inhabitants treat your crew."},
+ {k:"rivalRel",n:"Rival Company Relations",d:"Whether rival crews trade, cooperate, or sabotage."}
+];
+function ensureRep(){
+ if(!S)return;
+ S.rep=Object.assign({ratFavour:0,bankStanding:0,underRep:0,rivalRel:0},S.rep||{});
+ S.npcMem=S.npcMem||{};
+ S.docs=S.docs||[];
+ S.dialogueLog=S.dialogueLog||[];
+}
+function modRep(k,delta){
+ ensureRep();
+ S.rep[k]=Math.max(-5,Math.min(5,(S.rep[k]||0)+delta));
+ if(k==="ratFavour"&&S.rep[k]>=3)A("ratfriend");
+}
+function repLabel(v){
+ if(v>=4)return"Exalted";
+ if(v>=2)return"Favoured";
+ if(v===1)return"Cordial";
+ if(v===0)return"Neutral";
+ if(v===-1)return"Wary";
+ if(v>=-3)return"Hostile";
+ return"Blacklisted";
+}
+function repBlock(){
+ ensureRep();
+ return `<h3 class="s">Company standing &amp; relations</h3><div class="repgrid">${REP_META.map(m=>{
+  const v=S.rep[m.k]||0,cls=v>0?"reppos":v<0?"repneg":"repneu",sgn=v>0?"+"+v:String(v);
+  return `<div class="repcard"><b>${m.n}</b><span class="repval ${cls}">${sgn} (${repLabel(v)})</span><br><small style="opacity:.8">${m.d}</small></div>`;
+ }).join("")}</div>${S.docs.length?`<div class="note" style="text-align:left"><b>Active Company Papers &amp; Contracts:</b> ${S.docs.map(d=>`<span class="pill gold">${d}</span>`).join(" ")}</div>`:""}`;
+}
+
+// Two-Stage Dialogue & Negotiation Engine
+const NEGOTIATIONS={
+ rat_council:{
+  id:"rat_council",
+  npc:"ratCouncil",
+  title:"The Rat Council",
+  tag:"Negotiation encounter · Sub-floor Chamber",
+  opening:()=>{
+   const m=S.npcMem.ratCouncil||{};
+   if(m.status==="allied")return"The Rat Council adjusts its tiny spectacles. “Ah, recognised signatories. Your footwear remains questionable, though your union dues are current.”";
+   if(m.status==="offended")return"The Speaker bangs a thimble gavel. “You are the ones who demanded management. Management is currently sharpening its incisors.”";
+   return"The council recognises your presence. It has concerns regarding your footwear.";
+  },
+  speakerHint:P=>pickSpeaker(P,["union","negotiator","scout","bureaucrat"]),
+  options:[
+   {
+    key:"A",
+    label:"Offer a reasonable bribe",
+    approach:"Transactional · Low risk",
+    desc:"Pay 8g (or 4g if favoured). The rats grant safe passage and reveal a nearby stash.",
+    costGold:()=>((S.rep.ratFavour||0)>=2?4:8),
+    baseRisk:.16,
+    roles:["accountant","negotiator","scout"],
+    repKey:"ratFavour",
+    ok:{
+     text:"The treasurer bites each coin, nods solemnly, and stamps your boots ‘TEMPORARILY PERMITTED’. A side tunnel opens onto an unguarded stash.",
+     crates:2,rep:{ratFavour:1},mem:"bribed",pass:true
+    },
+    part:{
+     text:"They pocket the silver, mutter about inflation, and point you toward a half-empty locker before scurrying off.",
+     crates:1,stress:1,mem:"bribed"
+    },
+    fail:{
+     text:"They take the coins as an admission of guilt and levy an immediate footwear surcharge on your shins.",
+     hp:2,stress:1,rep:{ratFavour:-1},mem:"fined"
+    }
+   },
+   {
+    key:"B",
+    label:"Recognise their union authority",
+    approach:"Diplomatic · Long-term benefit",
+    desc:"Formally acknowledge the Rodent Amalgamated Local. Gain Rat Council Favour and future aid.",
+    baseRisk:.22,
+    roles:["union","lawyer","bureaucrat","negotiator"],
+    traits:["silver"],
+    repKey:"ratFavour",
+    ok:{
+     text:"A tiny gavel falls in unison. You are entered into the minutes as Fraternal Observers. They gift a courtesy crate and promise future assistance.",
+     crates:1,rep:{ratFavour:2,underRep:1},mem:"allied",pass:true
+    },
+    part:{
+     text:"The council accepts provisional recognition pending a thirty-day inspection of your soles. Modest goodwill earned.",
+     rep:{ratFavour:1},stress:1,mem:"allied"
+    },
+    fail:{
+     text:"Your wording violates Clause 9 of the Whisker Accord. You are cited for unlicenced cobbling.",
+     stress:2,rep:{ratFavour:-1},mem:"offended"
+    }
+   },
+   {
+    key:"C",
+    label:"Demand to speak to management",
+    approach:"Confrontational · High risk",
+    desc:"Escalate immediately. The council takes grave offence—risking a fight, heavy stress, or forced retreat.",
+    baseRisk:.62,
+    roles:["brawler","lawyer"],
+    repKey:"ratFavour",
+    ok:{
+     text:"Your sheer audacity convinces them you must be Senior Regional Rat Management. They scatter in panic, dropping two crates of tribute.",
+     crates:2,rep:{ratFavour:-2,underRep:1},mem:"offended"
+    },
+    part:{
+     text:"“We ARE management,” the Speaker hisses. You retreat hastily under a hail of gavel blows and insults.",
+     hp:2,stress:2,crates:-1,rep:{ratFavour:-2},mem:"offended"
+    },
+    fail:{
+     text:"The council adjourns into a teeth-first subcommittee. Quorum is achieved immediately.",
+     stress:2,rep:{ratFavour:-2},mem:"offended",clash:true
+    }
+   }
+  ]
+ },
+ foreman_ghost:{
+  id:"foreman_ghost",
+  npc:"foremanGhost",
+  title:"The Foreman Ghost",
+  tag:"Negotiation encounter · Shift Checkpoint",
+  opening:()=>{
+   const m=S.npcMem.foremanGhost||{};
+   if(m.status==="paperwork")return"The Foreman Ghost hovers over a spectral clipboard. “Ah, reliable filers. Next batch of shift logs is ready for countersignature.”";
+   if(m.status==="tricked")return"The Foreman Ghost squints through his translucent spectacles. “Wait a minute. I never did finish auditing last century’s overtime…”";
+   return"Nobody leaves until the shift report is complete.";
+  },
+  speakerHint:P=>pickSpeaker(P,["bureaucrat","clerk","accountant","union","scout"]),
+  options:[
+   {
+    key:"A",
+    label:"Fill out the paperwork",
+    approach:"Procedural · Spend oil/time for Access Document",
+    desc:"Burn 1 lantern oil while completing triplicate shift forms. Gain a valuable Access Document.",
+    costOil:1,
+    baseRisk:.15,
+    roles:["bureaucrat","clerk","accountant"],
+    repKey:"underRep",
+    ok:{
+     text:"Every box initialled in damp ink. The Foreman stamps an official Access Document and waves you through with a crate of unclaimed hazard pay.",
+     crates:1,doc:"Access Document",rep:{underRep:1},mem:"paperwork",pass:true
+    },
+    part:{
+     text:"Halfway through page four the wick sputters, but he accepts the draft and hands over a provisional Access Document.",
+     doc:"Access Document",stress:1,mem:"paperwork",pass:true
+    },
+    fail:{
+     text:"Wrong column on Form 19C. He confiscates your draft and lectures you until the lantern oil is wasted.",
+     stress:2,mem:"annoyed"
+    }
+   },
+   {
+    key:"B",
+    label:"Explain that the company has changed ownership",
+    approach:"Persuasion check · Bypass encounter",
+    desc:"Argue jurisdictional transfer under the new Bank charter to bypass the checkpoint.",
+    baseRisk:.32,
+    roles:["lawyer","negotiator","accountant","bureaucrat"],
+    traits:["silver"],
+    repKey:"bankStanding",
+    ok:{
+     text:"He checks his charter, sighs like a leaky boiler, and concludes you belong to another department entirely. Clear passage granted.",
+     crates:1,rep:{underRep:1},mem:"bypassed",pass:true
+    },
+    part:{
+     text:"He disputes the merger date, yet grudgingly lets you pass while he drafts a query to Head Office.",
+     stress:1,mem:"bypassed",pass:true
+    },
+    fail:{
+     text:"“Then you owe back-dues under both regimes.” Cold spectral fingers seize your collars.",
+     hp:2,stress:2,rep:{underRep:-1},clash:true
+    }
+   },
+   {
+    key:"C",
+    label:"Ask whether he has completed his own timesheet",
+    approach:"Misdirection · Opportunity to sneak past",
+    desc:"Turn his own bureaucracy against him so the crew can slip past while he argues about overtime.",
+    baseRisk:.26,
+    roles:["scout","union","bureaucrat","cutpurse"],
+    repKey:"underRep",
+    ok:{
+     text:"He freezes, muttering furiously about unpaid twilight differentials in 1894. Your crew slips past unseen and pockets a petty-cash tin.",
+     crates:2,mem:"tricked",pass:true
+    },
+    part:{
+     text:"He begins arguing with himself about meal breaks. You slip past safely, though his muttering rattles everyone’s nerves.",
+     stress:1,mem:"tricked",pass:true
+    },
+    fail:{
+     text:"“I am salaried, you insolent casual!” He slams the spectral gate across the tunnel.",
+     hp:1,stress:2,mem:"annoyed",clash:true
+    }
+   }
+  ]
+ },
+ collection_agent:{
+  id:"collection_agent",
+  npc:"collectionAgent",
+  title:"The Collection Agent",
+  tag:"Negotiation encounter · Field Audit",
+  opening:()=>{
+   const m=S.npcMem.collectionAgent||{};
+   if(m.status==="contract")return"The Collection Agent taps a brass pocket watch. “Have you recovered that delinquent account yet, or are we adding interest today?”";
+   if(m.status==="disputed")return"The Collection Agent narrows his eyes at your briefcase. “Brought your legal department again, I see.”";
+   return"The Bank’s Collection Agent blocks the gallery with a black ledger. “Field reconciliation. Settle something now, or we repossess on the spot.”";
+  },
+  speakerHint:P=>pickSpeaker(P,["accountant","lawyer","negotiator","brawler"]),
+  options:[
+   {
+    key:"A",
+    label:"Pay something towards the outstanding balance",
+    approach:"Concession · Lose gold, improve Bank Standing",
+    desc:"Pay 12g directly off the principal. Reduces debt by 12g and improves Bank Standing.",
+    costGold:()=>12,
+    baseRisk:.10,
+    roles:["accountant","negotiator"],
+    repKey:"bankStanding",
+    ok:{
+     text:"He enters the 12g remittance in neat red ink, reduces your debt, and notes your cooperative attitude in the margin.",
+     debtDelta:-12,rep:{bankStanding:2},mem:"paid",pass:true
+    },
+    part:{
+     text:"He credits 12g to your account after deducting a 2g field-receipt fee. Standing slightly improved.",
+     debtDelta:-10,rep:{bankStanding:1},stress:1,mem:"paid",pass:true
+    },
+    fail:{
+     text:"He pockets the gold as ‘accrued stationary interest’ without touching the principal.",
+     stress:2,rep:{bankStanding:0},mem:"paid"
+    }
+   },
+   {
+    key:"B",
+    label:"Challenge the validity of the debt",
+    approach:"Legal / Financial · Accountant or Lawyer bonus",
+    desc:"Dispute compound clauses and missing signatures. Strong advantage for an Accountant or Lawyer.",
+    baseRisk:.38,
+    roles:["accountant","lawyer","auditor","bureaucrat"],
+    traits:["silver"],
+    repKey:"bankStanding",
+    ok:{
+     text:"Your citation of unratified sub-clauses forces him to write off 25g of phantom interest and surrender a seized crate.",
+     debtDelta:-25,crates:1,rep:{bankStanding:1,underRep:1},mem:"disputed",pass:true
+    },
+    part:{
+     text:"He concedes a clerical irregularity and trims 10g from your balance, though he promises a stricter audit next time.",
+     debtDelta:-10,stress:1,rep:{bankStanding:-1},mem:"disputed",pass:true
+    },
+    fail:{
+     text:"He produces your wet signature on page forty. The penalty fee is added immediately—and he reaches for his truncheon.",
+     debtDelta:15,stress:2,rep:{bankStanding:-2},clash:true
+    }
+   },
+   {
+    key:"C",
+    label:"Offer to collect another debtor",
+    approach:"Opportunistic · Gain contract, future complication",
+    desc:"Volunteer to hunt a delinquent account for the Bank. Grants a Debtor Contract and payout, but raises future heat.",
+    baseRisk:.24,
+    roles:["brawler","scout","negotiator","cutpurse"],
+    repKey:"rivalRel",
+    ok:{
+     text:"He hands over a sealed Debtor Contract and a 15g advance. Underground locals will view you as Bank muscle.",
+     gold:15,doc:"Debtor Contract",rep:{bankStanding:1,underRep:-1,rivalRel:-1},mem:"contract",pass:true,ach:"subcontractor"
+    },
+    part:{
+     text:"He assigns you a messy delinquent file with no advance, promising payment upon recovery. Word spreads fast below.",
+     doc:"Debtor Contract",stress:1,rep:{underRep:-1,rivalRel:-1},mem:"contract",pass:true,ach:"subcontractor"
+    },
+    fail:{
+     text:"“You ARE the other debtor,” he replies calmly, calling in his bailiffs.",
+     stress:2,rep:{bankStanding:-1},clash:true
+    }
+   }
+  ]
+ },
+ bank_disaster:{
+  id:"bank_disaster",
+  npc:"eatenReps",
+  title:"Authorised Representatives",
+  tag:"Compromised negotiation · Already going poorly",
+  disaster:true,
+  opening:()=>"“We are authorised representatives of the Bank.”\nA long pause from the dark.\n“We know. We ate your last representatives.”",
+  speakerHint:P=>pickSpeaker(P,["brawler","scout","lawyer","negotiator"]),
+  options:[
+   {
+    key:"A",
+    label:"Disavow the Bank entirely",
+    approach:"Damage control · Sacrifice Bank Standing to survive",
+    desc:"Claim you are independent scavengers who also dislike the Bank.",
+    baseRisk:.35,
+    roles:["union","scout","negotiator"],
+    traits:["silver"],
+    repKey:"underRep",
+    ok:{
+     text:"They laugh—a wet, echoing sound—and toss you a half-eaten satchel of crates so long as you never mention banking again.",
+     crates:2,rep:{bankStanding:-2,underRep:1},pass:true
+    },
+    part:{
+     text:"They spare your throats on condition you leave immediately. Nerves are shredded, but everyone keeps their limbs.",
+     stress:3,rep:{bankStanding:-2},pass:true
+    },
+    fail:{
+     text:"“You’re wearing their lanyard.” They lunge before you can unclip it.",
+     hp:2,stress:3,rep:{bankStanding:-1},clash:true
+    }
+   },
+   {
+    key:"B",
+    label:"Offer a ‘field settlement’ of supplies",
+    approach:"Appeasement · Lose crates/oil to back out",
+    desc:"Drop 1 crate and 1 oil as an offering while backing toward the stairs.",
+    costOil:1,
+    baseRisk:.28,
+    roles:["brawler","accountant"],
+    ok:{
+     text:"Distracted by the rummaging, they let your crew slip back into the corridor unbitten.",
+     crates:-1,stress:1,pass:true
+    },
+    part:{
+     text:"They take the offering and take a parting swipe at the rearguard as you scramble out.",
+     crates:-1,hp:2,stress:2,pass:true
+    },
+    fail:{
+     text:"The offering only whets their appetite. Combat is unavoidable.",
+     crates:-1,hp:2,stress:3,clash:true
+    }
+   },
+   {
+    key:"C",
+    label:"Cite the Bank’s anti-consumption liability clause",
+    approach:"Absurd bravado · Extreme risk",
+    desc:"Threaten them with posthumous litigation. Almost certainly a terrible idea.",
+    baseRisk:.76,
+    roles:["lawyer","bureaucrat"],
+    traits:["silver"],
+    ok:{
+     text:"A Lawyer’s sheer deadpan delivery triggers an acute bout of indigestion. They retreat, leaving behind the previous representatives’ briefcase.",
+     crates:3,gold:10,rep:{bankStanding:2},pass:true
+    },
+    part:{
+     text:"They pause just long enough to chew on the legal terminology, allowing a bruised withdrawal.",
+     hp:3,stress:3
+    },
+    fail:{
+     text:"“Delicious. Paperwork.” They attack immediately with full enthusiasm.",
+     hp:3,stress:4,clash:true
+    }
+   }
+  ]
+ },
+ rival_expedition:{
+  id:"rival_expedition",
+  npc:"rivalCrew",
+  title:"Rival Company Patrol",
+  tag:"Negotiation encounter · Disputed Gallery",
+  opening:()=>{
+   const r=(S.rep&&S.rep.rivalRel)||0;
+   if(r>=2)return"A rival crew lowers their lanterns and nods. “The Reliables. Good to see someone else who knows what the Bank is really doing.”";
+   if(r<=-2)return"A rival foreman spits on the flagstones. “Your company undercut our last claim. Give us one reason not to take your crates.”";
+   return"A rival expedition blocks the junction, lamps raised and crowbars resting on their shoulders.";
+  },
+  speakerHint:P=>pickSpeaker(P,["negotiator","union","scout","brawler"]),
+  options:[
+   {
+    key:"A",
+    label:"Propose a route-sharing agreement",
+    approach:"Cooperation · Improve Rival Relations",
+    desc:"Split the corridor markings and share hazard notes.",
+    baseRisk:.24,
+    roles:["negotiator","scout","union"],
+    traits:["silver"],
+    repKey:"rivalRel",
+    ok:{
+     text:"Maps are compared in the lantern light. They mark a safe cache and part on professional terms.",
+     crates:2,rep:{rivalRel:2,underRep:1},pass:true
+    },
+    part:{
+     text:"An uneasy truce is agreed. No loot shared, but nobody swings a crowbar either.",
+     rep:{rivalRel:1},stress:1,pass:true
+    },
+    fail:{
+     text:"They pretend to agree, then crowd your flank in the dark.",
+     hp:2,stress:2,rep:{rivalRel:-1},clash:true
+    }
+   },
+   {
+    key:"B",
+    label:"Trade Access Documents or field intel",
+    approach:"Barter · Leverage papers or gold",
+    desc:"Exchange an Access Document (if held) or 6g for their salvage haul.",
+    baseRisk:.18,
+    roles:["accountant","lawyer","cutpurse"],
+    ok:{
+     text:"Their foreman whistles appreciatively at your paperwork and trades two heavy crates for the tip.",
+     crates:2,rep:{rivalRel:1},pass:true
+    },
+    part:{
+     text:"You swap notes for a single crate and a warning about the lower shaft.",
+     crates:1,stress:1,pass:true
+    },
+    fail:{
+     text:"They call your papers forged and demand your whole pack.",
+     stress:2,rep:{rivalRel:-1},clash:true
+    }
+   }
+  ]
+ },
+ shift_supervisor:{
+  id:"shift_supervisor",
+  npc:"shiftSupervisor",
+  title:"The Shift Supervisor",
+  tag:"Negotiation encounter · Attendance Desk",
+  opening:()=>{
+   const m=S.npcMem.shiftSupervisor||{};
+   if(m.status==="signed")return"The Shift Supervisor peers over a ledger already smudged with your name. “Night shift is active. Do not lose the tin.”";
+   if(m.status==="exempt")return"The Shift Supervisor taps a bereavement stamp. “Clause 9 still stands, regrettably. Keep your voice down.”";
+   if(m.status==="redundant")return"The Shift Supervisor stares at a stopped pocket watch. “Closure is a management rumour. Still, your boots are in the way.”";
+   return"You are forty-seven years late for the morning briefing. Sign the sheet.";
+  },
+  speakerHint:P=>pickSpeaker(P,["clerk","bureaucrat","lawyer","union","negotiator","scout"]),
+  options:[
+   {
+    key:"A",
+    label:"Sign the sheet under a false name",
+    approach:"Clerical · Unclaimed wages or dock",
+    desc:"Log an alias on the attendance sheet before he checks the roster.",
+    baseRisk:.26,
+    roles:["clerk","bureaucrat","scout","cutpurse"],
+    traits:["silver"],
+    repKey:"underRep",
+    ok:{
+     text:"He files your signature under Night Shift without looking up and slides over a rusted lunch tin full of old wages.",
+     crates:2,rep:{underRep:1},mem:"signed",pass:true
+    },
+    part:{
+     text:"The alias passes inspection, though he marks you down as late and adds a minor clerical surcharge.",
+     crates:1,stress:1,mem:"signed",pass:true
+    },
+    fail:{
+     text:"He recognises the handwriting from a previous fatal accident and docks you on the spot.",
+     hp:2,stress:2,rep:{underRep:-1},mem:"hostile",clash:true
+    }
+   },
+   {
+    key:"B",
+    label:"Request a retroactive bereavement exemption",
+    approach:"Procedural · Clause 9 waiver",
+    desc:"Argue that prior crew losses qualify the company for a retroactive attendance exemption.",
+    baseRisk:.34,
+    roles:["lawyer","accountant","bureaucrat"],
+    traits:["silver"],
+    repKey:"bankStanding",
+    ok:{
+     text:"Technically valid under Clause 9. He stamps your paperwork and waves you past with a crate of petty salvage.",
+     crates:1,rep:{underRep:1},mem:"exempt",pass:true
+    },
+    part:{
+     text:"He accepts the exemption in principle and lets you pass, though he insists the paperwork remains open.",
+     stress:1,mem:"exempt",pass:true
+    },
+    fail:{
+     text:"Exemptions require a death certificate. He offers to issue one immediately.",
+     hp:2,stress:2,mem:"hostile",clash:true
+    }
+   },
+   {
+    key:"C",
+    label:"Point out the mine closed decades ago",
+    approach:"Direct · Redundancy dispute",
+    desc:"Inform him that operations ceased long before his morning briefing.",
+    baseRisk:.42,
+    roles:["union","negotiator","auditor"],
+    repKey:"underRep",
+    ok:{
+     text:"He stares at his pocket watch, accepts redundancy, and leaves his keys on the crate.",
+     crates:2,rep:{underRep:1},mem:"redundant",pass:true
+    },
+    part:{
+     text:"He mutters about unapproved restructuring and steps aside while drafting a formal protest.",
+     stress:1,mem:"redundant",pass:true
+    },
+    fail:{
+     text:"He insists closure is a management rumour and swings his pickaxe to prove operational readiness.",
+     hp:2,stress:2,rep:{underRep:-1},mem:"hostile",clash:true
+    }
+   }
+  ]
+ },
+ debt_assessor:{
+  id:"debt_assessor",
+  npc:"debtAssessor",
+  title:"The Debt Assessor",
+  tag:"Negotiation encounter · Field Valuation",
+  opening:()=>{
+   const m=S.npcMem.debtAssessor||{};
+   if(m.status==="paid")return"The Debt Assessor flips to a prior goodwill entry. “Goodwill is temporary. Interest is not. Hold still.”";
+   if(m.status==="disputed")return"The Debt Assessor adjusts his calipers. “Depreciation is being reviewed by Head Office. Meanwhile, you are here.”";
+   return"Good news. Your company has been selected for a field valuation. Please hold still.";
+  },
+  speakerHint:P=>pickSpeaker(P,["accountant","auditor","bureaucrat","scout","lawyer"]),
+  options:[
+   {
+    key:"A",
+    label:"Offer a small down payment to pause the audit",
+    approach:"Concession · Pay 10g for a pause",
+    desc:"Hand over 10g as a goodwill gesture to delay a full valuation.",
+    costGold:()=>10,
+    baseRisk:.18,
+    roles:["accountant","negotiator"],
+    repKey:"bankStanding",
+    ok:{
+     text:"The assessor logs a Goodwill Gesture, pockets the coin, and points toward an unguarded deposit box.",
+     crates:2,rep:{bankStanding:1},mem:"paid",pass:true
+    },
+    part:{
+     text:"He takes the 10g and halts the valuation for now, though your nerves do not improve.",
+     stress:1,rep:{bankStanding:1},mem:"paid",pass:true
+    },
+    fail:{
+     text:"Cash payments require a receipt book he left upstairs. He confiscates a crate as collateral instead.",
+     crates:-1,stress:2,rep:{bankStanding:-1},mem:"hostile"
+    }
+   },
+   {
+    key:"B",
+    label:"Dispute the depreciation rate on your crew",
+    approach:"Accounting · Rebate or scrap claim",
+    desc:"Argue that your workers were already worn down before signing on.",
+    baseRisk:.34,
+    roles:["accountant","auditor","lawyer"],
+    traits:["silver"],
+    repKey:"bankStanding",
+    ok:{
+     text:"You prove your workers were already broken on arrival. He adjusts the ledger in your favour and leaves a rebate.",
+     gold:12,crates:1,rep:{bankStanding:1},mem:"disputed",pass:true
+    },
+    part:{
+     text:"He trims a fraction off the valuation and lets you move on without further filing.",
+     stress:1,mem:"disputed",pass:true
+    },
+    fail:{
+     text:"He agrees, reclassifies the crew as Scrap, and attempts to collect them.",
+     hp:2,stress:2,rep:{bankStanding:-1},mem:"hostile",clash:true
+    }
+   },
+   {
+    key:"C",
+    label:"Ask to see his Bank identification",
+    approach:"Inspection · Check credentials",
+    desc:"Demand to inspect his official Bank credentials before submitting to valuation.",
+    baseRisk:.38,
+    roles:["bureaucrat","scout","clerk"],
+    repKey:"underRep",
+    ok:{
+     text:"His badge expired three receivers ago. Embarrassed, he drops his briefcase and retreats.",
+     crates:2,rep:{underRep:1},mem:"disputed",pass:true
+    },
+    part:{
+     text:"His credentials are barely legible, so he hurries along rather than argue the margin.",
+     stress:1,pass:true
+    },
+    fail:{
+     text:"His badge is a brass knuckle. He presents it at close range.",
+     hp:2,stress:2,mem:"hostile",clash:true
+    }
+   }
+  ]
+ },
+ canteen_ghost:{
+  id:"canteen_ghost",
+  npc:"canteenGhost",
+  title:"The Canteen Ghost",
+  tag:"Negotiation encounter · Mess Counter",
+  opening:()=>{
+   const m=S.npcMem.canteenGhost||{};
+   if(m.status==="tab")return"The Canteen Ghost rattles a chipped saucer. “Mr Gripe’s tab is still open. Everybody else’s is too.”";
+   if(m.status==="union")return"The Canteen Ghost leans across the counter. “Biscuit rules are under review by the pantry committee.”";
+   return"Tea is mandatory. Biscuit allocation is strictly one per surviving member.";
+  },
+  speakerHint:P=>pickSpeaker(P,["union","brawler","negotiator","scout"]),
+  options:[
+   {
+    key:"A",
+    label:"Drink the tea without asking what is in it",
+    approach:"Compliance · Quiet acceptance",
+    desc:"Take the mug as ordered and avoid asking questions about the kettle.",
+    baseRisk:.20,
+    roles:["scout","medic","physician"],
+    repKey:"underRep",
+    ok:{
+     text:"Warm, bitter, and surprisingly restorative. There is a tarnished coin at the bottom of the mug.",
+     gold:10,crates:1,rep:{underRep:1},pass:true
+    },
+    part:{
+     text:"The tea is lukewarm and thin, but you finish the shift without incident.",
+     stress:1,pass:true
+    },
+    fail:{
+     text:"The tea is cold bog water. Morale drops faster than the temperature.",
+     stress:2,rep:{underRep:-1}
+    }
+   },
+   {
+    key:"B",
+    label:"File a complaint about the biscuit shortage",
+    approach:"Grievance · Union Rep or Brawler",
+    desc:"Challenge the single-biscuit ration at the counter.",
+    baseRisk:.32,
+    roles:["union","brawler"],
+    repKey:"underRep",
+    ok:{
+     text:"The ghost respects industrial action and slides an unopened tin across the counter.",
+     crates:2,rep:{underRep:1},mem:"union",pass:true
+    },
+    part:{
+     text:"A single extra crumb is conceded after a lengthy lecture on pantry budgets.",
+     stress:1,mem:"union",pass:true
+    },
+    fail:{
+     text:"Complaints are handled behind the counter. The ladle comes out.",
+     hp:2,stress:2,rep:{underRep:-1},clash:true
+    }
+   },
+   {
+    key:"C",
+    label:"Ask who paid for the last round",
+    approach:"Inquiry · Negotiator or Silver Tongue",
+    desc:"Check the ledger slate behind the urn for prior charges.",
+    baseRisk:.28,
+    roles:["negotiator","accountant","clerk"],
+    traits:["silver"],
+    repKey:"bankStanding",
+    ok:{
+     text:"It remembers an unpaid tab from Mr Gripe himself and hands over a sealed petty-cash envelope.",
+     crates:2,gold:8,mem:"tab",pass:true
+    },
+    part:{
+     text:"The slate is smudged, so you settle with a polite nod and slip past.",
+     stress:1,mem:"tab",pass:true
+    },
+    fail:{
+     text:"It checks the slate and discovers the tab belongs to you.",
+     stress:2,crates:-1,rep:{bankStanding:-1}
+    }
+   }
+  ]
+ },
+ rival_foreman:{
+  id:"rival_foreman",
+  npc:"rivalForeman",
+  title:"The Rival Foreman",
+  tag:"Negotiation encounter · Claim Marker",
+  opening:()=>{
+   const r=(S.rep&&S.rep.rivalRel)||0;
+   if(r>=2)return"The Rival Foreman knocks ash from his pipe. “Split the seam clean and we don’t have to file a turf dispute.”";
+   if(r<=-2)return"The Rival Foreman glares at your boots. “You again. Our stakes were driven before your company existed.”";
+   return"Our claim stakes were here first. Your boots are trespassing on company assets.";
+  },
+  speakerHint:P=>pickSpeaker(P,["negotiator","union","lawyer","brawler","scout","bureaucrat"]),
+  options:[
+   {
+    key:"A",
+    label:"Propose a fifty-fifty split of the corridor",
+    approach:"Bargain · Negotiator or Union Rep",
+    desc:"Divide the corridor salvage evenly instead of fighting over the stakes.",
+    baseRisk:.26,
+    roles:["negotiator","union"],
+    traits:["silver"],
+    repKey:"rivalRel",
+    ok:{
+     text:"He spits, shakes hands, and points out a trap his own scout nearly walked into.",
+     crates:2,rep:{rivalRel:1},pass:true
+    },
+    part:{
+     text:"You share the passage quietly, taking only what fits without an argument.",
+     crates:1,stress:1,rep:{rivalRel:1},pass:true
+    },
+    fail:{
+     text:"He agrees to fifty-fifty, takes the top half of your crates, and leaves you the floor.",
+     crates:-1,stress:2,rep:{rivalRel:-1}
+    }
+   },
+   {
+    key:"B",
+    label:"Threaten to report their unlicensed dig to the Bank",
+    approach:"Leverage · Lawyer or Brawler",
+    desc:"Warn them that an unfiled dig invites a Bank audit.",
+    baseRisk:.38,
+    roles:["lawyer","brawler","auditor"],
+    repKey:"rivalRel",
+    ok:{
+     text:"Nobody wants an audit. They back off quickly, leaving a heavy sack behind.",
+     crates:2,rep:{rivalRel:-1},pass:true
+    },
+    part:{
+     text:"They grumble and clear the passage, though nobody parts friendly.",
+     stress:1,rep:{rivalRel:-1},pass:true
+    },
+    fail:{
+     text:"They laugh—they already work for Collections—and move in to collect.",
+     hp:2,stress:2,rep:{rivalRel:-2,bankStanding:1},clash:true
+    }
+   },
+   {
+    key:"C",
+    label:"Trade local route notes for passage",
+    approach:"Exchange · Scout or Bureaucrat",
+    desc:"Swap corridor markings in return for safe passage and a side cache.",
+    baseRisk:.24,
+    roles:["scout","bureaucrat","clerk"],
+    repKey:"rivalRel",
+    ok:{
+     text:"A clean exchange. You get safe passage and a marked map of a side stash.",
+     crates:2,rep:{rivalRel:1},pass:true
+    },
+    part:{
+     text:"They accept your notes and let you through without further trouble.",
+     stress:1,pass:true
+    },
+    fail:{
+     text:"Their map leads straight into a collapsed shaft.",
+     hp:2,stress:2,rep:{rivalRel:-1}
+    }
+   }
+  ]
+ },
+ hr_representative:{
+  id:"hr_representative",
+  npc:"hrRep",
+  title:"The HR Representative",
+  tag:"Compromised negotiation · Personnel Desk",
+  disaster:true,
+  opening:()=>"Ah, the replacements. Do try to last until Friday; the paperwork for mid-week fatalities is dreadful.",
+  speakerHint:P=>pickSpeaker(P,["lawyer","bureaucrat","clerk","scout","negotiator"]),
+  options:[
+   {
+    key:"A",
+    label:"Ask about the severance package",
+    approach:"Blunt inquiry · Locker keys or collection fee",
+    desc:"Ask what provisions exist for workers who do not make Friday.",
+    baseRisk:.34,
+    roles:["union","negotiator"],
+    traits:["silver"],
+    repKey:"underRep",
+    ok:{
+     text:"She is amused enough to toss you a key ring from the previous crew’s locker.",
+     crates:2,rep:{underRep:1},pass:true
+    },
+    part:{
+     text:"She hands over a policy pamphlet and lets you move along before filing anything.",
+     stress:1,pass:true
+    },
+    fail:{
+     text:"There is no severance, only a collection fee. She takes it out of your hide.",
+     hp:2,stress:2,rep:{bankStanding:-1},clash:true
+    }
+   },
+   {
+    key:"B",
+    label:"Claim you are external contractors",
+    approach:"Jurisdiction · Lawyer or Bureaucrat",
+    desc:"Argue that external contractors fall outside internal HR policy.",
+    baseRisk:.32,
+    roles:["lawyer","bureaucrat","accountant"],
+    repKey:"bankStanding",
+    ok:{
+     text:"External contractors are exempt from her jurisdiction. She sighs and lets you pass.",
+     crates:1,pass:true
+    },
+    part:{
+     text:"She notes your contractor status in pencil and waves you out of her sight.",
+     stress:1,pass:true
+    },
+    fail:{
+     text:"Contractors are billed double for breathing company air.",
+     gold:8,stress:2,rep:{bankStanding:-1}
+    }
+   },
+   {
+    key:"C",
+    label:"Hand her a blank Form 27B and walk briskly away",
+    approach:"Distraction · Clerk or Scout",
+    desc:"Leave a blank form on her desk and slip down the tunnel while she checks it.",
+    baseRisk:.30,
+    roles:["clerk","scout","cutpurse"],
+    repKey:"underRep",
+    ok:{
+     text:"She stops to check the margin width, giving you a clean head start down the tunnel.",
+     crates:2,pass:true
+    },
+    part:{
+     text:"She mutters about missing stamps while you clear the doorway.",
+     stress:1,pass:true
+    },
+    fail:{
+     text:"She finishes checking it before you reach the corner.",
+     hp:2,stress:2,clash:true
+    }
+   }
+  ]
+ }
+};
+
+// Map dedicated negotiation events into EV so they appear naturally during expeditions
+EV.push(
+ {n:"The Rat Council",min:1,dlgId:"rat_council",weight:1.4,c:[
+  {t:"Open negotiations with the council",y:"t",dlg:"rat_council"},
+  {t:"Scatter them with boots and clubs",y:"f",p:.35,g:2,h:3,s:1,ok:"Democracy dies. Loot does not.",no:"Quorum achieved. Teeth, too."},
+  {t:"Tip-toe around the chamber",y:"s",p:.25,g:1,h:1,s:1,ok:"You pass unnoticed past their tiny benches.",no:"A floorboard squeaks. Forty pairs of eyes turn."}
+ ]},
+ {n:"The Foreman Ghost",min:2,dlgId:"foreman_ghost",weight:1.4,c:[
+  {t:"Step up to the shift desk and talk",y:"t",dlg:"foreman_ghost"},
+  {t:"Tear down the checkpoint gate",y:"f",p:.42,g:3,h:3,s:2,ok:"The spectral barrier shatters. You grab the petty cash.",no:"You cannot punch a grievance procedure."},
+  {t:"Slip past while he inspects his clipboard",y:"s",p:.3,g:2,h:2,s:1,ok:"Quiet boots carry you past the desk.",no:"“No running in the corridor!”"}
+ ]},
+ {n:"The Collection Agent",min:2,dlgId:"collection_agent",weight:1.35,c:[
+  {t:"Enter negotiations with the agent",y:"t",dlg:"collection_agent"},
+  {t:"Refuse payment and fight off seizure",y:"f",p:.45,g:4,h:4,s:2,ok:"He drops his collection satchel and retreats.",no:"His brass-shod ledger hits like an anvil."},
+  {t:"Duck into a side maintenance duct",y:"s",p:.32,g:2,h:2,s:2,ok:"You bypass the field audit entirely.",no:"He hears your coins jingling in the pipe."}
+ ]},
+ {n:"Authorised Representatives of the Bank",min:3,dlgId:"bank_disaster",weight:1.15,c:[
+  {t:"Attempt to salvage the conversation",y:"t",dlg:"bank_disaster"},
+  {t:"Strike first before they close in",y:"f",p:.48,g:4,h:4,s:3,ok:"A desperate brawl clears the exit.",no:"They were already hungry."},
+  {t:"Back away slowly without eye contact",y:"s",p:.36,g:1,h:3,s:3,ok:"You slip into the shadows while they argue over portions.",no:"Something blocks the passage behind you."}
+ ]},
+ {n:"A rival expedition blocks the gallery",min:2,dlgId:"rival_expedition",weight:1.25,c:[
+  {t:"Parley with their foreman",y:"t",dlg:"rival_expedition"},
+  {t:"Fight for the right of way",y:"f",p:.42,g:4,h:4,s:2,ok:"They abandon a crate in the retreat.",no:"They came prepared for a turf war."},
+  {t:"Wait out their lantern patrol",y:"s",p:.28,g:2,h:2,s:1,ok:"You take the route behind them and find dropped wages.",no:"Their rear lookout spots your light."}
+ ]},
+ {n:"The Shift Supervisor",min:1,dlgId:"shift_supervisor",weight:1.3,c:[
+  {t:"Report to the attendance desk",y:"t",dlg:"shift_supervisor"},
+  {t:"Knock over the briefing stand",y:"f",p:.40,g:3,h:3,s:2,ok:"The stand topples and spills old pay tokens.",no:"He swings his pickaxe with forty-seven years of practice."},
+  {t:"Slip behind the roster board",y:"s",p:.28,g:2,h:2,s:1,ok:"You cross while he hunts for his red pen.",no:"Your boot squeaks against the iron rail."}
+ ]},
+ {n:"The Debt Assessor",min:2,zone:3,dlgId:"debt_assessor",weight:1.3,c:[
+  {t:"Submit to a verbal valuation",y:"t",dlg:"debt_assessor"},
+  {t:"Refuse the valuation by force",y:"f",p:.44,g:4,h:4,s:2,ok:"He drops his valuation ledger and backs off.",no:"His calipers have sharp edges."},
+  {t:"Step behind the archive partition",y:"s",p:.30,g:2,h:2,s:1,ok:"You slip past while he checks his watch.",no:"He spots your shadow under the partition."}
+ ]},
+ {n:"The Canteen Ghost",min:1,zone:1,dlgId:"canteen_ghost",weight:1.3,c:[
+  {t:"Step up to the mess counter",y:"t",dlg:"canteen_ghost"},
+  {t:"Clear the counter in a rush",y:"f",p:.38,g:3,h:3,s:2,ok:"Tins and coins rattle across the boards.",no:"The soup ladle hits harder than expected."},
+  {t:"Slide past the serving hatch",y:"s",p:.26,g:2,h:1,s:1,ok:"You clear the counter without drawing a glance.",no:"A teacup clatters and draws its attention."}
+ ]},
+ {n:"The Rival Foreman",min:2,zone:5,dlgId:"rival_foreman",weight:1.3,c:[
+  {t:"Discuss the claim stakes",y:"t",dlg:"rival_foreman"},
+  {t:"Pull up their claim stakes",y:"f",p:.42,g:4,h:4,s:2,ok:"They pull back rather than bleed over a stake.",no:"They defend their markers with iron bars."},
+  {t:"Circle around outside their line",y:"s",p:.28,g:2,h:2,s:1,ok:"You bypass the stakes and claim a quiet seam.",no:"Their scout catches movement in the dust."}
+ ]},
+ {n:"The HR Representative",min:2,dlgId:"hr_representative",weight:1.2,c:[
+  {t:"Speak with the HR Representative",y:"t",dlg:"hr_representative"},
+  {t:"Flip the personnel desk",y:"f",p:.42,g:3,h:4,s:2,ok:"Forms scatter and a cash box comes loose.",no:"She files an immediate incident report with teeth."},
+  {t:"Duck under the filing racks",y:"s",p:.30,g:2,h:2,s:2,ok:"You slip past while she sorts incident slips.",no:"A drawer slides out and blocks your path."}
+ ]}
+);
+
+function pickSpeaker(P,prefRoles){
+ if(!P||!P.length)return null;
+ for(const r of prefRoles){const f=P.find(w=>w.role===r);if(f)return f}
+ const sil=P.find(w=>w.k==="silver");if(sil)return sil;
+ return P[0];
+}
+
+function startDialogue(id){
+ ensureRep();
+ const def=NEGOTIATIONS[id];
+ if(!def)return;
+ const P=party();
+ const sp=def.speakerHint(P);
+ S.trip.dlg={
+  id,
+  speakerId:sp?sp.id:null,
+  selectedOption:null
+ };
+ snd(440,.14);
+ render();
+}
+
+function evalDlgOption(opt,P,sp){
+ ensureRep();
+ let risk=opt.baseRisk;
+ const tags=[];
+ // Active role advantages across the expedition crew
+ const matchedRoles=P.filter(w=>opt.roles&&opt.roles.includes(w.role));
+ if(matchedRoles.length){
+  const best=matchedRoles[0];
+  const info=ROLE_DLG[best.role]||{label:best.role,bonus:.12};
+  risk-=info.bonus;
+  tags.push({t:`${best.name} (${info.label}): −${Math.round(info.bonus*100)}% risk`,cls:"adv"});
+ }
+ // Trait modifiers
+ if(P.some(w=>w.k==="silver")&&((opt.traits&&opt.traits.includes("silver"))||opt.key!=="C")){
+  risk-=.07;
+  tags.push({t:"Silver Tongue: −7% risk",cls:"adv"});
+ }
+ if(P.some(w=>w.k==="panic")&&opt.baseRisk>=.3){
+  risk+=.06;
+  tags.push({t:"Nervy crew: +6% pressure",cls:"risk"});
+ }
+ if(P.some(w=>w.k==="lucky")){
+  risk-=.04;
+  tags.push({t:"Fortunate: −4% risk",cls:"adv"});
+ }
+ // Inventory items
+ if(S.items.some(x=>x.n==="Silver tongue medal")){
+  risk-=.08;
+  tags.push({t:"Silver tongue medal: −8% risk",cls:"adv"});
+ }
+ if(opt.id==="B"&&S.docs.includes("Access Document")){
+  risk-=.10;
+  tags.push({t:"Access Document: −10% risk",cls:"adv"});
+ }
+ // Reputation influence
+ if(opt.repKey){
+  const rv=S.rep[opt.repKey]||0;
+  if(rv!==0){
+   risk-=rv*.03;
+   const lbl=REP_META.find(m=>m.k===opt.repKey).n;
+   tags.push({t:`${lbl} (${rv>0?"+":""}${rv}): ${rv>0?"−":"+"}${Math.abs(rv*3)}% risk`,cls:rv>0?"adv":"risk"});
+  }
+ }
+ // Costs & requirements
+ const gCost=opt.costGold?opt.costGold():0;
+ const oCost=opt.costOil||0;
+ if(gCost>0)tags.push({t:`Costs ${gCost}g`,cls:"gold"});
+ if(oCost>0)tags.push({t:`Costs ${oCost} oil`,cls:"gold"});
+ risk=Math.max(.05,Math.min(.92,risk));
+ const affordable=(!gCost||S.gold>=gCost)&&(!oCost||S.trip.oil>=oCost);
+ return{risk,tags,gCost,oCost,affordable,matchedRoles};
+}
+
+function resolveDialogue(idx){
+ const T=S.trip;
+ if(!T||!T.dlg)return;
+ const def=NEGOTIATIONS[T.dlg.id];
+ const opt=def.options[idx];
+ if(!opt)return;
+ const P=party();
+ const sp=P.find(w=>w.id===T.dlg.speakerId)||P[0];
+ const evInfo=evalDlgOption(opt,P,sp);
+ if(!evInfo.affordable)return;
+
+ if(evInfo.gCost){S.gold-=evInfo.gCost;S.sp=(S.sp||0)+evInfo.gCost;S.spent=1}
+ if(evInfo.oCost){T.oil=Math.max(0,T.oil-evInfo.oCost)}
+
+ const roll=Math.random();
+ let tier="fail",pack=opt.fail;
+ if(roll>=evInfo.risk){
+  tier="ok";pack=opt.ok;
+  snd(560,.16);
+ }else if(roll>=evInfo.risk*0.52&&opt.part){
+  tier="part";pack=opt.part;
+  snd(340,.16);
+ }else{
+  tier="fail";pack=opt.fail;
+  snd(120,.25);
+ }
+
+ const notes=[];
+ if(pack.crates){
+  if(pack.crates>0){
+   const got=Math.min(pack.crates,cap()-T.crates);
+   T.crates+=got;
+   notes.push(`+${got} crate${got===1?"":"s"}`);
+  }else{
+   const lost=Math.min(T.crates,Math.abs(pack.crates));
+   T.crates-=lost;
+   if(lost>0)notes.push(`−${lost} crate${lost===1?"":"s"}`);
+  }
+ }
+ if(pack.gold){
+  S.gold+=pack.gold;S.total+=pack.gold;
+  notes.push(`+${pack.gold}g`);
+ }
+ if(pack.debtDelta){
+  S.debt=Math.max(50,S.debt+pack.debtDelta);
+  notes.push(`Debt ${pack.debtDelta>0?"+":""}${pack.debtDelta}g`);
+ }
+ if(pack.doc&&!S.docs.includes(pack.doc)){
+  S.docs.push(pack.doc);
+  notes.push(`Gained ${pack.doc}`);
+ }
+ if(pack.rep){
+  for(const [rk,rv] of Object.entries(pack.rep)){
+   modRep(rk,rv);
+   const rm=REP_META.find(m=>m.k===rk);
+   if(rm)notes.push(`${rm.n} ${rv>0?"+":""}${rv}`);
+  }
+ }
+ if(pack.hp){
+  const v=pick(P);
+  let dm=pack.hp;
+  if(v.k==="tough")dm=Math.max(1,dm-1);
+  v.hp-=dm;v.hurt=dm;T.hit=[v.id];T.bad=1;
+  notes.push(`${v.name} −${dm} HP`);
+  if(v.hp<=0)notes.push(kill(v));
+ }
+ if(pack.stress){
+  const extraPanic=P.some(w=>w.k==="panic")?1:0;
+  const stDelta=pack.stress+extraPanic;
+  P.forEach(w=>w.st=Math.max(0,Math.min(10,w.st+stDelta-(w.k==="steady"?1:0))));
+  T.bad=1;
+  notes.push(`+${stDelta} stress`);
+ }
+ if(pack.ach)A(pack.ach);
+ if(pack.pass)A("email");
+ if(def.npc&&pack.mem){
+  S.npcMem[def.npc]={status:pack.mem,day:S.day,lastOption:opt.key};
+ }
+
+ const tierLabel=tier==="ok"?"Success":tier==="part"?"Partial Success":"Failure";
+ const summary=`[${def.title} · ${tierLabel}] ${pack.text}${notes.length?" ("+notes.join(", ")+")":""}`;
+
+ // Record in Expedition Journal Dialogue Log
+ S.dialogueLog=S.dialogueLog||[];
+ S.dialogueLog.unshift({
+  day:S.day,
+  zone:ZONES[S.round-1],
+  depth:T.depth,
+  title:def.title,
+  speaker:sp?`${sp.name} (${sp.role})`:"Crew",
+  choice:`${opt.key}. ${opt.label}`,
+  tier:tierLabel,
+  outcome:pack.text,
+  effects:notes.join(" · ")||"No material change"
+ });
+ if(S.dialogueLog.length>40)S.dialogueLog.pop();
+
+ T.dlg=null;
+ if(!party().length){
+  A("wipe");S.msg="Nobody came back. The crates did not either. "+pick(EPI);end(0);return;
+ }
+ if(pack.clash){
+  T.res=summary;
+  startClash(0);
+  T.cb.log.unshift(pack.text);
+  return;
+ }
+ T.ev=null;
+ T.res=summary;
+ render();
+}
+
+const journal=()=>{
+ ensureRep();
+ const f=S.jFilter||"all";
+ const clues=(S.clues||[]).slice().reverse();
+ const dlgs=S.dialogueLog||[];
+ return `<h2>Expedition Journal</h2>
+ <p class="tag">Recovered notes, negotiation minutes, and statements the Bank would prefer you not keep.</p>
+ <div class="jfilt">
+  <button class="b filebtn ${f==="all"?"on":""}" onclick="S.jFilter='all';render()">All Entries (${clues.length+dlgs.length})</button>
+  <button class="b filebtn ${f==="dlg"?"on":""}" onclick="S.jFilter='dlg';render()">Negotiation Log (${dlgs.length})</button>
+  <button class="b filebtn ${f==="clues"?"on":""}" onclick="S.jFilter='clues';render()">Recovered Records (${clues.length})</button>
+ </div>
+ ${(f==="all"||f==="dlg")?`<div class="box" style="text-align:left"><h3>Dialogue &amp; Negotiation Minutes</h3>${dlgs.length?dlgs.map(d=>`<div class="note"><b>${d.title}</b> — <span class="pill ${d.tier==="Success"?"adv":d.tier==="Failure"?"risk":"gold"}">${d.tier}</span><br><small>Day ${d.day} · ${d.zone} (Depth ${d.depth}) · Lead: ${d.speaker}</small><p style="margin:4px 0"><b>Response ${d.choice}:</b> ${d.outcome}</p><small><i>Outcome: ${d.effects}</i></small></div>`).join(""):`<p>No negotiations logged yet. Use Talk during an encounter to open dialogue.</p>`}</div>`:""}
+ ${(f==="all"||f==="clues")?`<div class="box" style="text-align:left"><h3>Recovered Story Records</h3>${clues.length?clues.map(x=>`<div class="note"><b>${x.n}</b><br><small>Day ${x.day} · ${x.zone}</small><p>${x.detail}</p></div>`).join(""):`<p>No story records recovered yet. The hole is keeping its own minutes.</p>`}</div>`:""}`;
+};
 const recs=()=>`<h2>Company Records</h2><div class="box">${Object.keys(ACH).map(k=>{const a=ACH[k],u=LIFE[k];return `<p style="opacity:${u?1:.65}">${u?'<i class="seal"></i>':'☐ '}${u?"<b>"+a[0]+"</b>, filed day "+u+": "+a[1]:a[2]?"<b>???</b> Classified.":"<b>"+a[0]+"</b>: "+a[1]}</p>`}).join("")}</div>`;
 const ABL={hauler:["Swing the sack"],scout:["Find weakness"],brawler:["Heavy blow"],medic:["Patch up"],accountant:["Quarterly Review"],clerk:["Form 27B"],union:["Work Stoppage"],lawyer:["Technicality"],cutpurse:["Pick pocket"],lamplighter:["Trim the wick"],debtor:["Roll the dice"],physician:["Treat wounds"],huntsman:["Take the shot"],smith:["Hammer and repair"],negotiator:["Budget Meeting"],bureaucrat:["Filing Error"],auditor:["Surprise Inspection"],headsman:["Executioner\u2019s swing"],occultist:["Dark pact"],alchemist:["Brew tonic"]};
-function startClash(i){const T=S.trip,m=5+T.depth*2;const tt=Math.min(5,1+(T.depth/3|0)),mm=Math.round(m*[1,1.1,1.25,1.5,1.8][tt-1]);T.cb={i,n:T.ev.n,t:tt,hp:mm,max:mm,weak:0,skip:0,shield:0,next:0,used:{},f:famOf(T.ev.n),r:0,log:["It notices you. "+(FD[famOf(T.ev.n)]||"Paperwork has been filed.")]};flash();render()}
+function startClash(i,tierBoost){const T=S.trip,m=5+T.depth*2;const tt=Math.min(5,1+(T.depth/3|0)+(tierBoost||0)),mm=Math.round(m*[1,1.1,1.25,1.5,1.8][tt-1]);T.cb={i,n:T.ev.n,t:tt,hp:mm,max:mm,weak:0,skip:0,shield:0,next:0,used:Object.assign({},T.lockedAbility||{}),f:famOf(T.ev.n),r:0,log:["It notices you. "+(FD[famOf(T.ev.n)]||"Paperwork has been filed.")]};T.lockedAbility={};flash();render()}
 function clash(a){const T=S.trip,B=T.cb;let P=party(),dmg=0;const L=[];
  if(a=="v"){if(T.oil<=0)return;S.gold=Math.max(0,S.gold-15);T.oil=0;P.forEach(w=>w.st++);const q="'Uh-uh. Not on company time.' The lamp goes into its face and you vanish into the dark. HR logs a 15g reprimand and replacement fee. The lantern is gone: pitch black. ";T.cb=null;if(B.home){T.pre=q;return fin()}T.ev=null;T.res=q;return render()}if(a=="run"&&B.home){T.cb=null;T.crates=Math.max(0,T.crates-Math.ceil(T.crates*.25));P.forEach(w=>w.st++);T.pre="You fled, leaving a quarter of the haul behind. ";return fin()}if(a=="run"&&T.oil<=0){const c=8*T.depth;if(S.gold>=c){S.gold-=c;T.res="You bribe your way out in the dark: -"+c+"g."}else{const l=Math.ceil(T.crates*.5);T.crates-=l;T.res="Out of cash, you drop "+l+" crates to scramble out."}T.cb=null;T.ev=null;P.forEach(w=>w.st++);return render()}if(a=="run"){T.cb=null;T.ev=null;const l=Math.ceil(T.crates*.1);T.crates-=l;P.forEach(w=>w.st++);T.res=(l?"You leave "+l+" crate"+(l>1?"s":"")+" behind. ":"")+"You back away. It lets you, out of professional courtesy. +1 stress for everyone.";return render()}
  if(a[0]=="a"){dmg=2+rnd(3)+B.next+(P.some(x=>x.role=="brawler")?1:0)+(itm({y:"f"}).length?2:0);B.next=0;L.push("The crew hits it for "+dmg+".")}
@@ -159,8 +1409,7 @@ function clash(a){const T=S.trip,B=T.cb;let P=party(),dmg=0;const L=[];
  B.log.push(...L);
  if(!party().length){A("wipe");S.msg="Nobody came back. The crates did not either. "+pick(EPI);T.cb=null;end(0);return}
  render()}
-ITEMS.push({n:"Oil-soaked wick",y:"o",r:0,u:3,d:"saves oil on the way down"},{n:"Gilded sack",y:"c",r:0,u:3,d:"+1 crate on a win"},{n:"Cursed ring",y:"*x",r:.12,u:5,d:"every choice −12% danger, but +1 stress for everyone"});
-const famOf=n=>/\brat\b|cave leech|foreman.s dog/i.test(n)?"swarm":/cultist|agent|foreman|choir|bell ringer/i.test(n)?"cult":/mimic|mannequin/i.test(n)?"thief":/dragon|taxidermist|debt collector|bailiff|inspector|golem|filing cabinet|first receiver/i.test(n)?"guard":/skeleton|clerk|undertaker|ghost|grandmother|hollow miner|unfinished man/i.test(n)?"hollow":"",FD={swarm:"A swarm: it bites someone extra every round.",cult:"A cult: its chanting adds stress every round.",thief:"A thief: it may steal a crate and flee.",guard:"A guardian: every third round it strikes hard.",hollow:"Hollow: it feeds on darkness, adding stress when the light is low."};
+const famOf=n=>/\brat\b|cave leech|foreman.s dog/i.test(n)?"swarm":/cultist|agent|foreman|choir|bell ringer|representatives/i.test(n)?"cult":/mimic|mannequin/i.test(n)?"thief":/dragon|taxidermist|debt collector|bailiff|inspector|golem|filing cabinet|first receiver|stamping press/i.test(n)?"guard":/skeleton|clerk|undertaker|ghost|grandmother|hollow miner|unfinished man/i.test(n)?"hollow":"",FD={swarm:"A swarm: it bites someone extra every round.",cult:"A cult: its chanting adds stress every round.",thief:"A thief: it may steal a crate and flee.",guard:"A guardian: every third round it strikes hard.",hollow:"Hollow: it feeds on darkness, adding stress when the light is low."};
 const maxD=()=>10+2*(S.round-1);
 EV.push({n:"A choir of drowned miners needs a fourth for their quartet",min:6,c:[{t:"Sing the tenor",p:.3,g:5,h:3,s:3,ok:"Standing ovation. Tips come in pearls.",no:"You were flat. They have long memories and longer teeth."},{t:"Decline politely",p:.2,g:2,h:2,s:2,ok:"They respect it and slide a stash your way.",no:"Nobody declines the choir."}]},{n:"The hole itself leans in and asks how you are",min:8,c:[{t:"Answer honestly",p:.35,g:6,h:4,s:4,ok:"It weeps treasure. Grim, but lucrative.",no:"It was a trick question."},{t:"Change the subject",p:.25,g:3,h:3,s:2,ok:"It sulks and drops a few crates.",no:"It does not like to be ignored."}]});
 EV.push({n:"A merchant sells discount maps of the hole you are standing in",min:1,c:[{t:"Haggle",y:"t",p:.2,g:2,h:1,s:1,ok:"You get a map and a rebate. He thanks you, somehow.",no:"He raises the price, and your blood pressure."},{t:"Take the maps",y:"f",p:.35,g:3,h:3,s:1,ok:"He yells “Thief!” but not very fast.",no:"His umbrella is heavier than it looks."},{t:"Pick his pocket",y:"s",p:.3,g:3,h:2,s:2,ok:"A fat purse. He never notices.",no:"He noticed. He has been noticing since birth."}]},{n:"A toll booth on a bridge that is not there",min:2,c:[{t:"Pay the toll",y:"t",p:.15,g:1,h:1,s:1,ok:"The nothing is smooth. The receipt is real.",no:"Exact change only. The nothing gives way."},{t:"Jump the gap",y:"f",p:.45,g:3,h:4,s:2,ok:"You land badly, but richly.",no:"The gap is wider than it looked."},{t:"Walk on the nothing",y:"s",p:.3,g:2,h:3,s:2,ok:"If you believe, you do not fall.",no:"Belief was not enough."}]},{n:"A retired dragon sells raffle tickets",min:3,c:[{t:"Buy a ticket",y:"t",p:.2,g:2,h:1,s:2,ok:"You win a dented crown.",no:"The raffle was for your attention. You lose it."},{t:"Rob the dragon",y:"f",p:.6,g:6,h:5,s:3,ok:"It was asleep. Mostly.",no:"It was awake. Mostly."},{t:"Sneak past the hoard",y:"s",p:.35,g:3,h:3,s:2,ok:"A few coins slip into your sleeve.",no:"Dragons count their coins. Every time."}]},{n:"Mannequins, all facing the wall",min:4,c:[{t:"Smash one",y:"f",p:.35,g:3,h:3,s:2,ok:"Hollow. Full of coins, oddly.",no:"The others turn around."},{t:"Ask them nicely",y:"t",p:.25,g:2,h:2,s:3,ok:"They rustle and slide a drawer open.",no:"They answer. You wish they had not."},{t:"Turn them to face the door",y:"s",p:.3,g:4,h:3,s:2,ok:"They guard the door now. You guard the loot.",no:"They do not enjoy being moved."}]},{n:"A lift with one button labelled “Regret”",min:5,c:[{t:"Press it",y:"t",p:.3,g:4,h:2,s:3,ok:"Going down, with a treasure room.",no:"Going down, with a lot of feelings."},{t:"Pry the doors open",y:"f",p:.4,g:4,h:4,s:2,ok:"The shaft is full of dropped coins.",no:"The lift does not like being pried."},{t:"Climb the shaft",y:"s",p:.3,g:3,h:3,s:2,ok:"Dusty, tiring, and tipped well.",no:"The lift remembers you were rude."}]},{n:"Gripe & Sons, Undertakers, open late",min:7,c:[{t:"Ask about the founder",y:"t",p:.25,g:4,h:2,s:3,ok:"They tell you he was a bad man. They also give you a crate.",no:"They ask about your funeral plans."},{t:"Rob the coffin shop",y:"f",p:.45,g:6,h:5,s:3,ok:"Coffins full of coins. Bad taste, good profit.",no:"Some coffins are not empty."},{t:"Borrow a coffin",y:"s",p:.3,g:4,h:3,s:2,ok:"You carry out loot in a coffin. Very smooth.",no:"It was still occupied."}]},{n:"The Ledger Clerk, mid-audit",min:9,c:[{t:"Offer a bribe",y:"t",p:.3,g:7,h:3,s:3,ok:"He pockets it and files you under Friends.",no:"Bribes must be filed in triplicate."},{t:"Burn the ledger",y:"f",p:.5,g:8,h:5,s:4,ok:"The fire is warm. The clerk screams, politely.",no:"It is fireproof. He is not."},{t:"Read it quietly",y:"s",p:.35,g:6,h:3,s:4,ok:"You learn many things. Mostly your own balance.",no:"He asks you to read it aloud."}]});
@@ -195,20 +1444,16 @@ mkE("A hall of mirrors that shows next quarter\u2019s figures",9,["t","Study the
 mkE("A bogeyman registered as a charity",10,["t","Request the accounts","He is horrified. You are given a donation.","He is not horrified. He is audited."],["f","Hit the bogeyman","He deflates, and pays out.","He expands, and does not."],["s","Slip out the back","A door marked Fundraising leads to the cash.","A door marked Fundraising leads to him."]),
 mkE("A night watchman, replacing the previous night watchman",11,["t","Hand over the previous one\u2019s note","He reads it and weeps, then pays.","He knows the handwriting. It is not the previous one."],["f","Overpower the watchman","He dozes off at the right moment.","He was only pretending to doze."],["s","Wait for his rounds to end","He leaves a lantern and his lunch.","His rounds never end."]),
 mkE("A tax on breathing, collected by a very large bat",12,["t","Pay in cash","It sniffs the coins, and spits one back.","The tax is retroactive."],["f","Argue with the bat","Large bats listen to loud arguments.","Large bats are not interested in arguments."],["s","Hold your breath and run","You run out of breath only just after the tunnel.","You run out of breath first."]));
-// Additional company records: the hole has a workforce, a history, and a very active accounts department.
 const storyEvent=(n,min,zone,requires,flag,...c)=>{const e=mkE(n,min,...c);e.zone=zone;e.requires=requires||null;e.storyFlag=flag;e.once=true;e.weight=2.2;return e};
 const zoneEvent=(n,min,zone,...c)=>{const e=mkE(n,min,...c);e.zone=zone;return e};
 EV.push(
-// THE LEAKY CELLAR: the remains of an ordinary workplace, operated by people who knew better.
 zoneEvent("A time clock still records the previous shift",1,1,["t","Clock in properly","The machine pays out the previous worker's unclaimed wages.","It records you as absent. Your pay is docked anyway."],["f","Smash the clock","Coins spill from the punch-card tray.","The clock punches back."],["s","Use someone else's card","You inherit a full shift's overtime.","The card belongs to a very large former employee."]),
 zoneEvent("A canteen menu lists today's special as 'regret'",1,1,["t","Ask the cook what is in it","A warm meal, a useful rumour, and a tip.","The cook asks whether you are management."],["f","Raid the kitchen","The till is full. The soup is not safe.","The pots are heavier than they look."],["s","Take a tray and blend in","You leave with a packed lunch and no questions.","You are assigned washing-up. Permanently, it seems."]),
 zoneEvent("A safety inspector's coat hangs beside a fresh cave-in",2,1,["t","Read the inspection tag","The tag identifies a safe route and a hidden cash tin.","The tag says the cave-in was caused by 'staff attitude'."],["f","Move the rubble","A forgotten tool chest is buried beneath it.","The ceiling submits a counter-report. On your heads."],["s","Follow the boot prints","They lead around the collapse to an old store room.","The prints stop. Yours do not."]),
 zoneEvent("A break room with five mugs and six shadows",2,1,["t","Ask who is still on shift","A shadow gives you a crate and asks for its pension.","All six shadows say they are the supervisor."],["f","Take the mugs","One contains coins. One contains teeth.","The mugs were not abandoned."],["s","Leave a mug of tea","The shadows let you pass. One follows at a distance.","The tea is accepted. You are expected back tomorrow."]),
 zoneEvent("A previous expedition's camp, neatly packed for departure",3,1,["t","Read the handover note","It marks a safe route and lists one unpaid invoice.","The note is addressed to your company. In your handwriting."],["f","Search the abandoned packs","You find salvage and a stamped warning.","Something in the packs is still breathing."],["s","Follow their chalk marks","The marks lead to a cache they left for whoever came next.","The marks circle back to the camp. Someone has been updating them."]),
-zoneEvent("A rat union representative requests recognition",3,1,["t","Recognise the union","The rats grant access to their pantry and a modest rebate.","They present a collective grievance about your boots."],["f","Break the picket line","The pantry is yours. The rats remember faces.","The picket line has excellent attendance."],["s","Cross the floor quietly","You pass through the pantry without crossing anyone.","A rat steward follows you with a clipboard."]),
 zoneEvent("A foreman's dog guards a lunch pail",4,1,["t","Offer it a biscuit","It lets you take the pail. The biscuit was apparently excellent.","It takes the biscuit and keeps the pail."],["f","Challenge the dog","The pail is full of wages. The dog is full of confidence.","The dog has seniority and knows it."],["s","Distract it with a whistle","You retrieve the pail while it investigates the ceiling.","It recognises the whistle. It was trained by your last crew."]),
 zoneEvent("A payroll window opens in an empty wall",5,1,["t","Submit a claim","A clerk pays out wages owed to the missing shift.","Your claim is rejected for being alive."],["f","Break the glass","The till is real. The clerk is less so.","The glass is reinforced with old promises."],["s","Wait for the clerk to look away","You lift a payroll envelope from the tray.","The clerk never looks away. It has no eyelids."]),
-// THE GUT MINES: a functioning extraction operation, long after its workers stopped being workers.
 zoneEvent("A union hall carved into the salt wall",1,2,["t","Attend the meeting","The minutes contain a map and a useful warning.","The chair recognises you as management."],["f","Take the union chest","The strike fund is substantial.","The members vote unanimously to hit you."],["s","Slip out through the speakers' entrance","You leave with a ledger page tucked in your coat.","The speakers' entrance is for speakers only."]),
 zoneEvent("A cage lift arrives with nobody operating it",2,2,["t","Ask for the destination","It displays a floor number that has been crossed out for decades.","It asks for your employee number. You do not have one."],["f","Force the gate","A maintenance locker opens behind the lift.","The cage drops one floor. Then another."],["s","Ride on the roof","You find an old survey station above the shaft.","The lift stops between floors. It is very pleased with itself."]),
 zoneEvent("A miner offers to sell you the same map twice",2,2,["t","Buy the revised edition","The new marks reveal a hidden store room.","The revision is a drawing of a large rat."],["f","Take both maps","One is genuine. The other is a menu.","The miner's pencil is sharpened for a reason."],["s","Compare the ink","You spot a route the seller did not notice.","The ink is still wet. The map is still moving."]),
@@ -217,28 +1462,23 @@ zoneEvent("A cave leech has attached itself to the payroll chest",4,2,["t","Offe
 zoneEvent("A surveyor has mapped the same tunnel in three directions",5,2,["t","Ask which map is current","The oldest map is correct. The surveyor is relieved.","All three maps are current. None are useful."],["f","Confiscate the maps","One contains a hidden seam full of valuables.","The surveyor has a compass and a grievance."],["s","Use the maps as wrapping paper","A note on the back points to a shortcut.","The ink rubs off. So does the tunnel marking." ]),
 zoneEvent("A bell rings whenever somebody tells the truth",6,2,["t","Confess your debt","The bell rings once. A hidden drawer opens.","It rings until the crew stops speaking."],["f","Smash the bell","A purse falls from the bell tower.","The bell rings from inside your skull."],["s","Say nothing at all","You pass while the bell waits for a confession.","Your silence is interpreted as an admission."]),
 zoneEvent("A mine foreman has been promoted to mineral deposit",8,2,["t","Ask for the old shift rota","He gives you a route and asks to be remembered.","He insists the rota is confidential, despite being a wall."],["f","Chip away the promotion","A seam of precious ore appears.","The foreman takes this personally. Geologically."],["s","Leave a new nameplate","He lets you pass. The nameplate reads 'Acting Supervisor'.","He adds your name beneath his."]),
-// THE BANK'S BASEMENT: a clean, staffed, deliberately maintained institution underneath everything.
 zoneEvent("A customer service window staffed by a faceless clerk",1,3,["t","Ask for your account balance","The clerk prints a statement showing deposits from expeditions that never returned.","The clerk says your account is already closed."],["f","Reach through the window","You retrieve a stack of unclaimed valuables.","The window closes on your arm. It is a very efficient window."],["s","Take a ticket and wait","Your ticket number is older than the Bank.","The queue advances. Your number does not."]),
 zoneEvent("A repossession notice is nailed to a living door",2,3,["t","Read the small print","The door is collateral. A key is hidden in the notice.","The notice lists your crew as fixtures."],["f","Tear it down","The door opens onto a deposit room.","The notice tears. The door does not."],["s","Knock as if you belong here","A porter lets you through with a warning.","Something knocks back from the other side."]),
 zoneEvent("An auditor counts the same coin forever",3,3,["t","Ask for the variance","The coin is counterfeit. The auditor gives you the real one.","The variance is you. It has been escalated."],["f","Take the coin","It is attached to a chain leading under the desk.","The auditor's abacus has sharp corners."],["s","Swap it for a similar coin","The count continues. You leave with the difference.","The auditor notices the coin is now slightly happier."]),
 zoneEvent("A filing cabinet walks past with a staff badge",4,3,["t","Ask for its department","Records. It points you to a drawer marked 'Unclaimed'.","It says you are expected in Human Resources."],["f","Open the drawers","A cache of old contracts falls out.","The cabinet locks every drawer at once."],["s","Follow it to the records room","It opens a route and leaves the door ajar.","It takes you to the shredder room. Deliberately."]),
-zoneEvent("A debt collector is eating lunch beside a collection basket",5,3,["t","Discuss a payment plan","He offers a temporary reduction in interest. There is a fee.","He says the plan is already in your file."],["f","Take the basket","It contains gold and several very specific threats.","The collector has finished lunch."],["s","Leave a decoy invoice","He pursues the paperwork while you take the basket.","He knows the decoy is yours. He has your handwriting."]),
 zoneEvent("The Bank's first customer waits in a glass booth",6,3,["t","Ask what they borrowed","They borrowed a hole. The Bank kept the ground above it.","They ask whether the Bank has finally sent the pen."],["f","Break the glass","The booth opens. The customer does not move.","The glass is marked as a security deposit."],["s","Read the contract on the wall","The first clause names Mr Gripe as guarantor.","The last clause names you as successor."]),
 zoneEvent("A corridor of doors labelled with your crew's names",7,3,["t","Read the nameplates","Each door records a previous expedition. One is still occupied.","The nameplates update while you read them."],["f","Open the nearest door","A forgotten supply cache is inside.","Someone inside asks why you took so long."],["s","Walk without looking","You reach the other end. One door opens behind you.","A voice calls your name from every door."]),
 zoneEvent("The collections department has a staff party",8,3,["t","Join the party","They mistake you for new management and hand over a bonus.","They ask you to give a speech about recoveries."],["f","Raid the gift table","The gifts are gold-plated and mostly valuable.","The party games are compulsory."],["s","Leave through the service lift","You find the lift key and a route to the lower archive.","The lift is reserved for permanent staff. It knows."]),
 zoneEvent("A desk calendar is dated for the day after the world ends",9,3,["t","Turn to tomorrow","A note from Gripe explains why the hole was sealed.","Tomorrow has already been initialled by you."],["f","Tear out the calendar","A brass key falls from the binding.","The calendar tears. The date remains."],["s","Check the previous month","The entries show the same expedition repeating for generations.","Every page is today's date."]),
 );
-// Named inhabitants and hostile departments. These use the existing combat families and turn rules.
 EV.push(
 zoneEvent("The Taxidermist offers to preserve your best side",5,2,["t","Ask what happened to the last crew","He shows you a wall of portraits. One is still blinking.","He asks for your measurements."],["f","Pull down the display","The frames conceal a stash of old expedition pay.","The specimens are not finished being specimens."],["s","Pose as an assistant","He sends you to fetch a crate from the back room.","He recognises you from a photograph taken tomorrow."]),
 zoneEvent("The Bell Ringer collects names instead of coins",7,2,["t","Offer a false name","He rings once and files it under Unclaimed.","He already has your real name in the ledger."],["f","Stop the Bell Ringer","The bell falls silent. A purse drops from the rafters.","The bell rings inside the crew's teeth."],["s","Pass between the tolls","You cross while the bell draws breath.","The next toll follows you down the passage."]),
 zoneEvent("A hollow miner keeps digging after the mine closed",9,2,["t","Ask what he is looking for","He says 'the end of the shift' and points to a cache.","He says he is looking for the person who closed it."],["f","Take his pickaxe","The old miner drops a pouch of ore and swings back.","The pickaxe is part of him now."],["s","Follow the tunnel he has made","It reaches an abandoned store room.","The tunnel loops back to the same patch of wall."]),
 zoneEvent("The Unfinished Man has misplaced his other half",10,2,["t","Help him search","He remembers a hidden deposit and gives you the key.","He finds the missing half. It is not pleased."],["f","Take the key from his ribs","It opens a nearby locker full of valuables.","He is unfinished, not unarmed."],["s","Offer to look in the next room","He lets you pass and keeps searching.","He follows you. The next room is you."]),
-zoneEvent("A rival expedition has claimed your route",4,1,["t","Negotiate a shared passage","They agree, and disclose a safe cache ahead.","Their foreman recognises your company seal and demands payment."],["f","Challenge their foreman","They abandon a supply crate in the retreat.","Their crew has done this before. Often."],["s","Wait for their lanterns to move on","You take the route behind them and find dropped wages.","They leave a lookout. It is very alert."]),
 zoneEvent("A survivor from the last company asks to be taken home",6,2,["t","Hear their account","They reveal a shortcut and the name of the First Receiver.","They ask for a loan before they will speak."],["f","Search their abandoned pack","A map and a few valuables remain.","They were guarding the pack for a reason."],["s","Walk them to the lift","They give you a brass token and disappear before the doors close.","The lift arrives empty. The survivor is gone."]),
 zoneEvent("The First Receiver's deputy checks your papers",9,3,["t","Present the company registration","The deputy stamps it VOID and lets you pass.","The deputy says the company was dissolved before it was founded."],["f","Take the deputy's seal","It opens a locked records drawer.","The seal is hot and the deputy is not finished."],["s","Claim to be expected","You are escorted to the wrong meeting. It is still useful.","You are escorted to your own disciplinary hearing."])
 );
-// RECURRING STORY: clues are one-time records and unlock in order. The hole remembers the company.
 EV.push(
 storyEvent("A missing shift's handover ledger",2,1,null,"shift_ledger",["t","Read the handover","The last shift logged a sealed payroll office. A name is underlined: Gripe.","The ink rearranges itself into your name."],["f","Take the ledger","A hidden pouch falls from its binding.","The ledger is chained to the wall. Something pulls the other end."],["s","Copy the last page","You leave with a useful clue and no one notices.","The page copies your handwriting, including the signature."]),
 storyEvent("The payroll office lists workers who were never hired",4,1,"shift_ledger","payroll_list",["t","Compare the names","Every worker was paid by the Bank. None were on the company roster.","The list includes the crew standing beside you."],["f","Pull the payroll drawer","A purse of wages and a brass archive key.","The drawer is full of teeth and old timecards."],["s","Photograph the list","The names stay visible long enough to copy one: 'First Receiver'.","The names vanish. Your reflection remains on the paper."]),
@@ -248,32 +1488,83 @@ storyEvent("A contract amendment is signed in Mr Gripe's hand",2,3,"partner_mess
 storyEvent("The First Receiver sits behind a desk without a room",5,3,"gripe_contract","first_receiver",["t","Ask who owns the debt","'The Bank owns the book. Gripe owns the hole. You own the outstanding balance.'","'Ownership is not the same as possession.' It closes the ledger."],["f","Seize the ledger","The First Receiver stands. The room becomes very small.","The ledger opens itself to your account."],["s","Read the desk blotter","A note says Gripe is still at the bottom, waiting for his pen.","The blotter is made from the last page of your contract."]),
 storyEvent("Mr Gripe's private office is still lit",8,3,"first_receiver","gripe_office",["t","Enter and read the desk papers","Gripe's final instruction: 'Do not settle the account. Close the hole.'","His papers say the hole cannot be closed while the ledger is open."],["f","Take the founder's pen","It is warm. The ink is fresh. A final account is signed.","The pen writes your name without touching the paper."],["s","Look behind the portrait","A narrow stair descends to the tomb and the Master Ledger.","The portrait is facing the wall. It was not before."])
 );
-// Story clues persist across promotions and are deliberately separate from the short event-repeat buffer.
+EV.push(
+{n:"The Original Shift Rota",once:true,zone:4,min:1,storyFlag:"works_rota",c:[
+{t:"Read the names aloud",y:"t",p:.18,g:2,h:1,s:1,ok:"The names continue for six pages. One is dated tomorrow.",no:"The ink rearranges itself into your name."},
+{t:"Take the rota",y:"s",p:.25,g:3,h:2,s:1,ok:"A hidden pocket contains a supervisor's purse.",no:"The paper cuts deeper than paper should."},
+{t:"Burn it",y:"f",p:.35,g:4,h:3,s:2,ok:"The smoke reveals a second list beneath the first.",no:"The names begin calling for their manager."}]},
+{n:"A stamping press is still taking attendance",zone:4,min:2,c:[
+{t:"Jam the press",y:"f",p:.38,g:4,h:4,s:2,ok:"The press stops. Something valuable falls out.",no:"The press stamps one crew member's boot into the floor."},
+{t:"Find the maintenance lever",y:"s",p:.25,g:2,h:2,s:1,ok:"A maintenance drawer contains spare lamp oil.",no:"The lever was labelled DO NOT PULL for a reason.",oil:1},
+{t:"Submit a repair request",y:"t",p:.2,g:2,h:1,s:2,ok:"A technician arrives, fixes it, and invoices the Bank.",no:"The request is returned for insufficient copies."}]},
+{n:"The First Receiver's empty desk",once:true,zone:4,min:4,requires:"works_rota",storyFlag:"receiver_address",c:[
+{t:"Search the drawers",y:"s",p:.22,g:4,h:2,s:1,ok:"A brass address plate points toward the Unpaid City.",no:"The drawers contain other people's fingers. You stop searching."},
+{t:"Question the clerk's ghost",y:"t",p:.2,g:3,h:1,s:2,ok:"It gives you the address, then asks to be marked present.",no:"It insists you are not authorised to know."},
+{t:"Take the desk apart",y:"f",p:.4,g:5,h:4,s:2,ok:"The address plate is bolted beneath the desk.",no:"The desk has a surprisingly strong grievance procedure."}]},
+{n:"The foreman has not been paid in 213 years",zone:4,min:6,c:[
+{t:"Offer back pay",y:"t",p:.22,g:3,h:1,s:2,ok:"He accepts in old coins and gives you a safe route.",no:"He wants compound interest. In blood."},
+{t:"Challenge his authority",y:"f",p:.42,g:5,h:4,s:3,ok:"The foreman clocks out permanently. His office is yours.",no:"He issues a disciplinary notice with your portrait on it."},
+{t:"Slip past while he calculates",y:"s",p:.3,g:3,h:2,s:1,ok:"He is still calculating. You are already gone.",no:"He catches you and adds a late fee."}]}
+);
+EV.push(
+{n:"The Unpaid City market is open",zone:5,min:1,c:[
+{t:"Buy a sealed crate",y:"t",cost:12,p:.18,g:4,h:1,s:1,ok:"The crate contains imported goods and a very old city map.",no:"It contains someone else's invoice. They want it back."},
+{t:"Trade a favour",y:"t",p:.24,g:3,h:2,s:1,ok:"A stallholder settles a debt in your favour.",no:"The favour was for the stallholder's cousin. He is enormous."},
+{t:"Lift the cashbox",y:"s",p:.34,g:5,h:3,s:2,ok:"The cashbox is heavier than the law permits.",no:"The market watch has excellent hearing."}]},
+{n:"A council of former debtors",zone:5,min:2,c:[
+{t:"Recognise their union",y:"t",p:.2,g:3,h:1,s:1,ok:"They share a safe route and a crate of provisions.",no:"They fine you for crossing a picket line."},
+{t:"Demand passage",y:"f",p:.4,g:5,h:4,s:2,ok:"The council adjourns indefinitely. You take the minutes.",no:"The chairperson calls for a vote. The vote is unanimous."},
+{t:"Sneak through the assembly",y:"s",p:.28,g:3,h:2,s:1,ok:"You leave with a purse and a copy of their constitution.",no:"The constitution has a clause about people like you."}]},
+{n:"A rival company wearing your old uniforms",zone:5,min:4,c:[
+{t:"Compare employment records",y:"t",p:.22,g:3,h:1,s:2,ok:"Their payroll lists workers who died in your service.",no:"They produce your own signature on the contract."},
+{t:"Challenge them to a claim dispute",y:"f",p:.42,g:5,h:4,s:2,ok:"Their foreman resigns. Their crates are now unclaimed.",no:"They have better paperwork. And knives."},
+{t:"Switch their nameplates",y:"s",p:.3,g:4,h:2,s:1,ok:"The rival crew is redirected to the wrong office.",no:"They recognise the trick. They used it first."}]},
+{n:"The city charter clerk",once:true,zone:5,min:6,requires:"receiver_address",storyFlag:"city_charter",c:[
+{t:"Present the brass address plate",y:"t",p:.18,g:3,h:1,s:1,ok:"The clerk stamps a charter bearing the First Account's seal.",no:"The clerk says the address is not a jurisdiction."},
+{t:"Offer a filing fee",y:"t",cost:10,p:.14,g:4,h:1,s:1,ok:"The charter is issued, backdated, and faintly damp.",no:"The fee is accepted. The application is misplaced."},
+{t:"Take the charter from the cabinet",y:"s",p:.32,g:4,h:3,s:2,ok:"You find the original charter behind a portrait.",no:"The cabinet files a complaint against you."}]}
+);
+EV.push(
+{n:"A sealed door marked FIRST ACCOUNT",once:true,zone:6,min:1,requires:"city_charter",storyFlag:"first_account",c:[
+{t:"Use the city charter",y:"t",p:.18,g:3,h:1,s:1,ok:"The seal warms. The door opens onto an office that predates the Bank.",no:"The door asks for a more recent form of identification."},
+{t:"Break the seal",y:"f",p:.42,g:5,h:4,s:2,ok:"The door gives way. Behind it, the original account books remain dry.",no:"The seal releases a clerk-shaped guardian."},
+{t:"Find the old service passage",y:"s",p:.28,g:3,h:2,s:1,ok:"A narrow passage leads behind the reception desk.",no:"The passage returns you to the same door. It has locked itself."}]},
+{n:"The First Receiver is waiting",zone:6,min:4,requires:"first_account",storyFlag:"receiver_met",once:true,c:[
+{t:"Challenge the account",y:"f",p:.48,g:7,h:5,s:3,ok:"The Receiver falls silent. Its ledger key is still warm.",no:"The Receiver begins collecting. It accepts no partial payment."},
+{t:"Ask who issued the first loan",y:"t",p:.24,g:4,h:2,s:3,ok:"It names a person who has not been born yet, then gives you the ledger key.",no:"It says the question is outside your repayment terms."},
+{t:"Reach for the ledger key",y:"s",p:.34,g:5,h:3,s:2,ok:"The key comes free. The Receiver does not turn around.",no:"The key is attached to something that notices you."}]},
+{n:"Mr Gripe's office is still staffed",once:true,zone:6,min:6,requires:"receiver_met",storyFlag:"gripe_office",c:[
+{t:"Read the appointment book",y:"t",p:.2,g:4,h:1,s:2,ok:"Every appointment is with the Bank. The final one is with you.",no:"The ink begins recording this conversation."},
+{t:"Search for the favourite pen",y:"s",p:.28,g:4,h:2,s:1,ok:"You find the pen, still wet with ink, beside a sealed account.",no:"The desk drawers are full of appointment slips for your funeral."},
+{t:"Open the safe",y:"f",p:.4,g:6,h:4,s:2,ok:"The safe contains the original deed to the Hole.",no:"The safe contains a small, angry version of Mr Gripe."}]},
+{n:"The Master Ledger has one blank line",once:true,zone:6,min:8,requires:"gripe_office",storyFlag:"final_account",c:[
+{t:"Write the company's name",y:"t",p:.2,g:6,h:1,s:3,ok:"The ink accepts the name. The debt changes hands, but does not disappear.",no:"The line writes your name instead. The ledger is not finished."},
+{t:"Tear out the final page",y:"f",p:.5,g:8,h:5,s:3,ok:"The page tears. Somewhere above, every Bank clock stops.",no:"The Ledger's binding tightens around your wrist."},
+{t:"Leave the line blank",y:"s",p:.3,g:5,h:2,s:2,ok:"For the first time, the account has no owner. The Receiver watches you leave.",no:"The blank line follows you onto the next page."}]}
+);
 
 const THIRD={
 "A chest labelled “DO NOT OPEN. Management”":["Read the warning aloud","The chest is embarrassed and opens. A crate of petty cash.","The warning was a legally binding instruction."],
 "Glowing mushrooms hum a tune you almost know":["Cover your ears and harvest the quiet ones","The quiet patch is full of sellable caps.","The quiet ones were keeping the others calm."],
-"A rat council is in session and wants a bribe":["Request a formal vote","The motion passes. You receive a crate and a stamped receipt.","The council votes to fine you for wasting time."],
 "The tunnel ahead has opinions about being walked through":["Apologise to the tunnel","It accepts the apology and opens a narrow route.","It requests a written apology, in triplicate."],
 "Three cultists worship a vending machine":["Insert an offering","The machine dispenses coins and a stale blessing.","The machine keeps the offering. The cultists keep you."],
 "A skeleton asks if you have seen its dentist":["Give it directions to the surface","It leaves you a purse and a very old appointment card.","It says the dentist is waiting just behind you."],
 "A vault door with a plaque: “Free samples”":["Read the terms and conditions","A loophole grants access to the sample cupboard.","The terms are written on the inside of the door."],
 "Your late grandmother appears. She is not yours.":["Ask for the family discount","She gives you a brooch and a warning about the Bank.","She asks which side of the family you stole it from."],
 "A mimic that has been very honest about being a mimic":["Ask it to hold your valuables","It returns them with interest. A crate of interest.","It interprets 'hold' as 'digest'."],
-"A foreman ghost demands form 27B":["Request an exemption","The ghost checks the handbook and grants one.","There is no exemption from Form 27B."],
 "A river of warm soup. Nobody asked why.":["Ask the soup for directions","A spoon points to a dry crossing and a lost purse.","The soup answers in a language of bubbles."],
-"The Bank’s collection agent, off the clock, asks for a loan":["Ask for collateral","He offers a ring, a receipt, and a worrying smile.","He offers your own contract as collateral."],
-"A choir of drowned miners needs a fourth for their quartet":["Ask for the sheet music","The notes reveal a hidden cache beneath the conductor.\nThey sing your name in the missing bar."],
-"The hole itself leans in and asks how you are":["Ask what it wants","It asks for the Master Ledger by name, then withdraws.\nIt says it wants you to stay."]
+"A choir of drowned miners needs a fourth for their quartet":["Ask for the sheet music","The notes reveal a hidden cache beneath the conductor.","They sing your name in the missing bar."],
+"The hole itself leans in and asks how you are":["Ask what it wants","It asks for the Master Ledger by name, then withdraws.","It says it wants you to stay."]
 };
 EV.forEach(e=>{if(e.c.length<3){const q=THIRD[e.n];if(q){e.c.push({t:q[0],y:"s",p:.25,g:2,h:2,s:2,ok:q[1],no:q[2]})}}});
 function save(){try{if(S&&!S.over)localStorage.setItem("rel_save",JSON.stringify({S,uid}));else localStorage.removeItem("rel_save")}catch(e){}}
 function boot(){let d=null;try{d=JSON.parse(localStorage.getItem("rel_save")||"null")}catch(e){}
- if(d&&d.S&&d.S.crew&&d.S.dead){S=d.S;uid=d.uid||100;S.crew.forEach(w=>{if(!w.k||!TRAITS[w.k])w.k=KEY[(w.id||0)%KEY.length]});const used=S.crew.map(w=>w.name).concat(S.dead.map(x=>x.n));NAMES.splice(0,NAMES.length,...["Gary","Brenda","Mortimer","Dolores","Ned","Philippa","Stan","Ottoline","Cuthbert","Wilma"].filter(n=>!used.includes(n)));if(!S.trip)S.msg="Your company ledger has been restored from your last visit.";render()}else init()}
-function bank(k){const D=S.debt;
- if(k=="pay"){if(S.gold<D)return;if(S.round>=3)S.over={t:"Debt paid",m:`You hand over ${D}g and keep ${S.gold-D}g. The bank calls you \u201csurprisingly solvent.\u201d ${S.crew.length} crew members survived to see it.`};else{S.gold-=D;S.round++;S.pres=(S.pres||0)+1;S.gold+=50*S.pres;S.crew.forEach(w=>{w.hp=w.max;w.st=0});A("paid");if(S.round>=3)A("final");S.debt=Math.round(D*1.6/10)*10;S.due+=8;S.ext=0;S.msg=`<span class="stamp">PAID</span> Debt paid! You are promoted to ${RANKS[Math.min(S.pres,5)]}. Promotion bonus: +${50*S.pres}g, and the crew is rested and fully patched up. The bank lends you more. Welcome to ${ZONES[S.round-1]}. ${MEMO[S.round-1]}`}}
- if(k=="ext"&&!S.ext){const f=Math.ceil(D*((S.pres||0)>=2?.1:.2));if(S.gold<f)return;S.gold-=f;S.ext=1;S.due+=4;S.debt=Math.round(D*1.1);A("ext");S.msg="<span class=\"stamp\">EXTENDED</span> Extension granted. Fee "+f+"g, and the balance grows 10%. The bank is understanding in a very specific way."}
- if(k=="def"){S.defs=(S.defs||0)+1;S.pres=Math.max(0,(S.pres||0)-1);A("def");if(S.defs>2)S.over={t:"Repossessed",m:`Third default. You owed ${D}g and had ${S.gold}g. The bank takes the crew, the sacks, and the tavern. The lamp, it leaves, out of pity.`};else{const z=Math.floor(S.gold*.6);S.gold-=z;S.debt=Math.round(D*1.25);S.due+=6;S.ext=0;S.msg=`<span class="stamp">DEFAULTED</span> Default recorded. The bank seizes ${z}g and restructures the debt to ${S.debt}g. You have 6 more days.`}}
+ if(d&&d.S&&d.S.crew&&d.S.dead){S=d.S;uid=d.uid||100;ensureRep();S.crew.forEach(w=>{if(!w.k||!TRAITS[w.k])w.k=KEY[(w.id||0)%KEY.length]});const used=S.crew.map(w=>w.name).concat(S.dead.map(x=>x.n));NAMES.splice(0,NAMES.length,...["Gary","Brenda","Mortimer","Dolores","Ned","Philippa","Stan","Ottoline","Cuthbert","Wilma"].filter(n=>!used.includes(n)));if(!S.trip)S.msg="Your company ledger has been restored from your last visit.";render()}else init()}
+function continueCollections(){if(!S||!S.over||S.over.t!=="Debt paid")return;S.over=null;S.post=1;S.round=6;S.pres=5;S.debt=Math.round(S.debt*1.6/10)*10;S.due+=8;S.ext=0;S.contract=pick(POST_CONTRACTS).n;S.rec=[];S.storySeen=S.storySeen||[];S.msg=`<span class="stamp">CONTINUING OPERATIONS</span> Collections contract renewed. Current clause: <b>${S.contract}</b>. ${POST_CONTRACTS.find(x=>x.n===S.contract).d}`;S.screen="base";render()}
+function bank(k){const D=S.debt;ensureRep();
+ if(k=="pay"){if(S.gold<D)return;S.gold-=D;modRep("bankStanding",1);if(S.round>=6){S.over={t:"Debt paid",m:`You settle the sixth account: ${D}g. The Bank acknowledges receipt, then asks whether you would like to continue handling its other accounts. ${S.crew.length} crew members survived to see it.`}}else{S.round++;S.pres=Math.min(5,(S.pres||0)+1);S.gold+=50*S.pres;S.crew.forEach(w=>{w.hp=w.max;w.st=0});A("paid");if(S.round===6)A("final");S.debt=Math.round(D*1.6/10)*10;S.due+=8;S.ext=0;S.msg=`<span class="stamp">PAID</span> Debt paid! You are promoted to ${RANKS[Math.min(S.pres,5)]}. Promotion bonus: +${50*S.pres}g, and the crew is rested and fully patched up. The bank lends you more. Welcome to ${ZONES[S.round-1]}. ${MEMO[S.round-1]}`}}
+ if(k=="ext"&&!S.ext){const f=Math.ceil(D*((S.pres||0)>=5?.05:(S.pres||0)>=2?.1:.2));if(S.gold<f)return;S.gold-=f;S.ext=1;S.due+=4;S.debt=Math.round(D*1.1);A("ext");S.msg="<span class=\"stamp\">EXTENDED</span> Extension granted. Fee "+f+"g, and the balance grows 10%. The bank is understanding in a very specific way."}
+ if(k=="def"){S.defs=(S.defs||0)+1;S.pres=Math.max(0,(S.pres||0)-1);modRep("bankStanding",-2);A("def");if(S.defs>2)S.over={t:"Repossessed",m:`Third default. You owed ${D}g and had ${S.gold}g. The bank takes the crew, the sacks, and the tavern. The lamp, it leaves, out of pity.`};else{const z=Math.floor(S.gold*.6);S.gold-=z;S.debt=Math.round(D*1.25);S.due+=6;S.ext=0;S.msg=`<span class="stamp">DEFAULTED</span> Default recorded. The bank seizes ${z}g and restructures the debt to ${S.debt}g. You have 6 more days.`}}
  S.screen="base";render()}
 const TF=["Drowned and Vermin","Forgotten","Cult","Hollow","Deep Things"];
 const ABX={debtor:(w,B,T,L)=>{const d=1+rnd(6);L.push(w.name+" rolls the dice for "+d+".");return d},
@@ -288,27 +1579,24 @@ occultist:(w,B,T,L)=>{const d=5+(light(T)>=2?4:0);w.st+=2;L.push(w.name+" makes 
 alchemist:(w,B,T,L,P)=>{P.forEach(x=>x.hp=Math.min(x.max,x.hp+2));L.push(w.name+" brews a round of tonic. +2 HP for everyone.");return 0}};
 const amb=T=>Math.max(.03,Math.min(.6,.06*T.depth)-.03*S.lamp+(T.oil<=0?.25:0)),xc=T=>6*T.depth+2*T.crates;
 function rest(){S.crew.forEach(w=>{w.hp=Math.min(w.max,w.hp+2);w.st=Math.max(0,w.st-3)});S.day++;S.msg="The crew took a day of leave.";if(S.day>=S.due)S.screen="bank";render()}
-const tabs=()=>`<div class="row">${[["roster","Roster"],["ops","Operations"],["rec","Records"]].map(t=>`<button class="b tab${(t[0]=="rec"?S.screen=="rec":S.screen!="rec"&&(S.tab||"roster")==t[0])?" on":""}" onclick="S.tab='${t[0]}';S.screen='${t[0]=="rec"?"rec":"base"}';render()">${t[1]}</button>`).join("")}</div>`;
-function dock(){if(!S||S.over||S.screen=="bank")return"";const T=S.trip;if(!T)return `<button class="b" onclick="go()" ${S.sel.length?"":"disabled"}>Deploy ${S.sel.length} worker${S.sel.length==1?"":"s"}</button>`;if(T)return"";if(T.cb){const B=T.cb;return `<button class="b" onclick="clash('a:0')">Attack</button>`+party().filter(w=>ABL[w.role]&&!B.used[w.id]).map(w=>`<button class="b" onclick="clash('b:${w.id}')">${w.name}: ${ABL[w.role][0]}</button>`).join("")+`<button class="b" onclick="clash('v')" ${T.oil<=0?"disabled":""}>Vanish: smash the lamp</button><button class="b" onclick="clash('run')">${B.home?"Flee: lose 25% of your haul":T.oil<=0?"Buy out: "+8*T.depth+"g or crates":"Retreat (lose 10% of haul)"}</button>`}
- if(T.ev)return T.ev.c.map((c,i)=>`<button class="b" onclick="choose(${i})">${c.t}<br><small>(${TAGN[c.y]}${c.y=="f"&&!EN.test(T.ev.n)?", costs ½ oil":""}${itm(c).length?"; using "+itm(c).map(x=>x.n).join(", "):""})</small></button>`).join("");return `<button class="b" onclick="deeper()" ${!party().length||T.oil<=0?"disabled":""}>Descend deeper</button><button class="b" onclick="home()">Walk out (${Math.round(amb(T)*100)}%)</button><button class="b" onclick="home(1)" ${S.gold<xc(T)?"disabled":""}>Safe extract ${xc(T)}g</button>`}
+const tabs=()=>`<div class="row">${[["roster","Roster"],["ops","Operations"],["journal","Journal"],["rec","Records"]].map(t=>`<button class="b tab${(t[0]=="rec"?S.screen=="rec":t[0]=="journal"?S.screen=="journal":(S.screen=="base")&&(S.tab||"roster")==t[0])?" on":""}" onclick="${t[0]=="rec"?"S.screen='rec'":t[0]=="journal"?"S.screen='journal'":`S.tab='${t[0]}';S.inspect=null;S.screen='base'`};render()">${t[1]}</button>`).join("")}</div>`;
+function dock(){if(!S||S.over||S.screen=="bank")return"";const T=S.trip;if(!T)return `<button class="b" onclick="go()" ${S.sel.length?"":"disabled"}>Deploy ${S.sel.length} worker${S.sel.length==1?"":"s"}</button>`;return""}
 let dr;function drone(){try{if(mute||!S||!S.trip){if(dr)dr.g.gain.value=0;return}ac=ac||new AudioContext();if(ac.state=="suspended")ac.resume();if(!dr){const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=55;g.gain.value=0;o.connect(g);g.connect(ac.destination);o.start();dr={o,g}}const f=Math.max(0,Math.min(1,S.trip.oil/(8+2*S.lamp)));dr.g.gain.setTargetAtTime(.02*f,ac.currentTime,.5);dr.o.frequency.setTargetAtTime(40+25*f,ac.currentTime,.5)}catch(e){}}
 function stage(T){const B=T.cb,P=party(),fx=B.fx||{};delete B.fx;
  const pf=P.map((w,i)=>`<g transform="translate(${16+i*64},77) scale(1.3)"><g class="pidle${w.st>=6?" pj":""}" style="animation-delay:-${i*.45}s"><g class="${fx.t==w.id?"hf":""} ${w.hp/w.max<=.5?"slp":""}">${fig(w).replace(/<svg[^>]*>|<\/svg>/g,"")}</g></g></g>`).join("");
  return `<svg class="stage" viewBox="0 0 600 170" role="img" aria-label="Clash"><rect y="146" width="600" height="24" fill="var(--line)" opacity=".5"/><g class="${fx.p&&fx.pd>0?"lr":""}">${pf}</g><g class="${fx.e?"ll":""}"><g class="idle" style="animation-duration:${{swarm:.6,thief:.9,guard:3.2,hollow:2.8}[B.f]||2.4}s"><g transform="translate(500,36) scale(2.2)">${foe(B.n,0)}</g></g></g><rect x="440" y="6" width="130" height="8" fill="var(--line)"/><rect x="440" y="6" width="${130*Math.max(0,B.hp)/B.max}" height="8" fill="var(--blood)"/>${fx.p&&fx.pd>0?`<g transform="translate(455,86)"><path class="spark" d="M0-14L4-4 14 0 4 4 0 14-4 4-14 0-4-4z" fill="#ffd36b"/></g><text class="fl2" x="470" y="70">\u2212${fx.pd}</text>`:""}${fx.e?`<g transform="translate(70,90)"><path class="spark" d="M0-14L4-4 14 0 4 4 0 14-4 4-14 0-4-4z" fill="#ff5a4a"/></g><text class="fl2" style="fill:var(--blood)" x="60" y="70">\u2212${fx.ed}</text>`:""}${fx.ab&&fx.ab!="Attack"?`<text class="fl2" x="40" y="40">${fx.ab}</text>`:""}</svg>`}
 function fin(){const T=S.trip;T.arr=1;T.pre=T.pre||"You fought your way out. ";home()}
-const disc=()=>1-.1*S.dorm,cTav=()=>Math.round(S.crew.reduce((a,w)=>a+Math.min(4,w.st),0)*3*disc()),cDoc=()=>Math.round(S.crew.reduce((a,w)=>a+Math.min(3,w.max-w.hp),0)*4*disc());
+const disc=()=>1-.1*S.dorm-(S.pres>=4?.15:0),cTav=()=>S.crew.some(w=>w.st>0)?Math.max(1,Math.round(20*disc())):0,cDoc=()=>Math.max(0,Math.round(S.crew.reduce((a,w)=>a+Math.min(3,w.max-w.hp),0)*4*disc()));
+const rankBenefit=()=>S.pres>=5?"Managing Partner: loan extensions cost 5%.":S.pres>=4?"Partner: recovery services cost 15% less.":S.pres>=3?"Senior Associate: crates sell for 10% more.":S.pres>=2?"Associate: senior specialists and advanced equipment unlocked.":S.pres>=1?"Contractor: specialist recruitment and expedition equipment unlocked.":"Probationary: no privileges. The badge is temporary.";
 function inj(v,d){v.injuries=(v.injuries||0)+1;if(d>=3&&v.hp>0&&Math.random()<(party().some(w=>w.role=="physician")?.2:.4)){v.inj=(v.inj||0)+1;v.max=Math.max(3,v.max-1);v.hp=Math.min(v.hp,v.max);return" "+v.name+" is left with a lasting injury (max HP \u22121)."}return""}
 const RN={physician:1,huntsman:1,smith:2,negotiator:2,alchemist:2,bureaucrat:3,auditor:3,headsman:3,occultist:3,clerk:1,union:1,cutpurse:2,lamplighter:2,lawyer:3},RNI={"Oil-soaked wick":1,"Gilded sack":1,"Cursed ring":2},svL=()=>{try{localStorage.setItem("rel_ach",JSON.stringify(LIFE))}catch(e){}};
-const PK=[["seed","Seed money: start with +30g",3],["rank","Fast-tracked: start at Contractor rank",5],["kit","Starter kit: start with a random item",4]];
+const PK=[["seed","Seed money: start with +30g",3],["rank","Fast-tracked: start at Contractor rank",5],["kit","Starter kit: start with a random item",4]],POST_CONTRACTS=[{n:"Fuel Rationing",d:"Expeditions begin with 1 less oil."},{n:"Hazard Pay",d:"Recovered crates sell for 20% more."},{n:"Compliance Inspection",d:"Choices are 5% more dangerous."},{n:"Overtime Clause",d:"Successful finds at depth 5+ gain an extra crate."}];
 function perks(){LIFE.pk=LIFE.pk||{};return `<p>Prestige points: <b class="g">${LIFE.pp||0}</b>. Perks apply to every future company.</p><div class="row">${PK.map(p=>`<button class="b" onclick="buyPk('${p[0]}')" ${LIFE.pk[p[0]]||(LIFE.pp||0)<p[2]?"disabled":""}>${p[1]} (${p[2]} pts)${LIFE.pk[p[0]]?" \u2713":""}</button>`).join("")}</div>`}
 function buyPk(k){const p=PK.find(x=>x[0]==k);LIFE.pk=LIFE.pk||{};if(LIFE.pk[k]||(LIFE.pp||0)<p[2])return;LIFE.pp-=p[2];LIFE.pk[k]=1;svL();render()}
 const RANKS=["Probationary","Contractor","Associate","Senior Associate","Partner","Managing Partner"];
-function tick(){const t=Date.now();for(const k of["tav","doc"]){const e=S&&S.jobs&&S.jobs[k];if(!e||S.over)continue;const b=$("#b-"+k);
- if(t>=e){S.jobs[k]=0;if(k=="tav")S.crew.forEach(w=>w.st=Math.max(0,w.st-4));else S.crew.forEach(w=>w.hp=Math.min(w.max,w.hp+3));S.msg=k=="tav"?"The tavern did its work: stress down for everyone.":"The clinic is done: everyone has more HP.";snd(660,.2);if(S.trip)S.trip.hit=[];render()}
- else if(b){const s=Math.ceil((e-t)/1000);b.disabled=true;b.style.opacity=".85";b.style.backgroundImage=`linear-gradient(90deg,var(--gold) ${Math.max(0,Math.min(100,Math.round(100-(e-t)/((k=="tav"?45000:25000)*Math.pow(.85,S.dorm))*100)))}%,transparent 0)`;b.textContent=(k=="tav"?"Tavern":"Clinic")+": "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+" left"}}}
-setInterval(tick,250);
+
 function init(){uid=0;S=null;try{localStorage.removeItem("rel_save")}catch(e){}NAMES.splice(0,NAMES.length,"Gary","Brenda","Mortimer","Dolores","Ned","Philippa","Stan","Ottoline","Cuthbert","Wilma");
- S={oil:8,items:[],dead:[],story:{},storySeen:[],clues:[],deep:1,total:0,jobs:{tav:0,doc:0},round:1,dorm:0,mkt:0,day:1,gold:50,debt:350,due:9,crew:["hauler","scout","brawler","medic"].map(mk),sacks:0,lamp:0,sel:[],screen:"base",msg:"Day one. The Bank of Mild Threats has lent you 350g and one polite instruction: go down the hole under its basement and bring back what is “owed.” It will not say what.",trip:null,over:null};const pk=LIFE.pk||{};S.pres=pk.rank?1:0;if(pk.seed)S.gold+=30;if(pk.kit){const d=pick(ITEMS.filter(d=>!RNI[d.n]));S.items.push({n:d.n,u:d.u})}S.sel=S.crew.slice(0,3).map(w=>w.id);render()}
+ S={oil:8,items:[],dead:[],story:{},storySeen:[],clues:[],dialogueLog:[],docs:[],rep:{ratFavour:0,bankStanding:0,underRep:0,rivalRel:0},npcMem:{},deep:1,total:0,round:1,dorm:0,mkt:0,day:1,gold:50,debt:350,due:9,crew:["hauler","scout","brawler","medic"].map(mk),sacks:0,lamp:0,sel:[],screen:"base",msg:"Day one. The Bank of Mild Threats has lent you 350g and one polite instruction: go down the hole under its basement and bring back what is “owed.” It will not say what.",trip:null,over:null};const pk=LIFE.pk||{};S.pres=pk.rank?1:0;if(pk.seed)S.gold+=30;if(pk.kit){const d=pick(ITEMS.filter(d=>!RNI[d.n]));S.items.push({n:d.n,u:d.u})}S.sel=S.crew.slice(0,3).map(w=>w.id);render()}
 const party=()=>S.trip?S.crew.filter(w=>S.trip.party.includes(w.id)):[];
 const cap=()=>party().reduce((a,w)=>a+ROLES[w.role].cap+S.sacks,0);
 function fig(w){const c=ROLES[w.role].c,sc=w.st>=7;const fr=w.hp/w.max,cl=(fr<=.3?"sl2 ":fr<=.6?"sl1 ":"")+(w.st>=9?"sh2":w.st>=6?"sh1":"");let h=`<svg class="${cl}" viewBox="0 0 40 56" aria-hidden="true"><rect x="12" y="24" width="16" height="20" rx="5" fill="${c}"/><rect x="13" y="44" width="5" height="9" fill="#3a3a36"/><rect x="22" y="44" width="5" height="9" fill="#3a3a36"/><circle cx="20" cy="15" r="9" fill="#e2c9a0"/>`;
@@ -318,7 +1606,6 @@ function fig(w){const c=ROLES[w.role].c,sc=w.st>=7;const fr=w.hp/w.max,cl=(fr<=.
  if(w.role=="brawler")h+=`<path d="M11 13a9 9 0 0118 0z" fill="#777"/>`;
  if(w.role=="medic")h+=`<path d="M20 28v8M16 32h8" stroke="#fff" stroke-width="3"/>`;
  if(!["hauler","scout","brawler","medic"].includes(w.role))h+=`<rect x="17" y="24" width="6" height="12" fill="#fff" opacity=".85"/><path d="M20 26v8" stroke="#a8403a" stroke-width="2"/>`;
- // Personal effects are tied to names, so the crew remain recognisable between roles and expeditions.
  if(w.name==="Gary")h+=`<path d="M11 8q9-8 18 0v3H11z" fill="#6c4930" stroke="#35291f"/><path d="M24 10h13" stroke="#6c4930" stroke-width="2"/>`;
  if(w.name==="Brenda")h+=`<circle cx="29" cy="8" r="4" fill="#6a4630"/><circle cx="17" cy="14" r="3" fill="none" stroke="#493a2d"/><circle cx="24" cy="14" r="3" fill="none" stroke="#493a2d"/><path d="M20 14h1" stroke="#493a2d"/>`;
  if(w.name==="Mortimer")h+=`<circle cx="16.5" cy="14" r="3.2" fill="none" stroke="#51483d" stroke-width="1"/><circle cx="23.5" cy="14" r="3.2" fill="none" stroke="#51483d" stroke-width="1"/><path d="M19.7 14h.6M18 22l2 3 2-3" stroke="#51483d" fill="none"/>`;
@@ -338,57 +1625,84 @@ function fig(w){const c=ROLES[w.role].c,sc=w.st>=7;const fr=w.hp/w.max,cl=(fr<=.
  if(f<=.5)h+=`<path d="M11 24l4 3-2 3M25 31l3 5" stroke="#8b1515" stroke-width="2.4" fill="none"/><path d="M14 6.5h12v4H14z" fill="#e8e0cc"/><path d="M18 6.5l1 4M23 6.5l-1 4" stroke="#9b1c1c" stroke-width="1.3"/>`;
  if(f<=.3)h+=`<circle cx="16.5" cy="14" r="3.4" fill="#5a2a5a" opacity=".6"/><path d="M15 41l3 3-1 4M23 37l2 6M27 21q1 5-1 7" stroke="#8b1515" stroke-width="2.4" fill="none"/>`;
  return h+"</svg>"}
-function card(w,cls,fn){const body=`${w.hurt?`<span class="fl">−${w.hurt}</span>`:""}${fig(w)}<b>${w.name}</b>${w.hp/w.max<=.34?'<span class="stamp">PROVISIONALLY ALIVE</span>':""}${cls.includes("sel")?'<span class="stamp" style="color:var(--gold);border-color:var(--gold)">ASSIGNED</span>':""}${w.inj?'<span class="stamp">LIABILITY</span>':""}<small>${w.role}: ${ROLES[w.role].d}</small><div class="bar" title="HP"><i style="width:${w.hp/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>HP ${w.hp}/${w.max}, stress ${w.st}/10${w.inj?", injured x"+w.inj:""}</small><small><i>${w.q}</i></small>${w.k&&TRAITS[w.k]?`<small>Trait: ${TRAITS[w.k].n} · ${KD[w.k]}</small>`:""}`;return fn?`<div class="person"><button class="w ${cls}" style="border-top:5px solid ${ROLES[w.role].c}" onclick="${fn}">${body}</button><button class="b filebtn" onclick="inspect(${w.id})">Personnel file</button></div>`:`<button class="w ${cls}" style="border-top:5px solid ${ROLES[w.role].c}">${body}</button>`}
-function performance(w){const trips=w.trips||0,earned=w.earn||0,deep=w.best||0,inj=w.injuries||0;const notes=[];if(trips>=10)notes.push("Long-serving employee. Has repeatedly returned from the hole.");else if(trips>=3)notes.push("Established field experience. Knows which end of the lantern is dangerous.");else if(trips===0)notes.push("No completed expeditions on record. Performance review pending.");if(earned>=150)notes.push("Strong revenue contribution. Finance has taken an interest.");if(deep>=10)notes.push("Demonstrated willingness to work at considerable depth.");if(inj>=3)notes.push("Frequent workplace injuries. Safety has been informed and has done nothing.");if(w.inj)notes.push("Currently carries a permanent injury record.");if(!notes.length)notes.push("Insufficient data for a meaningful assessment. Management has issued one anyway.");return notes}
+function card(w,cls,fn){const rDlg=ROLE_DLG[w.role];const body=`${w.hurt?`<span class="fl">−${w.hurt}</span>`:""}${fig(w)}<b>${w.name}</b>${w.hp/w.max<=.34?'<span class="stamp">PROVISIONALLY ALIVE</span>':""}${cls.includes("sel")?'<span class="stamp" style="color:var(--gold);border-color:var(--gold)">ASSIGNED</span>':""}${w.inj?'<span class="stamp">LIABILITY</span>':""}<small>${w.role}: ${ROLES[w.role].d}</small>${rDlg?`<small style="color:var(--moss)">Talk: ${rDlg.domain}</small>`:""}<div class="bar" title="HP"><i style="width:${w.hp/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>HP ${w.hp}/${w.max}, stress ${w.st}/10${w.inj?", injured x"+w.inj:""}</small><small><i>${w.q}</i></small>${w.k&&TRAITS[w.k]?`<small>Trait: ${TRAITS[w.k].n} · ${KD[w.k]}</small>`:""}`;return fn?`<div class="person"><button class="w ${cls}" style="border-top:5px solid ${ROLES[w.role].c}" onclick="${fn}">${body}</button><button class="b filebtn" onclick="inspect(${w.id})">Personnel file</button></div>`:`<button class="w ${cls}" style="border-top:5px solid ${ROLES[w.role].c}">${body}</button>`}
+function performance(w){const trips=w.trips||0,earned=w.earn||0,deep=w.best||0,inj=w.injuries||0,sab=w.sabotages||0,inc=w.incidents||0;const notes=[];if(trips>=10)notes.push("Long-serving employee. Has repeatedly returned from the hole.");else if(trips>=3)notes.push("Established field experience. Knows which end of the lantern is dangerous.");else if(trips===0)notes.push("No completed expeditions on record. Performance review pending.");if(earned>=150)notes.push("Strong revenue contribution. Finance has taken an interest.");if(deep>=10)notes.push("Demonstrated willingness to work at considerable depth.");if(inj>=3)notes.push("Frequent workplace injuries. Safety has been informed and has done nothing.");if(w.inj)notes.push("Currently carries a permanent injury record.");if(sab>=1)notes.push(`Flagged for ${sab} expedition sabotage incident${sab>1?"s":""}. Retained solely due to staffing shortages.`);else if(inc>=2)notes.push("Exhibits visible stress-induced erratic behaviour under pressure.");if(!notes.length)notes.push("Insufficient data for a meaningful assessment. Management has issued one anyway.");return notes}
 function inspect(id){S.inspect=id;render()}
-function personnel(){const w=S.crew.find(x=>x.id===S.inspect);if(!w)return "";const h=(w.history||[]).slice(-5).reverse(),notes=performance(w);return `<div class="personnel box"><div class="row" style="justify-content:space-between;align-items:center"><h2>Personnel file: ${w.name}</h2><button class="b filebtn" onclick="S.inspect=null;render()">Close file</button></div><p><b>${w.role}</b> · ${ROLES[w.role].d}</p><p><i>“${w.q}”</i>${w.k&&TRAITS[w.k]?`<br><small>Trait: ${TRAITS[w.k].n} · ${KD[w.k]}</small>`:""}</p><h3>Service record</h3><table><tr><td>Expeditions completed</td><td>${w.trips||0}</td></tr><tr><td>Company earnings credited</td><td>${w.earn||0}g</td></tr><tr><td>Deepest descent</td><td>${w.best||0}</td></tr><tr><td>Injuries sustained</td><td>${w.injuries||0}</td></tr><tr><td>Permanent injuries</td><td>${w.inj||0}</td></tr><tr><td>Current condition</td><td>${w.hp}/${w.max} HP · ${w.st}/10 stress</td></tr><tr><td>Current assignment</td><td>${S.sel.includes(w.id)?"Selected for expedition":"Available"}</td></tr></table><h3>Recent expedition history</h3>${h.length?`<table>${h.map(x=>`<tr><td>Day ${x.day}: depth ${x.depth}, ${x.crates} crates</td><td>+${x.earned}g</td></tr>`).join("")}</table>`:"<p>No completed expeditions recorded.</p>"}<h3>Management assessment</h3>${notes.map(n=>`<p class="assessment">${n}</p>`).join("")}</div>`}
-function hdr(){return `<div id="top"><span>${ZONES[S.round-1]}</span><span>Rank: ${RANKS[Math.min(S.pres||0,5)]}</span><span>Day <b>${S.day}</b></span><span class="g">Gold ${S.gold}</span><span>${LI} ${Math.round((S.trip?S.trip.oil:S.oil)*10)/10}/${8+2*S.lamp}</span><span class="d">Debt ${S.debt} due day ${S.due} (need ${Math.max(0,S.debt-S.gold)} more, ${S.due-S.day} days left)<i class="m"><u style="width:${Math.min(100,S.gold/S.debt*100)}%"></u></i></span><button class="b" style="min-height:0;padding:2px 8px" onclick="mute=!mute;render()">${mute?"🔇":"🔊"}</button>${S.trip||S.screen=="bank"?"":`<button class="b" style="min-height:0;padding:2px 8px" onclick="S.screen=S.screen=='journal'?'base':'journal';render()">Journal</button><button class="b" style="min-height:0;padding:2px 8px" onclick="S.screen=S.screen=='rec'?'base':'rec';render()">Records</button>`}</div>`}
+function personnel(){const w=S.crew.find(x=>x.id===S.inspect);if(!w)return "";const h=(w.history||[]).slice(-5).reverse(),notes=performance(w);const rDlg=ROLE_DLG[w.role];return `<div class="personnel box"><div class="row" style="justify-content:space-between;align-items:center"><h2>Personnel file: ${w.name}</h2><button class="b filebtn" onclick="S.inspect=null;render()">Close file</button></div><p><b>${w.role}</b> · ${ROLES[w.role].d}${rDlg?`<br><small>Negotiation specialty: ${rDlg.domain}</small>`:""}</p><p><i>“${w.q}”</i>${w.k&&TRAITS[w.k]?`<br><small>Trait: ${TRAITS[w.k].n} · ${KD[w.k]}</small>`:""}</p><h3>Service record</h3><table><tr><td>Expeditions completed</td><td>${w.trips||0}</td></tr><tr><td>Company earnings credited</td><td>${w.earn||0}g</td></tr><tr><td>Deepest descent</td><td>${w.best||0}</td></tr><tr><td>Injuries sustained</td><td>${w.injuries||0}</td></tr><tr><td>Permanent injuries</td><td>${w.inj||0}</td></tr><tr><td>Stress slips / Sabotage incidents</td><td>${w.incidents||0} / ${w.sabotages||0}</td></tr><tr><td>Current condition</td><td>${w.hp}/${w.max} HP · ${w.st}/10 stress</td></tr><tr><td>Current assignment</td><td>${S.sel.includes(w.id)?"Selected for expedition":"Available"}</td></tr></table><h3>Recent expedition history</h3>${h.length?`<table>${h.map(x=>`<tr><td>Day ${x.day}: depth ${x.depth}, ${x.crates} crates</td><td>+${x.earned}g</td></tr>`).join("")}</table>`:"<p>No completed expeditions recorded.</p>"}<h3>Management assessment</h3>${notes.map(n=>`<p class="assessment">${n}</p>`).join("")}</div>`}
+function hdr(){return `<div id="top"><span>${ZONES[S.round-1]}</span><span>Rank: ${RANKS[Math.min(S.pres||0,5)]}</span><span>Day <b>${S.day}</b></span><span class="g">Gold ${S.gold}</span><span>${LI} ${oil1(S.trip?S.trip.oil:S.oil)}/${8+2*S.lamp}</span><span class="d">Debt ${S.debt} due day ${S.due} (need ${Math.max(0,S.debt-S.gold)} more, ${S.due-S.day} days left)<i class="m"><u style="width:${Math.min(100,S.gold/S.debt*100)}%"></u></i></span><button class="b" style="min-height:0;padding:2px 8px" onclick="mute=!mute;render()">${mute?"🔇":"🔊"}</button>${S.trip||S.screen=="bank"?"":`<button class="b" style="min-height:0;padding:2px 8px" onclick="S.screen=S.screen=='rec'?'base':'rec';render()">Records</button>`}</div>`}
 function render(){render0();$("#dock").innerHTML=dock();drone()}
+function renderDialogueBox(T,P){
+ const def=NEGOTIATIONS[T.dlg.id];
+ const sp=P.find(w=>w.id===T.dlg.speakerId)||P[0];
+ const openingText=def.opening().split("\n").map(line=>`<div>${line}</div>`).join("");
+ return `<div class="box dlgbox ${def.disaster?"disaster":""}">
+  <h2>${def.title}</h2>
+  <div class="dlgquote">${openingText}</div>
+  <div class="dlgchoices">${def.options.map((opt,idx)=>{
+   const evInfo=evalDlgOption(opt,P,sp);
+   const bits=[`${Math.round(evInfo.risk*100)}% risk`];
+   if(evInfo.matchedRoles&&evInfo.matchedRoles.length){
+    const rLabel=(ROLE_DLG[evInfo.matchedRoles[0].role]||{label:evInfo.matchedRoles[0].role}).label;
+    bits.push(`${rLabel} bonus`);
+   }
+   if(evInfo.gCost>0)bits.push(`${evInfo.gCost}g`);
+   if(evInfo.oCost>0)bits.push(`${evInfo.oCost} oil`);
+   if(!evInfo.affordable)bits.push("no funds/oil");
+   return `<button class="b dlgopt" onclick="resolveDialogue(${idx})" ${evInfo.affordable?"":"disabled"}><span>${opt.key}. ${opt.label}</span><small>(${bits.join(" · ")})</small></button>`;
+  }).join("")}</div>
+ </div>`;
+}
 function render0(){save();document.documentElement.dataset.z=S?S.round||1:1;const a=$("#app");a.dataset.tab=S&&S.tab||"roster";
- if(S.over){if(S.over.pp==null){S.over.pp=Math.floor(S.deep/2)+(S.pres||0)*2+(S.over.t=="Debt paid"?5:0);if(S.over.t=="Debt paid"){A("free");if(!S.defs)A("fin")}if((S.sp||0)>S.total)A("nightmare");LIFE.pp=(LIFE.pp||0)+S.over.pp;svL()}a.innerHTML=hdr()+`<div class="box"><h2>${S.over.t}</h2><p>${S.over.m}</p>${S.over.t=="Debt paid"?`<p>${FIN}</p>`:""}<p>Prestige earned: <b class="g">+${S.over.pp||0}</b></p><p><b>Final tally:</b> deepest descent ${S.deep}, ${S.total}g earned, ${S.dead.length} fallen.</p>${perks()}<button class="b" onclick="init()">New enterprise</button></div>${grave()}`;return}
- if(S.screen=="bank"){const D=S.debt,f=Math.ceil(D*((S.pres||0)>=2?.1:.2));a.innerHTML=hdr()+`<div class="box"><h2>The deadline</h2><p>The Bank of Mild Threats has arrived. You owe <b class="d">${D}g</b> and hold <b class="g">${S.gold}g</b>.</p><div class="row"><button class="b" onclick="bank('pay')" ${S.gold<D?"disabled":""}>Repay in full: ${D}g, rank up: better item finds</button><button class="b" onclick="bank('ext')" ${S.ext||S.gold<f?"disabled":""}>Extend: ${f}g fee, +4 days, balance +10%, same rank${S.ext?" (used)":""}</button><button class="b" onclick="bank('def')">Default: lose 60% of your gold, debt +25%, +6 days (${S.defs||0}/2 used)</button></div></div>`;return}if(S.screen=="journal"){a.innerHTML=hdr()+tabs()+journal()+`<button class="b" onclick="S.screen='base';render()">Back to company</button>`+grave();return}if(S.screen=="rec"){if(S.dead.length)A("visit");a.innerHTML=hdr()+tabs()+recs()+`<button class="b" onclick="if(window.rr){init()}else{window.rr=1;this.textContent='Click again to erase this company'}">Start a new company</button>`+grave();return}if(S.screen=="base"){const n=S.crew.length,sk=S.sacks,lm=S.lamp;
-  a.innerHTML=hdr()+tabs()+(S.msg?`<div class="note">${S.msg}</div>`:"")+`<div class="ros"><h2>Your crew (pick up to 3 to send)</h2><div id="crew">${S.crew.map(w=>card(w,S.sel.includes(w.id)?"sel":"",`tog(${w.id})`)).join("")}</div>${personnel()}</div><div class="ops"><h2>Spend wisely, or at all</h2><h3 class="s">Crew condition</h3><div class="opscrew">${S.crew.map(w=>`<div class="person">${card(w,"",null)}</div>`).join("")}</div><h3 class="s">Recovery (runs in real time, even while your crew is away)</h3><div class="row">
+ if(S.over){if(S.over.pp==null){S.over.pp=Math.floor(S.deep/2)+(S.pres||0)*2+(S.over.t=="Debt paid"?5:0);if(S.over.t=="Debt paid"){A("free");if(!S.defs)A("fin")}if((S.sp||0)>S.total)A("nightmare");LIFE.pp=(LIFE.pp||0)+S.over.pp;svL()}a.innerHTML=hdr()+`<div class="box"><h2>${S.over.t}</h2><p>${S.over.m}</p>${S.over.t=="Debt paid"?`<p>${finalText()}</p>`:""}<p>Prestige earned: <b class="g">+${S.over.pp||0}</b></p><p><b>Final tally:</b> deepest descent ${S.deep}, ${S.total}g earned, ${S.dead.length} fallen.</p>${perks()}${S.over.t==="Debt paid"?`<button class="b" onclick="continueCollections()">Continue Collections</button>`:""}<button class="b" onclick="init()">New enterprise</button></div>${grave()}`;return}
+ if(S.screen=="bank"){const D=S.debt,f=Math.ceil(D*((S.pres||0)>=5?.05:(S.pres||0)>=2?.1:.2));a.innerHTML=hdr()+`<div class="box"><h2>The deadline</h2><p>The Bank of Mild Threats has arrived. You owe <b class="d">${D}g</b> and hold <b class="g">${S.gold}g</b>.</p><div class="row"><button class="b" onclick="bank('pay')" ${S.gold<D?"disabled":""}>Repay in full: ${D}g${S.round>=6?", settle final account":", rank up: better item finds"}</button><button class="b" onclick="bank('ext')" ${S.ext||S.gold<f?"disabled":""}>Extend: ${f}g fee, +4 days, balance +10%, same rank${S.ext?" (used)":""}</button><button class="b" onclick="bank('def')">Default: lose 60% of your gold, debt +25%, +6 days (${S.defs||0}/2 used)</button></div></div>`;return}if(S.screen=="journal"){a.innerHTML=hdr()+tabs()+journal()+`<button class="b" onclick="S.screen='base';render()">Back to company</button>`+grave();return}if(S.screen=="rec"){if(S.dead.length)A("visit");a.innerHTML=hdr()+tabs()+recs()+`<button class="b" onclick="if(window.rr){init()}else{window.rr=1;this.textContent='Click again to erase this company'}">Start a new company</button>`+grave();return}if(S.screen=="base"){const n=S.crew.length,sk=S.sacks,lm=S.lamp;
+  a.innerHTML=hdr()+tabs()+(S.msg?`<div class="note">${S.msg}</div>`:"")+`<div class="ros"><h2>Your crew (pick up to 3 to send)</h2><div id="crew">${S.crew.map(w=>card(w,S.sel.includes(w.id)?"sel":"",`tog(${w.id})`)).join("")}</div>${personnel()}${repBlock()}</div><div class="ops"><h2>Spend wisely, or at all</h2><p class="tag">${rankBenefit()}${S.contract?` Continuing contract: ${S.contract}.`:""}</p><h3 class="s">Crew condition</h3><div class="opscrew">${S.crew.map(w=>`<div class="person">${card(w,"",null)}<div class="opsactions">${w.hp<w.max?`<button class="b" onclick="recover(${w.id},'heal')" ${S.gold<10?"disabled":""}>Patch +3 HP · 10g</button>`:""}${w.st>0?`<button class="b" onclick="recover(${w.id},'stress')" ${S.gold<10?"disabled":""}>Relieve −4 stress · 10g</button>`:""}</div></div>`).join("")}</div><h3 class="s">Recovery (runs in real time, even while your crew is away)</h3><div class="row">
   <button class="b" id="b-tav" onclick="buy('tav')" ${S.gold<cTav()||!cTav()||(S.svc&&S.svc.tav==S.day)?"disabled":""}>Stress relief: −4 stress each, ${cTav()}g${S.svc&&S.svc.tav==S.day?" (done today)":""}</button>
   <button class="b" id="b-doc" onclick="buy('doc')" ${S.gold<cDoc()||!cDoc()||(S.svc&&S.svc.doc==S.day)?"disabled":""}>Clinic: +3 HP each, ${cDoc()}g${S.svc&&S.svc.doc==S.day?" (done today)":""}</button>
-  <button class="b" onclick="buy('sur')" ${S.gold<45||!S.crew.some(w=>w.inj)?"disabled":""}>Surgery: cure one injury, 45g</button><button class="b" onclick="rest()">Day of leave: everyone +2 HP, −3 stress (uses up a day)</button>
+  <button class="b" id="b-sur" onclick="buy('sur')" ${S.gold<45||!S.crew.some(w=>w.inj)?"disabled":""}>Surgery: cure one injury, 45g</button><button class="b" onclick="rest()">Day of leave: everyone +2 HP, −3 stress (uses up a day)</button>
   </div><h3 class="s">Gear and staff</h3><div class="row"><button class="b" onclick="buy('sack')" ${sk>=3||S.gold<50*(sk+1)?"disabled":""}>Bigger sacks: +1 carry each, ${50*(sk+1)}g${sk>=3?" (max)":""}</button>
   <button class="b" onclick="buy('lamp')" ${lm>=3||S.gold<60?"disabled":""}>Better lamp: −4% danger, +2 oil, 60g${lm>=3?" (max)":""}</button>
-  <button class="b" onclick="buy('hire')" ${n>=8||S.gold<35?"disabled":""}>Hire someone: 35g</button><button class="b" onclick="buy('item')" ${S.items.length>=6||S.gold<40?"disabled":""}>Item shop: random item, 40g</button><button class="b" onclick="buy('oil')" ${S.oil>=8+2*S.lamp||S.gold<Math.ceil(8+2*S.lamp-S.oil)*2?"disabled":""}>Lamp oil: ${Math.round(S.oil*10)/10}/${8+2*S.lamp}, refill ${Math.ceil(8+2*S.lamp-S.oil)*2}g</button></div><h3 class="s">The business</h3><div class="row"><button class="b" onclick="buy('mkt')" ${S.mkt>=3||S.gold<70*(S.mkt+1)?"disabled":""}>Appraiser: crates worth +4g more, ${70*(S.mkt+1)}g (${S.mkt}/3)</button><button class="b" onclick="buy('dorm')" ${S.dorm>=3||S.gold<80*(S.dorm+1)?"disabled":""}>Dormitory: +1 max HP all, ${80*(S.dorm+1)}g (${S.dorm}/3)</button></div>
+  <button class="b" onclick="buy('hire')" ${n>=8||S.gold<35?"disabled":""}>Hire someone: 35g</button><button class="b" onclick="buy('item')" ${S.items.length>=6||S.gold<40?"disabled":""}>Item shop: random item, 40g</button><button class="b" onclick="buy('oil')" ${S.oil>=8+2*S.lamp||S.gold<Math.ceil(8+2*S.lamp-S.oil)*2?"disabled":""}>Lamp oil: ${oil1(S.oil)}/${8+2*S.lamp}, refill ${Math.ceil(8+2*S.lamp-S.oil)*2}g</button></div><h3 class="s">The business</h3><div class="row"><button class="b" onclick="buy('mkt')" ${S.mkt>=3||S.gold<70*(S.mkt+1)?"disabled":""}>Appraiser: crates worth +4g more, ${70*(S.mkt+1)}g (${S.mkt}/3)</button><button class="b" onclick="buy('dorm')" ${S.dorm>=3||S.gold<80*(S.dorm+1)?"disabled":""}>Dormitory: +1 max HP all, ${80*(S.dorm+1)}g (${S.dorm}/3)</button></div>
   </div><button class="b" style="width:100%;font-size:1.2rem" onclick="go()" ${S.sel.length?"":"disabled"}>Send ${S.sel.length} into the hole</button><div class="ops">`+sat()+`</div>`;return}
  const T=S.trip,P=party(),M=10,base=Math.max(0,T.depth-6),xs=i=>40+i*520/M;
- const lf=Math.max(0,Math.min(1,T.oil/(8+2*S.lamp))),on=T.oil>0,lan=`<g transform="translate(6,2)"><circle cx="17" cy="30" r="${12+22*lf}" fill="#ffd36b" opacity="${on?.1+.22*lf:0}"/><path d="M11 14q6-10 12 0" stroke="var(--line)" stroke-width="2.5" fill="none"/><rect x="9" y="13" width="16" height="4" rx="1" fill="var(--line)"/><rect x="10" y="17" width="14" height="22" rx="3" fill="${on?"#3a2f1a":"#222"}" stroke="var(--line)" stroke-width="2"/>${on?`<ellipse cx="17" cy="${36-4*lf}" rx="${2+3*lf}" ry="${2+7*lf}" fill="#ffb43a"/><ellipse cx="17" cy="${37-3*lf}" rx="1.5" ry="${1+4*lf}" fill="#fff3b0"/>`:`<path d="M17 15q-4-6 0-10" stroke="#888" stroke-width="1.5" fill="none" opacity=".7"/>`}<rect x="9" y="39" width="16" height="3" rx="1" fill="var(--line)"/><text x="17" y="56" text-anchor="middle" font-size="12" fill="var(--gold)">${Math.max(0,Math.round(T.oil*10)/10)}</text></g>`,en=T.ev&&EN.test(T.ev.n)?(/\brat\b|cultist|mannequin|choir/i.test(T.ev.n)?[520,560]:[540]).map(x=>foe(T.ev.n,x)).join(""):"";
+ const lf=Math.max(0,Math.min(1,T.oil/(8+2*S.lamp))),on=T.oil>0,lan=`<g transform="translate(6,2)"><circle cx="17" cy="30" r="${12+22*lf}" fill="#ffd36b" opacity="${on?.1+.22*lf:0}"/><path d="M11 14q6-10 12 0" stroke="var(--line)" stroke-width="2.5" fill="none"/><rect x="9" y="13" width="16" height="4" rx="1" fill="var(--line)"/><rect x="10" y="17" width="14" height="22" rx="3" fill="${on?"#3a2f1a":"#222"}" stroke="var(--line)" stroke-width="2"/>${on?`<ellipse cx="17" cy="${36-4*lf}" rx="${2+3*lf}" ry="${2+7*lf}" fill="#ffb43a"/><ellipse cx="17" cy="${37-3*lf}" rx="1.5" ry="${1+4*lf}" fill="#fff3b0"/>`:`<path d="M17 15q-4-6 0-10" stroke="#888" stroke-width="1.5" fill="none" opacity=".7"/>`}<rect x="9" y="39" width="16" height="3" rx="1" fill="var(--line)"/><text x="17" y="56" text-anchor="middle" font-size="12" fill="var(--gold)">${oil1(T.oil)}</text></g>`,en=T.ev&&EN.test(T.ev.n)?(/\brat\b|cultist|mannequin|choir|representatives/i.test(T.ev.n)?[520,560]:[540]).map(x=>foe(T.ev.n,x)).join(""):"";
  let sv=`<svg class="track" viewBox="0 0 600 120" role="img" aria-label="Expedition depth ${T.depth}"><path d="M40 70H${xs(M)}" stroke="var(--line)" stroke-width="6"/>`;
  for(let i=0;i<=M;i++){sv+=`<circle cx="${xs(i)}" cy="70" r="11" fill="${base+i<=T.depth?"var(--gold)":"var(--card)"}" stroke="var(--line)" stroke-width="3" opacity="${Math.max(.3,1-i*.7/M)}"/><text x="${xs(i)}" y="108" text-anchor="middle" font-size="13" fill="var(--ink)" opacity="${Math.max(.3,1-i*.7/M)}">${base+i||"Top"}</text>`}
  sv+=`<g transform="translate(${xs(T.depth-base)-18},0) scale(.9)">${P.map((w,i)=>`<g transform="translate(${i*14-6},${i*2})">${fig(w).replace("<svg",'<svg x="0" y="0" width="40" height="56"').replace(/<svg[^>]*>|<\/svg>/g,"")}</g>`).join("")}</g>${en}<defs><radialGradient id="wg" gradientUnits="userSpaceOnUse" cx="${xs(T.depth-base)}" cy="60" r="${30+70*lf}"><stop offset="0" stop-color="#ffb43a" stop-opacity="${on?.28:0}"/><stop offset="1" stop-color="#ffb43a" stop-opacity="0"/></radialGradient><radialGradient id="lg" gradientUnits="userSpaceOnUse" cx="${xs(T.depth-base)}" cy="60" r="${60+190*lf}"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".93"/></radialGradient></defs><rect width="600" height="120" fill="url(#wg)"/>${[...Array(8)].map((_,i)=>`<circle class="dust" cx="${40+i*72}" cy="${20+(i*37)%80}" r="1.6" fill="#d8d2be" opacity=".4" style="animation-delay:-${i}s"/>`).join("")}<rect width="600" height="120" fill="url(#lg)"/>${lan}</svg>`;
  let body;
- if(T.cb){const B=T.cb;body=`${stage(T)}<div class="box"><h2>${B.n}</h2><p><small>Tier ${B.t}: ${TF[B.t-1]}</small></p><div class="bar"><i style="width:${Math.max(0,B.hp)/B.max*100}%;background:var(--blood)"></i></div><p>Enemy HP ${Math.max(0,B.hp)}/${B.max}</p>${B.log.slice(-6).map(l=>{const f=/^(It |The rest of the swarm|The chanting|The guardian|The blow|The lamp)/.test(l);return '<p class="lg '+(f?"foe":"crew")+'"><b>'+(f?"ENEMY":"CREW")+'</b> '+l+'</p>'}).join("")}<div class="row"><button class="b" onclick="clash('a:0')">Attack</button>${P.filter(w=>ABL[w.role]&&!B.used[w.id]).map(w=>`<button class="b" onclick="clash('b:${w.id}')">${w.name}: ${ABL[w.role][0]}</button>`).join("")}<button class="b" onclick="clash('v')" ${T.oil<=0?"disabled":""}>Vanish: smash the lamp</button><button class="b" onclick="clash('run')">${B.home?"Flee: lose 25% of your haul":T.oil<=0?"Buy out: "+8*T.depth+"g or crates":"Retreat (lose 10% of haul)"}</button></div></div>`}else if(T.ev)body=`<div class="box"><h2>${T.ev.n}</h2>${T.ev.c.map((c,i)=>`<button class="b ch" onclick="choose(${i})">${c.t} <small>(${TAGN[c.y]}${c.y=="f"?", costs ½ oil":""}${itm(c).length?"; using "+itm(c).map(x=>x.n).join(", "):""})</small></button>`).join("")}</div>`;
- else body=`${T.res?`<div class="note">${T.res}</div>`:""}<div class="row"><button class="b" onclick="deeper()" ${!P.length||T.oil<=0?"disabled":""}>Push deeper</button><button class="b" onclick="home()">Walk out: ${Math.round(amb(T)*100)}% ambush chance</button><button class="b" onclick="home(1)" ${S.gold<xc(T)?"disabled":""}>Safe extraction: ${xc(T)}g</button></div><p class="tag">${T.tip||(T.tip=nextTip())}</p>`;
- a.innerHTML=hdr()+`<p><b>Crates ${T.crates}/${cap()}</b> (${Math.round((18+4*S.mkt)*(1+.08*(T.depth-1)))}g each now), lantern oil ${Math.max(0,T.oil)}, light <b>${LN[light(T)]}</b><br><small>${LD[light(T)]}</small></p>`+sv+`<div id="crew">${P.map(w=>card(w,(T.hit||[]).includes(w.id)?"hit":"")).join("")}</div>`+body;P.forEach(w=>delete w.hurt)}
+ if(T.cb){const B=T.cb;body=`${stage(T)}<div class="box"><h2>${B.n}</h2><p><small>Tier ${B.t}: ${TF[B.t-1]}</small></p><div class="bar"><i style="width:${Math.max(0,B.hp)/B.max*100}%;background:var(--blood)"></i></div><p>Enemy HP ${Math.max(0,B.hp)}/${B.max}</p>${B.log.slice(-6).map(l=>{const f=/^(It |The rest of the swarm|The chanting|The guardian|The blow|The lamp)/.test(l);return '<p class="lg '+(f?"foe":"crew")+'"><b>'+(f?"ENEMY":"CREW")+'</b> '+l+'</p>'}).join("")}<div class="row"><button class="b" onclick="clash('a:0')">Attack</button>${P.filter(w=>ABL[w.role]&&!B.used[w.id]).map(w=>`<button class="b" onclick="clash('b:${w.id}')">${w.name}: ${ABL[w.role][0]}</button>`).join("")}<button class="b" onclick="clash('v')" ${T.oil<=0?"disabled":""}>Vanish: smash the lamp</button><button class="b" onclick="clash('run')">${B.home?"Flee: lose 25% of your haul":T.oil<=0?"Buy out: "+8*T.depth+"g or crates":"Retreat (lose 10% of haul)"}</button></div></div>`}
+ else if(T.dlg){body=renderDialogueBox(T,P)}
+ else if(T.ev)body=`<div class="box"><h2>${T.ev.n}</h2>${T.ev.c.map((c,i)=>{const lk=T.lockedModes&&T.lockedModes[c.y];return `<button class="b ch" onclick="choose(${i})" ${(c.cost&&S.gold<c.cost)||lk?"disabled":""}>${c.t} <small>(${lk?"ruined by stressed crew":c.dlg?"negotiate · 3 responses":TAGN[c.y]}${c.cost?`; ${c.cost}g`:""}${c.y=="f"&&!c.dlg?", costs ½ oil":""}${itm(c).length?"; using "+itm(c).map(x=>x.n).join(", "):""})</small></button>`}).join("")}</div>`;
+ else body=`${T.res?`<div class="note">${T.res}</div>`:""}<div class="row"><button class="b" onclick="deeper()" ${!P.length||T.oil<=0||T.depth>=maxD()||T.stopWorkDepth===T.depth?"disabled":""}>${T.stopWorkDepth===T.depth?"Stop-Work Order active":T.depth>=maxD()?"Depth limit reached":"Push deeper"}</button><button class="b" onclick="home()">Walk out: ${Math.round(amb(T)*100)}% ambush chance</button><button class="b" onclick="home(1)" ${S.gold<xc(T)?"disabled":""}>Safe extraction: ${xc(T)}g</button></div><p class="tag">${T.tip||(T.tip=nextTip())}</p>`;
+ a.innerHTML=hdr()+`<p><b>${ZONES[S.round-1]} · Depth ${T.depth}/${maxD()}</b><br><b>Crates ${T.crates}/${cap()}</b> (${Math.round((18+4*S.mkt)*(1+.08*(T.depth-1)))}g each now), lantern oil ${oil1(T.oil)}, light <b>${LN[light(T)]}</b><br><small>${LD[light(T)]}</small></p>`+sv+`<div id="crew">${P.map(w=>card(w,(T.hit||[]).includes(w.id)?"hit":"")).join("")}</div>`+body;P.forEach(w=>delete w.hurt)}
 function tog(id){const i=S.sel.indexOf(id);if(i>=0)S.sel.splice(i,1);else if(S.sel.length<3)S.sel.push(id);render()}
 function recover(id,kind){const w=S.crew.find(x=>x.id===id);if(!w||S.gold<10||S.trip)return;if(kind==="heal"){if(w.hp>=w.max)return;w.hp=Math.min(w.max,w.hp+3);S.msg=w.name+" received medical attention. +3 HP."}else{if(w.st<=0)return;w.st=Math.max(0,w.st-4);S.msg=w.name+" was sent for stress relief. −4 stress."}S.gold-=10;S.spent=1;S.sp=(S.sp||0)+10;render()}
 function buy(k){if((k=="tav"||k=="doc")&&S.svc&&S.svc[k]==S.day)return;const c={tav:cTav(),doc:cDoc(),sur:45,sack:50*(S.sacks+1),lamp:60,hire:35,mkt:70*(S.mkt+1),dorm:80*(S.dorm+1),item:40,oil:Math.ceil(8+2*S.lamp-S.oil)*2}[k];if(S.gold<c)return;S.gold-=c;S.spent=1;S.sp=(S.sp||0)+c;if(k=="oil"&&S.gold==0)A("liquid");
  if(k=="tav"||k=="doc"){if(k=="tav")S.crew.forEach(w=>w.st=Math.max(0,w.st-4));else S.crew.forEach(w=>w.hp=Math.min(w.max,w.hp+3));S.svc=S.svc||{};S.svc[k]=S.day;S.msg=k=="tav"?"Everyone feels calmer. Stress reduced.":"Everyone is patched up. HP restored."}
  if(k=="sur"){const w=S.crew.slice().sort((a,b)=>(b.inj||0)-(a.inj||0))[0];if(w&&w.inj){w.inj--;w.max++;w.hp=Math.min(w.max,w.hp+1);S.msg=w.name+" is patched up properly. One injury cured."}else{S.gold+=c}}if(k=="oil"){S.oil=8+2*S.lamp;S.msg="Lantern refilled."}if(k=="item"){const p=ITEMS.filter(d=>(RNI[d.n]||0)<=(S.pres||0)&&!S.items.some(x=>x.n==d.n||itd(x.n).y==d.y));if(!p.length){S.gold+=c;S.msg="Nothing new in stock. Your gold was returned."}else{const d=pick(p);S.items.push({n:d.n,u:d.u});S.msg="You bought a "+d.n+"."}}if(k=="sack")S.sacks++;if(k=="mkt")S.mkt++;if(k=="dorm"){S.dorm++;S.crew.forEach(w=>{w.max++;w.hp++})}if(k=="lamp")S.lamp++;if(k=="hire"&&S.crew.length<8)A("hire");if(k=="hire"&&S.crew.length<8)S.crew.push(mk(pick(Object.keys(ROLES).filter(r=>(RN[r]||0)<=(S.pres||0)))));
  if(S.sacks>=3&&S.lamp>=3&&S.mkt>=3&&S.dorm>=3)A("upgr");S.msg=(k=="tav"||k=="doc"||k=="item"||k=="oil"||k=="sur")?S.msg:k=="hire"?"New worker hired.":"";render()}
-function go(){S.sel=S.sel.filter(id=>S.crew.some(w=>w.id==id));S.trip={depth:1,crates:0,oil:Math.max(2,S.oil),hit:[],party:[...S.sel],ev:null,res:"",tip:nextTip()};S.screen="trip";S.msg="";ev();render()}
-function ev(){const T=S.trip;S.rec=S.rec||[];S.story=S.story||{};S.storySeen=S.storySeen||[];const eligible=e=>e.min<=T.depth&&(!e.zone||e.zone===S.round)&&(!e.requires||!!S.story[e.requires])&&(!e.once||!S.storySeen.includes(e.n));let p=EV.filter(e=>eligible(e)&&!S.rec.includes(e.n));if(!p.length)p=EV.filter(e=>eligible(e));const total=p.reduce((a,e)=>a+(e.weight||1),0);let r=Math.random()*total,e=p[p.length-1];for(const q of p){r-=q.weight||1;if(r<=0){e=q;break}}T.ev=e;S.rec.push(e.n);if(S.rec.length>18)S.rec.shift()}
-function deeper(){const T=S.trip;T.depth++;S.deep=Math.max(S.deep,T.depth);if(T.depth>=10)A("d10");if(T.depth>=10&&T.oil<=1)A("noturn");if(T.depth>=20)A("d20");const P=party(),saving=Math.min(.5,P.filter(w=>w.k=="frugal").length*.25);T.oil-=Math.max(.25,1-(P.some(w=>w.role=="lamplighter")?.5:0)-saving);const wk=S.items.find(x=>x.n=="Oil-soaked wick");if(wk){T.oil+=.5;wk.u--;if(wk.u<=0)S.items=S.items.filter(i=>i!==wk)}T.hit=[];T.res="";if(T.oil<=0){T.dark=true;party().forEach(w=>w.st++);T.res="The lantern gutters. Something in the dark has noticed you. +1 stress for everyone.";snd(80,.4)}ev();render()}
-function choose(i,win){const T=S.trip,c=T.ev.c[i];if(!win&&c.y=="f"&&EN.test(T.ev.n)){startClash(i);return}let P=party(),r=c.p+.04+.05*(T.depth-1)+.04*(S.round-1)-.04*S.lamp-.05*P.filter(w=>w.k=="lucky").length-(P.some(w=>w.role=="scout")?.08:0)-.07*P.filter(w=>w.k=="silver"&&c.y=="t").length-.07*P.filter(w=>w.k=="nimble"&&c.y=="s").length;const lv=light(T);if(lv==3)A("dark");r+=[-.06,0,.06,.12][lv];const used=itm(c);r-=used.reduce((a,x)=>a+itd(x.n).r,0);r=Math.max(.05,Math.min(.9,r));let out;
- if(win||Math.random()>=r){if(c.story)S.story[c.story]=1;if(T.ev.storyFlag){S.story[T.ev.storyFlag]=1;S.clues=S.clues||[];S.clues.push({n:T.ev.n,detail:c.ok,day:S.day,zone:ZONES[S.round-1]});if(S.clues.length>30)S.clues.shift()}if(T.ev.once&&!S.storySeen.includes(T.ev.n))S.storySeen.push(T.ev.n);snd(520,.12);if(!win&&c.y!="f"&&EN.test(T.ev.n))A("email");if(c.y=="f"&&EN.test(T.ev.n))flash();const g=Math.round(c.g*(1+.1*(T.depth-1))*[.8,1,1.25,1.5][lv])+(T.depth>=3&&P.some(w=>w.k=="dark")?1:0)+(c.y=="s"&&P.some(w=>w.k=="sharp")?1:0)+(c.y=="f"&&P.some(w=>w.k=="opportunist")?1:0)+(c.y=="f"&&used.some(x=>x.n=="Rusty sword")?1:0)+(P.some(w=>w.role=="cutpurse")&&Math.random()<.4?1:0)+(S.items.some(x=>x.n=="Gilded sack")?1:0),got=Math.min(g,cap()-T.crates);T.crates+=got;out=`${c.ok} +${got} crate${got==1?"":"s"}${got<g?" (the rest will not fit)":""}.`}
+function go(){ensureRep();S.sel=S.sel.filter(id=>S.crew.some(w=>w.id==id));S.trip={depth:1,crates:0,oil:oil1(Math.max(2,S.oil-(S.contract==="Fuel Rationing"?1:0))),hit:[],party:[...S.sel],ev:null,dlg:null,res:"",tip:nextTip(),lockedModes:{},lockedAbility:{},slipRisk:0,contained:0};S.screen="trip";S.msg="";ev();const initSlip=checkStressSlips("go");if(initSlip)S.trip.res=initSlip.trim();render()}
+function ev(){const T=S.trip;S.rec=S.rec||[];S.story=S.story||{};S.storySeen=S.storySeen||[];T.lockedModes={};const eligible=e=>e.min<=T.depth&&(!e.zone||e.zone===S.round)&&(!e.requires||!!S.story[e.requires])&&(!e.once||!S.storySeen.includes(e.n));let p=EV.filter(e=>eligible(e)&&!S.rec.includes(e.n));if(!p.length)p=EV.filter(e=>eligible(e));const total=p.reduce((a,e)=>a+(e.weight||1),0);let r=Math.random()*total,e=p[p.length-1];for(const q of p){r-=q.weight||1;if(r<=0){e=q;break}}T.ev=e;S.rec.push(e.n);if(S.rec.length>18)S.rec.shift()}
+function deeper(){const T=S.trip;if(T.depth>=maxD()||T.stopWorkDepth===T.depth)return;T.depth++;S.deep=Math.max(S.deep,T.depth);if(T.depth>=10)A("d10");if(T.depth>=10&&T.oil<=1)A("noturn");if(T.depth>=20)A("d20");const P=party(),saving=Math.min(.5,P.filter(w=>w.k=="frugal").length*.25);T.oil-=Math.max(.25,1-(P.some(w=>w.role=="lamplighter")?.5:0)-saving);const wk=S.items.find(x=>x.n=="Oil-soaked wick");if(wk){T.oil+=.5;wk.u--;if(wk.u<=0)S.items=S.items.filter(i=>i!==wk)}T.oil=oil1(T.oil);T.hit=[];T.res="";T.dlg=null;if(T.oil<=0){T.dark=true;party().forEach(w=>w.st++);T.res="The lantern gutters. Something in the dark has noticed you. +1 stress for everyone.";snd(80,.4)}if(S.round===6&&T.depth%3===0){party().forEach(w=>w.st=Math.min(10,w.st+1));T.auditNotice="The Bank's audit catches up with you. +1 stress for everyone."}ev();const slipMsg=checkStressSlips("deeper");if(slipMsg)T.res=(T.res?T.res+" ":"")+slipMsg.trim();render()}
+function choose(i,win){const T=S.trip,c=T.ev.c[i];if(T.lockedModes&&T.lockedModes[c.y])return;if(c.dlg){startDialogue(c.dlg);return}if(!win&&c.y=="f"&&EN.test(T.ev.n)){startClash(i);return}if(c.cost){if(S.gold<c.cost)return;S.gold-=c.cost;S.sp=(S.sp||0)+c.cost;S.spent=1}let P=party(),r=c.p+.04+.05*(T.depth-1)+.04*(S.round-1)+(S.round===6?.06:0)+(S.contract==="Compliance Inspection"?.05:0)+(T.slipRisk||0)-.04*S.lamp-.05*P.filter(w=>w.k=="lucky").length-(P.some(w=>w.role=="scout")?.08:0)-.07*P.filter(w=>w.k=="silver"&&c.y=="t").length-.07*P.filter(w=>w.k=="nimble"&&c.y=="s").length;T.slipRisk=0;const lv=light(T);if(lv==3)A("dark");r+=[-.06,0,.06,.12][lv];const used=itm(c);r-=used.reduce((a,x)=>a+itd(x.n).r,0);r=Math.max(.05,Math.min(.9,r));let out;
+ if(win||Math.random()>=r){if(c.story)S.story[c.story]=1;if(T.ev.storyFlag){S.story[T.ev.storyFlag]=1;S.clues=S.clues||[];S.clues.push({n:T.ev.n,detail:c.ok,day:S.day,zone:ZONES[S.round-1]});if(S.clues.length>30)S.clues.shift()}if(T.ev.once&&!S.storySeen.includes(T.ev.n))S.storySeen.push(T.ev.n);snd(520,.12);if(!win&&c.y!="f"&&EN.test(T.ev.n))A("email");if(c.y=="f"&&EN.test(T.ev.n))flash();const g=Math.round(c.g*(1+.1*(T.depth-1))*[.8,1,1.25,1.5][lv])+(T.depth>=3&&P.some(w=>w.k=="dark")?1:0)+(c.y=="s"&&P.some(w=>w.k=="sharp")?1:0)+(c.y=="f"&&P.some(w=>w.k=="opportunist")?1:0)+(c.y=="f"&&used.some(x=>x.n=="Rusty sword")?1:0)+(P.some(w=>w.role=="cutpurse")&&Math.random()<.4?1:0)+(S.items.some(x=>x.n=="Gilded sack")?1:0),got=Math.min(g,cap()-T.crates);T.crates+=got;out=`${c.ok} +${got} crate${got==1?"":"s"}${got<g?" (the rest will not fit)":""}.`;if(c.oil){const add=Math.min(c.oil,8+2*S.lamp-T.oil);T.oil+=Math.max(0,add);if(add>0)out+=` Machinery salvage: +${add} oil.`}if(S.round===4&&T.depth%3===0&&!T.worksSalvaged){const add=Math.min(1,8+2*S.lamp-T.oil);T.oil+=Math.max(0,add);T.worksSalvaged=1;if(add>0)out+=" The old works cough up a usable flask. +1 oil."}if(S.round===5&&c.y=="t"){T.cityFavors=(T.cityFavors||0)+1;if(T.cityFavors%2===0&&T.crates<cap()){T.crates++;out+=" A city contact settles a small account in your favour. +1 crate."}}if(S.contract==="Overtime Clause"&&T.depth>=5&&T.crates<cap()){T.crates++;out+=" Overtime approved. +1 crate."}}
  else{const v=pick(P);let d=1+rnd(c.h)+(T.depth/4|0);if(P.some(w=>w.role=="brawler"&&w!==v))d=Math.max(1,d-1);if(v.k=="tough")d=Math.max(1,d-1);v.hp-=d;P.forEach(w=>w.st=Math.max(0,Math.min(10,w.st+c.s+(w.k=="panic"?1:0)-(w.k=="steady"?1:0)+(lv>=2?1:0)+(T.depth/5|0))));T.hit=[v.id];v.hurt=d;T.bad=1;snd(120,.25);if(EN.test(T.ev.n))flash();out=`${c.no} ${v.name} loses ${d} HP.`+inj(v,d);
   if(v.hp<=0)out+=" "+kill(v)}
- if(/ \+\d+ crate/.test(out)&&Math.random()<.1+.05*(S.pres||0)&&S.items.length<6){const d=pick(ITEMS.filter(q=>(RNI[q.n]||0)<=(S.pres||0)));if(S.items.some(x=>x.n==d.n||itd(x.n).y==d.y)){S.gold+=8;out+=" You find a spare "+d.n+", already own one, and sell it for scrap. +8g."}else{S.items.push({n:d.n,u:d.u});A("found");out+=" You also find a "+d.n+"!"}}if(/ \+\d+ crate/.test(out)&&Math.random()<.12){T.oil=Math.min(8+2*S.lamp,T.oil+2);out+=" You find a flask of lamp oil. +2 oil."}if(c.y=="f"&&!win)T.oil-=.5;if(T.oil<=0&&!T.dark){T.dark=true;party().forEach(w=>w.st++);out+=" The lantern gutters out. +1 stress for everyone."}if(T.oil>0)T.dark=false;const gs=S.items.find(x=>x.n=="Gilded sack");if(gs&&/ \+\d+ crate/.test(out)){gs.u--;if(gs.u<=0)S.items=S.items.filter(i=>i!==gs)}if(used.some(x=>x.n=="Cursed ring"))party().forEach(w=>w.st++);used.forEach(x=>{x.u--;if(x.u<=0){S.items=S.items.filter(i=>i!==x);out+=" Your "+x.n+" falls apart."}});P=party();const m=P.find(w=>w.role=="medic");if(m){const h=P.filter(w=>w.hp<w.max);if(h.length){pick(h).hp++;out+=" The medic patches someone up."}}
- P.filter(w=>w.st>=10).forEach(w=>{w.st=5;if(T.crates>=cap())A("lastthing");T.crates=Math.max(0,T.crates-1);out+=` ${w.name} cracks and ${pick(BRK)}. One crate is lost in the confusion.`});
- T.crates=Math.min(T.crates,cap());T.ev=null;T.res=out;
- if(!party().length){A("wipe");S.msg="Nobody came back. The crates did not either. "+pick(EPI);end(0)}else render()}
+ if(/ \+\d+ crate/.test(out)&&Math.random()<.1+.05*(S.pres||0)&&S.items.length<6){const d=pick(ITEMS.filter(q=>(RNI[q.n]||0)<=(S.pres||0)));if(S.items.some(x=>x.n==d.n||itd(x.n).y==d.y)){S.gold+=8;out+=" You find a spare "+d.n+", already own one, and sell it for scrap. +8g."}else{S.items.push({n:d.n,u:d.u});A("found");out+=" You also find a "+d.n+"!"}}if(/ \+\d+ crate/.test(out)&&Math.random()<.12){T.oil=Math.min(8+2*S.lamp,T.oil+2);out+=" You find a flask of lamp oil. +2 oil."}if(c.y=="f"&&!win)T.oil-=.5;if(T.oil<=0&&!T.dark){T.dark=true;party().forEach(w=>w.st++);out+=" The lantern gutters out. +1 stress for everyone."}T.oil=oil1(T.oil);if(T.oil>0)T.dark=false;const gs=S.items.find(x=>x.n=="Gilded sack");if(gs&&/ \+\d+ crate/.test(out)){gs.u--;if(gs.u<=0)S.items=S.items.filter(i=>i!==gs)}if(used.some(x=>x.n=="Cursed ring"))party().forEach(w=>w.st++);used.forEach(x=>{x.u--;if(x.u<=0){S.items=S.items.filter(i=>i!==x);out+=" Your "+x.n+" falls apart."}});P=party();const m=P.find(w=>w.role=="medic");if(m){const h=P.filter(w=>w.hp<w.max);if(h.length){pick(h).hp++;out+=" The medic patches someone up."}}
+ out+=checkStressSlips("choice");
+ party().filter(w=>w.st>=10).forEach(w=>{out+=triggerBreakdown(w)});
+ if(T.auditNotice){out=T.auditNotice+" "+out;T.auditNotice=""}T.crates=Math.min(T.crates,cap());T.ev=null;T.res=out;
+ if(!party().length){A("wipe");S.msg="Nobody came back. The crates did not either. "+pick(EPI);end(0);return}
+ if(T.forceAmbush){T.forceAmbush=0;T.pre=out+" ";home();return}
+ if(T.forceClash){T.forceClash=0;T.ev={n:pick(["A rat council drawn by the noise","Cultists investigating the racket","A skeleton watch alerted by the pipes","Mannequins that converged on the sound"]),c:[]};startClash(0,1);T.cb.log.unshift(out);return}
+ render()}
 function kill(v){A("lost");if(S.trip&&S.trip.ev&&/chest|tunnel|bridge|lift|soup|mushroom/i.test(S.trip.ev.n))A("hse");snd(60,.6);S.dead.push({n:v.name,r:v.role,d:Math.max(v.best||0,S.trip.depth),g:v.earn||0,day:S.day,by:S.trip.ev?S.trip.ev.n:"an ambush on the way home"});S.crew=S.crew.filter(w=>w!==v);S.trip.party=S.trip.party.filter(id=>id!=v.id);S.sel=S.sel.filter(id=>id!=v.id);return`${v.name} is no longer with us. ${pick(EPI)}`}
 function home(pay){const T=S.trip;let n=T.pre||"";if(!T.arr){if(pay){if(S.gold<xc(T))return;S.gold-=xc(T);S.sp=(S.sp||0)+xc(T);n="Safe extraction paid ("+xc(T)+"g). "}else if(Math.random()<amb(T)&&party().length){T.ev={n:pick(["A rat council on the stairs","Cultists waiting at the landing","A skeleton guarding the exit","Mannequins that were not there before"]),c:[]};startClash(0);T.cb.home=1;T.cb.log.unshift("Ambush on the way out!");return}}
- if(0&&Math.random()<Math.min(.6,.06*T.depth)-.03*S.lamp+(T.oil<=0?.25:0)&&party().length){const v=pick(party()),d=1+rnd(2);v.hp-=d;flash();n=`Ambush on the way back. ${v.name} loses ${d} HP. `;if(v.hp<=0)n+=kill(v)+" ";T.crates=Math.min(T.crates,cap())}
- const earn=Math.round(T.crates*(18+4*S.mkt)*(1+.08*(T.depth-1)));{const Q=party();if(T.oil<=0)A("empty");if(Q.length&&T.crates>=cap())A("full");if(T.crates==1)A("one");if(Q.length==1)A("solo");if(new Set(Q.map(x=>x.role)).size>=3)A("team");if(Q.length&&Q.every(x=>x.hp==1))A("fine");if(S.day>=S.due-1)A("lastday");if(!T.bad&&T.crates>0)A("flawless");if(!S.spent)A("penny");S.spent=0;Q.forEach(x=>{x.trips=(x.trips||0)+1;if(x.trips>=10)A("vet10");if(x.trips>=25)A("vet25")});const sk=Q.map(x=>x.id).sort().join();S.sq=S.sq||{};S.sq[sk]=(S.sq[sk]||0)+1;if(Q.length==3&&S.sq[sk]>=10)A("usual")}party().forEach(w=>{w.best=Math.max(w.best||0,T.depth);const share=Math.round(earn/Math.max(1,party().length));w.earn=(w.earn||0)+share;w.history=w.history||[];w.history.push({day:S.day,depth:T.depth,crates:T.crates,earned:share});if(w.history.length>20)w.history.shift()});S.msg=`${n}Back safe with ${T.crates} crate${T.crates==1?"":"s"}: +${earn}g.`;end(earn)}
-function end(earn){const T=S.trip;S.gold+=earn;S.total+=earn;S.oil=Math.max(0,T.oil);if(earn>0)A("first");S.crew.forEach(w=>{if(!T.party.includes(w.id)){w.hp=w.max;w.st=0}});
- S.day++;S.trip=null;S.screen="base";if(!S.crew.length){S.crew.push(mk("hauler"));S.msg+=" The bank has sent a replacement hauler. The invoice is attached."}if(S.day>=S.due){S.screen="bank"}if(0){S.gold-=S.debt;S.round++;A("paid");S.debt=Math.round(S.debt*1.6/10)*10;S.due+=8;S.msg+=` Debt paid! The bank lends you more. Welcome to ${ZONES[S.round-1]}. ${MEMO[S.round-1]}`}
- if(0){S.over=S.gold>=S.debt?{t:"Debt paid",m:`You hand over ${S.debt}g and keep ${S.gold-S.debt}g. The bank calls you “surprisingly solvent.” ${S.crew.length} crew members survived to see it.`}:{t:"Repossessed",m:`You owed ${S.debt}g and had ${S.gold}g. The bank takes the crew, the sacks, and the tavern. The lamp, it leaves, out of pity.`}}
- else if(!S.crew.length&&S.gold<35)S.over={t:"Out of workers, out of money",m:"There is no one left to send and nothing left to hire them with. The bank sends flowers. They are also an invoice."};
+ let docBonus=0;
+ if(S.docs&&S.docs.includes("Access Document")){S.docs=S.docs.filter(d=>d!=="Access Document");docBonus+=20;n+="Access Document redeemed (+20g). "}
+ if(S.docs&&S.docs.includes("Debtor Contract")){S.docs=S.docs.filter(d=>d!=="Debtor Contract");docBonus+=25;n+="Debtor Contract settled (+25g; rivals take note). ";modRep("rivalRel",-1)}
+ const earn=Math.round(T.crates*(18+4*S.mkt)*(1+.08*(T.depth-1))*(S.pres>=3?1.1:1)*(S.contract==="Hazard Pay"?1.2:1))+docBonus;{const Q=party();if(T.oil<=0)A("empty");if(Q.length&&T.crates>=cap())A("full");if(T.crates==1)A("one");if(Q.length==1)A("solo");if(new Set(Q.map(x=>x.role)).size>=3)A("team");if(Q.length&&Q.every(x=>x.hp==1))A("fine");if(S.day>=S.due-1)A("lastday");if(!T.bad&&T.crates>0)A("flawless");if(!S.spent)A("penny");S.spent=0;Q.forEach(x=>{x.trips=(x.trips||0)+1;if(x.trips>=10)A("vet10");if(x.trips>=25)A("vet25")});const sk=Q.map(x=>x.id).sort().join();S.sq=S.sq||{};S.sq[sk]=(S.sq[sk]||0)+1;if(Q.length==3&&S.sq[sk]>=10)A("usual")}party().forEach(w=>{w.best=Math.max(w.best||0,T.depth);const share=Math.round(earn/Math.max(1,party().length));w.earn=(w.earn||0)+share;w.history=w.history||[];w.history.push({day:S.day,depth:T.depth,crates:T.crates,earned:share});if(w.history.length>20)w.history.shift()});S.msg=`${n}Back safe with ${T.crates} crate${T.crates==1?"":"s"}: +${earn}g.`;end(earn)}
+function end(earn){const T=S.trip;S.gold+=earn;S.total+=earn;S.oil=oil1(T.oil);if(earn>0)A("first");S.crew.forEach(w=>{if(!T.party.includes(w.id)){w.hp=w.max;w.st=0}});
+ S.day++;S.trip=null;S.screen="base";if(!S.crew.length){S.crew.push(mk("hauler"));S.msg+=" The bank has sent a replacement hauler. The invoice is attached."}if(S.day>=S.due)S.screen="bank";
  render()}
 boot();
 </script>
