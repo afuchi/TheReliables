@@ -42,6 +42,11 @@ h2{font-family:"Pirata One",Georgia,serif;font-weight:400;font-size:1.45rem;marg
 .w b{display:block;font-size:.95rem}
 .w small{display:block;opacity:.82;line-height:1.15;font-size:.72rem;margin-top:2px}
 .w svg{width:40px;height:56px}
+.w .pbd{height:80px;display:flex;justify-content:center;align-items:flex-end;margin:-2px -2px 4px;border-radius:2px;background:radial-gradient(ellipse at 50% 92%,color-mix(in srgb,var(--rc) 38%,transparent),transparent 72%)}
+.w .pbd svg{width:54px;height:75px}
+.w .rl{font-size:.78rem;margin:1px 0 3px}
+.w .qk{display:block;margin-top:4px;padding-top:3px;border-top:1px dashed var(--line);opacity:.9}
+.w .meta{border-top:1px dashed var(--line);margin-top:4px;padding-top:3px;font-size:.7rem}
 .bar{height:5px;background:var(--line);margin:2px 0;border-radius:3px;overflow:hidden}
 .bar i{display:block;height:100%}
 .row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0}
@@ -135,7 +140,7 @@ main{padding-bottom:30vh}
 .fl{position:absolute;top:8px;left:50%;font-size:1.4rem;font-weight:700;color:var(--blood);animation:fl 1.1s forwards;pointer-events:none}
 .personnel-top{display:grid;grid-template-columns:156px minmax(0,1fr);gap:12px;align-items:start;margin-bottom:8px}
 .personnel-portrait{background:rgba(127,127,127,.08);border:2px solid var(--line);border-radius:3px;padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
-.personnel-portrait svg{width:76px;height:106px}
+.personnel-portrait svg{width:96px;height:134px}
 .personnel-portrait .bar{width:100%;height:5px}
 .personnel-portrait small{font-size:.78rem;opacity:.85;line-height:1.15}
 .personnel-summary{min-width:0}
@@ -1287,6 +1292,72 @@ const NEGOTIATIONS={
  }
 };
 
+/* Negotiation tactics: every response is a kind of approach, and crew, traits and the other side's temperament all weigh in */
+const TACT={persuade:"Persuasion",intimidate:"Intimidation",deceive:"Deception",insight:"Reading intentions",physical:"Physical force",financial:"Financial",legal:"Legal",procedural:"Procedure"};
+const TACT_ROLES={persuade:["negotiator","union"],intimidate:["brawler","headsman","occultist"],deceive:["cutpurse","bureaucrat"],insight:["scout","auditor"],physical:["brawler","smith","hauler","headsman"],financial:["accountant","auditor"],legal:["lawyer","bureaucrat"],procedural:["bureaucrat","clerk"]};
+const TACT_TRAIT={intimidate:["tough"],physical:["tough"],insight:["sharp"],deceive:["nimble"]};
+const TACT_OF={
+ rat_council:{A:"financial",B:"persuade",C:"intimidate"},
+ foreman_ghost:{A:"procedural",B:"legal",C:"deceive"},
+ collection_agent:{A:"financial",B:"legal",C:"financial"},
+ bank_disaster:{A:"deceive",B:"financial",C:"intimidate"},
+ rival_expedition:{A:"persuade",B:"financial"},
+ shift_supervisor:{A:"deceive",B:"procedural",C:"persuade"},
+ debt_assessor:{A:"financial",B:"financial",C:"insight"},
+ canteen_ghost:{A:"persuade",B:"intimidate",C:"insight"},
+ rival_foreman:{A:"persuade",B:"intimidate",C:"financial"},
+ hr_representative:{A:"persuade",B:"legal",C:"deceive"}
+};
+const NPC_TEMPER={
+ rat_council:{like:["financial","persuade"],dislike:["intimidate","deceive"],read:"The council prizes procedure and recognition. Threats and flimflam make the whiskers bristle."},
+ foreman_ghost:{like:["procedural","legal"],dislike:["physical","intimidate"],read:"He is a creature of forms. Force passes straight through him; paperwork does not."},
+ collection_agent:{like:["financial","legal"],dislike:["deceive","intimidate"],read:"Tallies, not feelings. He notices a lie the way other people notice a draught."},
+ bank_disaster:{like:["persuade","legal"],dislike:["intimidate"],read:"Something polite is still in there somewhere. Aggression only makes it more correct."},
+ rival_expedition:{like:["persuade","financial"],dislike:["deceive"],read:"Tired, armed and practical. They respect a fair offer and remember being lied to."},
+ shift_supervisor:{like:["procedural","legal"],dislike:["deceive"],read:"He is covering for someone. A bluff makes him dig in; a clean form lets him relax."},
+ debt_assessor:{like:["financial","procedural"],dislike:["intimidate"],read:"He wants a number he can defend. Anything else is a problem he will have to write up."},
+ canteen_ghost:{like:["persuade","insight"],dislike:["intimidate"],read:"Lonely, proud and fond of being remembered. Bullying her is how you lose the biscuits."},
+ rival_foreman:{like:["intimidate","persuade"],dislike:["deceive"],read:"He respects strength and a straight deal. He takes a trick personally."},
+ hr_representative:{like:["procedural","legal"],dislike:["deceive","physical"],read:"Every sentence is being drafted into a file. Threats become evidence; clauses become cover."}
+};
+Object.entries(TACT_OF).forEach(([id,m])=>NEGOTIATIONS[id].options.forEach(o=>{o.tactic=m[o.key]||o.tactic;o.nid=id}));
+function addTactic(id,key,t,label,desc,risk,rk,txt){
+ const R=v=>({[rk]:v});
+ const pk={
+  intimidate:{ok:{crates:2,rep:R(-1),pass:true},part:{crates:1,stress:1,rep:R(-1)},fail:{hp:2,stress:1,rep:R(-1),clash:true}},
+  deceive:{ok:{crates:1,pass:true},part:{stress:1},fail:{hp:1,stress:1,rep:R(-1)}},
+  physical:{ok:{crates:2,pass:true},part:{hp:1,stress:1},fail:{hp:2,stress:1,clash:true}},
+  insight:{ok:{crates:1,intel:1,pass:true},part:{intel:1},fail:{stress:1}},
+  persuade:{ok:{crates:1,rep:R(1),pass:true},part:{rep:R(1),stress:1},fail:{stress:1,rep:R(-1)}}
+ }[t];
+ const d=NEGOTIATIONS[id],bump=d.disaster?.08:0;
+ d.options.push({key,label,tactic:t,nid:id,approach:TACT[t],desc,baseRisk:risk+bump,roles:TACT_ROLES[t],repKey:rk,
+  ok:Object.assign({text:txt[0]},pk.ok),part:Object.assign({text:txt[1]},pk.part),fail:Object.assign({text:txt[2]},pk.fail)});
+}
+addTactic("rat_council","D","insight","Study the Speaker’s whiskers for tells","Work out what the council really wants before you commit.",.18,"ratFavour",["The left whisker twitches whenever ‘footwear’ is mentioned. It is a code for tribute. You offer the right thing before they ask, and a back passage opens.","You catch half the code. The council seems amused rather than offended.","You stare too long. The Speaker declares the staring a formal grievance."]);
+addTactic("rat_council","E","deceive","Claim to be inspectors from the Rodent Standards Board","A bold bluff. They may not check.",.42,"ratFavour",["Nobody has verified the Rodent Standards Board in forty years. They hide the bad crates, then hand over the good ones to prove compliance.","A junior councillor asks for identification. You flash a laundry ticket and leave quickly.","The Rodent Standards Board, it turns out, is in the room. It is a rat."]);
+addTactic("foreman_ghost","D","insight","Read his clipboard for what he is really chasing","Find the one line he actually cares about.",.18,"underRep",["The clipboard has only one unsigned line: a missing initial from 1911. You supply a convincing squiggle and he drifts off, content.","You work out that he is stalling, but not why.","You read upside down. He takes offence at both the staring and the penmanship."]);
+addTactic("foreman_ghost","E","intimidate","Threaten to report his unfinished shift to Head Office","Ghosts fear very specific things.",.5,"underRep",["‘Head Office’ is the one phrase he cannot bear. He signs everything at once and flickers away.","He signs, shaking, and files a counter-grievance on the way out.","He goes cold. Quite literally. The air turns into a clipboard-shaped weight."]);
+addTactic("collection_agent","D","intimidate","Hint that accidents happen in the cellars","Not a threat, merely an observation.",.55,"bankStanding",["He glances at the dark behind you, then at his own ledger, and decides the audit can wait.","He leaves, but notes the remark in a file titled ‘Threats (Mild)’.","Threatening the Bank’s agent in the Bank’s cellar is not, it turns out, a clever idea."]);
+addTactic("collection_agent","E","insight","Watch what he keeps checking in his ledger","Find the line he is nervous about.",.2,"bankStanding",["He keeps glancing at one entry. You steer around it and find he wants a quiet outcome as much as you do.","You notice the entry, not its meaning. He closes the ledger.","He catches you reading. He underlines something."]);
+addTactic("bank_disaster","D","insight","Study how they move. Something is off","Look for the pattern before they find yours.",.22,"underRep",["They move in perfect step and pause at the same moments. You time your retreat to the pause.","You spot the pattern, but not the cue.","The pattern is you. They are copying you."]);
+addTactic("bank_disaster","E","persuade","Appeal to what is left of their professional courtesy","Be very polite. Be very, very polite.",.38,"underRep",["A flicker of a smile, then a polite cough. ‘Of course. Mind the door.’","They acknowledge you warmly and keep walking toward you.","‘Courtesy has been discontinued.’"]);
+addTactic("rival_expedition","C","intimidate","Make it clear you would win a brawl","They can count crowbars as well as you can.",.5,"rivalRel",["They count your crowbars, then their own, and suddenly remember an appointment.","They let you pass, grumbling, and scratch a rude mark on your map.","They had the same idea about counting crowbars."]);
+addTactic("rival_expedition","D","deceive","Bluff: claim the corridor ahead is flooded","Send them back the way they came.",.4,"rivalRel",["They nod gravely and turn back. Your route is clear. You feel faintly bad.","They send a scout ahead to check. You hurry.","They find the corridor perfectly dry. And you."]);
+addTactic("rival_expedition","E","physical","Shoulder through the gap before they close it","Quick, crude and entirely deniable.",.55,"rivalRel",["A short, crude, effective scrum. You are through, and so is a crate.","You get through with a bruise and a rival crowbar-print on your coat.","The gap was a trap. So was the second gap."]);
+addTactic("shift_supervisor","D","intimidate","Threaten to report his clocking-in irregularities","Everyone has a timesheet they would rather not see audited.",.5,"underRep",["He pales and forgets he saw you.","He lets you go, writes your names down, and underlines them.","He reports you first. He has more forms."]);
+addTactic("shift_supervisor","E","insight","Check his sheet for who he is protecting","The names he crosses out matter.",.2,"underRep",["Three names are crossed out in someone else’s ink. You mention none of them, and he lets you pass out of gratitude.","You see the crossings, not the reason.","You spot a name in the wrong column. It is yours."]);
+addTactic("debt_assessor","D","intimidate","Imply that notes can be lost in the dark","Gently. He has a family. Possibly.",.55,"bankStanding",["He checks the shadows, checks his notes, and quietly rounds the valuation down.","He pauses the audit, but writes ‘hostile’ in the margin.","He finishes the audit in a very small, very angry handwriting."]);
+addTactic("debt_assessor","E","deceive","Present creatively adjusted depreciation notes","Numbers can be coaxed into saying nice things.",.42,"bankStanding",["He finds the figures flattering. He says so twice.","He accepts them but asks to see the originals, eventually.","The ink is still wet. So is his temper."]);
+addTactic("canteen_ghost","D","deceive","Pretend to remember the canteen’s golden age","Invent a custard. Commit to it.",.4,"underRep",["‘The Thursday custard!’ you say. She weeps with joy and slides a crate of 1950s rations across the counter.","You guess wrong about custard. She is merely disappointed.","There was no custard. You have insulted a memory."]);
+addTactic("canteen_ghost","E","intimidate","Demand the biscuits, hand on the lamp","Risky when the other party is already dead.",.5,"underRep",["She has seen worse. She nonetheless slides a tin across the counter, quietly.","She hands over one biscuit with immense dignity and no warmth.","She is a ghost and a mother. Do not."]);
+addTactic("rival_foreman","D","deceive","Swap the corridor markers when he is not looking","The oldest trick in the cellars.",.42,"rivalRel",["He follows your markers into a collapsed wing. The corridor is yours.","He catches on halfway and splits the difference.","He catches on at the start. He remembers faces."]);
+addTactic("rival_foreman","E","physical","Offer an arm-wrestle for the corridor","Strength, but with rules.",.5,"rivalRel",["Your best arm wins by an ankle’s width. He shakes your hand and means it.","A draw, which he calls a split decision.","He wins. He wins very thoroughly."]);
+addTactic("rival_foreman","F","insight","Study how his crew looks at him","Loyalty or fatigue? The difference is a crate.",.2,"rivalRel",["They are tired of him. You offer them an excuse to leave, and they take it.","They are tired of him, but not of working.","You mistook loyalty for fatigue."]);
+addTactic("hr_representative","D","intimidate","Mention what the cellars do to people who sign things","Say it like a policy.",.55,"underRep",["She sets down the pen very slowly.","She dates a form two weeks in advance and leaves.","‘Is that a threat? I need that in writing.’"]);
+addTactic("hr_representative","E","persuade","Appeal to her wish to go home on time","Everyone has somewhere they would rather be.",.35,"underRep",["She checks the clock. You are both lying about knowing nothing. She waves you off.","She gives you ten minutes of grace, formally.","Overtime is her love language."]);
+const dlgTactics=id=>{const d=NEGOTIATIONS[id];return d?[...new Set(d.options.map(o=>o.tactic).filter(Boolean))].map(t=>TACT[t].toLowerCase()).join(", "):""};
+
 EV.push(
  {n:"The Rat Council",min:1,dlgId:"rat_council",weight:1.4,c:[
   {t:"Open negotiations with the council",y:"t",dlg:"rat_council"},
@@ -1410,13 +1481,28 @@ function evalDlgOption(opt,P,sp){
    tags.push({t:`${lbl} (${rv>0?"+":""}${rv}): ${rv>0?"−":"+"}${Math.abs(rv*3)}% risk`,cls:rv>0?"adv":"risk"});
   }
  }
+ const insightful=P.some(w=>w.role==="scout"||w.role==="auditor"||w.k==="sharp");
+ const tac=opt.tactic;
+ if(tac){
+  const tm=P.find(w=>(TACT_ROLES[tac]||[]).includes(w.role)&&!matchedRoles.includes(w));
+  if(tm){risk-=.07;tags.push({t:`${tm.name} (${tm.role}) suits ${TACT[tac].toLowerCase()}: −7% risk`,cls:"adv",show:1})}
+  const tw=P.find(w=>(TACT_TRAIT[tac]||[]).includes(w.k));
+  if(tw){risk-=.04;tags.push({t:`${TRAITS[tw.k].n}: −4% risk`,cls:"adv",show:1})}
+  if(sp&&sp.st>=6&&["persuade","deceive","insight"].includes(tac)){risk+=.05;tags.push({t:"Frayed speaker: +5% risk",cls:"risk",show:1})}
+  if(["intimidate","physical"].includes(tac)){const av=P.reduce((a,w)=>a+w.hp/w.max,0)/Math.max(1,P.length);if(av<=.45){risk+=.06;tags.push({t:"Battered crew: +6% risk",cls:"risk",show:1})}}
+  const nt=opt.nid&&NPC_TEMPER[opt.nid];
+  if(nt){
+   if(nt.like.includes(tac)){risk-=.06;tags.push({t:"They are receptive to this: −6% risk",cls:"adv",hid:1})}
+   if(nt.dislike.includes(tac)){const pen=insightful?.03:.06;risk+=pen;tags.push({t:`They resent this approach: +${Math.round(pen*100)}% risk`,cls:"risk",hid:1})}
+  }
+ }
  const gCost=opt.costGold?opt.costGold():0;
  const oCost=opt.costOil||0;
  if(gCost>0)tags.push({t:`Costs ${gCost}g`,cls:"gold"});
  if(oCost>0)tags.push({t:`Costs ${oCost} oil`,cls:"gold"});
  risk=Math.max(.05,Math.min(.92,risk));
  const affordable=(!gCost||S.gold>=gCost)&&(!oCost||S.trip.oil>=oCost);
- return{risk,tags,gCost,oCost,affordable,matchedRoles};
+ return{risk,tags,gCost,oCost,affordable,matchedRoles,insightful};
 }
 
 function resolveDialogue(idx){
@@ -1493,6 +1579,7 @@ function resolveDialogue(idx){
   T.bad=1;
   notes.push(`+${stDelta} stress`);
  }
+ if(pack.intel){T.intel=(T.intel||0)+pack.intel;notes.push("Intelligence gained")}
  if(pack.ach)A(pack.ach);
  if(pack.pass)A("email");
  if(def.npc&&pack.mem){
@@ -1644,7 +1731,7 @@ function takeDeal(){
  if(dl.clue){S.clues.push({n:"[Field Record] "+T.ev.n,detail:dl.res,day:S.day,zone:ZONES[S.round-1]});if(S.clues.length>40)S.clues.shift()}
  T.ev=null;T.res=out;snd(500,.12);render();
 }
-const choiceBtn=(c,i)=>{const T=S.trip,lk=T.lockedModes&&T.lockedModes[c.y];return `<button class="b ch" onclick="choose(${i})" ${(c.cost&&S.gold<c.cost)||lk?"disabled":""}><span>${esc(c.t)}</span><small>(${lk?"ruined by stressed crew":c.dlg?`negotiate · ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses`:TAGN[c.y]||"gamble"}${c.cost?`; ${c.cost}g`:""}${c.y=="f"&&!c.dlg?", costs ½ oil":""}${itm(c).length?"; using "+itm(c).map(x=>x.n).join(", "):""})</small><small>${c.dlg?`Opens a negotiation: you pick one of ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses.`:esc(stk(c))}</small></button>`};
+const choiceBtn=(c,i)=>{const T=S.trip,lk=T.lockedModes&&T.lockedModes[c.y];return `<button class="b ch" onclick="choose(${i})" ${(c.cost&&S.gold<c.cost)||lk?"disabled":""}><span>${esc(c.t)}</span><small>(${lk?"ruined by stressed crew":c.dlg?`negotiate · ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses: ${dlgTactics(c.dlg)}`:TAGN[c.y]||"gamble"}${c.cost?`; ${c.cost}g`:""}${c.y=="f"&&!c.dlg?", costs ½ oil":""}${itm(c).length?"; using "+itm(c).map(x=>x.n).join(", "):""})</small><small>${c.dlg?`Opens a negotiation: you pick one of ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses.`:esc(stk(c))}</small></button>`};
 function encounterPanel(T,P){
  const ev=T.ev,arch=archetypeOf(ev.n),A=ARCH[arch];
  const fi=ev.c.findIndex(c=>c.y==="f"),di=ev.c.findIndex(c=>c.dlg);
@@ -1653,7 +1740,7 @@ function encounterPanel(T,P){
  const dl=encounterDeal(T,arch),dp=dealParts(dl),aff=dealAffordable(dl,T);
  const nOpts=di>=0&&NEGOTIATIONS[ev.c[di].dlg]?NEGOTIATIONS[ev.c[di].dlg].options.length:3;
  const neg=di>=0
-  ?`<button class="b" onclick="choose(${di})" ${lock("t")?"disabled":""}><span>Negotiate</span><small>Opens a negotiation with ${nOpts} responses. Each response states its exact cost and result. Aim: avoid injury, gain passage or information.</small></button>`
+  ?`<button class="b" onclick="choose(${di})" ${lock("t")?"disabled":""}><span>Negotiate</span><small>Opens a negotiation with ${nOpts} responses: ${esc(dlgTactics(ev.c[di].dlg))}. Aim: avoid injury, gain passage or information.</small></button>`
   :`<button class="b" onclick="takeDeal()" ${aff?"":"disabled"}><span>${esc(dl.t)}</span><small>Cost: ${esc(dp.cost)}. Guaranteed passage, no combat.${dp.gain.length?" Also: "+esc(dp.gain.join(", "))+".":""}${aff?"":" You cannot afford this."}</small></button>`;
  const fight=`<button class="b" onclick="${fi>=0?`choose(${fi})`:"fightEvent()"}" ${lock("f")?"disabled":""}><span>Fight</span><small>${danger} danger. Usually 2 to 4 rounds. Cost: HP, stress, possible injury. Possible reward: salvage, supplies, intelligence, reputation.</small></button>`;
  const ret=`<button class="b" onclick="retreatEvent()"><span>Retreat</span><small>${esc(retreatText(T))}</small></button>`;
@@ -1961,22 +2048,57 @@ function init(){
 const party=()=>S.trip?S.crew.filter(w=>S.trip.party.includes(w.id)):[];
 const cap=()=>party().reduce((a,w)=>a+ROLES[w.role].cap+S.sacks+(hasSpec(w,"pack_mule")?2:0),0)+((S.retired||[]).filter(r=>r.role==="hauler").length*2)+((S.projects&&S.projects.depot)?1:0)+(S.charter?charterPerk("chief_of_section")+(prestigeHas("p_rail")?1:0):0);
 
+const SKIN=["#e2c9a0","#d4a87c","#b98760","#8f6444","#f0d9b8"],HAIR=["#3a2c22","#6b4a2f","#a8793a","#2a2a2e","#8a8a86","#7a3b2a"];
+const FIGARCH={hauler:"heavy",brawler:"heavy",headsman:"heavy",smith:"heavy",accountant:"office",clerk:"office",lawyer:"office",bureaucrat:"office",auditor:"office",negotiator:"office",scout:"field",cutpurse:"field",lamplighter:"field",huntsman:"field",occultist:"field",medic:"support",physician:"support",alchemist:"support",union:"support"};
+const COAT={heavy:"#6d6a5c",office:"#4a525c",field:"#586048",support:"#8b8f80"};
+const TRAITPIN={dark:"#4a4f8a",panic:"#d8c24a",tough:"#9a9a9a",steady:"#5a9ac8",lucky:"#4fb06a",frugal:"#d9a22a",silver:"#d8d8e2",nimble:"#6ac8b8",sharp:"#e0703a",opportunist:"#b86aaa"};
 function fig(w){
- const c=ROLES[w.role].c,sc=w.st>=7;
+ const rc=ROLES[w.role].c,sc=w.st>=7,id=w.id||0,A=FIGARCH[w.role]||"plain",heavy=A==="heavy",ink="#1c211e";
+ const coat=COAT[A]||"#77796d",skin=SKIN[id%SKIN.length],hair=HAIR[(id*3+1)%HAIR.length];
+ const lvl=w.level||levelFromXp(w.xp||0);
  const fr=w.hp/w.max,cl=(fr<=.3?"sl2 ":fr<=.6?"sl1 ":"")+(w.st>=9?"sh2":w.st>=6?"sh1":"");
- let h=`<svg class="${cl}" viewBox="0 0 40 56" aria-hidden="true"><g class="breath" style="animation-delay:-${((w.id||0)*.73%2.8).toFixed(2)}s"><rect x="10" y="23" width="20" height="22" rx="3" fill="#77796d" stroke="#343a36" stroke-width=".8"/><path d="M10 27l-4 9 4 2M30 27l4 9-4 2" fill="#77796d" stroke="#343a36" stroke-width="1"/><path d="M13 45v8M27 45v8" stroke="#343a36" stroke-width="4"/><circle cx="20" cy="15" r="9" fill="#e2c9a0"/>`;
+ let h=`<svg class="${cl}" viewBox="0 0 40 56" aria-hidden="true"><g class="breath" style="animation-delay:-${((id*.73)%2.8).toFixed(2)}s">`;
+ h+=`<ellipse cx="20" cy="54.6" rx="${heavy?13:11}" ry="2.1" fill="#000" opacity=".28"/>`;
+ // back layer: cloak / coat tails
+ if(A==="field")h+=`<path d="M10 25l-3 25 6-3 7 4 7-4 6 3-3-25z" fill="#33382a" stroke="${ink}" stroke-width=".8"/>`;
+ if(A==="office")h+=`<path d="M11 38l-2 15h22l-2-15z" fill="#3b424b" stroke="${ink}" stroke-width=".8"/><path d="M20 40v13" stroke="${ink}" stroke-width=".6"/>`;
+ // legs and boots
+ const lx=heavy?[13.5,26.5]:[14,26],lw=heavy?5.2:4;
+ h+=`<path d="M${lx[0]} 44v7M${lx[1]} 44v7" stroke="#2b2f2c" stroke-width="${lw}"/><path d="M${lx[0]-3} 52.4q0-2 2.4-2h${lw+.2}q2.4 0 2.4 2v1.4h-${lw+5}zM${lx[1]-3} 52.4q0-2 2.4-2h${lw+.2}q2.4 0 2.4 2v1.4h-${lw+5}z" fill="#3a2a1e" stroke="${ink}" stroke-width=".7"/>`;
+ // torso + arms
+ if(heavy)h+=`<path d="M4 27l5-3 22 0 5 3-3 13-4 1-1-6v10H11V35l-1 6-4-1z" fill="${coat}" stroke="${ink}" stroke-width=".9" stroke-linejoin="round"/><circle cx="5" cy="40.5" r="2.6" fill="${skin}" stroke="${ink}" stroke-width=".7"/><circle cx="35" cy="40.5" r="2.6" fill="${skin}" stroke="${ink}" stroke-width=".7"/>`;
+ else h+=`<rect x="10" y="23" width="20" height="22" rx="3" fill="${coat}" stroke="${ink}" stroke-width=".9"/><path d="M10 27l-4 9 4 2M30 27l4 9-4 2" fill="${coat}" stroke="${ink}" stroke-width="1"/><circle cx="6.4" cy="36.6" r="1.8" fill="${skin}"/><circle cx="33.6" cy="36.6" r="1.8" fill="${skin}"/>`;
+ h+=`<path d="M${heavy?24:23} 24h5q3 0 3 3v${heavy?14:18}h-${heavy?8:6}z" fill="#000" opacity=".15"/><path d="M12 25.5h5" stroke="#fff" stroke-width="1" opacity=".22" stroke-linecap="round"/>`;
+ h+=`<rect x="17" y="21" width="6" height="4.5" fill="${skin}"/><path d="M17 21h6v1.6q-3 1.6-6 0z" fill="#000" opacity=".16"/>`;
+ if(A!=="support")h+=`<path d="M14.5 23.4l5.5 5.4 5.5-5.4" fill="none" stroke="${rc}" stroke-width="1.7" stroke-linejoin="round"/>`;
+ if(heavy||A==="field")h+=`<rect x="10" y="40" width="20" height="2.6" fill="#2a2f2c"/><rect x="18.4" y="39.8" width="3.2" height="3" rx=".5" fill="#c9a24a" stroke="${ink}" stroke-width=".4"/>`;
+ // head
+ h+=`<circle cx="20" cy="15" r="9" fill="${skin}" stroke="${ink}" stroke-width=".8"/><circle cx="11.2" cy="15.5" r="1.7" fill="${skin}" stroke="${ink}" stroke-width=".5"/><circle cx="28.8" cy="15.5" r="1.7" fill="${skin}" stroke="${ink}" stroke-width=".5"/><path d="M25.5 7.6a9 9 0 0 1 0 14.2q4.5-6.6 0-14.2z" fill="#000" opacity=".14"/>`;
+ h+=`<path d="M11.2 12q1-8.6 8.8-8.6t8.8 8.6q-3-4.2-8.8-4.2t-8.8 4.2z" fill="${hair}" stroke="${ink}" stroke-width=".5"/>`;
  h+=sc?`<circle cx="16.5" cy="14" r="2.6" fill="#fff"/><circle cx="23.5" cy="14" r="2.6" fill="#fff"/><circle cx="16.5" cy="14" r="1" fill="#000"/><circle cx="23.5" cy="14" r="1" fill="#000"/><path d="M16 20q4-3 8 0" stroke="#000" fill="none"/>`:`<circle cx="17" cy="14" r="1.3" fill="#222"/><circle cx="23" cy="14" r="1.3" fill="#222"/><path d="M17 19h6" stroke="#222"/>`;
  for(let i=0;i<S.sacks;i++)h+=`<circle cx="7" cy="${44-i*9}" r="5" fill="#a98a55" stroke="#6b4f26"/><path d="M5 ${40-i*9}h4" stroke="#6b4f26"/>`;
- if(w.role=="hauler")h+=`<circle cx="31" cy="30" r="8" fill="#a98a55"/><path d="M12 8h16v3H12z" fill="#6b4f26"/>`;
- if(w.role=="scout")h+=`<circle cx="16.5" cy="14" r="3" fill="none" stroke="#4b4b43" stroke-width="1.2"/><circle cx="23.5" cy="14" r="3" fill="none" stroke="#4b4b43" stroke-width="1.2"/><path d="M19.5 14h1" stroke="#4b4b43"/>`;
- if(w.role==="brawler")h+=`<path d="M11 25q2-3 5-2l4 3 4-3q4-1 5 2l-2 17H13z" fill="#e6dfd0" stroke="#777064" stroke-width=".8"/><path d="M16 24l4 3 4-3M13 41h14" stroke="#a49b89" stroke-width="1" fill="none"/>`;
+
+ // role silhouettes
+ if(w.role=="hauler")h+=`<circle cx="32" cy="31" r="8" fill="#a98a55" stroke="#6b4f26" stroke-width=".9"/><path d="M28 24q4 3 8 0" fill="none" stroke="#6b4f26"/><path d="M11 8.5q9-7 18 0v2.6H11z" fill="#6b4f26" stroke="${ink}" stroke-width=".7"/><path d="M12 9.5q8-4 16 0" stroke="#c9a56a" stroke-width=".9" fill="none" opacity=".7"/>`;
+ if(w.role=="scout")h+=`<path d="M10 17q-1.6-14 10-14t10 14q-3-7.4-10-7.4T10 17z" fill="#33382a" stroke="${ink}" stroke-width=".8"/><circle cx="16.5" cy="14" r="3" fill="none" stroke="#4b4b43" stroke-width="1.2"/><circle cx="23.5" cy="14" r="3" fill="none" stroke="#4b4b43" stroke-width="1.2"/><path d="M19.5 14h1" stroke="#4b4b43"/><path d="M31 25l6 15" stroke="#8a6a3b" stroke-width="1.6"/>`;
+ if(w.role==="brawler")h+=`<path d="M11 25q2-3 5-2l4 3 4-3q4-1 5 2l-2 17H13z" fill="#e6dfd0" stroke="#777064" stroke-width=".8"/><path d="M16 24l4 3 4-3M13 41h14" stroke="#a49b89" stroke-width="1" fill="none"/><path d="M10.4 9.4h19.2v2.8H10.4z" fill="${rc}" stroke="${ink}" stroke-width=".6"/>`;
+ if(w.role==="headsman")h+=`<path d="M9.6 17q-1.4-14.4 10.4-14.4T30.4 17q-3.4-7.6-10.4-7.6T9.6 17z" fill="#1d1d20" stroke="${ink}" stroke-width=".8"/><path d="M34 21l2 26" stroke="#5a4636" stroke-width="2"/><path d="M34 21q6 1 5.6 8l-5.6-1.6z" fill="#9aa2a6" stroke="${ink}" stroke-width=".8"/>`;
+ if(w.role==="smith")h+=`<path d="M12 26h16l-1.4 18H13.4z" fill="#6b4a2f" stroke="${ink}" stroke-width=".8"/><path d="M33 29v12" stroke="#5a4636" stroke-width="2"/><rect x="29.4" y="26" width="7.6" height="4.6" rx=".8" fill="#8a9094" stroke="${ink}" stroke-width=".8"/>`;
+ if(w.role==="cutpurse")h+=`<path d="M10.4 9.6q9.6-6.4 19.2 0l2 2.2H8.4z" fill="#2e3033" stroke="${ink}" stroke-width=".8"/><path d="M30 34h7v3h-2v5h-3v-5h-2z" fill="#343638" stroke="#17191a" stroke-width=".8"/><path d="M31 33h5v2h-5z" fill="#777"/>`;
+ if(w.role==="lamplighter")h+=`<rect x="13" y="1" width="14" height="7" rx="1" fill="#2b2f2c" stroke="${ink}" stroke-width=".7"/><rect x="9.6" y="7.6" width="20.8" height="2.4" rx="1" fill="#2b2f2c" stroke="${ink}" stroke-width=".7"/><path d="M13 6h14" stroke="${rc}" stroke-width="1.4"/><path d="M35 22v24" stroke="#5a4636" stroke-width="1.6"/><rect x="32.4" y="19" width="5.2" height="6.4" rx="1" fill="#ffd36b" stroke="${ink}" stroke-width=".8"/>`;
+ if(w.role==="huntsman")h+=`<ellipse cx="20" cy="9.4" rx="14" ry="3" fill="#5a4a2f" stroke="${ink}" stroke-width=".8"/><path d="M12.4 9q7.6-9 15.2 0z" fill="#5a4a2f" stroke="${ink}" stroke-width=".8"/><path d="M26 6l5-4" stroke="#7a8a4a" stroke-width="1.6"/><path d="M33 22q6 14 0 28" fill="none" stroke="#6b4a2f" stroke-width="1.6"/><path d="M33 22v28" stroke="#d8d2be" stroke-width=".5"/>`;
+ if(w.role==="occultist")h+=`<path d="M9 18q-1.8-15.6 11-15.6T31 18l-4-4q-7-6-14 0z" fill="#3a2250" stroke="${ink}" stroke-width=".8"/><path d="M17 32l3-4 3 4-3 4z" fill="none" stroke="#b890e0" stroke-width="1.1"/><circle cx="20" cy="32" r=".9" fill="#b890e0"/>`;
+ if(w.role==="alchemist")h+=`<path d="M12 25h16l-1.6 19H13.6z" fill="#d8dcc8" stroke="#6f7566" stroke-width=".8"/><path d="M31 35h4l-1 3 3 5h-9l3-5z" fill="#3a8a5a" stroke="${ink}" stroke-width=".8"/><path d="M29 28q3-1 4 2" stroke="#d8dcc8" stroke-width="1.4" fill="none"/><path d="M11 12.5h18" stroke="#3a3a3a" stroke-width="1.4" opacity=".8"/>`;
+ if(w.role==="union")h+=`<path d="M10.6 9.6q9.4-8.4 18.8 0v2.4H10.6z" fill="#d9a82a" stroke="${ink}" stroke-width=".8"/><path d="M10 27l20 11" stroke="${rc}" stroke-width="3.4"/><path d="M10 27l20 11" stroke="#fff" stroke-width=".6" stroke-dasharray="2 2" opacity=".6"/>`;
  if(w.role==="medic"||w.role==="physician"){
   const clinical=w.role==="physician"||((w.id||0)%2===0);
   if(clinical)h+=`<path d="M12 24l8 5 8-5 3 19H9z" fill="#e8e5d8" stroke="#77796d" stroke-width=".8"/><path d="M17 27l3 4 3-4M20 31v10M16 35h8" stroke="#a8403a" stroke-width="1.5" fill="none"/><path d="M13 25l-2 5 4 2M27 25l2 5-4 2" fill="#e8e5d8" stroke="#77796d" stroke-width=".7"/><path d="M12 10q8-7 16 0l-2 3H14z" fill="#e8e5d8" stroke="#77796d" stroke-width=".8"/><path d="M20 8v4M18 10h4" stroke="#a8403a" stroke-width="1.4"/>`;
   else h+=`<path d="M20 28v8M16 32h8" stroke="#fff" stroke-width="3"/>`;
  }
- if(w.role==="cutpurse")h+=`<path d="M30 34h7v3h-2v5h-3v-5h-2z" fill="#343638" stroke="#17191a" stroke-width=".8"/><path d="M31 33h5v2h-5z" fill="#777"/>`;
- if(["accountant","clerk","union","lawyer","negotiator","bureaucrat","auditor"].includes(w.role))h+=`<path d="M14 24l6 7 6-7-3-2h-6z" fill="#e8e2d3"/><path d="M19 29h2l1 10-2 2-2-2z" fill="#8d3430"/><rect x="24" y="34" width="4" height="6" rx=".5" fill="#d7c89c" stroke="#6e624b" stroke-width=".5"/>`;
+
+ if(["accountant","clerk","lawyer","negotiator","bureaucrat","auditor"].includes(w.role))h+=`<path d="M14 24l6 7 6-7-3-2h-6z" fill="#e8e2d3" stroke="${ink}" stroke-width=".5"/><path d="M19 29h2l1 10-2 2-2-2z" fill="#8d3430"/><rect x="24" y="34" width="4" height="6" rx=".5" fill="#d7c89c" stroke="#6e624b" stroke-width=".5"/><path d="M13 24l7 9 7-9" fill="none" stroke="${rc}" stroke-width=".9"/>`;
+ if(w.role==="lawyer")h+=`<rect x="29" y="35" width="8" height="6.4" rx="1" fill="#4a3a2a" stroke="${ink}" stroke-width=".8"/><path d="M31.6 35v-1.6h2.8V35" fill="none" stroke="${ink}" stroke-width=".8"/>`;
+ if(w.role==="auditor")h+=`<circle cx="34" cy="33" r="3" fill="#cfe3e6" fill-opacity=".5" stroke="${ink}" stroke-width=".9"/><path d="M36.2 35.2l3 3.6" stroke="${ink}" stroke-width="1.3"/>`;
  if(w.name==="Gary")h+=`<path d="M11 8q9-8 18 0v3H11z" fill="#6c4930" stroke="#35291f"/><path d="M24 10h13" stroke="#6c4930" stroke-width="2"/>`;
  if(w.name==="Brenda")h+=`<circle cx="29" cy="8" r="4" fill="#6a4630"/><circle cx="17" cy="14" r="3" fill="none" stroke="#493a2d"/><circle cx="24" cy="14" r="3" fill="none" stroke="#493a2d"/><path d="M20 14h1" stroke="#493a2d"/>`;
  if(w.name==="Mortimer")h+=`<circle cx="16.5" cy="14" r="3.2" fill="none" stroke="#51483d" stroke-width="1"/><circle cx="23.5" cy="14" r="3.2" fill="none" stroke="#51483d" stroke-width="1"/><path d="M19.7 14h.6M18 22l2 3 2-3" stroke="#51483d" fill="none"/>`;
@@ -1987,6 +2109,14 @@ function fig(w){
  if(w.name==="Ottoline")h+=`<circle cx="16.5" cy="14" r="3.2" fill="none" stroke="#6e777c" stroke-width="1.2"/><circle cx="23.5" cy="14" r="3.2" fill="none" stroke="#6e777c" stroke-width="1.2"/><path d="M19.7 14h.6M30 29h8v12h-8z" fill="#a58b5c" stroke="#5d4c32"/><path d="M32 33h4M32 36h4" stroke="#5d4c32"/>`;
  if(w.name==="Cuthbert")h+=`<rect x="30" y="34" width="8" height="7" rx="1" fill="#e8dfcb" stroke="#665b4b"/><path d="M38 35q4 0 2 4h-2M32 32q-2-3 0-5M35 32q-1-3 1-5" fill="none" stroke="#8d8170" stroke-width="1"/>`;
  if(w.name==="Wilma")h+=`<rect x="1" y="31" width="8" height="13" rx="2" fill="#718b79" stroke="#344b3b"/><path d="M3 31v-3h4v3M3 35h4M3 39h4" stroke="#344b3b" fill="none"/>`;
+
+ // earned rank: chevrons per three levels, gold trim and star at Lv.10
+ for(let k=0;k<Math.min(3,Math.floor(lvl/3));k++)h+=`<path d="M11.8 ${38.4-k*2.5}l2.4 1.7 2.4-1.7" stroke="#e0b84a" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+ if(lvl>=10)h+=`<rect x="8.6" y="24" width="5.4" height="2.2" rx=".6" fill="#e0b84a" stroke="${ink}" stroke-width=".4"/><rect x="26" y="24" width="5.4" height="2.2" rx=".6" fill="#e0b84a" stroke="${ink}" stroke-width=".4"/><path d="M15 31.4l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="#e0b84a" stroke="${ink}" stroke-width=".3"/>`;
+ // trait pin on the chest
+ if(w.k&&TRAITPIN[w.k])h+=`<circle cx="26.2" cy="29.6" r="1.8" fill="${TRAITPIN[w.k]}" stroke="${ink}" stroke-width=".6"/><circle cx="25.6" cy="29" r=".5" fill="#fff" opacity=".7"/>`;
+ // condition: lasting injury shows as a sling
+ if(w.inj>0)h+=`<path d="M10 26l15 12" stroke="#e8e0cc" stroke-width="3.2"/><path d="M10 26l15 12" stroke="#a8403a" stroke-width=".6" stroke-dasharray="1.5 2.5"/>`;
  const f=w.hp/w.max;
  if(f<=.3)h+=`<circle cx="20" cy="15" r="9" fill="#7a9a7a" opacity=".3"/>`;
  if(w.st>=4)h+=`<path d="M14.5 17.5q2.5 1.6 5 0M20.5 17.5q2.5 1.6 5 0" stroke="#5a3a5a" stroke-width="1.3" fill="none" opacity=".75"/>`;
@@ -2003,7 +2133,8 @@ function card(w,cls,fn){
  const lvl=w.level||levelFromXp(w.xp||0);
  const nextXp=nextLevelXp(lvl);
  const pend=(w.pendingSpecs&&w.pendingSpecs.length)?`<span class="stamp" style="color:var(--gold);border-color:var(--gold)">SPEC READY</span>`:"";
- const body=`${w.hurt?`<span class="fl">−${w.hurt}</span>`:""}${fig(w)}<b>${esc(w.name)}</b> <small style="display:inline;color:var(--gold)">Lv.${lvl}${lvl>=10?" · Vet":""}</small>${pend}${w.hp/w.max<=.34?'<span class="stamp">PROVISIONALLY ALIVE</span>':""}${cls.includes("sel")?'<span class="stamp" style="color:var(--gold);border-color:var(--gold)">ASSIGNED</span>':""}${w.inj?'<span class="stamp">LIABILITY</span>':""}<small>${esc(w.role)}: ${esc(ROLES[w.role].d)}</small><small>XP ${w.xp||0}${lvl<10?"/"+nextXp:" (MAX)"}</small>${rDlg?`<small style="color:var(--moss)">Talk: ${esc(rDlg.domain)}</small>`:""}<div class="bar" title="HP"><i style="width:${w.hp/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>HP ${w.hp}/${w.max}, stress ${w.st}/10${w.inj?", injured x"+w.inj:""}</small><small><i>${esc(w.q)}</i></small>${w.k&&TRAITS[w.k]?`<small>Trait: ${esc(TRAITS[w.k].n)} · ${esc(KD[w.k])}</small>`:""}`;
+ const rc=ROLES[w.role].c;
+ const body=`${w.hurt?`<span class="fl">−${w.hurt}</span>`:""}<div class="pbd" style="--rc:${rc}">${fig(w)}</div><b>${esc(w.name)}</b><small class="rl"><span style="color:${rc};font-weight:700">${esc(w.role)}</span> · <span style="color:var(--gold)">Lv.${lvl}${lvl>=10?" Vet":""}</span></small>${pend}${w.hp/w.max<=.34?'<span class="stamp">PROVISIONALLY ALIVE</span>':""}${cls.includes("sel")?'<span class="stamp" style="color:var(--gold);border-color:var(--gold)">ASSIGNED</span>':""}${w.inj?'<span class="stamp">LIABILITY</span>':""}<div class="bar" title="HP"><i style="width:${w.hp/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>HP ${w.hp}/${w.max} · stress ${w.st}/10${w.inj?" · injured x"+w.inj:""}</small><div class="meta"><small>${esc(ROLES[w.role].d)}</small><small>XP ${w.xp||0}${lvl<10?"/"+nextXp:" (MAX)"}</small>${rDlg?`<small style="color:var(--moss)">Talk: ${esc(rDlg.domain)}</small>`:""}${w.k&&TRAITS[w.k]?`<small>Trait: ${esc(TRAITS[w.k].n)} · ${esc(KD[w.k])}</small>`:""}<small class="qk"><i>${esc(w.q)}</i></small></div>`;
  return fn
   ?`<div class="person"><button class="w ${cls}" style="border-top:5px solid ${ROLES[w.role].c}" onclick="${fn}">${body}</button><button class="b filebtn" onclick="inspect(${w.id})">Personnel file</button></div>`
   :`<button class="w ${cls}" style="border-top:5px solid ${ROLES[w.role].c}">${body}</button>`;
@@ -2077,7 +2208,7 @@ function hdr(){
 }
 
 function toggleTheme(){const root=document.documentElement;const next=root.getAttribute("data-theme")==="light"?"dark":"light";root.setAttribute("data-theme",next);try{localStorage.setItem("rel_theme",next)}catch(e){}render()}
-function settingsMarkup(){const lightMode=document.documentElement.getAttribute("data-theme")==="light";return `<div id="settings-panel" onclick="if(event.target===this){settingsOpen=false;resetConfirm=false;render()}"><section class="settings-sheet"><div class="row" style="align-items:center;justify-content:space-between"><h2>Company settings</h2><button class="b filebtn" onclick="settingsOpen=false;resetConfirm=false;render()">Close</button></div><div class="settings-row"><div><b>Sound</b><p>Enable or silence game audio</p></div><button class="b settings-choice" onclick="mute=!mute;render()">${mute?"Muted":"Enabled"}</button></div><div class="settings-row"><div><b>Display</b><p>Choose the company's paperwork appearance</p></div><button class="b settings-choice" onclick="toggleTheme()">${lightMode?"Light mode":"Dark mode"}</button></div><div class="settings-row" style="display:block"><b>Company administration</b><p>Close the current company and begin again. Existing progress will be lost.</p><div class="settings-actions" style="margin-top:10px">${resetConfirm?`<button class="b settings-danger" onclick="settingsOpen=false;resetConfirm=false;init()">Confirm: start a new company</button><button class="b" onclick="resetConfirm=false;render()">Cancel</button>`:`<button class="b settings-danger" onclick="resetConfirm=true;render()">Start a new company</button>`}</div></div><div class="settings-version">The Reliables · Version 2.3</div></section></div>`}
+function settingsMarkup(){const lightMode=document.documentElement.getAttribute("data-theme")==="light";return `<div id="settings-panel" onclick="if(event.target===this){settingsOpen=false;resetConfirm=false;render()}"><section class="settings-sheet"><div class="row" style="align-items:center;justify-content:space-between"><h2>Company settings</h2><button class="b filebtn" onclick="settingsOpen=false;resetConfirm=false;render()">Close</button></div><div class="settings-row"><div><b>Sound</b><p>Enable or silence game audio</p></div><button class="b settings-choice" onclick="mute=!mute;render()">${mute?"Muted":"Enabled"}</button></div><div class="settings-row"><div><b>Display</b><p>Choose the company's paperwork appearance</p></div><button class="b settings-choice" onclick="toggleTheme()">${lightMode?"Light mode":"Dark mode"}</button></div><div class="settings-row" style="display:block"><b>Company administration</b><p>Close the current company and begin again. Existing progress will be lost.</p><div class="settings-actions" style="margin-top:10px">${resetConfirm?`<button class="b settings-danger" onclick="settingsOpen=false;resetConfirm=false;init()">Confirm: start a new company</button><button class="b" onclick="resetConfirm=false;render()">Cancel</button>`:`<button class="b settings-danger" onclick="resetConfirm=true;render()">Start a new company</button>`}</div></div><div class="settings-version">The Reliables · Version 2.6</div></section></div>`}
 
 function projectsPanel(){
  const st=computeStanding();
@@ -2125,14 +2256,17 @@ function renderDialogueBox(T,P){
  return `<div class="box dlgbox ${def.disaster?"disaster":""}">
   <h2>${esc(def.title)}</h2>
   <div class="dlgquote">${openingText}</div>
+  ${(()=>{const nt=NPC_TEMPER[T.dlg.id];if(!nt)return "";const ins=P.find(w=>w.role==="scout"||w.role==="auditor"||w.k==="sharp");return ins?`<p class="tag"><b>Reading intentions (${esc(ins.name)}):</b> ${esc(nt.read)}</p>`:`<p class="tag"><b>Intentions unclear.</b> Nobody here reads people well. A Scout, Auditor or Sharp-eyed worker would help.</p>`})()}
   <div class="dlgchoices">${def.options.map((opt,idx)=>{
    const evInfo=evalDlgOption(opt,P,sp);
    const successPct=Math.round((1-evInfo.risk)*100),partialPct=opt.part?Math.round(evInfo.risk*.48*100):0,failPct=Math.max(0,100-successPct-partialPct);
    const bits=[];if(opt.desc)bits.push(opt.desc);
+   if(opt.tactic)bits.push("Approach: "+TACT[opt.tactic]);
    if(evInfo.matchedRoles&&evInfo.matchedRoles.length){
-    const rLabel=(ROLE_DLG[evInfo.matchedRoles[0].role]||{label:evInfo.matchedRoles[0].role}).label;
+    const rLabel=(ROLE_DLG[evInfo.matchedRoles[0].role]||{label:evInfo.matchedRoles[0].role.charAt(0).toUpperCase()+evInfo.matchedRoles[0].role.slice(1)}).label;
     bits.push(`${rLabel} advantage`);
    }
+   evInfo.tags.filter(t=>t.show||(t.hid&&evInfo.insightful)).forEach(t=>bits.push(t.t));
    if(evInfo.gCost>0)bits.push(`Costs ${evInfo.gCost}g`);
    if(evInfo.oCost>0)bits.push(`Costs ${evInfo.oCost} oil`);
    if(!evInfo.affordable)bits.push("insufficient funds or oil");
