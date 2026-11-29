@@ -334,7 +334,10 @@ small,p,td,th,li{font-family:Alegreya,Georgia,serif}
 #top .top-stat .m{height:4px;margin-top:2px}
 #dock .dock-deploy{min-height:36px;width:min(320px,100%);max-width:none}
 #dock .b{min-height:34px}
-.dock-message{margin:0;padding:3px 8px;font-size:.85rem;line-height:1.25;max-height:26px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;text-overflow:ellipsis}
+.dock-message{margin:0;padding:3px 8px;font-size:.85rem;line-height:1.25;height:26px;max-height:26px;overflow:hidden;display:flex;align-items:center;white-space:nowrap;text-overflow:clip}
+.dock-ticker{display:inline-block;flex:0 0 auto;min-width:max-content;padding-left:100%;animation:dockTicker 22s linear infinite}
+@keyframes dockTicker{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.dock-ticker{animation:none;min-width:0;padding-left:0;white-space:normal;overflow:hidden;text-overflow:ellipsis}}
 main{padding-bottom:calc(var(--dockH,110px) + 16px)}
 .fight-overlay{inset:0 0 var(--dockH,110px)}
 @media(max-width:600px){
@@ -2415,7 +2418,8 @@ function dock(){
  const T=S.trip;
  const shown=(S.screen==="base"&&S.msg)?S.msg:(T&&T.res?T.res:"");
  logMsg(shown,!!T);
- const notice=(shown&&!(T&&T.cb))?`<div class="dock-message note" title="Open message log" onclick="logOpen=true;sfx('panelOpen');render()"><b class="logtag">LOG ▴</b> ${shown}</div>`:"";
+ const lastLog=(S.mlog||[]).slice(-1)[0];
+ const notice=lastLog?`<div class="dock-message note" title="Open message log" onclick="logOpen=true;sfx('panelOpen');render()"><b class="logtag">LOG ▴</b><span class="dock-ticker">${lastLog.k==="T"?"TRIP":"HQ"} · D${lastLog.d} · ${esc(lastLog.t)}</span></div>`:"";
  const deploy=(!S.trip&&S.screen==="base")?`<button class="b dock-deploy" onclick="go()" ${S.sel.length?"":"disabled"}>Deploy ${S.sel.length} worker${S.sel.length==1?"":"s"}</button>`:"";
  return notice+hdr()+deploy;
 }
