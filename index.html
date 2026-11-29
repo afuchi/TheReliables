@@ -20,6 +20,21 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 .w .meta small,.w .qk{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .person .filebtn{margin-top:auto;flex-shrink:0}
 .obl{margin:6px 0;text-align:left}
+.ros .w .qk,.ros .w .meta small{display:block;-webkit-line-clamp:unset;overflow:visible}
+.w .meta small.dos{display:block;margin-top:3px;text-align:left}
+.opsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:5px;margin:6px 0;text-align:left}
+.opc{background:var(--card);border:2px solid var(--line);border-radius:3px;padding:4px 6px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.opc.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.opc.off{opacity:.55}
+.opc-top{display:flex;gap:6px;align-items:center;min-width:0}
+.opc-face{flex:0 0 36px;width:36px;height:36px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--rc) 40%,transparent),transparent 75%)}
+.opc-face svg{width:36px;height:36px;display:block}
+.opc-id{min-width:0;line-height:1.1}
+.opc-id b{font-family:"Pirata One",Georgia,serif;font-weight:400;font-size:1rem}
+.opc-id small{display:block;font-size:.68rem;opacity:.85}
+.opc-i{display:inline-flex;gap:3px;font-size:.8rem}
+.opc-t{font-style:italic;font-size:.68rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opc-b .bar{height:4px;margin:2px 0}
 button.repcard{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 button.repcard:hover,button.repcard:focus-visible{border-color:var(--gold)}
 .repgo{display:block;margin-top:3px;color:var(--gold);font-weight:700;font-size:.72rem}
@@ -187,6 +202,7 @@ main{padding-bottom:30vh}
 .repcard b{display:block;font-size:.92rem;margin-bottom:2px}
 .repval{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
 .rep-section,.rep-section *{font-family:"Pirata One",Georgia,serif!important;font-weight:400}
+.charter-req-list,.charter-req-list *{font-family:"Pirata One",Georgia,serif!important;font-weight:400}
 .rep-section .repval{font-size:1.05rem}.rep-section .repcard b{font-size:1.05rem}.rep-section h3{font-size:1.15rem;opacity:1}
 .top-stat .substat{display:block;font:400 .7rem/1.1 Alegreya,Georgia,serif;opacity:.78;margin-top:2px}
 .top-stat.crates strong{font-size:1.16rem}.top-stat.oil strong{font-size:1.1rem}
@@ -471,10 +487,10 @@ const ROLES={
  hauler:{c:"#8a6a3b",cap:4,d:"Carries the most"},
  scout:{c:"#4f7a5a",cap:2,d:"Lowers danger; reads intentions"},
  brawler:{c:"#a8403a",cap:2,d:"Takes the edge off hits; intimidates"},
- accountant:{c:"#7a6aa8",cap:2,d:"Quarterly Review; debt disputes"},
- clerk:{c:"#a8923a",cap:2,d:"Form 27B; procedural checks"},
- union:{c:"#5a8a8a",cap:2,d:"Work Stoppage; collective bargaining"},
- lawyer:{c:"#8a5a7a",cap:2,d:"Technicality; contracts & loopholes"},
+ accountant:{c:"#7a6aa8",cap:2,d:"Quarterly Review; debt disputes and creative interpretation of totals"},
+ clerk:{c:"#a8923a",cap:2,d:"Form 27B; the correct form for situations in which no form is appropriate"},
+ union:{c:"#5a8a8a",cap:2,d:"Work Stoppage; collective bargaining and refusal to be eaten on company time"},
+ lawyer:{c:"#8a5a7a",cap:2,d:"Technicality; contracts, loopholes, and the precise definition of “alive”"},
  cutpurse:{c:"#6a6a6a",cap:2,d:"Finds hidden compartments"},
  lamplighter:{c:"#c9922a",cap:2,d:"Burns less oil"},
  debtor:{c:"#b08a6a",cap:3,d:"Balanced generalist"},
@@ -482,8 +498,8 @@ const ROLES={
  huntsman:{c:"#7a8a4a",cap:2,d:"Ranged shots, limited arrows"},
  smith:{c:"#8a7a7a",cap:1,d:"Repairs items; tools take space"},
  negotiator:{c:"#5a7ab8",cap:2,d:"Budget Meeting; general persuasion"},
- bureaucrat:{c:"#a89a6a",cap:2,d:"Filing Error; administrative obstruction"},
- auditor:{c:"#4a8a9a",cap:2,d:"Inspection reveals weakness and loot"},
+ bureaucrat:{c:"#a89a6a",cap:2,d:"Filing Error; delays, forms, and procedural obstruction"},
+ auditor:{c:"#4a8a9a",cap:2,d:"Inspection reveals weakness, discrepancies, and occasionally loot"},
  headsman:{c:"#7a2a2a",cap:2,d:"Devastating single swing"},
  occultist:{c:"#4a2a6a",cap:2,d:"Strong in the dark, at a price"},
  alchemist:{c:"#3a8a5a",cap:2,d:"Tonics heal the whole party"},
@@ -513,14 +529,14 @@ const STANDING_TIERS=[
 ];
 
 const EXP_CONTRACTS=[
- {id:"salvage",name:"Standard Salvage Run",minStanding:1,reqGuild:-5,quota:1,rewardMult:1,riskMod:0,oilMod:0,bonusGold:0,reputation:{},desc:"Routine cellar extraction. Baseline terms and 1+ crate quota."},
- {id:"recovery",name:"Official Recovery Operation",minStanding:1,reqGuild:-2,quota:2,rewardMult:1.2,riskMod:.03,oilMod:0,bonusGold:8,reputation:{bankStanding:1,guildStanding:1},desc:"Recover lost company crates. 2+ crate quota; +8g fee & +20% crate value."},
- {id:"rival_comm",name:"Rival Department Commission",minStanding:2,reqGuild:0,quota:2,rewardMult:1.25,riskMod:.04,oilMod:0,bonusGold:12,reputation:{guildStanding:1,rivalRel:-1},desc:"Commissioned by a rival office. +12g & +25% crate value; shifts Guild/Rivals."},
- {id:"high_stakes",name:"High-Risk Contract",minStanding:2,reqGuild:1,quota:3,rewardMult:1.45,riskMod:.08,oilMod:0,bonusGold:20,reputation:{bankStanding:1},desc:"High payout (3+ crates, +45% value, +20g) with stricter risk (+8%)."},
- {id:"property",name:"Company Asset Retrieval",minStanding:3,reqGuild:0,quota:2,rewardMult:1.3,riskMod:.05,oilMod:-0.5,bonusGold:15,reputation:{bankStanding:1,underRep:-1},desc:"Retrieve assets belonging to the company. Starts −0.5 oil; +15g & +30% value."},
- {id:"investigation",name:"Past Expedition Investigation",minStanding:3,reqGuild:0,quota:1,rewardMult:1.2,riskMod:.04,oilMod:0,bonusGold:10,reputation:{settlements:1,underRep:1},desc:"Investigate earlier shifts. Aids record recovery & boosts Settlements/Underground."},
- {id:"creature_debt",name:"Unpaid Creature Debt Collection",minStanding:4,reqGuild:1,quota:2,rewardMult:1.4,riskMod:.07,oilMod:0,bonusGold:18,reputation:{underRep:-1,guildStanding:1},desc:"Collect from entities ignoring money. +18g & +40% crate value; +7% danger."},
- {id:"gov_sponsored",name:"Government-Sponsored Run",minStanding:5,reqGuild:1,quota:3,rewardMult:1.55,riskMod:.06,oilMod:-0.5,bonusGold:25,reputation:{bankStanding:1,settlements:1,rivalRel:-1},desc:"State-backed run under strict terms (−0.5 oil, 3+ crates, +25g & +55% value)."}
+ {id:"salvage",name:"Standard Salvage Run",minStanding:1,reqGuild:-5,quota:1,rewardMult:1,riskMod:0,oilMod:0,bonusGold:0,reputation:{},desc:"A routine descent into the cellars. One crate is the minimum acceptable evidence that the day occurred."},
+ {id:"recovery",name:"Official Recovery Operation",minStanding:1,reqGuild:-2,quota:2,rewardMult:1.2,riskMod:.03,oilMod:0,bonusGold:8,reputation:{bankStanding:1,guildStanding:1},desc:"Recover company property, the ownership of which has never been in doubt (except during audits). Two crates required. Includes an 8g administrative fee and a 20% valuation uplift."},
+ {id:"rival_comm",name:"Rival Department Commission",minStanding:2,reqGuild:0,quota:2,rewardMult:1.25,riskMod:.04,oilMod:0,bonusGold:12,reputation:{guildStanding:1,rivalRel:-1},desc:"A rival department has commissioned work it cannot be seen commissioning. Two crates required. Includes 12g and a 25% valuation uplift. Relations may become complicated."},
+ {id:"high_stakes",name:"High-Risk Contract",minStanding:2,reqGuild:1,quota:3,rewardMult:1.45,riskMod:.08,oilMod:0,bonusGold:20,reputation:{bankStanding:1},desc:"Three crates required. The Bank has increased the valuation by 45% and added 20g. The danger allowance has also been increased, though nobody can locate the relevant form."},
+ {id:"property",name:"Company Asset Retrieval",minStanding:3,reqGuild:0,quota:2,rewardMult:1.3,riskMod:.05,oilMod:-0.5,bonusGold:15,reputation:{bankStanding:1,underRep:-1},desc:"Retrieve assets belonging to the company, as established by a deed whose location is classified. Starts with 0.5 less oil; pays 15g and values crates 30% higher."},
+ {id:"investigation",name:"Past Expedition Investigation",minStanding:3,reqGuild:0,quota:1,rewardMult:1.2,riskMod:.04,oilMod:0,bonusGold:10,reputation:{settlements:1,underRep:1},desc:"Investigate earlier shifts. The previous investigators are listed as missing, transferred, and successfully retired, depending on which department is asked."},
+ {id:"creature_debt",name:"Unpaid Creature Debt Collection",minStanding:4,reqGuild:1,quota:2,rewardMult:1.4,riskMod:.07,oilMod:0,bonusGold:18,reputation:{underRep:-1,guildStanding:1},desc:"Collect from entities that do not recognise currency, debt, or the authority of the Bank. Pays 18g and values crates 40% higher. Danger increases by 7%."},
+ {id:"gov_sponsored",name:"Government-Sponsored Run",minStanding:5,reqGuild:1,quota:3,rewardMult:1.55,riskMod:.06,oilMod:-0.5,bonusGold:25,reputation:{bankStanding:1,settlements:1,rivalRel:-1},desc:"A government-backed descent under strict terms. Starts with 0.5 less oil; requires three crates; pays 25g and increases crate value by 55%. The Minister has declined to visit."}
 ];
 
 const MAJOR_PROJECTS=[
@@ -584,30 +600,30 @@ const ADV_SPECS=[
  {id:"historian",name:"Company Historian",desc:"Historic discoveries +15% likely and worth +15g more."}
 ];
 const PRESTIGE_PROJECTS=[
- {id:"p_atrium",name:"The Grand Atrium",goldCost:260,pts:4,desc:"A lobby larger than the company. Daily upkeep −3g; Guild +1."},
+ {id:"p_atrium",name:"The Grand Atrium",goldCost:260,pts:4,desc:"A lobby large enough to accommodate the company, its creditors, and the creditors of its creditors. Daily upkeep −3g; Guild +1."},
  {id:"p_statue",name:"Founders' Statue",goldCost:300,pts:5,desc:"Bronze likeness of someone. Recovered crates sell +10%; Settlements +1."},
  {id:"p_bureau",name:"Deep Survey Bureau",goldCost:340,pts:4,desc:"Expeditions start with +1 oil; historic discoveries 10% likelier."},
- {id:"p_rail",name:"Private Rail Siding",goldCost:380,pts:5,desc:"A railway into the hole. +1 crate carrying capacity; −3% danger."},
- {id:"p_dept",name:"Department of Departments",goldCost:480,pts:8,desc:"Manages the other departments. Upkeep −15%; +4g per run in paperwork rebates."}
+ {id:"p_rail",name:"Private Rail Siding",goldCost:380,pts:5,desc:"A private railway descending into the hole. Nobody has established who is responsible for the return journey. +1 crate capacity; danger −3%."},
+ {id:"p_dept",name:"Department of Departments",goldCost:480,pts:8,desc:"A department whose sole purpose is to supervise the other departments. It has requested a larger department. Upkeep −15%; +4g per run in paperwork rebates."}
 ];
 const HIST_FINDS=[
  {n:"The Founding Ledger",detail:"The company's first account book. The first entry reads: 'Why are we down here?'",gold:40,pts:3},
- {n:"Surveyor's Brass Compass",detail:"Points at the Bank, regardless of orientation. Cataloguers consider this a feature.",gold:30,pts:2},
+ {n:"Surveyor's Brass Compass",detail:"Points towards the Bank regardless of where it is held, how it is turned, or whether the Bank is on the same continent. Cataloguers have classified this as a feature.",gold:30,pts:2},
  {n:"Charter of the Lower Cellars",detail:"A forgotten treaty granting the company the right to 'be here'.",gold:50,pts:3},
  {n:"Rival Founder's Tombstone",detail:"Gripe & Sons, 'We Were Here First'. The date predates the hole.",gold:35,pts:3},
  {n:"Sealed Minutes of the First Strike",detail:"The earliest recorded work stoppage. It is still ongoing.",gold:45,pts:3},
  {n:"The Unlabelled Crate",detail:"Inventory number zero. Opening it was forbidden by a memo that has since been lost.",gold:55,pts:4},
  {n:"A Portrait of the Previous Company",detail:"Smiling employees. All of them look like the current ones.",gold:40,pts:3},
- {n:"Map of the Deepest Floor",detail:"The final room is marked 'HEAD OFFICE'. It is labelled as 'under review'.",gold:60,pts:4}
+ {n:"Map of the Deepest Floor",detail:"The final room is marked “HEAD OFFICE”. A note beneath it reads “temporarily unavailable pending review”.",gold:60,pts:4}
 ];
 const ABSURD_DUTIES=[
  {t:"The Guild requires a ceremonial ribbon-cutting for a door that was already open.",g:-6},
  {t:"A commemorative plaque is unveiled for a memo. The memo is thrilled.",g:-4,p:1},
- {t:"The Ministry audits the audit of the audit. The company is found 'broadly consistent'.",g:8},
+ {t:"The Ministry audits the audit of the audit. The company is found “broadly consistent”, the highest rating available to an organisation that has not misplaced the original audit.",g:8},
  {t:"A statue of the company's mascot is delivered. Nobody recalls adopting a mascot.",g:-8,p:1},
- {t:"The Bank sends flowers on the company's behalf and bills the company for them.",g:-5},
+ {t:"The Bank sends flowers on the company’s behalf, charges the company for them, and requests reimbursement for the time spent arranging delivery.",g:-5},
  {t:"A school child's essay on the company wins a prize. Licensing fees arrive.",g:12},
- {t:"The government adds the company to its own flag, and invoices for the ink.",g:-7,p:1}
+ {t:"The government adds the company to its flag, then invoices the company for the ink on the grounds that it is now partly responsible for national representation.",g:-7,p:1}
 ];
 const LEGACY_TITLES=[[0,"Newly Chartered"],[10,"Established Fixture"],[25,"Local Landmark"],[45,"National Monument"],[70,"Institution Beyond Reason"],[100,"Geological Feature"]];
 
@@ -935,7 +951,7 @@ function charterOverhead(){
 }
 function charterPanel(){
  ensureCharter();
- const reqs=CHARTER_REQ.map(r=>{const ok=r.ok();return`<p style="margin:3px 0">${ok?"☑":"☐"} ${esc(r.t)}${r.p&&!ok?` <small style="opacity:.75">(${esc(r.p())})</small>`:""}</p>`}).join("");
+ const reqs=`<div class="charter-req-list">${CHARTER_REQ.map(r=>{const ok=r.ok();return`<p style="margin:3px 0">${ok?"☑":"☐"} ${esc(r.t)}${r.p&&!ok?` <small style="opacity:.75">(${esc(r.p())})</small>`:""}</p>`}).join("")}</div>`;
  if(!S.charter){
   return`<h3 class="s">The Permanent Charter</h3><div class="box" style="text-align:left"><p>The final institutional milestone. Once granted, the Bank can no longer close the company, and the postgame opens: endless contracts with rotating directives, riskier expeditions, rare historic discoveries, advanced crew specialities, rival seasons, prestige projects and a legacy record.</p>${reqs}<button class="b filebtn" style="margin-top:6px" onclick="grantCharter()" ${canCharter()?"":"disabled"}><b>${canCharter()?"Sign the Permanent Charter":"Requirements not met"}</b><small>${canCharter()?"Fee: "+CHARTER_FEE+"g. The Bank can no longer close the company.":"Complete every item on the list above."}</small></button></div>`;
  }
@@ -974,8 +990,8 @@ function generateRivalReport(){
 }
 
 const NAMES=["Gary","Brenda","Mortimer","Dolores","Ned","Philippa","Stan","Ottoline","Cuthbert","Wilma"];
-const QUIRKS=["Afraid of the dark, works in one","Insists the rats know him","Calls every wound “a scratch”","Has written his own epitaph","Keeps a spare leg “just in case”","Hums during ambushes","Sues things","Was promised a pension","Refuses to descend without a signed travel voucher","Insists the ghosts are in the wrong department"];
-const EPI=["The company sends its regrets, billed to the estate.","Their boots are returned. Their feet are not.","A moment of silence, then back to work.","Their desk will be reassigned by lunch."];
+const QUIRKS=["Afraid of the dark. Has requested a transfer to the night shift.","Insists the rats know him. They have asked that he stop saying this.","Calls every wound “a scratch”, including the one that required a new arm.","Has written his own epitaph. Management has returned it for formatting.","Keeps a spare leg “just in case”. No department accepts responsibility for it.","Hums during ambushes","Sues things. Has lost three cases against doors.","Was promised a pension. The promise has been entered as an asset.","Refuses to descend without a signed travel voucher. The voucher is currently underground.","Insists the ghosts are in the wrong department. The ghosts have filed a jurisdictional objection."];
+const EPI=["The company extends its condolences. The estate will receive an itemised invoice.","Their boots are returned to Stores. The question of the feet is referred to another department.","A moment of silence is observed, subject to the usual timekeeping rules. Work resumes.","Their desk is reassigned before lunch. The vacancy is considered successfully resolved."];
 const BRK=["eats the map","apologises to a wall","starts a union of one","adopts a rock","recites the safety manual backwards"];
 
 function logIncident(w,title,detail){
@@ -1003,7 +1019,7 @@ function checkStressSlips(phase){
   }else if(w.role==="scout"||w.role==="cutpurse"){
    if(phase==="deeper"){
     T.slipRisk=(T.slipRisk||0)+0.06;
-    txt="bolts ahead blindly without checking the ceiling (+6% danger).";
+    txt="advances rapidly without checking the ceiling. This is recorded as initiative (+6% danger).";
    }else{
     w.st=Math.min(10,w.st+1);
     txt="flinches at a shadow and bolts ahead, rattling their own nerves (+1 stress).";
@@ -1011,7 +1027,7 @@ function checkStressSlips(phase){
   }else if((w.role==="brawler"||w.role==="headsman")&&T.ev&&!T.dlg){
    T.lockedModes=T.lockedModes||{};
    T.lockedModes.t=1;T.lockedModes.s=1;
-   txt="swings wildly at a noise in the dark, ruining any chance to talk or sneak here.";
+   txt="attacks a noise in the dark. The opportunity to negotiate or sneak is hereby closed, pending investigation.";
   }else if((w.role==="medic"||w.role==="physician")&&S.items.length){
    const it=pick(S.items);
    it.u--;
@@ -1020,11 +1036,12 @@ function checkStressSlips(phase){
   }else if(w.role==="union"||w.role==="lawyer"){
    T.lockedAbility=T.lockedAbility||{};
    T.lockedAbility[w.id]=1;
-   txt="declares an unauthorised recess, locking out their combat ability for the next clash.";
+   txt="calls an unauthorised recess. Their combat duties are suspended until the next incident has been properly minuted.";
   }else{
    txt=`loses composure and ${pick(BRK)}.`;
   }
   w.incidents=(w.incidents||0)+1;
+  if(P.filter(x=>x.st>=8).length>=2){const others=party().filter(x=>x.id!==w.id&&x.st<10);if(others.length){others.forEach(x=>stUp(x));txt+=" Panic spreads through the party (+1 stress for everyone else)."}}
   pushBio(w,`Had a stress slip: ${txt}`);
   logIncident(w,"Out-of-Element Slip",txt);
   notes.push(`${esc(w.name)} (${esc(w.role)}) ${esc(txt)}`);
@@ -1146,15 +1163,15 @@ function triggerBreakdown(w){
 }
 
 const EV=[
-{n:"A chest labelled “DO NOT OPEN. Management”",min:1,c:[{t:"Open it",p:.4,g:3,h:3,s:2,ok:"Coins and a mild curse. Mostly coins.",no:"It bites. Chests should not bite."},{t:"Poke it with a stick",p:.1,g:1,h:1,s:1,ok:"One coin rolls out. Cowardice pays modestly.",no:"The stick is eaten. Morale follows."}]},
-{n:"Glowing mushrooms hum a tune you almost know",min:1,c:[{t:"Harvest them",p:.3,g:2,h:2,s:3,ok:"They scream a little, then sell well.",no:"The tune turns out to be a warning."},{t:"Sing along",p:.15,g:1,h:1,s:2,ok:"They drop a few spores of gratitude. Sellable.",no:"You were flat. They take it personally."}]},
-{n:"The tunnel ahead has opinions about being walked through",min:1,c:[{t:"Squeeze through",p:.4,g:3,h:3,s:2,ok:"You pop out the other side, slightly flatter and richer.",no:"The tunnel wins the argument."},{t:"Dig around",p:.2,g:1,h:2,s:1,ok:"Slow, dull, profitable. The tunnel sulks.",no:"Digging is a mistake the ceiling shares."}]},
-{n:"Three cultists worship a vending machine",min:2,c:[{t:"Rob them",p:.35,g:4,h:3,s:2,ok:"Their offering plate was surprisingly full.",no:"Turns out the machine fights back."},{t:"Join the ritual",p:.25,g:2,h:2,s:3,ok:"You are blessed with exact change.",no:"You were not on the guest list."}]},
-{n:"A skeleton asks if you have seen its dentist",min:2,c:[{t:"Lie and loot",p:.3,g:3,h:2,s:2,ok:"The dentist is a lie. The loot is not.",no:"It knows you lied. It has had time to learn."},{t:"Help it search",p:.15,g:1,h:1,s:3,ok:"You find the dentist. He is also a skeleton. Tips are good.",no:"The dentist finds you instead."}]},
-{n:"A vault door with a plaque: “Free samples”",min:3,c:[{t:"Force the door",p:.5,g:5,h:4,s:2,ok:"The samples are gold bars. The sample size is generous.",no:"The door was the sample."},{t:"Pick the lock",p:.3,g:3,h:2,s:1,ok:"Click. Cha-ching. A tidy little profit.",no:"The lock picks back."}]},
-{n:"Your late grandmother appears. She is not yours.",min:4,c:[{t:"Eat her stew",p:.4,g:5,h:4,s:3,ok:"Delicious, haunted, and surprisingly valuable.",no:"The stew had opinions. So did your stomach."},{t:"Listen to her story",p:.2,g:2,h:1,s:4,ok:"It takes four hours. She tips you in jewels.",no:"The story is true. That is the problem."}]},
-{n:"A mimic that has been very honest about being a mimic",min:1,c:[{t:"Hug it",p:.3,g:2,h:2,s:2,ok:"It is touched, and parts with some gold.",no:"It is not touched. It is hungry."},{t:"Respect its boundaries",p:.1,g:1,h:1,s:1,ok:"It tips you for being polite.",no:"It was a different kind of boundary."}]},
-{n:"A river of warm soup. Nobody asked why.",min:3,c:[{t:"Wade across",p:.4,g:4,h:3,s:2,ok:"Pearls in the soup. Gross, valuable.",no:"The soup is hot and has hands."},{t:"Skim the surface",p:.2,g:2,h:1,s:1,ok:"A ladle of treasure, no questions.",no:"Something skims you back."}]}
+{n:"A chest labelled “DO NOT OPEN. Management. This Means You.”",min:1,c:[{t:"Open it",p:.4,g:3,h:3,s:2,ok:"Coins, a mild curse, and a receipt for the curse. Mostly coins.",no:"It bites. Stores has confirmed that chests are not authorised to bite."},{t:"Poke it with a stick",p:.1,g:1,h:1,s:1,ok:"One coin rolls out. The stick is entered as a successful safety intervention.",no:"The stick is eaten. Morale is marked as “consumed with equipment”."}]},
+{n:"A patch of glowing mushrooms hums the company anthem. Nobody remembers approving one.",min:1,c:[{t:"Harvest them",p:.3,g:2,h:2,s:3,ok:"They scream a little, then sell well. Accounts classifies the screaming as packaging noise.",no:"The tune turns out to be a warning. The mushrooms have filed it under “staff communications”."},{t:"Sing along",p:.15,g:1,h:1,s:2,ok:"They drop a few spores of gratitude. Sellable.",no:"You were flat. They take it personally."}]},
+{n:"A cave-in has occupied the corridor. The Foreman insists the rubble is technically unassigned floor.",min:1,c:[{t:"Squeeze through",p:.4,g:3,h:3,s:2,ok:"You emerge on the other side, slightly flatter and carrying a revised understanding of ceiling ownership.",no:"The tunnel wins the argument. The company is advised not to appeal while still inside it."},{t:"Dig around",p:.2,g:1,h:2,s:1,ok:"Slow, dull, and profitable. The tunnel submits a complaint about unauthorised excavation.",no:"Digging is a mistake the ceiling shares."}]},
+{n:"Three cultists are conducting a procurement ritual around a vending machine.",min:2,c:[{t:"Rob them",p:.35,g:4,h:3,s:2,ok:"Their offering plate is full. The machine has been operating without a licence for years.",no:"The machine rejects the transaction and initiates debt recovery."},{t:"Join the ritual",p:.25,g:2,h:2,s:3,ok:"You are blessed with exact change.",no:"You were not on the guest list."}]},
+{n:"A skeleton asks whether the company dental plan covers employees who are already dead.",min:2,c:[{t:"Lie and loot",p:.3,g:3,h:2,s:2,ok:"The dentist is a lie. The loot is real. Benefits has declined to comment.",no:"It knows you lied. It has had several centuries to complete the relevant training."},{t:"Help it search",p:.15,g:1,h:1,s:3,ok:"You find the dentist. He is also a skeleton and accepts payment in teeth. The arrangement is not covered by the company plan.",no:"The dentist finds you instead. He has brought the invoice."}]},
+{n:"A vault door bears a plaque: “FREE SAMPLES. ONE PER CUSTOMER. CUSTOMERS MUST BE ALIVE.”",min:3,c:[{t:"Force the door",p:.5,g:5,h:4,s:2,ok:"The samples are gold bars. The vault has a generous interpretation of the word “sample”.",no:"The door was the sample. You have been charged for handling."},{t:"Pick the lock",p:.3,g:3,h:2,s:1,ok:"Click. Cha-ching. A tidy little profit, now awaiting approval from Finance.",no:"The lock picks back. Security has been informed that the lock is armed."}]},
+{n:"A grandmother appears. She is deceased, unfamiliar, and carrying a casserole with your name on it.",min:4,c:[{t:"Eat her stew",p:.4,g:5,h:4,s:3,ok:"Delicious, haunted, and surprisingly valuable. Catering has requested the recipe and a liability waiver.",no:"The stew has opinions. Your stomach has submitted a formal objection."},{t:"Listen to her story",p:.2,g:2,h:1,s:4,ok:"The story takes four hours and ends with a useful inheritance. The company has recorded the time as training.",no:"The story is true. This has been referred to Legal."}]},
+{n:"A mimic has disclosed its nature in writing and is awaiting the standard inspection.",min:1,c:[{t:"Hug it",p:.3,g:2,h:2,s:2,ok:"It is touched. It parts with some gold and asks whether this counts as a workplace relationship.",no:"It is not touched. It is hungry. The disclosure form did not mention this."},{t:"Respect its boundaries",p:.1,g:1,h:1,s:1,ok:"It tips you for being polite. A rare case of the service industry functioning as intended.",no:"It was a different kind of boundary. The company has no policy covering it."}]},
+{n:"A river of warm soup crosses the passage. Nobody has submitted the required environmental assessment.",min:3,c:[{t:"Wade across",p:.4,g:4,h:3,s:2,ok:"Pearls in the soup. The Health and Safety officer has requested that you stop describing it as soup.",no:"The soup is hot and has hands. The hands appear to be unionised."},{t:"Skim the surface",p:.2,g:2,h:1,s:1,ok:"A ladle of treasure. No questions are asked, which is itself a breach of procedure.",no:"Something skims you back. The incident is classified as reciprocal contact."}]}
 ];
 
 const ZONES=["The Leaky Cellar","The Gut Mines","The Bank’s Basement","The Original Works","The Unpaid City","The First Account"];
@@ -1172,11 +1189,11 @@ const TRAITS={
  opportunist:{n:"Opportunist",d:"Finds +1 crate on a successful fight"}
 },KEY=Object.keys(TRAITS),KD=Object.fromEntries(Object.entries(TRAITS).map(([k,v])=>[k,v.d]));
 
-const mk=r=>{
- const i=rnd(QUIRKS.length),m=6+(S?S.dorm:0);
+const mk=(r,cand)=>{
+ const i=rnd(QUIRKS.length),m=6+(cand?0:(S?S.dorm:0));
  const name=NAMES.length?NAMES.splice(rnd(NAMES.length),1)[0]:"Intern "+uid;
  return{
-  id:uid++,name,role:r,hp:m,max:m,st:0,q:QUIRKS[i],k:pick(KEY),
+  id:uid++,cand:cand?1:0,name,role:r,hp:m,max:m,st:0,q:QUIRKS[i],k:pick(KEY),
   xp:0,level:1,specs:[],pendingSpecs:[],
   bio:[`Hired as a ${r} (${QUIRKS[i].toLowerCase()}).`]
  };
@@ -1197,16 +1214,16 @@ const ITEMS=[
 const TAGN={f:"fight",t:"talk",s:"sneak"};
 const LEGACY_ITEMS={"Rusty sword":"Security's confiscated baton","Silver tongue medal":"Agatha's hand mirror","Skeleton key set":"Janitor's good broom","Lucky coin":"Auditor's lucky stamp","Oil-soaked wick":"Maintenance emergency wick","Gilded sack":"Stores Department sample sack","Cursed ring":"Clerk's provisional exemption"};
 const itd=n=>ITEMS.find(i=>i.n==(LEGACY_ITEMS[n]||n)),itm=c=>S.items.filter(x=>{const d=itd(x.n);return d&&(d.y==c.y||d.y[0]=="*")}).sort((a,b)=>itd(b.n).r-itd(a.n).r).slice(0,1);
-const sat=()=>S.items.length?`<h2>Staff-issued equipment</h2><div class="box"><p class="tag">All loans are temporary. The departments insist this is a distinction of legal importance.</p>${S.items.map(x=>`<p><b>${esc(itd(x.n).n)}</b> (${x.u} uses): ${esc(itd(x.n).d)}</p>`).join("")}</div>`:"";
-function favourShop(){const own=S.items.map(x=>itd(x.n)).filter(Boolean);return `<div class="box"><h3>Staff favours & equipment loans</h3><p>The Bank employs several departments whose staff have access to useful objects. Access is not the same as ownership. Ownership is not the same as permission. The forms are available on request.</p><div class="row">${ITEMS.map(d=>{const held=own.some(x=>x.y===d.y||(x.y[0]==="*"&&d.y[0]==="*"));const locked=(S.pres||0)<d.rank;const full=S.items.length>=6;const status=locked?`Available at rank ${d.rank}`:held?"Already issued":full?"Satchel full":S.gold<d.cost?"Insufficient funds":`${d.cost}g · ${d.u} uses`;return `<button class="b shop-option" onclick="requestFavor('${d.id}')" ${held||locked||full||S.gold<d.cost?"disabled":""}><b>${esc(d.n)}</b><small>${esc(d.d)}</small><small>${esc(status)}</small></button>`}).join("")}</div><p class="tag">Approval is included in the price. Enthusiasm is not.</p><button class="b" onclick="toggleFavours()"><b>Close requests</b></button></div>`}
+const sat=()=>S.items.length?`<h2>Staff-issued equipment</h2><div class="box"><p class="tag">All loans are temporary. The departments insist this is a distinction of legal importance, particularly when the object has been lost, broken, or eaten.</p>${S.items.map(x=>`<p><b>${esc(itd(x.n).n)}</b> (${x.u} uses): ${esc(itd(x.n).d)}</p>`).join("")}</div>`:"";
+function favourShop(){const own=S.items.map(x=>itd(x.n)).filter(Boolean);return `<div class="box"><h3>Staff favours & equipment loans</h3><p>The Bank employs several departments whose staff have access to useful objects. Access is not ownership. Ownership is not permission. Permission is not approval. Approval is not reimbursement. The forms are available on request.</p><div class="row">${ITEMS.map(d=>{const held=own.some(x=>x.y===d.y||(x.y[0]==="*"&&d.y[0]==="*"));const locked=(S.pres||0)<d.rank;const full=S.items.length>=6;const status=locked?`Available at rank ${d.rank}`:held?"Already issued":full?"Satchel full":S.gold<d.cost?"Insufficient funds":`${d.cost}g · ${d.u} uses`;return `<button class="b shop-option" onclick="requestFavor('${d.id}')" ${held||locked||full||S.gold<d.cost?"disabled":""}><b>${esc(d.n)}</b><small>${esc(d.d)}</small><small>${esc(status)}</small></button>`}).join("")}</div><p class="tag">Approval is included in the price. Enthusiasm is not.</p><button class="b" onclick="toggleFavours()"><b>Close requests</b></button></div>`}
 const RECRUIT_GRADE=["General applicant","Qualified specialist","Senior specialist","Exceptional specialist"];
 const recruitCost=r=>35+20*(RN[r]||0);
 function refreshRecruitment(){
  const maxTier=Math.min(3,S.pres||0),pool=Object.keys(ROLES).filter(r=>(RN[r]||0)<=maxTier),chosen=[];
- const addFrom=t=>{const options=pool.filter(r=>(RN[r]||0)===t&&!chosen.some(x=>x.role===r));if(!options.length)return;const role=pick(options),w=mk(role);chosen.push(w)};
+ const addFrom=t=>{const options=pool.filter(r=>(RN[r]||0)===t&&!chosen.some(x=>x.role===r));if(!options.length)return;const role=pick(options),w=mk(role,true);chosen.push(w)};
  if(maxTier>0)addFrom(maxTier);
  if(maxTier>1)addFrom(maxTier-1);
- while(chosen.length<3){const options=pool.filter(r=>!chosen.some(x=>x.role===r));if(!options.length)break;const role=pick(options),w=mk(role);chosen.push(w)}
+ while(chosen.length<3){const options=pool.filter(r=>!chosen.some(x=>x.role===r));if(!options.length)break;const role=pick(options),w=mk(role,true);chosen.push(w)}
  S.recruitOffers=chosen;S.recruitDay=S.day;
 }
 function toggleRecruitment(){S.deptWin=null;S.recruitShop=!S.recruitShop;if(S.recruitShop){S.favourShop=false;if(!Array.isArray(S.recruitOffers)||S.recruitDay!==S.day)refreshRecruitment()}sfx(S.recruitShop?"panelOpen":"panelClose");render()}
@@ -1215,7 +1232,7 @@ function recruitmentShop(){
  const maxCrew=8+((S.projects&&S.projects.hq)?1:0);
  return `<div class="box"><h3>Recruitment office</h3><p class="recruit-intro">The Bank maintains a list of people who have expressed an interest in employment. Some have qualifications. Others have references. A few have both, which has made them difficult to place.</p><p class="tag">Current applicants · Day ${S.day} · Hiring limit: ${Math.max(0,maxCrew-S.crew.length)} place${Math.max(0,maxCrew-S.crew.length)===1?"":"s"}</p>${offers.length?`<div class="recruit-grid">${offers.map(w=>{const tier=RN[w.role]||0,cost=recruitCost(w.role),blocked=S.crew.length>=maxCrew||S.gold<cost;return `<div class="recruit-card"><div class="recruit-tier">${RECRUIT_GRADE[tier]} · ${RANKS[tier]}</div>${card(w,"",null)}<button class="b shop-option" onclick="hireCandidate(${w.id})" ${blocked?"disabled":""}><b>Hire ${esc(w.name)}</b><small>${esc(ROLES[w.role].d)}</small><small>${cost}g · ${blocked?(S.crew.length>=maxCrew?"Company roster full":"Insufficient funds"):"Available immediately"}</small></button></div>`}).join("")}</div>`:`<p>No applicants remain on today's list. Recruitment is a slow process, particularly when conducted by the Bank.</p>`}<p class="tag">New applicants arrive tomorrow. The present ones have already been disappointed.</p><button class="b" onclick="toggleRecruitment()"><b>Close recruitment</b></button></div>`
 }
-function hireCandidate(id){const maxCrew=8+((S.projects&&S.projects.hq)?1:0);const i=(S.recruitOffers||[]).findIndex(w=>w.id===id);if(i<0||S.trip||S.crew.length>=maxCrew)return;const w=S.recruitOffers[i],cost=recruitCost(w.role);if(S.gold<cost)return;S.gold-=cost;S.spent=1;S.sp=(S.sp||0)+cost;S.crew.push(w);S.recruitOffers.splice(i,1);A("hire");S.msg=`${esc(w.name)} has joined the company as ${esc(w.role)}. Their references have been accepted provisionally.`;sfx("stamp");render()}
+function hireCandidate(id){const maxCrew=8+((S.projects&&S.projects.hq)?1:0);const i=(S.recruitOffers||[]).findIndex(w=>w.id===id);if(i<0||S.trip||S.crew.length>=maxCrew)return;const w=S.recruitOffers[i],cost=recruitCost(w.role);if(S.gold<cost)return;S.gold-=cost;S.spent=1;S.sp=(S.sp||0)+cost;S.crew.push(w);if(w.cand){w.cand=0;w.max+=(S.dorm||0);w.hp+=(S.dorm||0)}S.recruitOffers.splice(i,1);A("hire");S.msg=`${esc(w.name)} has joined the company as ${esc(w.role)}. Their references have been accepted provisionally.`;sfx("stamp");render()}
 
 const LN=["Bright","Dim","Dark","Pitch black"],LD=["Safer, but the loot is thin.","Balanced.","Richer loot, but riskier and more stressful.","Richest loot, very dangerous. Head home."],light=T=>{const f=T.oil/(8+2*S.lamp);return f>=.6?0:f>.25?1:f>0?2:3};
 const EN=/\brat\b|gargoyle|goblin|\beel\b|\bmoths?\b|bailiff|inspector|golem|sprite|spider|\btroll\b|bogeyman|watchman|\bbats?\b|cultist|skeleton|dragon|mimic|mannequin|choir|agent|ghost|clerk|undertaker|foreman|grandmother|taxidermist|debt collector|bell ringer|cave leech|hollow miner|foreman.s dog|filing cabinet|unfinished man|first receiver|stamping press|representatives/i;
@@ -1374,13 +1391,13 @@ const NEGOTIATIONS={
    const m=S.npcMem.ratCouncil||{};
    if(m.status==="allied")return"The Rat Council adjusts its tiny spectacles. “Ah, recognised signatories. Your footwear remains questionable, though your union dues are current.”";
    if(m.status==="offended")return"The Speaker bangs a thimble gavel. “You are the ones who demanded management. Management is currently sharpening its incisors.”";
-   return"The council recognises your presence. It has concerns regarding your footwear.";
+   return"The council recognises your presence. It has concerns regarding your footwear, your standing, and the absence of a signed declaration that your boots are not a form of hostile architecture.";
   },
   speakerHint:P=>pickSpeaker(P,["union","negotiator","scout","bureaucrat"]),
   options:[
    {key:"A",label:"Offer a reasonable bribe",approach:"Transactional · Low risk",desc:"Pay 8g (or 4g if favoured). Safe passage and a nearby stash.",costGold:()=>((S.rep.ratFavour||0)>=2?4:8),baseRisk:.16,roles:["accountant","negotiator","scout"],repKey:"ratFavour",
     ok:{text:"The treasurer bites each coin, nods solemnly, and stamps your boots ‘TEMPORARILY PERMITTED’. A side tunnel opens onto an unguarded stash.",crates:2,rep:{ratFavour:1},mem:"bribed",pass:true},
-    part:{text:"They pocket the silver, mutter about inflation, and point you toward a half-empty locker before scurrying off.",crates:1,stress:1,mem:"bribed"},
+    part:{text:"They pocket the silver, mutter about inflation, and point you towards a half-empty locker. The Council has recorded this as a successful monetary policy.",crates:1,stress:1,mem:"bribed"},
     fail:{text:"They take the coins as an admission of guilt and levy an immediate footwear surcharge on your shins.",hp:2,stress:1,rep:{ratFavour:-1},mem:"fined"}},
    {key:"B",label:"Recognise their union authority",approach:"Diplomatic · Long-term benefit",desc:"Formally acknowledge the Rodent Amalgamated Local.",baseRisk:.22,roles:["union","lawyer","bureaucrat","negotiator"],traits:["silver"],repKey:"ratFavour",
     ok:{text:"A tiny gavel falls in unison. You are entered into the minutes as Fraternal Observers. They gift a courtesy crate and promise future assistance.",crates:1,rep:{ratFavour:2,underRep:1},mem:"allied",pass:true},
@@ -1396,9 +1413,9 @@ const NEGOTIATIONS={
   id:"foreman_ghost",npc:"foremanGhost",title:"The Foreman Ghost",tag:"Negotiation encounter · Shift Checkpoint",
   opening:()=>{
    const m=S.npcMem.foremanGhost||{};
-   if(m.status==="paperwork")return"The Foreman Ghost hovers over a spectral clipboard. “Ah, reliable filers. Next batch of shift logs is ready for countersignature.”";
+   if(m.status==="paperwork")return"The Foreman Ghost hovers over a spectral clipboard. “Reliable filers. Excellent. The next batch of shift logs is ready for countersignature. The last batch is still awaiting its own countersignature.”";
    if(m.status==="tricked")return"The Foreman Ghost squints through his translucent spectacles. “Wait a minute. I never did finish auditing last century’s overtime…”";
-   return"Nobody leaves until the shift report is complete.";
+   return"Nobody leaves until the shift report is complete. This includes people who have already left.";
   },
   speakerHint:P=>pickSpeaker(P,["bureaucrat","clerk","accountant","union","scout"]),
   options:[
@@ -1411,7 +1428,7 @@ const NEGOTIATIONS={
     part:{text:"He disputes the merger date, yet grudgingly lets you pass while he drafts a query to Head Office.",stress:1,mem:"bypassed",pass:true},
     fail:{text:"“Then you owe back-dues under both regimes.” Cold spectral fingers seize your collars.",hp:2,stress:2,rep:{underRep:-1},clash:true}},
    {key:"C",label:"Ask whether he has completed his own timesheet",approach:"Misdirection · Slip past",desc:"Turn his own bureaucracy against him so the crew slips by.",baseRisk:.26,roles:["scout","union","bureaucrat","cutpurse"],repKey:"underRep",
-    ok:{text:"He freezes, muttering furiously about unpaid twilight differentials in 1894. Your crew slips past unseen and pockets a petty-cash tin.",crates:2,mem:"tricked",pass:true},
+    ok:{text:"He freezes, muttering about unpaid twilight differentials in 1894. The dispute predates the current wage structure, the current calendar, and possibly the tunnel. Your crew slips past and pockets a petty-cash tin.",crates:2,mem:"tricked",pass:true},
     part:{text:"He begins arguing with himself about meal breaks. You slip past safely, though his muttering rattles everyone’s nerves.",stress:1,mem:"tricked",pass:true},
     fail:{text:"“I am salaried, you insolent casual!” He slams the spectral gate across the tunnel.",hp:1,stress:2,mem:"annoyed",clash:true}}
   ]
@@ -1431,7 +1448,7 @@ const NEGOTIATIONS={
     part:{text:"He credits 12g to your account after deducting a 2g field-receipt fee. Standing slightly improved.",debtDelta:-10,rep:{bankStanding:1},stress:1,mem:"paid",pass:true},
     fail:{text:"He pockets the gold as ‘accrued stationary interest’ without touching the principal.",stress:2,rep:{bankStanding:0},mem:"paid"}},
    {key:"B",label:"Challenge the validity of the debt",approach:"Legal / Financial · Accountant/Lawyer bonus",desc:"Dispute compound clauses and missing signatures.",baseRisk:.38,roles:["accountant","lawyer","auditor","bureaucrat"],traits:["silver"],repKey:"bankStanding",
-    ok:{text:"Your citation of unratified sub-clauses forces him to write off 25g of phantom interest and surrender a seized crate.",debtDelta:-25,crates:1,rep:{bankStanding:1,underRep:1},mem:"disputed",pass:true},
+    ok:{text:"Your citation of unratified sub-clauses forces him to write off 25g of phantom interest and surrender a seized crate. He requests the citations in triplicate, for future disputes.",debtDelta:-25,crates:1,rep:{bankStanding:1,underRep:1},mem:"disputed",pass:true},
     part:{text:"He concedes a clerical irregularity and trims 10g from your balance, though he promises a stricter audit next time.",debtDelta:-10,stress:1,rep:{bankStanding:-1},mem:"disputed",pass:true},
     fail:{text:"He produces your wet signature on page forty. The penalty fee is added immediately—and he reaches for his truncheon.",debtDelta:15,stress:2,rep:{bankStanding:-2},clash:true}},
    {key:"C",label:"Offer to collect another debtor",approach:"Opportunistic · Gain contract",desc:"Take a Debtor Contract for +15g advance and future heat.",baseRisk:.24,roles:["brawler","scout","negotiator","cutpurse"],repKey:"rivalRel",
@@ -1486,7 +1503,7 @@ const NEGOTIATIONS={
    if(m.status==="signed")return"The Shift Supervisor peers over a ledger already smudged with your name. “Night shift is active. Do not lose the tin.”";
    if(m.status==="exempt")return"The Shift Supervisor taps a bereavement stamp. “Clause 9 still stands, regrettably. Keep your voice down.”";
    if(m.status==="redundant")return"The Shift Supervisor stares at a stopped pocket watch. “Closure is a management rumour. Still, your boots are in the way.”";
-   return"You are forty-seven years late for the morning briefing. Sign the sheet.";
+   return"You are forty-seven years late for the morning briefing. This is not a disciplinary matter; the disciplinary matter is that you have not signed the sheet.";
   },
   speakerHint:P=>pickSpeaker(P,["clerk","bureaucrat","lawyer","union","negotiator","scout"]),
   options:[
@@ -1510,7 +1527,7 @@ const NEGOTIATIONS={
    const m=S.npcMem.debtAssessor||{};
    if(m.status==="paid")return"The Debt Assessor flips to a prior goodwill entry. “Goodwill is temporary. Interest is not. Hold still.”";
    if(m.status==="disputed")return"The Debt Assessor adjusts his calipers. “Depreciation is being reviewed by Head Office. Meanwhile, you are here.”";
-   return"Good news. Your company has been selected for a field valuation. Please hold still.";
+   return"Good news. Your company has been selected for a field valuation. Please remain still while we determine which parts of it are technically company property.";
   },
   speakerHint:P=>pickSpeaker(P,["accountant","auditor","bureaucrat","scout","lawyer"]),
   options:[
@@ -1521,7 +1538,7 @@ const NEGOTIATIONS={
    {key:"B",label:"Dispute the depreciation rate on your crew",approach:"Accounting · Rebate or claim",desc:"Argue workers were worn down on arrival.",baseRisk:.34,roles:["accountant","auditor","lawyer"],traits:["silver"],repKey:"bankStanding",
     ok:{text:"You prove your workers were already broken on arrival. He adjusts the ledger in your favour and leaves a rebate.",gold:12,crates:1,rep:{bankStanding:1},mem:"disputed",pass:true},
     part:{text:"He trims a fraction off the valuation and lets you move on without further filing.",stress:1,mem:"disputed",pass:true},
-    fail:{text:"He agrees, reclassifies the crew as Scrap, and attempts to collect them.",hp:2,stress:2,rep:{bankStanding:-1},mem:"hostile",clash:true}},
+    fail:{text:"He agrees, reclassifies the crew as Scrap, and attempts to collect them. The valuation is disputed on the grounds that several are still speaking.",hp:2,stress:2,rep:{bankStanding:-1},mem:"hostile",clash:true}},
    {key:"C",label:"Ask to see his Bank identification",approach:"Inspection · Check credentials",desc:"Demand to inspect his Bank badge.",baseRisk:.38,roles:["bureaucrat","scout","clerk"],repKey:"underRep",
     ok:{text:"His badge expired three receivers ago. Embarrassed, he drops his briefcase and retreats.",crates:2,rep:{underRep:1},mem:"disputed",pass:true},
     part:{text:"His credentials are barely legible, so he hurries along rather than argue the margin.",stress:1,pass:true},
@@ -1534,14 +1551,14 @@ const NEGOTIATIONS={
    const m=S.npcMem.canteenGhost||{};
    if(m.status==="tab")return"The Canteen Ghost rattles a chipped saucer. “Mr Gripe’s tab is still open. Everybody else’s is too.”";
    if(m.status==="union")return"The Canteen Ghost leans across the counter. “Biscuit rules are under review by the pantry committee.”";
-   return"Tea is mandatory. Biscuit allocation is strictly one per surviving member.";
+   return"Tea is mandatory. Biscuit allocation is one per surviving member, subject to availability, committee approval, and the continued existence of the biscuit.";
   },
   speakerHint:P=>pickSpeaker(P,["union","brawler","negotiator","scout"]),
   options:[
    {key:"A",label:"Drink the tea without asking what is in it",approach:"Compliance · Quiet acceptance",desc:"Take the mug as ordered.",baseRisk:.20,roles:["scout","medic","physician"],repKey:"underRep",
     ok:{text:"Warm, bitter, and surprisingly restorative. There is a tarnished coin at the bottom of the mug.",gold:10,crates:1,rep:{underRep:1},pass:true},
     part:{text:"The tea is lukewarm and thin, but you finish the shift without incident.",stress:1,pass:true},
-    fail:{text:"The tea is cold bog water. Morale drops faster than the temperature.",stress:2,rep:{underRep:-1}}},
+    fail:{text:"The tea is cold bog water. The Canteen Ghost records a satisfactory serving temperature. Morale declines, but the form is complete.",stress:2,rep:{underRep:-1}}},
    {key:"B",label:"File a complaint about the biscuit shortage",approach:"Grievance · Union Rep/Brawler",desc:"Challenge the single-biscuit ration.",baseRisk:.32,roles:["union","brawler"],repKey:"underRep",
     ok:{text:"The ghost respects industrial action and slides an unopened tin across the counter.",crates:2,rep:{underRep:1},mem:"union",pass:true},
     part:{text:"A single extra crumb is conceded after a lengthy lecture on pantry budgets.",stress:1,mem:"union",pass:true},
@@ -1565,7 +1582,7 @@ const NEGOTIATIONS={
    {key:"A",label:"Propose a fifty-fifty split of the corridor",approach:"Bargain · Negotiator/Union Rep",desc:"Divide corridor salvage evenly.",baseRisk:.26,roles:["negotiator","union"],traits:["silver"],repKey:"rivalRel",
     ok:{text:"He spits, shakes hands, and points out a trap his own scout nearly walked into.",crates:2,rep:{rivalRel:1},pass:true},
     part:{text:"You share the passage quietly, taking only what fits without an argument.",crates:1,stress:1,rep:{rivalRel:1},pass:true},
-    fail:{text:"He agrees to fifty-fifty, takes the top half of your crates, and leaves you the floor.",crates:-1,stress:2,rep:{rivalRel:-1}}},
+    fail:{text:"He agrees to a fifty-fifty division, takes the upper half of your crates, and leaves you with the floor. The contract is technically fulfilled.",crates:-1,stress:2,rep:{rivalRel:-1}}},
    {key:"B",label:"Threaten to report their unlicensed dig to the Bank",approach:"Leverage · Lawyer/Brawler",desc:"Warn of a Bank audit.",baseRisk:.38,roles:["lawyer","brawler","auditor"],repKey:"rivalRel",
     ok:{text:"Nobody wants an audit. They back off quickly, leaving a heavy sack behind.",crates:2,rep:{rivalRel:-1},pass:true},
     part:{text:"They grumble and clear the passage, though nobody parts friendly.",stress:1,rep:{rivalRel:-1},pass:true},
@@ -1590,9 +1607,9 @@ const NEGOTIATIONS={
     part:{text:"She notes your contractor status in pencil and waves you out of her sight.",stress:1,pass:true},
     fail:{text:"Contractors are billed double for breathing company air.",gold:8,stress:2,rep:{bankStanding:-1}}},
    {key:"C",label:"Hand her a blank Form 27B and walk briskly away",approach:"Distraction · Clerk/Scout",desc:"Slip down the tunnel while she checks it.",baseRisk:.30,roles:["clerk","scout","cutpurse"],repKey:"underRep",
-    ok:{text:"She stops to check the margin width, giving you a clean head start down the tunnel.",crates:2,pass:true},
+    ok:{text:"She stops to inspect the margin width. You gain a clean head start while she determines whether the blank form is properly blank.",crates:2,pass:true},
     part:{text:"She mutters about missing stamps while you clear the doorway.",stress:1,pass:true},
-    fail:{text:"She finishes checking it before you reach the corner.",hp:2,stress:2,clash:true}}
+    fail:{text:"She finishes checking it before you reach the corner. She has marked the form “suspiciously concise”.",hp:2,stress:2,clash:true}}
   ]
  }
 };
@@ -1860,6 +1877,17 @@ function resolveDialogue(idx){
   sfx(pack.clash?"talkClash":"talkFail");
  }
 
+ {S.dlgLast=S.dlgLast||{};
+  const risks=def.options.map(o=>evalDlgOption(o,P,sp).risk),minR=Math.min(...risks),safest=evInfo.risk<=minR+1e-9&&def.options.length>1;
+  const repeat=S.dlgLast[def.id]===opt.key,mem=def.npc&&S.npcMem[def.npc]&&S.npcMem[def.npc].lastOption===opt.key;
+  const chance=safest?Math.min(.4,.12+(repeat||mem?.18:0)+(T.depth>=4?.04:0)):0;
+  S.dlgLast[def.id]=opt.key;
+  if(tier!=="fail"&&Math.random()<chance){
+   tier="fail";pack=Object.assign({},opt.fail);
+   pack.text="They were braced for exactly that approach and take offence at being handled by the book. "+pack.text;
+   pack.hp=Math.max(pack.hp||0,1);if(!pack.clash&&Math.random()<.5)pack.clash=true;
+   sfx(pack.clash?"talkClash":"talkFail");
+  }}
  const notes=[];
  if(pack.crates){
   if(pack.crates>0){
@@ -1932,7 +1960,7 @@ function resolveDialogue(idx){
 
  T.dlg=null;
  if(!party().length){
-  A("wipe");S.msg="Nobody came back. The crates did not either. "+pick(EPI);end(0);return;
+  A("wipe");S.msg="No personnel returned. No cargo was recovered. The company has classified the expedition as “completed without deliverables”. The form has been signed by nobody, on behalf of everybody. "+pick(EPI);end(0);return;
  }
  if(pack.clash){
   T.res=summary;
@@ -2025,13 +2053,13 @@ function retreatText(T){
  const parts=[];
  parts.push(c.oil>0?`Lose ${c.oil} lantern oil`:"No oil to spend (you stumble out in the dark)");
  parts.push(c.crates>0?`Abandon ${c.crates} crate${c.crates>1?"s":""}`:"Keep your cargo");
- return parts.join(". ")+". Crew remains safe.";
+ return parts.join(". ")+". The crew remains safe. This outcome has been entered as the principal deliverable.";
 }
 function applyRetreat(T){
  const c=Object.assign({},retreatCost(T));
  if(T.gv&&T.gv.rope&&c.crates>0){c.crates=0;T.gv.rope=0}
  T.oil=oil1(T.oil-c.oil);T.crates=Math.max(0,T.crates-c.crates);
- return `You back away in good order${c.oil?`: −${c.oil} oil`:""}${c.crates?`, ${c.crates} crate${c.crates>1?"s":""} abandoned`:""}. The crew is unharmed.`;
+ return `You back away in good order${c.oil?`: −${c.oil} oil`:""}${c.crates?`, ${c.crates} crate${c.crates>1?"s":""} abandoned`:""}. The crew is unharmed. The company considers this a satisfactory return on investment. Finance has requested that the word “satisfactory” be defined.`;
 }
 function retreatEvent(){
  const T=S.trip;if(!T||!T.ev)return;
@@ -2057,12 +2085,12 @@ const ARCH={
 };
 function encounterDeal(T,arch){
  const d=T.depth;
- if(arch==="toll")return{t:"Pay the toll",g:6+3*d,res:"The toll is paid and stamped. The collectors step aside with practised indifference."};
+ if(arch==="toll")return{t:"Pay the toll",g:6+3*d,res:"The toll is paid, receipted, stamped, and stamped again to confirm the first stamp was applied with sufficient conviction. The collectors step aside."};
  if(arch==="territorial"){return T.crates>0?{t:"Leave an offering",crates:1,res:"You leave a crate at the threshold. It sniffs it, loses interest in you, and lets the crew pass."}:{t:"Leave an offering",g:5+2*d,res:"You leave coins on the stone. It loses interest in you."}}
  if(arch==="rival")return{t:"Cut a deal",g:5+2*d,intel:1,rep:{rivalRel:1},res:"You split the find on paper and swap notes over the lantern. They leave you a map margin worth reading."};
  if(arch==="lost")return{t:"Hear them out",oil:1,intel:1,crate:.4,rep:{settlements:1},clue:1,res:"You spend an hour listening. They tell you where the old crews hid things, and thank you for being the first to ask."};
- if(arch==="official")return(S.r19Forms||0)>0?{t:"Present your papers",forms:1,res:"A signed Form R-19 changes hands and is stamped three times. Passage is granted."}:{t:"Pay the filing fee",g:8+3*d,res:"You have no Form R-19, so a fee is assessed. Passage is granted."};
- return{t:"Throw bait",crates:1,stress:1,res:"You toss a crate to it. It is eaten, crate included. The crew watches with some feelings and passes quietly."};
+ if(arch==="official")return(S.r19Forms||0)>0?{t:"Present your papers",forms:1,res:"Form R-19 is presented. It is inspected, countersigned, and stamped three times, once for each department that will deny having seen it. Passage is granted."}:{t:"Pay the filing fee",g:8+3*d,res:"You have no Form R-19, so a fee is assessed. Passage is granted."};
+ return{t:"Throw bait",crates:1,stress:1,res:"You offer it a crate. It consumes the crate, including the nails, and appears satisfied. The crew records the loss as a negotiated passage fee."};
 }
 function dealParts(dl){
  const c=[];
@@ -2127,7 +2155,7 @@ function winClash(T,B,L){
  if(B.home)return fin();
  const hadChoice=!!(T.ev&&T.ev.c[B.i]);
  if(hadChoice)choose(B.i,true);
- else{T.ev=null;T.res="You drive them off and carry on.";}
+ else{T.ev=null;T.res="The opposition withdraws. The crew proceeds, pending a review of the incident.";}
  if(S.trip===T&&!T.cb&&!T.ev&&T.res!=null&&party().length){
   const extra=combatRewards(T,B)+(B.r<=3?" A short, decisive fight: nobody is much the worse for it.":"");
   if(extra.trim()){T.res=(T.res||"")+" "+extra;T.crates=Math.min(T.crates,cap());}
@@ -2157,15 +2185,15 @@ function enemyTurn(T,B,L){
  }
  let v=pick(P);
  const br=P.find(x=>x.role==="brawler");
- if(br&&v!==br&&dm>1&&Math.random()<.5){v=br;dm=Math.max(1,dm-1);L.push("The blow is taken by "+br.name+", who steps in front.")}
- if(v.role==="scout"&&Math.random()<.4){L.push("The blow misses "+v.name+", who is somewhere else.");sfx("flee");return}
- if(B.cover>0){dm=Math.max(0,dm-2);B.cover--;L.push("The blow is blocked by the line of sacks.");sfx("parry");if(dm<=0)return}
- if(B.shield&&v.hp-dm<=0){B.shield=0;v.hp=1;A("tech");sfx("parry");L.push("The blow on "+v.name+" is disputed on a technicality. 1 HP remains.")}
+ if(br&&v!==br&&dm>1&&Math.random()<.5){v=br;dm=Math.max(1,dm-1);L.push("The blow is intercepted by "+br.name+", who steps in front.")}
+ if(v.role==="scout"&&Math.random()<.4){L.push("The attack fails to locate "+v.name+", who is somewhere else.");sfx("flee");return}
+ if(B.cover>0){dm=Math.max(0,dm-2);B.cover--;L.push("The blow is rejected by the temporary barrier of sacks. Stores will require them back.");sfx("parry");if(dm<=0)return}
+ if(B.shield&&v.hp-dm<=0){B.shield=0;v.hp=1;A("tech");sfx("parry");L.push("The attempted fatality of "+v.name+" is disputed on a technicality. The employee remains provisionally alive at 1 HP.")}
  else{
-  if(dm>=3){T.oil=Math.max(0,T.oil-.5);L.push("The lamp sloshes. -\u00bd oil.");sfx("oilSlosh")}
+  if(dm>=3){T.oil=Math.max(0,T.oil-.5);L.push("The lamp sloshes. Half an oil is lost. The incident is attributed to unsuitable handling conditions.");sfx("oilSlosh")}
   v.hp-=dm;stUp(v);v.hurt=dm;if(B.fx){B.fx.e=1;B.fx.ed=dm;B.fx.t=v.id}T.hit=[v.id];T.bad=1;flash();
   L.push("It "+verb+" "+v.name+" for "+dm+".");
-  if(!B.noInj){const ij=inj(v,dm,(B.r<=3?.6:1)*(P.some(w=>w.role==="medic")?.75:1));if(ij)L.push(ij)}else if(dm>=3)L.push("The medic's quick work prevents any lasting injury.");
+  if(!B.noInj){const ij=inj(v,dm,(B.r<=3?.6:1)*(P.some(w=>w.role==="medic")?.75:1));if(ij)L.push(ij)}else if(dm>=3)L.push("The medic's quick work prevents a lasting injury. The relevant form is completed while running.");
   if(v.hp<=0)L.push(kill(v));
  }
 }
@@ -2173,8 +2201,8 @@ function enemyIntent(B){
  if(B.tele)return"Winding up a heavy blow. A skip, stagger, Hauler block or Bureaucrat delay will stop it.";
  if(B.noSpecial>0)return"Intends a plain attack. Its special moves are suppressed.";
  const k=["strike","wind","special"][B.r%3];
- if(k==="strike")return"Intends a normal attack.";
- if(k==="wind")return"Is about to wind up a heavy blow (a light hit now, a hard one next).";
+ if(k==="strike")return"Intends a standard attack. The relevant paperwork is in order.";
+ if(k==="wind")return"Is preparing a heavy blow. The preliminary contact is considered a warning; the next one will be considered a result.";
  return"Intends its special move. "+(FD[B.f]||"It hits harder than usual.");
 }
 
@@ -2191,7 +2219,7 @@ function clash(a){
   T.cb=null;sfx("flee");
   const retCut=P.some(w=>hasSpec(w,"quick_escape"))?.075:.15;
   T.crates=Math.max(0,T.crates-Math.ceil(T.crates*retCut));
-  T.pre="You fled, leaving a little of the haul behind. The crew is unharmed. ";return fin();
+  T.pre="You withdrew under the emergency provisions, leaving a portion of the haul behind. The crew is unharmed. The company considers this a satisfactory return on investment. Finance has requested that the word “satisfactory” be defined. Stores will be informed that the missing crates were never really ours. ";return fin();
  }
  if(a=="run"&&T.oil<=0){
   const c=8*T.depth;
@@ -2220,27 +2248,27 @@ function clash(a){
   if(r=="brawler"){dmg=5+rnd(3)+tierBonus+(hasSpec(w,"hard_knuckles")?2:0);B.tele=0;sfx("heavyHit");L.push(w.name+" lands a heavy blow for "+dmg+", staggering it. Any wind-up is cancelled.")}
   if(r=="medic"){const h=P.slice().sort((x,y)=>x.hp-y.hp)[0];const healAmt=3+tierBonus+(hasSpec(w,"field_surgery")?2:0);h.hp=Math.min(h.max,h.hp+healAmt);h.st=Math.max(0,h.st-1-(hasSpec(w,"field_surgery")?1:0));B.noInj=1;S.healsCount=(S.healsCount||0)+1;sfx("heal");L.push(w.name+" patches "+h.name+" up. +"+healAmt+" HP, -1 stress, and no lasting injuries this round.")}
   if(r=="accountant"){B.weak=2+(lvl>=5?1:0);B.noSpecial=2;dmg=2;A("review");sfx("paperwork");if(hasSpec(w,"creative_accounting")){T.crates=Math.min(cap(),T.crates+1);L.push(w.name+" audits its last attack as an unauthorised expenditure: a 2 damage penalty, its attacks weaken, its special moves are frozen, and +1 crate is recovered.")}else{L.push(w.name+" audits its last attack as an unauthorised expenditure: a 2 damage penalty. Its attacks weaken for "+B.weak+" rounds and its special moves are frozen for 2.")}}
-  if(r=="clerk"){B.skip=1;B.tele=0;if(lvl>=9)B.weak=Math.max(B.weak,2);if(hasSpec(w,"procedural_delay"))B.weak=Math.max(B.weak,1);A("form27");sfx("paperwork");L.push(w.name+" cites Form 27B. Its next action lacks authorisation.")}
-  if(r=="union"){B.skip=1+(lvl>=9?1:0);B.tele=0;A("union");sfx("paperwork");L.push(w.name+" calls a work stoppage. It refuses to attack next turn.")}
+  if(r=="clerk"){B.skip=1;B.tele=0;if(lvl>=9)B.weak=Math.max(B.weak,2);if(hasSpec(w,"procedural_delay"))B.weak=Math.max(B.weak,1);A("form27");sfx("paperwork");L.push(w.name+" cites Form 27B. Its next action lacks authorisation. The creature has been asked to submit Form 27B before proceeding.")}
+  if(r=="union"){B.skip=1+(lvl>=9?1:0);B.tele=0;A("union");sfx("paperwork");L.push(w.name+" calls a work stoppage. The creature's next attack is suspended pending collective bargaining.")}
   if(ABX[r]){
    dmg=ABX[r](w,B,T,L,P)+((r==="debtor"||r==="huntsman"||r==="smith"||r==="headsman"||r==="occultist")?tierBonus:0);
    sfx(r==="headsman"?"heavyHit":r==="huntsman"?"bow":r==="occultist"?"darkPact":r==="physician"||r==="alchemist"?"heal":r==="debtor"?"coin":r==="smith"?"hit":"paperwork");
   }
   if(r=="cutpurse"){dmg=2+tierBonus;T.crates=Math.min(cap(),T.crates+1);sfx("coin");L.push(w.name+" lifts a purse off it for "+dmg+" damage and a crate\u2019s worth of coin.")}
   if(r=="lamplighter"){const oilGain=1+(lvl>=5?.5:0);T.oil=oil1(T.oil+oilGain);sfx("oilRefill");L.push(w.name+" trims the wick. +"+oilGain+" oil.")}
-  if(r=="lawyer"){B.shield=1+(lvl>=9?1:0);sfx("parry");L.push(w.name+" raises a technicality. The next killing blow will be disputed.")}
+  if(r=="lawyer"){B.shield=1+(lvl>=9?1:0);sfx("parry");L.push(w.name+" raises a technicality. The next killing blow will be disputed, delayed, and referred to a higher authority.")}
  }
  {const P2=party();B.r++;
-  if(T.oil<=0){P2.forEach(w=>stUp(w));if(dmg>0&&Math.random()<.3){dmg=0;L.push("Swung blindly in zero visibility; clipped "+pick(P2).name+"\u2019s shin instead.")}else L.push("Zero illumination. Stress rising per incident.")}
+  if(T.oil<=0){P2.forEach(w=>stUp(w));if(dmg>0&&Math.random()<.3){dmg=0;L.push("Swung blindly in zero visibility; clipped "+pick(P2).name+"\u2019s shin instead.")}else L.push("There is no illumination. Stress rises. The incident report will be completed when visibility permits, which may be never.")}
   if(B.expose&&dmg>0)dmg+=1;
  }
  B.hp-=dmg;B.fx={p:1,pd:dmg,ab:a[0]=="b"?B.abl:"Attack"};
  if(B.hp<=0){return winClash(T,B,L)}
- if(B.skip>0){B.skip--;B.tele=0;L.push("It does nothing, bound by procedure.")}
+ if(B.skip>0){B.skip--;B.tele=0;L.push("It does nothing. Procedure has prevailed over instinct, briefly.")}
  else if(party().length){if(enemyTurn(T,B,L)==="fled")return}
  B.noInj=0;
  B.log.push(...L);
- if(!party().length){A("wipe");S.msg="Nobody came back. The crates did not either. "+pick(EPI);T.cb=null;end(0);return}
+ if(!party().length){A("wipe");S.msg="No personnel returned. No cargo was recovered. The company has classified the expedition as “completed without deliverables”. The form has been signed by nobody, on behalf of everybody. "+pick(EPI);T.cb=null;end(0);return}
  render();
 }
 
@@ -2248,15 +2276,15 @@ const famOf=n=>/\brat\b|cave leech|foreman.s dog/i.test(n)?"swarm":/cultist|agen
 const maxD=()=>10+2*(S.round-1);
 
 const THIRD={
-"A chest labelled “DO NOT OPEN. Management”":["Read the warning aloud","The chest is embarrassed and opens. A crate of petty cash.","The warning was a legally binding instruction."],
-"Glowing mushrooms hum a tune you almost know":["Cover your ears and harvest the quiet ones","The quiet patch is full of sellable caps.","The quiet ones were keeping the others calm."],
-"The tunnel ahead has opinions about being walked through":["Apologise to the tunnel","It accepts the apology and opens a narrow route.","It requests a written apology, in triplicate."],
-"Three cultists worship a vending machine":["Insert an offering","The machine dispenses coins and a stale blessing.","The machine keeps the offering. The cultists keep you."],
-"A skeleton asks if you have seen its dentist":["Give it directions to the surface","It leaves you a purse and a very old appointment card.","It says the dentist is waiting just behind you."],
-"A vault door with a plaque: “Free samples”":["Read the terms and conditions","A loophole grants access to the sample cupboard.","The terms are written on the inside of the door."],
-"Your late grandmother appears. She is not yours.":["Ask for the family discount","She gives you a brooch and a warning about the Bank.","She asks which side of the family you stole it from."],
-"A mimic that has been very honest about being a mimic":["Ask it to hold your valuables","It returns them with interest. A crate of interest.","It interprets 'hold' as 'digest'."],
-"A river of warm soup. Nobody asked why.":["Ask the soup for directions","A spoon points to a dry crossing and a lost purse.","The soup answers in a language of bubbles."],
+"A chest labelled “DO NOT OPEN. Management. This Means You.”":["Read the warning aloud","The chest is embarrassed and opens. A crate of petty cash.","The warning was a legally binding instruction."],
+"A patch of glowing mushrooms hums the company anthem. Nobody remembers approving one.":["Cover your ears and harvest the quiet ones","The quiet patch is full of sellable caps.","The quiet ones were keeping the others calm."],
+"A cave-in has occupied the corridor. The Foreman insists the rubble is technically unassigned floor.":["Apologise to the tunnel","It accepts the apology and opens a narrow route.","It requests a written apology, in triplicate."],
+"Three cultists are conducting a procurement ritual around a vending machine.":["Insert an offering","The machine dispenses coins and a stale blessing.","The machine keeps the offering. The cultists keep you."],
+"A skeleton asks whether the company dental plan covers employees who are already dead.":["Give it directions to the surface","It leaves you a purse and a very old appointment card.","It says the dentist is waiting just behind you."],
+"A vault door bears a plaque: “FREE SAMPLES. ONE PER CUSTOMER. CUSTOMERS MUST BE ALIVE.”":["Read the terms and conditions","A loophole grants access to the sample cupboard.","The terms are written on the inside of the door."],
+"A grandmother appears. She is deceased, unfamiliar, and carrying a casserole with your name on it.":["Ask for the family discount","She gives you a brooch and a warning about the Bank.","She asks which side of the family you stole it from."],
+"A mimic has disclosed its nature in writing and is awaiting the standard inspection.":["Ask it to hold your valuables","It returns them with interest. A crate of interest.","It interprets 'hold' as 'digest'."],
+"A river of warm soup crosses the passage. Nobody has submitted the required environmental assessment.":["Ask the soup for directions","A spoon points to a dry crossing and a lost purse.","The soup answers in a language of bubbles."],
 "A choir of drowned miners needs a fourth for their quartet":["Ask for the sheet music","The notes reveal a hidden cache beneath the conductor.","They sing your name in the missing bar."],
 "The hole itself leans in and asks how you are":["Ask what it wants","It asks for the Master Ledger by name, then withdraws.","It says it wants you to stay."]
 };
@@ -2289,6 +2317,7 @@ function boot(){
 
 function continueCollections(){if(!S||!S.over||S.over.t!=="Debt paid")return;S.over=null;S.post=1;S.round=6;S.pres=5;S.debt=Math.round(S.debt*1.6/10)*10;S.due+=8;S.ext=0;S.contract=pick(POST_CONTRACTS).n;S.rec=[];S.storySeen=S.storySeen||[];S.msg=`<span class="stamp">CONTINUING OPERATIONS</span> Collections contract renewed. Current clause: <b>${esc(S.contract)}</b>. ${esc(POST_CONTRACTS.find(x=>x.n===S.contract).d)}`;S.screen="base";sfx("promotion");render()}
 
+const DEBT_MULT=[1.6,1.55,1.5,1.45,1.45];
 function bank(k){
  S._bankK=k;
  const D=S.debt;ensureRep();
@@ -2296,7 +2325,7 @@ function bank(k){
   if(S.gold<D)return;S.gold-=D;S.debtPaidOnce=1;modRep("bankStanding",1);sfx("promotion");
   if(S.charter&&S.round>=6){S.debt=Math.round(D*1.15/10)*10;S.due+=8;S.ext=0;S.gold+=60;S.total+=60;S.crew.forEach(w=>{w.hp=w.max;w.st=0});addLegacy(1,"Annual Charter Levy of "+D+"g settled. The Bank sent a thank-you card it then billed for.");S.msg=`<span class="stamp">LEVY SETTLED</span> The Bank accepts ${D}g and renews the Charter levy at a new, larger figure. Charter bonus: +60g and a fully rested crew.`}
   else if(S.round>=6){S.over={t:"Debt paid",m:`You settle the sixth account: ${D}g. The Bank acknowledges receipt, then asks whether you would like to continue handling its other accounts. ${S.crew.length} crew members survived to see it.`}}
-  else{S.round++;S.pres=Math.min(5,(S.pres||0)+1);S.gold+=50*S.pres;S.crew.forEach(w=>{w.hp=w.max;w.st=0});A("paid");if(S.round===6)A("final");S.debt=Math.round(D*1.6/10)*10;S.due+=8;S.ext=0;S.msg=`<span class="stamp">PAID</span> Debt paid! You are promoted to ${RANKS[Math.min(S.pres,5)]}. Promotion bonus: +${50*S.pres}g, and the crew is rested and fully patched up. The bank lends you more. Welcome to ${ZONES[S.round-1]}. ${MEMO[S.round-1]}`}
+  else{S.round++;S.pres=Math.min(5,(S.pres||0)+1);S.gold+=50*S.pres;S.crew.forEach(w=>{w.hp=w.max;w.st=0});A("paid");if(S.round===6)A("final");S.debt=Math.round(D*DEBT_MULT[Math.max(0,Math.min(DEBT_MULT.length-1,S.round-2))]/10)*10;S.due+=8;S.ext=0;S.msg=`<span class="stamp">PAID</span> Debt paid! You are promoted to ${RANKS[Math.min(S.pres,5)]}. Promotion bonus: +${50*S.pres}g, and the crew is rested and fully patched up. The bank lends you more. Welcome to ${ZONES[S.round-1]}. ${MEMO[S.round-1]}`}
  }
  if(k=="ext"&&!S.ext){const f=Math.ceil(D*((S.pres||0)>=5?.05:(S.pres||0)>=2?.1:.2));if(S.gold<f)return;S.gold-=f;S.ext=1;S.due+=4;S.debt=Math.round(D*1.1);A("ext");sfx("paperwork");S.msg="<span class=\"stamp\">EXTENDED</span> Extension granted. Fee "+f+"g, and the balance grows 10%. The bank is understanding in a very specific way."}
  if(k=="def"){S.defs=(S.defs||0)+1;S.pres=Math.max(0,(S.pres||0)-1);modRep("bankStanding",-2);A("def");sfx("default");if(S.defs>2&&!S.charter)S.over={t:"Repossessed",m:`Third default. You owed ${D}g and had ${S.gold}g. The bank takes the crew, the sacks, and the tavern. The lamp, it leaves, out of pity.`};else{const z=Math.floor(S.gold*.6);S.gold-=z;S.debt=Math.round(D*1.25);S.due+=6;S.ext=0;S.msg=`<span class="stamp">DEFAULTED</span> ${S.charter?"The Charter prevents repossession; the Bank files a strongly worded sigh. ":""}Default recorded. The bank seizes ${z}g and restructures the debt to ${S.debt}g. You have 6 more days.`}}
@@ -2355,13 +2384,13 @@ function reportMarkup(){
  const stamp=`<div class="rstamp${R.wipe||R.dead.length||!ok?" bad":""}"><b>${sm[0]}</b><small>${sm[1]} · Dept. of Recovered Property</small></div>`;
  const bon=[["Documents",R.docBonus],["Contract",R.bonus],["Archive",R.arch]].filter(x=>x[1]>0).map(x=>x[0]+" +"+x[1]+"g").join(" · ");
  let m=h("Haul &amp; finances");
- if(R.failed&&!R.crates&&!R.price)m+=p("No crates were brought back.");
+ if(R.failed&&!R.crates&&!R.price)m+=p("No crates were recovered. The expedition nevertheless generated several pages of documentation.");
  else m+=p(`Crates ${R.crates}/${R.cap} × ${R.price}g = ${R.crates*R.price}g`)+(bon?p(bon):"")+p(`Total earned <b class="g">+${R.earn}g</b>`);
  if(R.bounty)m+=p(R.bounty.done?`Guild bounty “${esc(R.bounty.n)}” <b class="g">completed</b>: standing +1, +${R.bounty.forms} Form R-19`:`Guild bounty “${esc(R.bounty.n)}” not met.`);
  if(R.ins)m+=p(`Guild hazard policy repaid <b class="g">+${R.ins}g</b>`);
  m+=p(`Upkeep −${R.maint||0}g · Funds <b>${R.gold}g</b> vs debt <b class="d">${R.debt}g</b> (${Math.max(0,R.debt-R.gold)}g still needed)`);
  m+=h("Depth &amp; risk")+p(`Deepest depth ${R.depth} · ${esc(R.ct)}`+(R.wipe||R.failed?"":` · Oil left ${R.oil} · Quota ${R.met?"met":"not met"} (${R.quota} crate${R.quota==1?"":"s"})`));
- m+=h("Casualties")+(R.dead.length?R.dead.map(d=>p(`<b>${esc(d.n)}</b> (${esc(d.r)}) lost at depth ${d.d} · ${esc(d.by)}`)).join(""):p("No casualties."));
+ m+=h("Casualties")+(R.dead.length?R.dead.map(d=>p(`<b>${esc(d.n)}</b> (${esc(d.r)}) lost at depth ${d.d} · ${esc(d.by)}`)).join(""):p("No casualties. This is a welcome change and will not be used as a precedent."));
  m+=h("XP &amp; progression");
  if(R.wipe||!R.xp.length)m+=p("No extraction XP: nobody came back.");
  else m+=(R.mult<1?p(`Survival ${R.alive}/${R.dep}: extraction XP ×${R.mult}`):"")+R.xp.map(x=>p(`<b>${esc(x.n)}</b> (${esc(x.r)}) +${x.xp} XP → Lv.${x.lv} (${x.tot} XP)${x.up?' <span class="stamp">LEVEL UP</span>':""}${x.spec?' <span class="stamp" style="color:var(--gold);border-color:var(--gold)">SPEC READY</span>':""}`)).join("");
@@ -2378,7 +2407,7 @@ function logMsg(cur,trip){
 }
 function logMarkup(){
  const L=(S&&S.mlog)||[];
- return `<div id="msglog-panel" onclick="if(event.target===this){logOpen=false;sfx('panelClose');render()}"><section class="msglog-sheet" role="dialog" aria-label="Message log"><div class="row" style="align-items:center;justify-content:space-between"><h2>Message log</h2><button class="b filebtn" onclick="logOpen=false;sfx('panelClose');render()">Close</button></div><div id="msglog-list">${L.length?L.map(e=>`<p class="lg ${e.k==="T"?"trp":"crew"}"><b>${e.k==="T"?"TRIP":"HQ"} · D${e.d}</b> ${e.t}</p>`).join(""):'<p class="tag">Nothing filed yet.</p>'}</div></section></div>`;
+ return `<div id="msglog-panel" onclick="if(event.target===this){logOpen=false;sfx('panelClose');render()}"><section class="msglog-sheet" role="dialog" aria-label="Message log"><div class="row" style="align-items:center;justify-content:space-between"><h2>Message log</h2><button class="b filebtn" onclick="logOpen=false;sfx('panelClose');render()">Close</button></div><div id="msglog-list">${L.length?L.map(e=>`<p class="lg ${e.k==="T"?"trp":"crew"}"><b>${e.k==="T"?"TRIP":"HQ"} · D${e.d}</b> ${e.t}</p>`).join(""):'<p class="tag">No notices have been received. This should not be interpreted as evidence that nothing happened.</p>'}</div></section></div>`;
 }
 function dock(){
  if(!S||S.screen=="intro"||S.over)return"";
@@ -2394,7 +2423,7 @@ function stage(T){const B=T.cb,P=party(),fx=B.fx||{};delete B.fx;
  const pf=P.map((w,i)=>`<g transform="translate(${16+i*64},77) scale(1.3)"><g class="pidle${w.st>=6?" pj":""}" style="animation-delay:-${i*.45}s"><g class="${fx.t==w.id?"hf":""} ${w.hp/w.max<=.5?"slp":""}">${fig(w).replace(/<svg[^>]*>|<\/svg>/g,"")}</g></g></g>`).join("");
  return `<svg class="stage" viewBox="0 0 600 170" role="img" aria-label="Clash"><rect y="146" width="600" height="24" fill="var(--line)" opacity=".5"/><g class="${fx.p&&fx.pd>0?"lr":""}">${pf}</g><g class="${fx.e?"ll":""}"><g class="idle" style="animation-duration:${{swarm:.6,thief:.9,guard:3.2,hollow:2.8}[B.f]||2.4}s"><g transform="translate(${500+(B.hp<=B.max*.5?4:0)},${36+(B.hp<=B.max*.25?14:B.hp<=B.max*.5?7:0)}) rotate(${B.hp<=B.max*.25?14:B.hp<=B.max*.5?6:0},0,40) scale(${B.hp<=B.max*.25?1.75:B.hp<=B.max*.5?2:2.2})" opacity="${B.hp<=B.max*.25?.7:B.hp<=B.max*.5?.88:1}">${foe(B.n,0)}</g></g></g><rect x="440" y="6" width="130" height="8" fill="var(--line)"/><rect x="440" y="6" width="${130*Math.max(0,B.hp)/B.max}" height="8" fill="var(--blood)"/>${fx.p&&fx.pd>0?`<g transform="translate(455,86)"><path class="spark" d="M0-14L4-4 14 0 4 4 0 14-4 4-14 0-4-4z" fill="#ffd36b"/></g><text class="fl2" x="470" y="70">\u2212${fx.pd}</text>`:""}${fx.e?`<g transform="translate(70,90)"><path class="spark" d="M0-14L4-4 14 0 4 4 0 14-4 4-14 0-4-4z" fill="#ff5a4a"/></g><text class="fl2" style="fill:var(--blood)" x="60" y="70">\u2212${fx.ed}</text>`:""}${fx.ab&&fx.ab!="Attack"?`<text class="fl2" x="40" y="40">${esc(fx.ab)}</text>`:""}</svg>`}
 
-function fin(){const T=S.trip;T.arr=1;T.pre=T.pre||"You fought your way out. ";home()}
+function fin(){const T=S.trip;T.arr=1;T.pre=T.pre||"You secured an exit by means of sustained disagreement. ";home()}
 const disc=()=>1-Math.min(.6,.1*S.dorm+(S.pres>=4?.15:0)),cTav=()=>S.crew.some(w=>w.st>0)?Math.max(1,Math.round(20*disc())):0,cDoc=()=>Math.max(0,Math.round(S.crew.reduce((a,w)=>a+Math.min(3,w.max-w.hp),0)*4*disc()*gMed()));
 const rankBenefit=()=>S.pres>=5?"Managing Partner: loan extensions cost 5%.":S.pres>=4?"Partner: recovery services cost 15% less.":S.pres>=3?"Senior Associate: crates sell for 10% more.":S.pres>=2?"Associate: senior specialists and advanced equipment unlocked.":S.pres>=1?"Contractor: specialist recruitment and expedition equipment unlocked.":"Probationary: no privileges. The badge is temporary.";
 
@@ -2428,7 +2457,7 @@ function init(){
   deep:1,total:0,round:1,dorm:0,mkt:0,day:1,gold:50,debt:350,due:9,
   crew:["hauler","scout","brawler","medic"].map(mk),
   sacks:0,lamp:0,sel:[],recruitOffers:[],recruitDay:0,recruitShop:false,favourShop:false,
-  screen:"base",msg:"Day one. The Bank of Mild Threats has lent you 350g and one polite instruction: go down the hole under its basement and bring back what is “owed.” It will not say what.",
+  screen:"base",msg:"Day one. The Bank of Mild Threats has advanced you 350g and issued one courteous instruction: descend beneath the basement and recover what is “owed”. It has declined to define “what”, “owed”, or the precise legal status of the hole.",
   trip:null,over:null
  };
  const pk=LIFE.pk||{};S.pres=pk.rank?1:0;if(pk.seed)S.gold+=30;if(pk.kit){const d=pick(ITEMS.filter(d=>d.rank<=(S.pres||0)));S.items.push({n:d.n,u:d.u})}
@@ -2463,7 +2492,7 @@ function fig(w){
  h+=`<circle cx="20" cy="15" r="9" fill="${skin}" stroke="${ink}" stroke-width=".8"/><circle cx="11.2" cy="15.5" r="1.7" fill="${skin}" stroke="${ink}" stroke-width=".5"/><circle cx="28.8" cy="15.5" r="1.7" fill="${skin}" stroke="${ink}" stroke-width=".5"/><path d="M25.5 7.6a9 9 0 0 1 0 14.2q4.5-6.6 0-14.2z" fill="#000" opacity=".14"/>`;
  h+=`<path d="M11.2 12q1-8.6 8.8-8.6t8.8 8.6q-3-4.2-8.8-4.2t-8.8 4.2z" fill="${hair}" stroke="${ink}" stroke-width=".5"/>`;
  h+=sc?`<circle cx="16.5" cy="14" r="2.6" fill="#fff"/><circle cx="23.5" cy="14" r="2.6" fill="#fff"/><circle cx="16.5" cy="14" r="1" fill="#000"/><circle cx="23.5" cy="14" r="1" fill="#000"/><path d="M16 20q4-3 8 0" stroke="#000" fill="none"/>`:`<circle cx="17" cy="14" r="1.3" fill="#222"/><circle cx="23" cy="14" r="1.3" fill="#222"/><path d="M17 19h6" stroke="#222"/>`;
- for(let i=0;i<S.sacks;i++)h+=`<circle cx="7" cy="${44-i*9}" r="5" fill="#a98a55" stroke="#6b4f26"/><path d="M5 ${40-i*9}h4" stroke="#6b4f26"/>`;
+ for(let i=0;i<(w.cand?0:S.sacks);i++)h+=`<circle cx="7" cy="${44-i*9}" r="5" fill="#a98a55" stroke="#6b4f26"/><path d="M5 ${40-i*9}h4" stroke="#6b4f26"/>`;
 
  if(w.role=="hauler")h+=`<circle cx="32" cy="31" r="8" fill="#a98a55" stroke="#6b4f26" stroke-width=".9"/><path d="M28 24q4 3 8 0" fill="none" stroke="#6b4f26"/><path d="M11 8.5q9-7 18 0v2.6H11z" fill="#6b4f26" stroke="${ink}" stroke-width=".7"/><path d="M12 9.5q8-4 16 0" stroke="#c9a56a" stroke-width=".9" fill="none" opacity=".7"/>`;
  if(w.role=="scout")h+=`<path d="M10 17q-1.6-14 10-14t10 14q-3-7.4-10-7.4T10 17z" fill="#33382a" stroke="${ink}" stroke-width=".8"/><circle cx="16.5" cy="14" r="3" fill="none" stroke="#4b4b43" stroke-width="1.2"/><circle cx="23.5" cy="14" r="3" fill="none" stroke="#4b4b43" stroke-width="1.2"/><path d="M19.5 14h1" stroke="#4b4b43"/><path d="M31 25l6 15" stroke="#8a6a3b" stroke-width="1.6"/>`;
@@ -2521,13 +2550,38 @@ function slipForecast(w){
  if(r==="union"||r==="lawyer")return "Likely to declare a recess and lock out their combat ability.";
  return "Likely to lose composure at a bad moment.";
 }
-function card(w,cls,fn){
+const panicState=w=>w.st>=10?"Breaking point":w.st>=7?"Slip risk":w.st>=5?"Uneasy":w.st>=3?"Mildly concerned":"Composed";
+function specNames(w){return (w.specs||[]).map(id=>{const l=ROLE_SPECIALITIES[w.role]||[];const f=l.find(x=>x.id===id);return f?f.name:id})}
+function dossier(w){
+ const cap=(ROLES[w.role].cap||0)+(S.sacks||0)+(hasSpec(w,"pack_mule")?2:0);
+ const sp=specNames(w);
+ const note=performance(w)[0];
+ return `<small class="dos"><b>State:</b> ${panicState(w)} (stress ${w.st}/10)</small><small class="dos"><b>Loadout:</b> carries ${cap} crate${cap===1?"":"s"}${sp.length?" · "+esc(sp.join(", ")):" · no specialities yet"}</small><small class="dos"><b>Record:</b> ${w.trips||0} trip${(w.trips||0)===1?"":"s"} · ${w.earn||0}g earned · deepest ${w.best||0}</small><small class="dos"><i>Clerk's note: ${esc(note)}</i></small>`;
+}
+function statusTag(w,sel){
+ if(w.st>=10)return "Refuses stairs";
+ if(w.st>=7)return "Filing grievances";
+ if(w.hp/w.max<=.34)return "Provisionally alive";
+ if(w.inj)return "Liability, duly filed";
+ if(w.st>=5)return "Over-caffeinated";
+ if(w.pendingSpecs&&w.pendingSpecs.length)return "Awaiting promotion paperwork";
+ if(sel)return "Cleared for descent";
+ return "Adequately employed";
+}
+const isAvail=w=>w.st<10;
+const faceOf=w=>fig(w).replace('viewBox="0 0 40 56"','viewBox="9 1 22 23"');
+function opsCard(w){
+ const sel=S.sel.includes(w.id),av=isAvail(w),lvl=w.level||levelFromXp(w.xp||0),rc=ROLES[w.role].c;
+ const ico=`${w.pendingSpecs&&w.pendingSpecs.length?'<span title="Speciality ready" style="color:var(--gold)">★</span>':""}${w.inj?'<span title="Permanent injury" style="color:var(--blood)">✚</span>':""}${w.st>=7?'<span title="Slip risk" style="color:var(--blood)">⚠</span>':""}`;
+ return `<div class="opc ${sel?"sel":""} ${av?"":"off"}" style="border-top:3px solid ${rc}"><div class="opc-top"><div class="opc-face" style="--rc:${rc}">${faceOf(w)}</div><div class="opc-id"><b>${esc(w.name)}</b> <span class="opc-i">${ico}</span><small>${esc(w.role)} · Lv.${lvl}</small><div class="opc-t">${esc(statusTag(w,sel))}</div></div></div><div class="opc-b" title="HP ${w.hp}/${w.max} · stress ${w.st}/10"><div class="bar"><i style="width:${w.hp/w.max*100}%;background:var(--blood)"></i></div><div class="bar"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div></div></div>`;
+}
+function card(w,cls,fn,full){
  const rDlg=ROLE_DLG[w.role];
  const lvl=w.level||levelFromXp(w.xp||0);
  const nextXp=nextLevelXp(lvl);
  const pend=(w.pendingSpecs&&w.pendingSpecs.length)?`<span class="stamp" style="color:var(--gold);border-color:var(--gold)">SPEC READY</span>`:"";
  const rc=ROLES[w.role].c;
- const body=`${w.hurt?`<span class="fl">−${w.hurt}</span>`:""}<div class="pbd" style="--rc:${rc}">${fig(w)}</div><b>${esc(w.name)}</b><small class="rl"><span style="color:${rc};font-weight:700">${esc(w.role)}</span> · <span style="color:var(--gold)">Lv.${lvl}${lvl>=10?" Vet":""}</span></small><div class="stamps">${pend}${w.hp/w.max<=.34?'<span class="stamp">PROVISIONALLY ALIVE</span>':""}${cls.includes("sel")?'<span class="stamp" style="color:var(--gold);border-color:var(--gold)">ASSIGNED</span>':""}${w.inj?'<span class="stamp">LIABILITY</span>':""}${w.st>=10&&!S.trip?'<span class="stamp">MAX STRESS · WON\'T DEPLOY</span>':""}</div><div class="bar" title="HP"><i style="width:${w.hp/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>HP ${w.hp}/${w.max} · stress ${w.st}/10${w.inj?" · injured x"+w.inj:""}</small><div class="meta"><small>${esc(ROLES[w.role].d)}</small><small>XP ${w.xp||0}${lvl<10?"/"+nextXp:" (MAX)"}</small>${rDlg?`<small style="color:var(--moss)">Talk: ${esc(rDlg.domain)}</small>`:""}${w.k&&TRAITS[w.k]?`<small>Trait: ${esc(TRAITS[w.k].n)} · ${esc(KD[w.k])}</small>`:""}<small class="qk"><i>${esc(w.q)}</i></small></div>`;
+ const body=`${w.hurt?`<span class="fl">−${w.hurt}</span>`:""}<div class="pbd" style="--rc:${rc}">${fig(w)}</div><b>${esc(w.name)}</b><small class="rl"><span style="color:${rc};font-weight:700">${esc(w.role)}</span> · <span style="color:var(--gold)">Lv.${lvl}${lvl>=10?" Vet":""}</span></small><div class="stamps">${pend}${w.hp/w.max<=.34?'<span class="stamp">PROVISIONALLY ALIVE</span>':""}${cls.includes("sel")?'<span class="stamp" style="color:var(--gold);border-color:var(--gold)">ASSIGNED</span>':""}${w.inj?'<span class="stamp">LIABILITY</span>':""}${w.st>=10&&!S.trip?'<span class="stamp">MAX STRESS · WON\'T DEPLOY</span>':""}</div><div class="bar" title="HP"><i style="width:${w.hp/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>HP ${w.hp}/${w.max} · stress ${w.st}/10${w.inj?" · injured x"+w.inj:""}</small><div class="meta"><small>${esc(ROLES[w.role].d)}</small><small>XP ${w.xp||0}${lvl<10?"/"+nextXp:" (MAX)"}</small>${rDlg?`<small style="color:var(--moss)">Talk: ${esc(rDlg.domain)}</small>`:""}${w.k&&TRAITS[w.k]?`<small>Trait: ${esc(TRAITS[w.k].n)} · ${esc(KD[w.k])}</small>`:""}<small class="qk"><i>${esc(w.q)}</i></small>${full?dossier(w):""}</div>`;
  return fn
   ?`<div class="person"><button class="w ${cls}" style="border-top:5px solid ${ROLES[w.role].c}" onclick="${fn}">${body}</button><button class="b filebtn" onclick="inspect(${w.id})">Personnel file</button></div>`
   :`<button class="w ${cls}" style="border-top:5px solid ${ROLES[w.role].c}">${body}</button>`;
@@ -2536,16 +2590,16 @@ function card(w,cls,fn){
 function performance(w){
  const trips=w.trips||0,earned=w.earn||0,deep=w.best||0,inj=w.injuries||0,sab=w.sabotages||0,inc=w.incidents||0;
  const notes=[];
- if(trips>=10)notes.push("Long-serving employee. Has repeatedly returned from the hole.");
+ if(trips>=10)notes.push("Long-serving employee. Has repeatedly returned from the hole, a habit the company has elected not to discourage.");
  else if(trips>=3)notes.push("Established field experience. Knows which end of the lantern is dangerous.");
- else if(trips===0)notes.push("No completed expeditions on record. Performance review pending.");
+ else if(trips===0)notes.push("No completed expeditions on record. Performance review pending, despite the absence of performance to review.");
  if(earned>=150)notes.push("Strong revenue contribution. Finance has taken an interest.");
  if(deep>=10)notes.push("Demonstrated willingness to work at considerable depth.");
- if(inj>=3)notes.push("Frequent workplace injuries. Safety has been informed and has done nothing.");
+ if(inj>=3)notes.push("Frequent workplace injuries. Safety has been informed and has opened a file. The file is considered progress.");
  if(w.inj)notes.push("Currently carries a permanent injury record.");
  if(sab>=1)notes.push(`Flagged for ${sab} expedition sabotage incident${sab>1?"s":""}. Retained solely due to staffing shortages.`);
- else if(inc>=2)notes.push("Exhibits visible stress-induced erratic behaviour under pressure.");
- if(!notes.length)notes.push("Insufficient data for a meaningful assessment. Management has issued one anyway.");
+ else if(inc>=2)notes.push("Exhibits stress-induced irregularities under pressure. HR describes these as “opportunities for personal development”.");
+ if(!notes.length)notes.push("Insufficient data for a meaningful assessment. Management has issued one anyway, in accordance with the policy on visible management activity.");
  return notes;
 }
 
@@ -2592,7 +2646,7 @@ function guildReferral(){
  if(S.trip||gS()<2||S.gold<30||S.refDay===S.day)return;
  S.gold-=30;S.sp=(S.sp||0)+30;S.refDay=S.day;refreshRecruitment();
  const spec=["accountant","lawyer","union","auditor","medic"].filter(r=>ROLES[r]);
- if(spec.length&&!S.recruitOffers.some(w=>spec.includes(w.role))){S.recruitOffers[S.recruitOffers.length-1]=mk(pick(spec))}
+ if(spec.length&&!S.recruitOffers.some(w=>spec.includes(w.role))){S.recruitOffers[S.recruitOffers.length-1]=mk(pick(spec),true)}
  S.recruitDay=S.day;sfx("stamp");S.msg='<span class="stamp">GUILD</span> A certified specialist referral has been added to the Recruitment office.';render();
 }
 function guildReinstate(how){
@@ -2729,7 +2783,7 @@ function render0(){
  const a=$("#app");
  a.dataset.tab=S&&S.tab||"roster";
  if(!S||S.screen==="intro"){
-  a.innerHTML=`<section class="intro"><div class="seal" aria-hidden="true"></div><h1>The Reliables</h1><p class="tag">A subsidiary of the Bank of Mild Threats</p><p class="introlead">The Bank has a simple proposition: go down into its cellars, recover the crates, and pay back what you owe.</p><div class="introcopy"><p>Your company has been advanced <b class="g">350g</b> and given <b>eight days</b> to make good on the loan. The Bank insists the cellars contain valuable goods. It has declined to provide an inventory, a map, or a convincing explanation.</p><p>Hire and manage a crew, choose up to three workers for each expedition, keep the lantern burning, and bring as many crates back as you can. Sell the salvage to meet the deadline. Injuries, stress, dwindling oil, and the occasional disagreement with the locals are considered operational expenses.</p><p><b>The assignment:</b> recover the Bank’s property, settle the debt, and try not to become another line in its ledger.</p></div><button class="b introstart" onclick="init()">Start company</button></section>`;
+  a.innerHTML=`<section class="intro"><div class="seal" aria-hidden="true"></div><h1>The Reliables</h1><p class="tag">A subsidiary of the Bank of Mild Threats</p><p class="introlead">The Bank has a straightforward proposition: descend into its cellars, recover the crates, and repay what you owe. The Bank considers the arrangement simple because it will not be doing any of the descending.</p><div class="introcopy"><p>Your company has been advanced <b class="g">350g</b> and given <b>eight days</b> to make good on the loan. The Bank assures you that the cellars contain valuable goods. It has declined to provide an inventory, a map, or an explanation that would survive cross-examination.</p><p>Hire and manage a crew, choose up to three workers for each expedition, keep the lantern burning, and bring as many crates back as you can. Sell the salvage to meet the deadline. Injuries, stress, dwindling oil, and disagreements with the locals are classified as operational expenses. The Bank has specifically declined to classify them as its problem.</p><p><b>The assignment:</b> recover the Bank’s property, settle the debt, and avoid becoming another line in its ledger. There is no bonus for becoming a particularly legible line.</p></div><button class="b introstart" onclick="init()">Start company</button></section>`;
   return;
  }
  if(S.over){
@@ -2752,8 +2806,8 @@ function render0(){
   const availContracts=EXP_CONTRACTS.filter(c=>(!c.charter||S.charter)&&st.rank>=c.minStanding&&(S.rep.guildStanding||0)>=c.reqGuild&&!offLock(c));
   const pickedContract=availContracts.find(c=>c.id===S.selectedContract)||availContracts[0];
   if(pickedContract)S.selectedContract=pickedContract.id;
-  a.innerHTML=tabs()+`<div class="ros"><h2>Your crew (pick up to 3 to send)</h2><p class="tag">Standing: <b>Rank ${st.rank} — ${esc(st.title)}</b> (${esc(st.pressure)}) · Form R-19s: <b class="g">${S.r19Forms||0}</b> · Daily maintenance: <b class="d">${maint}g</b></p><div id="crew">${S.crew.map(w=>card(w,S.sel.includes(w.id)?"sel":"",`tog(${w.id})`)).join("")}</div><div class="contract-bar"><b>Expedition contract &amp; operation type</b><div class="contract-grid">${availContracts.map(c=>`<button class="b contract-opt ${S.selectedContract===c.id?"picked":""}" onclick="S.selectedContract='${c.id}';sfx('paperClick');render()"><span>${esc(c.name)}</span><small>${esc(c.desc)}</small></button>`).join("")}</div></div></div><div class="ops"><h2>Spend wisely, or at all</h2><p class="tag">${esc(rankBenefit())}${S.contract?` Continuing contract: ${esc(S.contract)}.`:""} · Daily maintenance: <b class="d">${maint}g</b></p><h3 class="s">Crew condition</h3><div class="opscrew">${S.crew.map(w=>`<div class="person">${card(w,"",null)}</div>`).join("")}</div>${shopHtml(n,maxCrew)}${oblHtml()}<h3 class="s">Company offices</h3><div class="row store-shortcuts"><button class="b shop-trigger" onclick="openDeptWin('projects')"><b>Major company projects</b><small>${MAJOR_PROJECTS.filter(p=>S.projects&&S.projects[p.id]).length}/${MAJOR_PROJECTS.length} built</small></button></div></div>
-  </div><button class="b" style="width:100%;font-size:1.2rem" onclick="go()" ${S.sel.length?"":"disabled"}>Send ${S.sel.length} into the hole</button><div class="ops">`+sat()+`</div>`;
+  a.innerHTML=tabs()+`<div class="ros"><h2>Your crew (pick up to 3 to send)</h2><p class="tag">Standing: <b>Rank ${st.rank} — ${esc(st.title)}</b> (${esc(st.pressure)}) · Form R-19s: <b class="g">${S.r19Forms||0}</b> · Daily maintenance: <b class="d">${maint}g</b></p><div id="crew">${S.crew.map(w=>card(w,S.sel.includes(w.id)?"sel":"",`tog(${w.id})`,true)).join("")}</div><div class="contract-bar"><b>Expedition contract &amp; operation type</b><div class="contract-grid">${availContracts.map(c=>`<button class="b contract-opt ${S.selectedContract===c.id?"picked":""}" onclick="S.selectedContract='${c.id}';sfx('paperClick');render()"><span>${esc(c.name)}</span><small>${esc(c.desc)}</small></button>`).join("")}</div></div></div><div class="ops"><h2>Spend wisely, or at all</h2><p class="tag">${esc(rankBenefit())}${S.contract?` Continuing contract: ${esc(S.contract)}.`:""} · Daily maintenance: <b class="d">${maint}g</b></p><h3 class="s">Crew condition</h3><div class="opsgrid">${S.crew.slice().sort((a,b)=>(isAvail(b)-isAvail(a))).map(opsCard).join("")}</div>${sat()}${shopHtml(n,maxCrew)}${oblHtml()}<h3 class="s">Company offices</h3><div class="row store-shortcuts"><button class="b shop-trigger" onclick="openDeptWin('projects')"><b>Major company projects</b><small>${MAJOR_PROJECTS.filter(p=>S.projects&&S.projects[p.id]).length}/${MAJOR_PROJECTS.length} built</small></button></div></div>
+  </div><button class="b" style="width:100%;font-size:1.2rem" onclick="go()" ${S.sel.length?"":"disabled"}>Send ${S.sel.length} into the hole</button>`;
   return;
  }
 
@@ -2906,9 +2960,27 @@ function go(){
  render();
 }
 
+EV.push(
+ {n:"The First Receiver's Empty Chair",min:2,zoneMin:3,once:true,storyFlag:"receiver_met",weight:2.5,c:[
+  {t:"Sign the visitors' book",y:"t",p:.2,g:2,h:1,s:1,ok:"The chair is warm. A grey hand has already signed your company name above the line, in ink that is still wet. Someone has been expecting the Reliables for a long time.",no:"The pen is chained to a desk that was not there a moment ago. The book closes on your sleeve."},
+  {t:"Search the desk drawers",y:"s",p:.32,g:3,h:2,s:2,ok:"A stamped receipt in your company's name, dated before the company existed. The First Receiver has filed you under 'Acknowledged'.",no:"The drawers are full of other people's receipts. They want them back."},
+  {t:"Wait for it to return",y:"f",p:.42,g:2,h:3,s:3,ok:"Nobody arrives, but a stamp lands on your paperwork by itself. The First Receiver has noticed you.",no:"Something sits down in the chair. It is not interested in your paperwork."}
+ ]},
+ {n:"Mr Gripe's Office, door marked “Out”",min:3,zoneMin:4,requires:"receiver_met",once:true,storyFlag:"gripe_office",weight:2.5,c:[
+  {t:"Knock and wait",y:"t",p:.25,g:2,h:2,s:2,ok:"The door opens on a desk, a cold pen holder and the original deed to the cellars. The deed does not name the Bank. You copy it before the draught takes the page.",no:"The knock is answered with a second knock, from inside the wood."},
+  {t:"Pick the lock",y:"s",p:.34,g:3,h:2,s:2,ok:"Click. A dusty office, a single framed IOU and the original deed in a drawer marked 'Do Not Pay'. You take notes, not the deed.",no:"The lock picks you back and files a complaint."},
+  {t:"Break the door down",y:"f",p:.45,g:3,h:4,s:3,ok:"The door goes. So does a century of dust. The original deed is under the desk, exactly where nobody looked.",no:"Mr Gripe's door is not as dead as Mr Gripe. It hits back."}
+ ]},
+ {n:"The Master Ledger, final entry blank",min:4,zoneMin:5,requires:"gripe_office",once:true,storyFlag:"final_account",weight:3,c:[
+  {t:"Read the first entry aloud",y:"t",p:.3,g:3,h:2,s:3,ok:"The first entry predates the Bank. The ledger listens, turns its own page, and leaves the last line waiting for a signature that is not yours yet.",no:"The ledger reads you instead. It is not impressed."},
+  {t:"Copy the entries quickly",y:"s",p:.38,g:4,h:3,s:2,ok:"You copy the final account in a hurry, ink flying. The last line is blank, and it wants to be signed. You leave before it learns your handwriting.",no:"The ledger notices the copying. The ink runs backwards across your sleeve."},
+  {t:"Sign the final entry",y:"f",p:.5,g:5,h:5,s:4,ok:"The pen is cold and the line is already warm. When you lift it, the First Account is closed in your company's favour, and something below applauds.",no:"The pen writes its own name. The ledger tightens."}
+ ]}
+);
+
 function ev(){
  const T=S.trip;S.rec=S.rec||[];S.story=S.story||{};S.storySeen=S.storySeen||[];T.lockedModes={};
- const eligible=e=>e.min<=T.depth&&(!e.zone||e.zone===S.round)&&(!e.requires||!!S.story[e.requires])&&(!e.once||!S.storySeen.includes(e.n));
+ const eligible=e=>e.min<=T.depth&&(!e.zone||e.zone===S.round)&&(!e.zoneMin||S.round>=e.zoneMin)&&(!e.requires||!!S.story[e.requires])&&(!e.once||!S.storySeen.includes(e.n));
  let p=EV.filter(e=>eligible(e)&&!S.rec.includes(e.n));
  if(!p.length)p=EV.filter(e=>eligible(e));
  const total=p.reduce((a,e)=>a+(e.weight||1),0);
@@ -2931,6 +3003,11 @@ function deeper(){
   else if(T.depth===8){zn="The Flooded Galleries: danger +6%. Heavy crates slow you down, so ambush chance now climbs with every crate carried.";}
   else if(T.depth===12){party().forEach(w=>stUp(w));zn="The Listening Dark: danger +10%. Something learns your names (+1 stress for everyone).";}
   if(zq.deepStress&&T.depth>4){party().forEach(w=>stUp(w,zq.deepStress));zn+=(zn?" ":"")+"Contract clause: +1 stress for everyone."}
+  if((S.rep.bankStanding||0)<=-2&&T.depth>=4&&!T.bailiff&&Math.random()<.3){T.bailiff=1;zn+=(zn?" ":"")+"A Bank bailiff has fallen in behind the party. He will take 15% of the haul when you reach the surface."}
+  if((S.rep.guildStanding||0)<=-1&&T.depth===6){const paper=party().some(w=>["accountant","bureaucrat","clerk","lawyer","auditor"].includes(w.role));
+   if(paper)zn+=(zn?" ":"")+"A Guild compliance audit stops the party at depth 6, but your paperwork people talk it down.";
+   else if(T.crates>0){T.crates--;zn+=(zn?" ":"")+"A Guild compliance audit stops the party at depth 6. Without anyone who can handle forms, one crate is impounded."}
+   else zn+=(zn?" ":"")+"A Guild compliance audit stops the party at depth 6. You have nothing to impound, which they find suspicious."}
   T._zn=zn;}
  sfx("descend");
  if(T._zn)T.res=T._zn;
@@ -2971,7 +3048,7 @@ function riskOf(c){
  if(P.some(w=>hasSpec(w,"keen_eye")||hasSpec(w,"deep_acumen")))r-=.06;
  if((S.retired||[]).some(r2=>r2.role==="scout"))r-=.06;
  if(T.intel)r-=.1;
- if(S.charter)r-=.04*charterPerk("charter_authority")+(prestigeHas("p_rail")?.03:0)*0;
+ if(S.charter)r-=.04*charterPerk("charter_authority")+0;
  r+=[-.06,0,.06,.12][light(T)];
  r-=itm(c).reduce((a,x)=>a+itd(x.n).r,0);
  r+=depthHazard(T.depth)+quirkRisk(ct,c);
@@ -2994,7 +3071,15 @@ function choose(i,win){
  const lv=light(T);if(lv==3)A("dark");
  const used=itm(c);r=Math.max(.05,Math.min(.9,r));
  let out;
- if(win||Math.random()>=r){
+ let grudge=false;
+ if(!win&&c.p!=null&&EN.test(T.ev.n)&&T.ev.c.length>1){
+  T.lastPick=T.lastPick||{};
+  const rs=T.ev.c.filter(x=>x.p!=null).map(x=>riskOf(x)),safest=riskOf(c)<=Math.min(...rs)+1e-9;
+  const repeatPick=(S.lastChoice||{})[T.ev.n]===i;
+  if(safest&&Math.random()<Math.min(.35,.1+(repeatPick?.2:0)+(T.depth>=4?.04:0))){grudge=true}
+ }
+ S.lastChoice=S.lastChoice||{};S.lastChoice[T.ev.n]=i;
+ if(!grudge&&(win||Math.random()>=r)){
   if(c.story)S.story[c.story]=1;
   if(T.ev.storyFlag){S.story[T.ev.storyFlag]=1;S.clues=S.clues||[];S.clues.push({n:T.ev.n,detail:c.ok,day:S.day,zone:ZONES[S.round-1]});if(S.clues.length>30)S.clues.shift()}
   if(T.ev.once&&!S.storySeen.includes(T.ev.n))S.storySeen.push(T.ev.n);
@@ -3026,7 +3111,7 @@ function choose(i,win){
   T.hit=[v.id];v.hurt=d;T.bad=1;sfx("hurt");
   if(EN.test(T.ev.n))flash();
   pushBio(v,`Hit by setback during “${T.ev.n}” (−${d} HP).`);
-  out=`${esc(c.no)} ${esc(v.name)} loses ${d} HP.`+inj(v,d);
+  out=`${grudge?"It had been waiting for the cautious option and takes offence at being predictable. ":""}${esc(c.no)} ${esc(v.name)} loses ${d} HP.`+inj(v,d);
   if(v.hp<=0)out+=" "+kill(v);
  }
  if(/ \+\d+ crate/.test(out)&&Math.random()<.1+.05*(S.pres||0)&&S.items.length<6){const d=pick(ITEMS.filter(q=>q.rank<=(S.pres||0)));if(S.items.some(x=>{const q=itd(x.n);return x.n==d.n||(q&&(q.y==d.y||(q.y[0]==="*"&&d.y[0]==="*")))})){S.gold+=8;out+=" You find a spare departmental issue, already have one, and sell it to Stores for scrap. +8g."}else{S.items.push({n:d.n,u:d.u});A("found");out+=" You also find a mislaid departmental issue: "+esc(d.n)+". Its return date was last Tuesday."}}
@@ -3045,7 +3130,7 @@ function choose(i,win){
  party().filter(w=>w.st>=10).forEach(w=>{out+=triggerBreakdown(w)});
  if(T.auditNotice){out=esc(T.auditNotice)+" "+out;T.auditNotice=""}
  T.crates=Math.min(T.crates,cap());T.ev=null;T.res=out;
- if(!party().length){A("wipe");S.msg="Nobody came back. The crates did not either. "+pick(EPI);end(0);return}
+ if(!party().length){A("wipe");S.msg="No personnel returned. No cargo was recovered. The company has classified the expedition as “completed without deliverables”. The form has been signed by nobody, on behalf of everybody. "+pick(EPI);end(0);return}
  if(T.forceAmbush){T.forceAmbush=0;T.pre=out+" ";home();return}
  if(T.forceClash){T.forceClash=0;T.ev={n:pick(["A rat council drawn by the noise","Cultists investigating the racket","A skeleton watch alerted by the pipes","Mannequins that converged on the sound"]),c:[]};startClash(0,1);T.cb.log.unshift(out);return}
  render();
@@ -3077,12 +3162,13 @@ function home(pay){
  let docBonus=0;
  if(S.docs.includes("Access Document")){S.docs=S.docs.filter(d=>d!=="Access Document");docBonus+=20;n+="Access Document redeemed (+20g). "}
  if(S.docs.includes("Debtor Contract")){S.docs=S.docs.filter(d=>d!=="Debtor Contract");docBonus+=25;modRep("bankStanding",1);n+="Debtor Contract settled (+25g). "}
- const price=Math.round((18+mktB())*(1+.08*(T.depth-1))*(S.pres>=3?1.1:1)*(S.contract==="Hazard Pay"?1.2:1)*(prestigeHas("p_statue")?1.1:1)*(ct.rewardMult||1)*(pay?1.08:1));
+ const price=Math.round((18+mktB())*(1+.08*(T.depth-1))*(S.pres>=3?1.1:1)*(S.contract==="Hazard Pay"?1.2:1)*(prestigeHas("p_statue")?1.1:1)*(ct.rewardMult||1)*(pay?1.08:1)*(1+.04*Math.max(0,S.round-3)));
  if(!pay&&!T.arr&&T.depth>=8&&T.crates>0){party().forEach(w=>stUp(w));n+="Hurried walk-out from the deep: +1 stress for everyone. "}
  if(pay)n+="Clean manifest: crates sell for 8% more. "
  const archBonus=(S.projects&&S.projects.archive)?(S.clues||[]).length*2:0;
  const bg=Math.round((ct.bonusGold||0)*(gS()>=4?1.15:1));
- const earn=T.crates*price+docBonus+bg+archBonus;
+ let earn=T.crates*price+docBonus+bg+archBonus;
+ if(T.bailiff){const cut=Math.round(earn*.15);earn-=cut;n+="The Bank's bailiff waited at the stairs and took a 15% cut ("+cut+"g). "}
  S.gold+=earn;S.total+=earn;
  const objMet=T.crates>=(ct.quota||1);
  if(objMet){S.deepQuota=Math.max(S.deepQuota||0,T.depth);S.quotaRuns=(S.quotaRuns||0)+1;S.contractsDone=S.contractsDone||{};S.contractsDone[ct.id]=1;if(S.dead.length-(T.deadStart==null?S.dead.length:T.deadStart)===0)S.cleanRuns=(S.cleanRuns||0)+1}
