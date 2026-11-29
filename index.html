@@ -272,17 +272,42 @@ small,p,td,th,li{font-family:Alegreya,Georgia,serif}
 .dlg-preview.partial{border-color:var(--gold)}
 .dlg-preview.failure{border-color:var(--blood)}
 @media(max-width:520px){.fight-overlay{padding:7px;inset:0 0 max(112px,15vh)}.fight-window{max-height:calc(100% - 8px)}.fight-window>.fight-scroll{padding:7px 9px 12px}}
-/* ===== Mobile dock: stats in normal flow, dock = action + 1-2 line notice ===== */
+/* ===== Compact dock (all widths) ===== */
+#dock{max-height:140px;gap:4px;padding:0 6px calc(6px + env(safe-area-inset-bottom,0px))}
+#dock #top{display:flex;align-items:center;gap:2px 6px;padding:4px 8px;margin:0}
+#top .top-stat{flex:1 1 0;min-width:0;border:0;padding:0 2px}
+#top .top-stat.level{flex:1.7}
+#top .top-stat:nth-child(2),#top .substat{display:none}
+#top .top-stat label{font-size:.56rem;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#top .top-stat strong,#top .top-stat.crates strong,#top .top-stat.oil strong,#top .top-stat.level strong{font-size:1rem}
+#top .top-oil-tools{flex:1.3;justify-content:flex-start;gap:4px;grid-column:auto}
+#top .top-oil-tools .settings-cog{flex:0 0 32px;width:32px;height:32px;min-height:32px;font-size:1.3rem}
+#top .top-stat.debt{flex:1.5}
+#top .top-stat.debt strong{font-size:.95rem}#top .top-stat.debt strong small{display:none}
+#top .top-stat .m{height:4px;margin-top:2px}
+#dock .dock-deploy{min-height:36px;width:min(320px,100%);max-width:none}
+#dock .b{min-height:34px}
+.dock-message{margin:0;padding:3px 8px;font-size:.85rem;line-height:1.25;max-height:26px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;text-overflow:ellipsis}
+main{padding-bottom:calc(var(--dockH,110px) + 16px)}
+.fight-overlay{inset:0 0 var(--dockH,110px)}
 @media(max-width:600px){
-#dock{max-height:112px;gap:4px;padding:0 8px calc(8px + env(safe-area-inset-bottom,0px))}
-#dock.exp{max-height:42vh}
-#dock .dock-deploy{min-height:44px;width:min(320px,100%);max-width:none}
-.dock-message{margin:0;padding:4px 8px;font-size:.9rem;line-height:1.25;max-height:40px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-overflow:ellipsis;cursor:pointer}
-.dock-message.open{max-height:none;overflow:auto;display:block;-webkit-line-clamp:unset}
-main{padding-bottom:128px}
-.fight-overlay{inset:0 0 112px}
-#app>#top{margin-bottom:10px}
+#top .top-stat.level{display:none}
+#top .top-stat label[data-s]{font-size:0}
+#top .top-stat label[data-s]::before{content:attr(data-s);font-size:.56rem;letter-spacing:.06em}
 }
+.dock-message .logtag{font:700 .62rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--gold);margin-right:4px;white-space:nowrap}
+.dock-message{cursor:pointer}
+#msglog-panel{position:fixed;inset:0 0 var(--dockH,0px);z-index:85;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;padding:10px 10px 8px}
+.msglog-sheet{width:min(100%,520px);max-height:100%;display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:4px;padding:10px 12px;box-shadow:0 12px 40px rgba(0,0,0,.4);text-align:left}
+.msglog-sheet h2{margin:0;font-size:1.3rem}
+#msglog-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:6px}
+.msglog-sheet .lg b{min-width:74px}
+.lg.trp{border-color:var(--moss)}.lg.trp b{color:var(--moss)}
+.rpt{text-align:center}
+.rstamp{display:block;width:max-content;max-width:92%;margin:18px auto 10px;padding:6px 12px;border:3px double var(--moss);color:var(--moss);transform:rotate(-5deg);opacity:.9;text-align:center;line-height:1.1;border-radius:3px;mix-blend-mode:normal}
+.rstamp.bad{border-color:var(--blood);color:var(--blood)}
+.rstamp b{display:block;font:400 clamp(1.05rem,6.2vw,1.6rem) "Pirata One",Georgia,serif;letter-spacing:.08em;white-space:nowrap}
+.rstamp small{display:block;font:700 .6rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
 </style>
 </head>
 <body>
@@ -297,7 +322,7 @@ const oil1=n=>Math.round(Math.max(0,n)*10)/10;
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
 /* ===== v2.7 Audio Engine ===== */
-let mute=false,ac,masterBus,compNode,noiseBuf,activeVoices=0,settingsOpen=false,resetConfirm=false;
+let mute=false,ac,masterBus,compNode,noiseBuf,activeVoices=0,settingsOpen=false,resetConfirm=false,logOpen=false;
 const MAX_VOICES=10;
 function ensureAudio(){
  try{
@@ -2113,19 +2138,45 @@ function rest(){
 
 const tabs=()=>`<div class="row">${[["roster","Roster"],["ops","Operations"],["journal","Records Office"]].map(t=>`<button class="b tab${(t[0]==="journal"?S.screen==="journal":(S.screen==="base")&&(S.tab||"roster")==t[0])?" on":""}" onclick="${t[0]==="journal"?"S.screen='journal'":`S.tab='${t[0]}';S.inspect=null;S.screen='base'`};sfx('paperClick');render()">${t[1]}</button>`).join("")}</div>`;
 
-const MOBILE_Q=window.matchMedia("(max-width:600px)");
+function closeReport(){S.extractReport=null;sfx("panelClose");render()}
+function reportMarkup(){
+ const R=S.extractReport;if(!R)return"";
+ const p=t=>`<p style="margin:4px 0;text-align:center">${t}</p>`,h=t=>`<h3 class="s" style="margin:12px 0 2px;text-align:center">${t}</h3>`;
+ const ok=!R.wipe&&!R.failed,sm=R.wipe?["WRITTEN OFF","Day "+R.day]:!ok?["FILED UNDER LOSSES","Day "+R.day]:R.dead.length?["ACCEPTED WITH REGRET","Day "+R.day]:R.met?["APPROVED","Day "+R.day]:["NOTED","Day "+R.day];
+ const stamp=`<div class="rstamp${R.wipe||R.dead.length||!ok?" bad":""}"><b>${sm[0]}</b><small>${sm[1]} · Dept. of Recovered Property</small></div>`;
+ const bon=[["Documents",R.docBonus],["Contract",R.bonus],["Archive",R.arch]].filter(x=>x[1]>0).map(x=>x[0]+" +"+x[1]+"g").join(" · ");
+ let m=h("Haul &amp; finances");
+ if(R.failed&&!R.crates&&!R.price)m+=p("No crates were brought back.");
+ else m+=p(`Crates ${R.crates}/${R.cap} × ${R.price}g = ${R.crates*R.price}g`)+(bon?p(bon):"")+p(`Total earned <b class="g">+${R.earn}g</b>`);
+ m+=p(`Upkeep −${R.maint||0}g · Funds <b>${R.gold}g</b> vs debt <b class="d">${R.debt}g</b> (${Math.max(0,R.debt-R.gold)}g still needed)`);
+ m+=h("Depth &amp; risk")+p(`Deepest depth ${R.depth} · ${esc(R.ct)}`+(R.wipe||R.failed?"":` · Oil left ${R.oil} · Quota ${R.met?"met":"not met"} (${R.quota} crate${R.quota==1?"":"s"})`));
+ m+=h("Casualties")+(R.dead.length?R.dead.map(d=>p(`<b>${esc(d.n)}</b> (${esc(d.r)}) lost at depth ${d.d} · ${esc(d.by)}`)).join(""):p("No casualties."));
+ m+=h("XP &amp; progression");
+ if(R.wipe||!R.xp.length)m+=p("No extraction XP: nobody came back.");
+ else m+=(R.mult<1?p(`Survival ${R.alive}/${R.dep}: extraction XP ×${R.mult}`):"")+R.xp.map(x=>p(`<b>${esc(x.n)}</b> (${esc(x.r)}) +${x.xp} XP → Lv.${x.lv} (${x.tot} XP)${x.up?' <span class="stamp">LEVEL UP</span>':""}${x.spec?' <span class="stamp" style="color:var(--gold);border-color:var(--gold)">SPEC READY</span>':""}`)).join("");
+ return `<div class="department-overlay" id="extract-overlay"><section class="department-window" role="dialog" aria-label="Expedition report"><header style="justify-content:center;position:relative"><h2 style="text-align:center">${R.wipe?"Expedition lost":"Expedition report"}</h2></header><div class="department-scroll rpt">${m}${stamp}<div style="text-align:center;margin-top:8px"><button class="b" onclick="closeReport()">Continue</button></div></div></section></div>`;
+}
+function logMsg(cur,trip){
+ if(!S)return;
+ if(!cur){S.mlast="";return}
+ if(S.mlast===cur)return;
+ S.mlast=cur;
+ S.mlog=S.mlog||[];
+ S.mlog.push({d:S.day,k:trip?"T":"H",t:cur});
+ while(S.mlog.length>40)S.mlog.shift();
+}
+function logMarkup(){
+ const L=(S&&S.mlog)||[];
+ return `<div id="msglog-panel" onclick="if(event.target===this){logOpen=false;sfx('panelClose');render()}"><section class="msglog-sheet" role="dialog" aria-label="Message log"><div class="row" style="align-items:center;justify-content:space-between"><h2>Message log</h2><button class="b filebtn" onclick="logOpen=false;sfx('panelClose');render()">Close</button></div><div id="msglog-list">${L.length?L.map(e=>`<p class="lg ${e.k==="T"?"trp":"crew"}"><b>${e.k==="T"?"TRIP":"HQ"} · D${e.d}</b> ${e.t}</p>`).join(""):'<p class="tag">Nothing filed yet.</p>'}</div></section></div>`;
+}
 function dock(){
  if(!S||S.screen=="intro"||S.over)return"";
- let message="";
- if(S.screen==="base"&&S.msg)message=S.msg;
- else if(S.trip){
-  const T=S.trip;
-  const parts=[T.res,T.cb&&T.cb.log&&T.cb.log.length?esc(T.cb.log[T.cb.log.length-1]):""];
-  message=parts.filter(Boolean).join("<br>");
- }
- const notice=message?`<div class="dock-message note" onclick="this.classList.toggle('open');$('#dock').classList.toggle('exp')">${message}</div>`:"";
+ const T=S.trip;
+ const shown=(S.screen==="base"&&S.msg)?S.msg:(T&&T.res?T.res:"");
+ logMsg(shown,!!T);
+ const notice=(shown&&!(T&&T.cb))?`<div class="dock-message note" title="Open message log" onclick="logOpen=true;sfx('panelOpen');render()"><b class="logtag">LOG ▴</b> ${shown}</div>`:"";
  const deploy=(!S.trip&&S.screen==="base")?`<button class="b dock-deploy" onclick="go()" ${S.sel.length?"":"disabled"}>Deploy ${S.sel.length} worker${S.sel.length==1?"":"s"}</button>`:"";
- return notice+(MOBILE_Q.matches?"":hdr())+deploy;
+ return notice+hdr()+deploy;
 }
 
 function stage(T){const B=T.cb,P=party(),fx=B.fx||{};delete B.fx;
@@ -2321,13 +2372,13 @@ function departmentWindowMarkup(){
 function hdr(){
  const T=S.trip,exp=!!T,st=computeStanding(),maint=dailyMaintenanceCost();
  const depth=exp?`<span class="substat">Depth ${T.depth}/${maxD()}</span>`:"";
- const crates=exp?`<span class="top-stat crates"><label>Crates · ${Math.round((18+mktB())*(1+.08*(T.depth-1)))}g each</label><strong>${T.crates}/${cap()}</strong></span>`:"";
- const oil=exp?`<span class="top-stat oil"><label>Lantern oil · light</label><strong>${LI} ${oil1(T.oil)}/${8+2*S.lamp}</strong><span class="substat">${LN[light(T)]} · ${LD[light(T)]}</span></span>`:`<span class="top-stat oil"><label>Lantern oil</label><strong>${LI} ${oil1(S.oil)}/${8+2*S.lamp}</strong><span class="substat">R-19: ${S.r19Forms||0} · Upkeep ${maint}g/d</span></span>`;
- return `<div id="top"><span class="top-stat level"><label>Current location · Rank ${st.rank}</label><strong>${esc(ZONES[S.round-1])}</strong><span class="substat">${esc(st.title)}${depth?" · "+depth.replace(/<[^>]+>/g,""):""}</span></span><span class="top-stat"><label>Company rank</label><strong>${RANKS[Math.min(S.pres||0,5)]}</strong></span><span class="top-stat"><label>Day</label><strong>${S.day} <small style="font:400 .72em Alegreya,Georgia,serif">of ${S.due-1}</small></strong></span><span class="top-stat"><label>Company funds</label><strong class="g">${S.gold}g</strong></span>${crates}<span class="top-oil-tools">${oil}<button class="b top-action settings-cog" aria-label="Settings" title="Company settings" onclick="settingsOpen=!settingsOpen;resetConfirm=false;sfx(settingsOpen?'panelOpen':'panelClose');render()">⚙</button></span><span class="top-stat debt"><label>Outstanding debt · due day ${S.due}</label><strong class="d">${S.debt}g <small style="font:400 .68em Alegreya,Georgia,serif">· ${Math.max(0,S.debt-S.gold)}g still needed · ${S.due-S.day} days left</small></strong><i class="m"><u style="width:${Math.min(100,S.gold/S.debt*100)}%"></u></i></span>${S.trip||S.screen=="bank"?"":`<button class="b top-action" onclick="S.screen=S.screen=='rec'?'base':'rec';sfx('paperClick');render()">Records</button>`}</div>`;
+ const crates=exp?`<span class="top-stat crates"><label data-s="Crates">Crates · ${Math.round((18+mktB())*(1+.08*(T.depth-1)))}g each</label><strong>${T.crates}/${cap()}</strong></span>`:"";
+ const oil=exp?`<span class="top-stat oil"><label data-s="Oil">Lantern oil · light</label><strong>${LI} ${oil1(T.oil)}/${8+2*S.lamp}</strong><span class="substat">${LN[light(T)]} · ${LD[light(T)]}</span></span>`:`<span class="top-stat oil"><label data-s="Oil">Lantern oil</label><strong>${LI} ${oil1(S.oil)}/${8+2*S.lamp}</strong><span class="substat">R-19: ${S.r19Forms||0} · Upkeep ${maint}g/d</span></span>`;
+ return `<div id="top"><span class="top-stat level"><label>Current location · Rank ${st.rank}</label><strong>${esc(ZONES[S.round-1])}</strong><span class="substat">${esc(st.title)}${depth?" · "+depth.replace(/<[^>]+>/g,""):""}</span></span><span class="top-stat"><label>Company rank</label><strong>${RANKS[Math.min(S.pres||0,5)]}</strong></span><span class="top-stat"><label>Day</label><strong>${S.day} <small style="font:400 .72em Alegreya,Georgia,serif">of ${S.due-1}</small></strong></span><span class="top-stat"><label data-s="Funds">Company funds</label><strong class="g">${S.gold}g</strong></span>${crates}<span class="top-oil-tools">${oil}<button class="b top-action settings-cog" aria-label="Settings" title="Company settings" onclick="settingsOpen=!settingsOpen;resetConfirm=false;sfx(settingsOpen?'panelOpen':'panelClose');render()">⚙</button></span><span class="top-stat debt"><label data-s="Debt · due D${S.due}">Outstanding debt · due day ${S.due}</label><strong class="d">${S.debt}g <small style="font:400 .68em Alegreya,Georgia,serif">· ${Math.max(0,S.debt-S.gold)}g still needed · ${S.due-S.day} days left</small></strong><i class="m"><u style="width:${Math.min(100,S.gold/S.debt*100)}%"></u></i></span>${S.trip||S.screen=="bank"?"":`<button class="b top-action" onclick="S.screen=S.screen=='rec'?'base':'rec';sfx('paperClick');render()">Records</button>`}</div>`;
 }
 
 function toggleTheme(){const root=document.documentElement;const next=root.getAttribute("data-theme")==="light"?"dark":"light";root.setAttribute("data-theme",next);try{localStorage.setItem("rel_theme",next)}catch(e){}sfx("paperClick");render()}
-function settingsMarkup(){const lightMode=document.documentElement.getAttribute("data-theme")==="light";return `<div id="settings-panel" onclick="if(event.target===this){settingsOpen=false;resetConfirm=false;sfx('panelClose');render()}"><section class="settings-sheet"><div class="row" style="align-items:center;justify-content:space-between"><h2>Company settings</h2><button class="b filebtn" onclick="settingsOpen=false;resetConfirm=false;sfx('panelClose');render()">Close</button></div><div class="settings-row"><div><b>Sound</b><p>Enable or silence game audio</p></div><button class="b settings-choice" onclick="toggleMute()">${mute?"Muted":"Enabled"}</button></div><div class="settings-row"><div><b>Display</b><p>Choose the company's paperwork appearance</p></div><button class="b settings-choice" onclick="toggleTheme()">${lightMode?"Light mode":"Dark mode"}</button></div><div class="settings-row" style="display:block"><b>Company administration</b><p>Close the current company and begin again. Existing progress will be lost.</p><div class="settings-actions" style="margin-top:10px">${resetConfirm?`<button class="b settings-danger" onclick="settingsOpen=false;resetConfirm=false;init()">Confirm: start a new company</button><button class="b" onclick="resetConfirm=false;sfx('paperClick');render()">Cancel</button>`:`<button class="b settings-danger" onclick="resetConfirm=true;sfx('paperClick');render()">Start a new company</button>`}</div></div><div class="settings-version">The Reliables · Version 2.7</div></section></div>`}
+function settingsMarkup(){const lightMode=document.documentElement.getAttribute("data-theme")==="light";return `<div id="settings-panel" onclick="if(event.target===this){settingsOpen=false;resetConfirm=false;sfx('panelClose');render()}"><section class="settings-sheet"><div class="row" style="align-items:center;justify-content:space-between"><h2>Company settings</h2><button class="b filebtn" onclick="settingsOpen=false;resetConfirm=false;sfx('panelClose');render()">Close</button></div><div class="settings-row"><div><b>Sound</b><p>Enable or silence game audio</p></div><button class="b settings-choice" onclick="toggleMute()">${mute?"Muted":"Enabled"}</button></div><div class="settings-row"><div><b>Message log</b><p>Review recent notices and results</p></div><button class="b settings-choice" onclick="settingsOpen=false;logOpen=true;sfx('panelOpen');render()">Open</button></div><div class="settings-row"><div><b>Display</b><p>Choose the company's paperwork appearance</p></div><button class="b settings-choice" onclick="toggleTheme()">${lightMode?"Light mode":"Dark mode"}</button></div><div class="settings-row" style="display:block"><b>Company administration</b><p>Close the current company and begin again. Existing progress will be lost.</p><div class="settings-actions" style="margin-top:10px">${resetConfirm?`<button class="b settings-danger" onclick="settingsOpen=false;resetConfirm=false;init()">Confirm: start a new company</button><button class="b" onclick="resetConfirm=false;sfx('paperClick');render()">Cancel</button>`:`<button class="b settings-danger" onclick="resetConfirm=true;sfx('paperClick');render()">Start a new company</button>`}</div></div><div class="settings-version">The Reliables · Version 2.7</div></section></div>`}
 
 function projectsPanel(){
  const st=computeStanding();
@@ -2345,10 +2396,11 @@ function render(){
  if(settingsOpen&&S)$("#app").insertAdjacentHTML("beforeend",settingsMarkup());
  if(S)$("#app").insertAdjacentHTML("beforeend",personnelWindowMarkup());
  if(S)$("#app").insertAdjacentHTML("beforeend",departmentWindowMarkup());
- if(S&&S.screen!=="intro"&&!S.over&&MOBILE_Q.matches)$("#app").insertAdjacentHTML("afterbegin",hdr());
  $("#dock").innerHTML=dock();
+ if(S&&S.extractReport&&S.screen!=="intro")$("#app").insertAdjacentHTML("beforeend",reportMarkup());
+ if(logOpen&&S&&S.screen!=="intro"){$("#app").insertAdjacentHTML("beforeend",logMarkup());const l=$("#msglog-list");if(l)l.scrollTop=l.scrollHeight}
 }
-MOBILE_Q.addEventListener&&MOBILE_Q.addEventListener("change",()=>{if(S)render()});
+if(window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--dockH",$("#dock").offsetHeight+"px")).observe($("#dock"));
 
 function dlgPackPreview(pack){
  const effects=[];
@@ -2458,17 +2510,17 @@ function toggleFavours(){S.deptWin=null;S.favourShop=!S.favourShop;if(S.favourSh
 function requestFavor(id){const d=ITEMS.find(x=>x.id===id);if(!d||S.trip||S.items.length>=6||(S.pres||0)<d.rank||S.gold<d.cost)return;if(S.items.some(x=>{const q=itd(x.n);return q&&(q.y===d.y||(q.y[0]==="*"&&d.y[0]==="*"))}))return;S.gold-=d.cost;S.spent=1;S.sp=(S.sp||0)+d.cost;S.items.push({n:d.n,u:d.u});S.favourShop=false;S.msg=`${esc(d.approval)} <b>${esc(d.n)}</b> issued: ${esc(d.d)}`;sfx("paperwork");render()}
 
 const UP={
- sack:{max:5,cost:[50,80,125,180,250],nm:["Stitched sacks","Waxed canvas sacks","Frame packs","Hauler's harnesses","Company pack-mule rigs"]},
- lamp:{max:5,cost:[60,90,130,185,260],nm:["Trimmed wick","Brass reflector","Hooded lantern","Double-wall oil tank","Surveyor's beacon"]},
- mkt:{max:5,cost:[70,110,160,230,320],nm:["Price tags","Scales and a ledger","Trade contacts","Auction-house standing","Exclusive buyers"]},
- dorm:{max:5,cost:[80,120,170,230,300],nm:["Proper bunks","Quiet hours","Mess hall","Common room","Residential wing"]}
+ sack:{max:5,cost:[50,70,95,125,165],nm:["Stitched sacks","Waxed canvas sacks","Frame packs","Hauler's harnesses","Company pack-mule rigs"]},
+ lamp:{max:5,cost:[60,80,105,140,180],nm:["Trimmed wick","Brass reflector","Hooded lantern","Double-wall oil tank","Surveyor's beacon"]},
+ mkt:{max:5,cost:[70,95,125,165,215],nm:["Price tags","Scales and a ledger","Trade contacts","Auction-house standing","Exclusive buyers"]},
+ dorm:{max:5,cost:[80,105,135,170,215],nm:["Proper bunks","Quiet hours","Mess hall","Common room","Residential wing"]}
 };
 const upCost=k=>UP[k].cost[Math.min(S[k==="sack"?"sacks":k],UP[k].max-1)];
 const mktB=()=>[0,4,8,12,15,18][Math.min(S.mkt,5)];
 const dormRestHP=()=>Math.floor(S.dorm/2),dormRestSt=()=>(S.dorm>=3?1:0)+(S.dorm>=5?1:0);
 function upBtn(k,desc){
- const key=k==="sack"?"sacks":k,lv=S[key],U=UP[k],m=lv>=U.max,c=m?0:upCost(k);
- return `<button class="b up${m?" maxed":""}" onclick="buy('${k}')" ${m||S.gold<c?"disabled":""}><b>${m?U.nm[U.max-1]:U.nm[lv]} <span class="lv">(${lv}/${U.max})</span></b><small>${desc}${m?" Fully upgraded.":" Cost: "+c+"g."}</small></button>`;
+ const key=k==="sack"?"sacks":k,lv=S[key],U=UP[k],m=lv>=U.max,c=m?0:upCost(k),used=S.upDay===S.day;
+ return `<button class="b up${m?" maxed":""}" onclick="buy('${k}')" ${m||used||S.gold<c?"disabled":""}><b>${m?U.nm[U.max-1]:U.nm[lv]} <span class="lv">(${lv}/${U.max})</span></b><small>${desc}${m?" Fully upgraded.":" Cost: "+c+"g."+(used?" One gear upgrade per day, resets tomorrow.":"")}</small></button>`;
 }
 function stBtn(id,title,desc,dis,fn){return `<button class="b up" ${id?`id="${id}"`:""} onclick="${fn}" ${dis?"disabled":""}><b>${title}</b><small>${desc}</small></button>`}
 function shopHtml(n,maxCrew){
@@ -2492,10 +2544,11 @@ function shopHtml(n,maxCrew){
 function buy(k){
  ensureRep();
  if((k=="tav"||k=="doc")&&S.svc&&S.svc[k]==S.day)return;
+ if((k=="sack"||k=="lamp"||k=="mkt"||k=="dorm")&&S.upDay===S.day)return;
  if((k=="sack"&&S.sacks>=UP.sack.max)||(k=="lamp"&&S.lamp>=UP.lamp.max)||(k=="mkt"&&S.mkt>=UP.mkt.max)||(k=="dorm"&&S.dorm>=UP.dorm.max))return;
  const c={tav:cTav(),doc:cDoc(),sur:45,sack:UP.sack.cost[S.sacks]||0,lamp:UP.lamp.cost[S.lamp]||0,mkt:UP.mkt.cost[S.mkt]||0,dorm:UP.dorm.cost[S.dorm]||0,oil:Math.ceil(8+2*S.lamp-S.oil)*2}[k];
  if(S.gold<c)return;
- S.gold-=c;S.spent=1;S.sp=(S.sp||0)+c;if(k=="oil"&&S.gold==0)A("liquid");
+ S.gold-=c;S.spent=1;S.sp=(S.sp||0)+c;if(k=="sack"||k=="lamp"||k=="mkt"||k=="dorm")S.upDay=S.day;if(k=="oil"&&S.gold==0)A("liquid");
  const infBonus=(S.projects&&S.projects.infirmary)?1:0;
  const retMedBonus=(S.retired||[]).some(r=>r.role==="medic")?1:0;
  if(k=="tav"||k=="doc"){
@@ -2537,7 +2590,7 @@ function go(){
  }
  const depotOil=(S.projects&&S.projects.depot)?1:0;
  const startOil=oil1(Math.max(2,S.oil-(S.contract==="Fuel Rationing"?1:0)+(ct.oilMod||0)+depotOil));
- S.trip={depth:1,crates:0,oil:startOil,hit:[],party:[...S.sel],ev:null,dlg:null,res:"",tip:nextTip(),lockedModes:{},lockedAbility:{},slipRisk:0,contained:0,contract:ct};
+ S.trip={depth:1,crates:0,oil:startOil,hit:[],party:[...S.sel],departed:S.sel.length,deadStart:(S.dead||[]).length,ev:null,dlg:null,res:"",tip:nextTip(),lockedModes:{},lockedAbility:{},slipRisk:0,contained:0,contract:ct};
  S.screen="trip";S.msg="";ev();
  const initSlip=checkStressSlips("go");
  if(initSlip)S.trip.res=initSlip.trim();
@@ -2710,6 +2763,7 @@ function home(pay){
  }
  if(ct.reputation)for(const [rk,rv] of Object.entries(ct.reputation))modRep(rk,rv);
  const P=party();
+ const dep=T.departed||P.length,alive=P.length,xpMult=alive>=dep?1:(alive===dep-1?.65:.35),xpRows=[];
  const infHeal=(S.projects&&S.projects.infirmary)?1:0;
  const retHeal=(S.retired||[]).some(r=>r.role==="medic")?1:0;
  if(P.some(w=>w.role=="medic"))P.forEach(w=>w.hp=Math.min(w.max,w.hp+1+infHeal+retHeal));
@@ -2728,8 +2782,10 @@ function home(pay){
    let xpGain=10+(allAlive?3:0)+(objMet?3:0)+((w.clutch||0)>0||(w.earn||0)>=topEarn?2:0)+(hasSpec(w,"deep_acumen")?1:0);
    w.clutch=0;
    if(S.charter&&hasSpec(w,"inst_memory")){xpGain+=3;S.gold+=4;S.total+=4}
-   xpGain=Math.round(xpGain*trainMult);
+   xpGain=Math.round(xpGain*trainMult*xpMult);
+   const pl=w.level||levelFromXp(w.xp||0),ps=(w.pendingSpecs||[]).length;
    grantXp(w,xpGain,`Completed ${ct.name} at depth ${T.depth} with ${T.crates} crate${T.crates===1?"":"s"}`);
+   xpRows.push({n:w.name,r:w.role,xp:xpGain,tot:w.xp,lv:w.level,up:w.level>pl,spec:(w.pendingSpecs||[]).length>ps});
    if(hasSpec(w,"contingency_fund")){S.gold+=6;S.total+=6}
    if(hasSpec(w,"form_27_b")||w.role==="bureaucrat")S.r19Forms=(S.r19Forms||0)+1;
   });
@@ -2741,12 +2797,15 @@ function home(pay){
  computeStanding();
  A("first");if(!T.bad)A("flawless");if(P.length&&P.every(w=>w.hp==1))A("fine");if(T.crates>=cap())A("full");if(T.crates==1)A("one");if(P.length==1)A("solo");if(new Set(P.map(w=>w.role)).size>=3)A("team");if(T.dark)A("dark");if(T.oil<=0)A("empty");if(!S.spent)A("penny");if(S.day+1==S.due)A("lastday");
  S.oil=oil1(T.oil);
+ S.extractReport={day:S.day,depth:T.depth,ct:ct.name,quota:ct.quota||1,met:objMet,crates:T.crates,cap:cap(),price,docBonus,bonus:ct.bonusGold||0,arch:archBonus,earn,oil:oil1(T.oil),dep,alive,mult:xpMult,dead:S.dead.slice(T.deadStart==null?S.dead.length:T.deadStart),xp:xpRows,done:0};
  S.msg=`${esc(n)}Returned from depth ${T.depth} (${esc(ct.name)}) with ${T.crates} crate${T.crates==1?"":"s"}, earning <b class="g">${earn}g</b>${objMet?" (quota met)":""}.${charterNote}`;
  sfx("coin");
  end(1);
 }
 
 function end(ok){
+ const T0=S.trip;
+ if(!ok&&T0&&!(S.extractReport&&!S.extractReport.done)){const al=S.crew.filter(w=>(T0.party||[]).includes(w.id)).length;S.extractReport={day:S.day,wipe:!al,failed:1,depth:T0.depth,ct:(T0.contract||{}).name||"",dep:T0.departed||0,alive:al,earn:0,dead:S.dead.slice(T0.deadStart==null?S.dead.length:T0.deadStart),xp:[],done:0}}
  S.trip=null;
  if(!ok&&S.crew&&S.crew.length){
   S.crew.forEach(w=>grantXp(w,2,"Survived a failed expedition day"));
@@ -2754,6 +2813,7 @@ function end(ok){
  const maint=dailyMaintenanceCost();
  S.gold=Math.max(0,S.gold-maint);
  S.sp=(S.sp||0)+maint;
+ if(S.extractReport&&!S.extractReport.done)Object.assign(S.extractReport,{maint,gold:S.gold,debt:S.debt,done:1});
  S.day++;S.spent=0;
  if(S.charter){
   let extra="";
