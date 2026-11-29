@@ -291,7 +291,7 @@ small,p,td,th,li{font-family:Alegreya,Georgia,serif}
 #settings-panel .settings-sheet{width:min(100%,520px);background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:4px;padding:16px;text-align:left;box-shadow:0 12px 40px rgba(0,0,0,.4)}
 .settings-sheet h2{margin:0 0 12px}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.settings-row p{margin:2px 0 0;opacity:.78;font-size:.9rem}.settings-actions{display:flex;gap:8px;flex-wrap:wrap}.settings-actions .b{flex:1 1 150px}.settings-danger{border-color:var(--blood)!important;color:var(--blood)!important}.settings-version{margin:18px 0 0;padding-top:10px;border-top:1px solid var(--line);font:400 1rem "Pirata One",Georgia,serif;opacity:.65;text-align:center}.settings-choice{min-width:116px}
 
-/* Contained incident window with consistent two-line combat action buttons */
+/* Combat: readable enemy status, intent and deliberate defensive choice */
 .fight-overlay{position:fixed;inset:0 0 max(112px,15vh);z-index:19;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.72)}
 .fight-window{width:min(100%,760px);max-height:calc(100% - 8px);display:flex;flex-direction:column;overflow:hidden;background:var(--card);border:2px solid var(--line);border-radius:4px;box-shadow:0 16px 48px rgba(0,0,0,.6)}
 .fight-window>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 13px;background:var(--bg);border-bottom:2px solid var(--line);flex:0 0 auto}
@@ -310,7 +310,17 @@ small,p,td,th,li{font-family:Alegreya,Georgia,serif}
 .fight-window .fight-actions .b:hover:not(:disabled){background:var(--btn);color:var(--btnink)}
 .fight-window .fight-actions .b>span{display:block;font-weight:700}
 .fight-window .fight-actions .b>small{display:block;font-size:.76rem;font-weight:400;opacity:.85;line-height:1.2}
+.fight-window .enemy-status{padding:8px 10px;margin:0 0 7px;border:2px solid var(--blood);background:rgba(120,25,25,.08)}
+.fight-window .enemy-status-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-family:"Pirata One",Georgia,serif;font-size:1.12rem}
+.fight-window .enemy-status-top strong{font-family:"Alegreya",Georgia,serif;font-size:1rem;font-weight:700;white-space:nowrap}
+.fight-window .enemy-hp{height:13px;margin-top:5px;border:1px solid var(--line);background:var(--bg);overflow:hidden}
+.fight-window .enemy-hp i{display:block;height:100%;background:var(--blood);transition:width .22s ease}
+.fight-window .enemy-intent{padding:7px 9px;margin:6px 0 8px;border-left:4px solid var(--gold);background:rgba(160,125,55,.10);line-height:1.3}
+.fight-window .enemy-intent b{font-family:"Pirata One",Georgia,serif;font-weight:400;font-size:1.03rem}
+.fight-window .fight-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fight-window .fight-actions .b.guard-action{border-color:var(--moss)}
 .fight-window .fight-log{margin:8px 0}
+@media(max-width:420px){.fight-window .fight-actions{grid-template-columns:1fr}}
 .dlg-choice{margin:7px 0 10px;padding:7px;border:1px solid var(--line);border-radius:3px;text-align:left}
 .dlg-choice .dlgopt{width:100%;margin:0}
 .dlg-outcomes{display:grid;gap:3px;margin-top:6px}
@@ -1034,9 +1044,8 @@ function checkStressSlips(phase){
    txt="attacks a noise in the dark. The opportunity to negotiate or sneak is hereby closed, pending investigation.";
   }else if((w.role==="medic"||w.role==="physician")&&S.items.length){
    const it=pick(S.items);
-   it.u--;
-   if(it.u<=0)S.items=S.items.filter(x=>x!==it);
-   txt=`over-prescribes supplies to prevent a collapse (uses 1 charge of ${it.n}).`;
+   S.items=S.items.filter(x=>x!==it);
+   txt=`over-prescribes supplies to prevent a collapse (uses up ${it.n}).`;
   }else if(w.role==="union"||w.role==="lawyer"){
    T.lockedAbility=T.lockedAbility||{};
    T.lockedAbility[w.id]=1;
@@ -1207,19 +1216,19 @@ const MEMO=["","Memo: Thank you for your prompt payment. Should you find anythin
 const finalText=()=>S.story&&S.story.final_account?FIN:S.story&&S.story.gripe_office?"You find Mr Gripe's office and the original deed, but the Master Ledger's final entry remains blank. The Bank accepts your payment and declines to answer further questions.":S.story&&S.story.receiver_met?"The First Receiver acknowledges your company, but the original account remains incomplete. The Bank accepts your payment without comment.":"The sixth account is settled. The Bank accepts the money, declines to explain the First Account, and offers you another contract.";
 const grave=()=>S.dead.length?`<h2>Graveyard</h2><div class="box">${S.dead.slice().reverse().map(d=>`<p><svg viewBox="0 0 20 24" width="16" height="20" aria-hidden="true"><path d="M2 24V9a8 8 0 0116 0v15z" fill="var(--line)"/><path d="M10 8v8M7 11h6" stroke="var(--bg)" stroke-width="1.6"/></svg> <b>${esc(d.n)}</b> the ${esc(d.r)}, day ${d.day}. Deepest: ${d.d}. Earned ${d.g}g for the company. Killed by ${esc(d.by)}. <span class="stamp">WRITTEN OFF</span></p>`).join("")}</div>`:"";
 const ITEMS=[
- {id:"baton",n:"Security's confiscated baton",dept:"Security",y:"f",r:.08,u:4,rank:0,cost:30,d:"Fight choices −8% danger. Adds +1 crate on a successful fight.",approval:"Security approves the loan after confirming that the baton was confiscated from someone who is no longer on the premises. The form asks no further questions."},
- {id:"mirror",n:"Agatha's hand mirror",dept:"Sales",y:"t",r:.10,u:4,rank:0,cost:25,d:"Talk choices −10% danger.",approval:"Agatha agrees to lend it in exchange for an IOU. The IOU is perfumed, notarised, and has no expiry date. Agatha says this is standard practice."},
- {id:"broom",n:"Janitor's good broom",dept:"Maintenance",y:"s",r:.10,u:4,rank:0,cost:20,d:"Sneak choices −10% danger.",approval:"The Janitor approves the loan after a lengthy inspection of your footwear. You are reminded that the broom is older than the current Board and has seniority."},
- {id:"stamp",n:"Auditor's lucky stamp",dept:"Accounts",y:"*",r:.04,u:3,rank:0,cost:35,d:"All choices −4% danger.",approval:"The Auditor stamps the request APPROVED, then stamps the approval, then stamps the copy of the approval. One stamp is apparently lucky. Nobody knows which."},
- {id:"wick",n:"Maintenance emergency wick",dept:"Maintenance",y:"o",r:0,u:3,rank:0,cost:25,d:"Recovers 0.5 lantern oil each time you descend deeper.",approval:"Maintenance issues a wick from the emergency cupboard. It is not technically a wick. It is a length of something that burns, which is close enough for the department."},
- {id:"sack",n:"Stores Department sample sack",dept:"Stores",y:"c",r:0,u:3,rank:0,cost:35,d:"Adds +1 crate to each successful encounter while in use.",approval:"Stores provides a sack marked SAMPLE. The sample is the sack. The contents are not included, and the sack must be returned with all contents still inside."},
- {id:"exemption",n:"Clerk's provisional exemption",dept:"Registry",y:"*x",r:.12,u:5,rank:2,cost:45,d:"All choices −12% danger, but adds +1 stress to everyone each time it is used.",approval:"The Clerk issues a provisional exemption from one or more consequences. The exemption is valid until challenged, noticed, or read. The crew are advised not to read it."}
+ {id:"baton",n:"Security's confiscated baton",dept:"Security",y:"f",r:.08,u:1,rank:0,cost:30,d:"Your next fight choice has −8% danger. Adds +1 crate if successful, then is used up.",approval:"Security approves the loan after confirming that the baton was confiscated from someone who is no longer on the premises. The form asks no further questions."},
+ {id:"mirror",n:"Agatha's hand mirror",dept:"Sales",y:"t",r:.10,u:1,rank:0,cost:25,d:"Your next talk choice has −10% danger, then it is used up.",approval:"Agatha agrees to lend it in exchange for an IOU. The IOU is perfumed, notarised, and has no expiry date. Agatha says this is standard practice."},
+ {id:"broom",n:"Janitor's good broom",dept:"Maintenance",y:"s",r:.10,u:1,rank:0,cost:20,d:"Your next sneak choice has −10% danger, then it is used up.",approval:"The Janitor approves the loan after a lengthy inspection of your footwear. You are reminded that the broom is older than the current Board and has seniority."},
+ {id:"stamp",n:"Auditor's lucky stamp",dept:"Accounts",y:"*",r:.04,u:1,rank:0,cost:35,d:"Your next choice has −4% danger, then it is used up.",approval:"The Auditor stamps the request APPROVED, then stamps the approval, then stamps the copy of the approval. One stamp is apparently lucky. Nobody knows which."},
+ {id:"wick",n:"Maintenance emergency wick",dept:"Maintenance",y:"o",r:0,u:1,rank:0,cost:25,d:"On your next descent, restores 0.5 lantern oil, then burns out.",approval:"Maintenance issues a wick from the emergency cupboard. It is not technically a wick. It is a length of something that burns, which is close enough for the department."},
+ {id:"sack",n:"Stores Department sample sack",dept:"Stores",y:"c",r:0,u:1,rank:0,cost:35,d:"Adds +1 crate to your next successful encounter, then is used up.",approval:"Stores provides a sack marked SAMPLE. The sample is the sack. The contents are not included, and the sack must be returned with all contents still inside."},
+ {id:"exemption",n:"Clerk's provisional exemption",dept:"Registry",y:"*x",r:.12,u:1,rank:2,cost:45,d:"Your next choice has −12% danger, but adds +1 stress to everyone. Then it is used up.",approval:"The Clerk issues a provisional exemption from one or more consequences. The exemption is valid until challenged, noticed, or read. The crew are advised not to read it."}
 ];
 const TAGN={f:"fight",t:"talk",s:"sneak"};
 const LEGACY_ITEMS={"Rusty sword":"Security's confiscated baton","Silver tongue medal":"Agatha's hand mirror","Skeleton key set":"Janitor's good broom","Lucky coin":"Auditor's lucky stamp","Oil-soaked wick":"Maintenance emergency wick","Gilded sack":"Stores Department sample sack","Cursed ring":"Clerk's provisional exemption"};
 const itd=n=>ITEMS.find(i=>i.n==(LEGACY_ITEMS[n]||n)),itm=c=>S.items.filter(x=>{const d=itd(x.n);return d&&(d.y==c.y||d.y[0]=="*")}).sort((a,b)=>itd(b.n).r-itd(a.n).r).slice(0,1);
-const sat=()=>S.items.length?`<h2>Staff-issued equipment</h2><div class="box"><p class="tag">All loans are temporary. The departments insist this is a distinction of legal importance, particularly when the object has been lost, broken, or eaten.</p>${S.items.map(x=>`<p><b>${esc(itd(x.n).n)}</b> (${x.u} uses): ${esc(itd(x.n).d)}</p>`).join("")}</div>`:"";
-function favourShop(){const own=S.items.map(x=>itd(x.n)).filter(Boolean);return `<div class="box"><h3>Staff favours & equipment loans</h3><p>The Bank employs several departments whose staff have access to useful objects. Access is not ownership. Ownership is not permission. Permission is not approval. Approval is not reimbursement. The forms are available on request.</p><div class="row">${ITEMS.map(d=>{const held=own.some(x=>x.y===d.y||(x.y[0]==="*"&&d.y[0]==="*"));const locked=(S.pres||0)<d.rank;const full=S.items.length>=6;const status=locked?`Available at rank ${d.rank}`:held?"Already issued":full?"Satchel full":S.gold<d.cost?"Insufficient funds":`${d.cost}g · ${d.u} uses`;return `<button class="b shop-option" onclick="requestFavor('${d.id}')" ${held||locked||full||S.gold<d.cost?"disabled":""}><b>${esc(d.n)}</b><small>${esc(d.d)}</small><small>${esc(status)}</small></button>`}).join("")}</div><p class="tag">Approval is included in the price. Enthusiasm is not.</p><button class="b" onclick="toggleFavours()"><b>Close requests</b></button></div>`}
+const sat=()=>S.items.length?`<h2>Staff-issued equipment</h2><div class="box"><p class="tag">Every issue is single-use. The departments insist that “used up” and “returned” are legally distinct outcomes.</p>${S.items.map(x=>`<p><b>${esc(itd(x.n).n)}</b> (single use): ${esc(itd(x.n).d)}</p>`).join("")}</div>`:"";
+function favourShop(){const own=S.items.map(x=>itd(x.n)).filter(Boolean);return `<div class="box"><h3>Staff favours · single-use issue</h3><p>The Bank issues useful objects for one approved use. Once used, they are considered consumed, lost, or transferred to a department that denies having seen them.</p><div class="row">${ITEMS.map(d=>{const held=own.some(x=>x.y===d.y||(x.y[0]==="*"&&d.y[0]==="*"));const locked=(S.pres||0)<d.rank;const full=S.items.length>=6;const status=locked?`Available at rank ${d.rank}`:held?"Already issued":full?"Satchel full":S.gold<d.cost?"Insufficient funds":`${d.cost}g · single use`;return `<button class="b shop-option" onclick="requestFavor('${d.id}')" ${held||locked||full||S.gold<d.cost?"disabled":""}><b>${esc(d.n)}</b><small>${esc(d.d)}</small><small>${esc(status)}</small></button>`}).join("")}</div><p class="tag">Approval is included in the price. Enthusiasm is not.</p><button class="b" onclick="toggleFavours()"><b>Close requests</b></button></div>`}
 const RECRUIT_GRADE=["General applicant","Qualified specialist","Senior specialist","Exceptional specialist"];
 const recruitCost=r=>35+20*(RN[r]||0);
 function refreshRecruitment(){
@@ -2191,7 +2200,7 @@ function enemyTurn(T,B,L){
  const br=P.find(x=>x.role==="brawler");
  if(br&&v!==br&&dm>1&&Math.random()<.5){v=br;dm=Math.max(1,dm-1);L.push("The blow is intercepted by "+br.name+", who steps in front.")}
  if(v.role==="scout"&&Math.random()<.4){L.push("The attack fails to locate "+v.name+", who is somewhere else.");sfx("flee");return}
- if(B.cover>0){dm=Math.max(0,dm-2);B.cover--;L.push("The blow is rejected by the temporary barrier of sacks. Stores will require them back.");sfx("parry");if(dm<=0)return}
+ if(B.cover>0){dm=Math.max(0,dm-2);B.cover--;L.push("The crew's defensive formation absorbs part of the blow. Damage reduced by 2.");sfx("parry");if(dm<=0)return}
  if(B.shield&&v.hp-dm<=0){B.shield=0;v.hp=1;A("tech");sfx("parry");L.push("The attempted fatality of "+v.name+" is disputed on a technicality. The employee remains provisionally alive at 1 HP.")}
  else{
   if(dm>=3){T.oil=Math.max(0,T.oil-.5);L.push("The lamp sloshes. Half an oil is lost. The incident is attributed to unsuitable handling conditions.");sfx("oilSlosh")}
@@ -2202,12 +2211,13 @@ function enemyTurn(T,B,L){
  }
 }
 function enemyIntent(B){
- if(B.tele)return"Winding up a heavy blow. A skip, stagger, Hauler block or Bureaucrat delay will stop it.";
- if(B.noSpecial>0)return"Intends a plain attack. Its special moves are suppressed.";
+ if(B.tele)return{kind:"HEAVY BLOW",detail:"The enemy is winding up for a stronger direct hit. Brace to reduce the damage, or use a control ability to interrupt it."};
+ if(B.noSpecial>0)return{kind:"BASIC ATTACK",detail:"A direct attack is coming. Its special moves are currently suppressed. Bracing reduces the hit by 2."};
  const k=["strike","wind","special"][B.r%3];
- if(k==="strike")return"Intends a standard attack. The relevant paperwork is in order.";
- if(k==="wind")return"Is preparing a heavy blow. The preliminary contact is considered a warning; the next one will be considered a result.";
- return"Intends its special move. "+(FD[B.f]||"It hits harder than usual.");
+ if(k==="strike")return{kind:"BASIC ATTACK",detail:"A direct hit against one crew member. Bracing reduces the damage by 2."};
+ if(k==="wind")return{kind:"WINDING UP",detail:"The enemy is preparing a heavy direct hit for its following action. Brace now or interrupt it with a control ability."};
+ const details={swarm:"It will bite an additional crew member, alongside its ordinary attack.",cult:"Its chanting will add stress to everyone, then it will make an ordinary attack.",hollow:"It will cause stress, then make an ordinary attack. Darkness makes the stress effect worse.",guard:"A powerful direct strike is coming. Bracing reduces its damage by 2.",thief:"It may steal a crate and flee. Otherwise it will make a stronger direct attack."};
+ return{kind:"SPECIAL: "+(B.f||"UNKNOWN").toUpperCase(),detail:details[B.f]||FD[B.f]||"Its special move is difficult to predict."};
 }
 
 function clash(a){
@@ -2235,7 +2245,9 @@ function clash(a){
   T.cb=null;T.ev=null;sfx("flee");
   T.res=applyRetreat(T);return render();
  }
- if(a[0]=="a"){
+ if(a=="g"){
+  B.cover=Math.max(B.cover||0,1);sfx("parry");L.push("The crew braces and closes ranks. The next direct hit is reduced by 2 damage.");
+ }else if(a[0]=="a"){
   const retBrawler=(S.retired||[]).some(r=>r.role=="brawler")?1:0;
   const lowHpClutch=P.some(w=>hasSpec(w,"last_one_standing")&&(P.length===1||w.hp<=w.max/2))?3:0;
   const knuck=P.some(w=>hasSpec(w,"hard_knuckles"))?2:0;
@@ -2299,7 +2311,7 @@ function boot(){
  let d=null;try{d=JSON.parse(localStorage.getItem("rel_save")||"null")}catch(e){}
  if(d&&d.S&&d.S.crew&&d.S.dead){
   S=d.S;uid=d.uid||100;S.items=S.items||[];
-  S.items.forEach(x=>{if(LEGACY_ITEMS[x.n])x.n=LEGACY_ITEMS[x.n]});
+  S.items.forEach(x=>{if(LEGACY_ITEMS[x.n])x.n=LEGACY_ITEMS[x.n];x.u=1});
   S.recruitOffers=S.recruitOffers||[];S.recruitDay=S.recruitDay||0;
   S.recruitShop=!!S.recruitShop;S.favourShop=!!S.favourShop;
   ensureRep();
@@ -2342,7 +2354,7 @@ const ABX={
  debtor:(w,B,T,L)=>{const d=1+rnd(6);L.push(w.name+" rolls the dice for "+d+".");return d},
  physician:(w,B,T,L,P)=>{const h=P.slice().sort((a,b)=>a.hp-b.hp)[0];const bonus=hasSpec(w,"field_surgery")?2:0;h.hp=Math.min(h.max,h.hp+3+bonus);h.st=Math.max(0,h.st-2-(hasSpec(w,"field_surgery")?1:0));S.healsCount=(S.healsCount||0)+1;L.push(w.name+" treats "+h.name+": +"+(3+bonus)+" HP, \u22122 stress.");return 0},
  huntsman:(w,B,T,L)=>{T.ammo=T.ammo==null?3:T.ammo;if(T.ammo>0){T.ammo--;const d=6+rnd(3);L.push(w.name+" takes the shot for "+d+". "+T.ammo+" arrows left.");return d}L.push(w.name+" is out of arrows. A thrown insult for 1.");return 1},
- smith:(w,B,T,L)=>{S.items.forEach(x=>x.u=Math.min(itd(x.n).u,x.u+1));L.push(w.name+" hammers for 3 and repairs every item by 1 use.");return 3},
+ smith:(w,B,T,L)=>{L.push(w.name+" hammers out a 3-damage repair estimate. Nobody has authorised the work.");return 3},
  negotiator:(w,B,T,L)=>{B.skip=2;A("hold");L.push(w.name+" calls a budget meeting. It overruns for 2 rounds.");return 0},
  bureaucrat:(w,B,T,L)=>{B.skip=Math.max(B.skip,1);B.noSpecial=3;B.tele=0;B.weak=Math.max(B.weak,(w.level||1)>=5?2:1);A("admin");L.push(w.name+" opens a dispute over jurisdiction. It loses its next action, then its special moves and heavy blows are struck from the record for 3 rounds.");return 0},
  auditor:(w,B,T,L)=>{B.next+=4;T.crates=Math.min(cap(),T.crates+1);L.push(w.name+" inspects it: weakness exposed (+4 next hit) and a hidden crate found.");return 0},
@@ -2699,7 +2711,7 @@ function departmentWindowMarkup(){
  }
  if(!S||S.screen!=="base"||S.trip||(!S.favourShop&&!S.recruitShop))return "";
  const recruitment=!!S.recruitShop;
- return deptShell(recruitment?"Recruitment office":"Staff favours & equipment loans",recruitment?recruitmentShop():favourShop(),recruitment?"toggleRecruitment()":"toggleFavours()",null);
+ return deptShell(recruitment?"Recruitment office":"Staff favours · single-use issue",recruitment?recruitmentShop():favourShop(),recruitment?"toggleRecruitment()":"toggleFavours()",null);
 }
 
 function hdr(){
@@ -2840,7 +2852,8 @@ function render0(){
   const B=T.cb;
   const retLabel=B.home?"Flee":T.oil<=0?"Buy out":"Retreat";
   const retDesc=B.home?"Abandon a little of the haul (15%, halved with Quick Escape). Crew stays safe.":T.oil<=0?`Pay ${8*T.depth}g or drop half your crates`:retreatText(T);
-  const fight=`<div class="fight-overlay" role="dialog" aria-modal="true" aria-label="Combat encounter"><section class="fight-window"><header><h2>${esc(B.n)}</h2><span>Tier ${B.t}: ${esc(TF[B.t-1])}</span></header><div class="fight-scroll">${stage(T)}<div class="fight-crew">${P.map(w=>`<div class="${w.hp<=0?"down":""}"><b>${esc(w.name)}</b><div class="bar" title="HP"><i style="width:${Math.max(0,w.hp)/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>HP ${Math.max(0,w.hp)}/${w.max} · stress ${w.st}/10</small></div>`).join("")}</div><div class="bar"><i style="width:${Math.max(0,B.hp)/B.max*100}%;background:var(--blood)"></i></div><p>Enemy HP ${Math.max(0,B.hp)}/${B.max} · <b>${B.hp<=B.max*.25?"Staggering":B.hp<=B.max*.5?"Bloodied":"Steady"}</b></p><p class="tag" style="margin:2px 0 6px"><b>Intent:</b> ${esc(enemyIntent(B))}</p><div class="fight-log">${B.log.slice(-6).map(l=>{const f=/^(It |The rest of the swarm|The chanting|The guardian|The blow|The lamp)/.test(l);return '<p class="lg '+(f?"foe":"crew")+'"><b>'+(f?"ENEMY":"CREW")+'</b> '+esc(l)+'</p>'}).join("")}</div><div class="fight-actions"><button class="b" onclick="clash('a:0')"><span>Attack</span><small>3 to 5 damage plus bonuses</small></button>${P.filter(w=>ABL[w.role]&&!B.used[w.id]).map(w=>`<button class="b" onclick="clash('b:${w.id}')"><span>${esc(w.name)}: ${esc(ABL[w.role][0])}</span><small>${esc(ABD[w.role]||"Role action")}</small></button>`).join("")}<button class="b" onclick="clash('v')" ${T.oil<=0?"disabled":""}><span>Vanish</span><small>Smash lamp, 15g fee, pitch black</small></button><button class="b" onclick="clash('run')"><span>${esc(retLabel)}</span><small>${esc(retDesc)}</small></button></div></div></section></div>`;
+  const intent=enemyIntent(B),enemyHp=Math.max(0,B.hp),hpPct=Math.max(0,Math.min(100,enemyHp/B.max*100));
+  const fight=`<div class="fight-overlay" role="dialog" aria-modal="true" aria-label="Combat encounter"><section class="fight-window"><header><h2>${esc(B.n)}</h2><span>Tier ${B.t}: ${esc(TF[B.t-1])}</span></header><div class="fight-scroll"><div class="enemy-status"><div class="enemy-status-top"><span>ENEMY CONDITION</span><strong>${enemyHp} / ${B.max} HP · ${B.hp<=B.max*.25?"STAGGERING":B.hp<=B.max*.5?"BLOODIED":"STEADY"}</strong></div><div class="enemy-hp" role="progressbar" aria-label="Enemy health" aria-valuemin="0" aria-valuemax="${B.max}" aria-valuenow="${enemyHp}"><i style="width:${hpPct}%"></i></div></div>${stage(T)}<div class="fight-crew">${P.map(w=>`<div class="${w.hp<=0?"down":""}"><b>${esc(w.name)}</b><div class="bar" title="HP"><i style="width:${Math.max(0,w.hp)/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>HP ${Math.max(0,w.hp)}/${w.max} · stress ${w.st}/10</small></div>`).join("")}</div><div class="enemy-intent"><b>TELEGRAPH: ${esc(intent.kind)}</b><div>${esc(intent.detail)}</div></div><div class="fight-log">${B.log.slice(-6).map(l=>{const f=/^(It |The rest of the swarm|The chanting|The guardian|The blow|The lamp)/.test(l);return '<p class="lg '+(f?"foe":"crew")+'"><b>'+(f?"ENEMY":"CREW")+'</b> '+esc(l)+'</p>'}).join("")}</div><div class="fight-actions"><button class="b" onclick="clash('a:0')"><span>Attack</span><small>Deal 3–5 base damage plus crew bonuses. Advances the enemy turn.</small></button><button class="b guard-action" onclick="clash('g')"><span>Brace</span><small>Reduce the next direct hit by 2. No damage dealt.</small></button>${P.filter(w=>ABL[w.role]&&!B.used[w.id]).map(w=>`<button class="b" onclick="clash('b:${w.id}')"><span>${esc(w.name)}: ${esc(ABL[w.role][0])}</span><small>${esc(ABD[w.role]||"Role action")}</small></button>`).join("")}<button class="b" onclick="clash('v')" ${T.oil<=0?"disabled":""}><span>Vanish</span><small>Smash lamp, pay 15g and escape into darkness.</small></button><button class="b" onclick="clash('run')"><span>${esc(retLabel)}</span><small>${esc(retDesc)}</small></button></div></div></section></div>`;
   a.insertAdjacentHTML("beforeend",fight);
  }
  P.forEach(w=>delete w.hurt);
@@ -3001,7 +3014,7 @@ function deeper(){
  const P=party(),saving=Math.min(.5,P.filter(w=>w.k=="frugal").length*.25);
  T.oil-=Math.max(.25,1-(P.some(w=>w.role=="lamplighter")?.5:0)-saving);
  const wk=S.items.find(x=>x.n=="Maintenance emergency wick");
- if(wk){T.oil+=.5;wk.u--;if(wk.u<=0)S.items=S.items.filter(i=>i!==wk)}
+ if(wk){T.oil+=.5;S.items=S.items.filter(i=>i!==wk)}
  T.oil=oil1(T.oil);T.hit=[];T.res="";T.dlg=null;
  {const zq=QUIRK[(T.contract||{}).id]||{};let zn="";
   if(T.depth===5){T.oil=oil1(T.oil-.25);zn="The Narrows: the ceiling drops and the lantern burns hard (−0.25 oil). Danger +3% from here down.";}
@@ -3042,7 +3055,7 @@ const ABD={
  accountant:"2 damage, weakens its attacks and freezes its special moves",clerk:"enemy skips its next action",union:"enemy skips its next action",
  lawyer:"survive the next killing blow at 1 HP",cutpurse:"2 damage and +1 crate",lamplighter:"+1 oil",
  debtor:"1 to 6 damage",physician:"+3 HP, \u22122 stress for the most hurt",huntsman:"6 to 8 damage, 3 arrows per trip",
- smith:"3 damage, repairs items by 1 use",negotiator:"enemy skips 2 rounds",bureaucrat:"it skips a turn, then loses special moves for 3 rounds",
+ smith:"3 damage",negotiator:"enemy skips 2 rounds",bureaucrat:"it skips a turn, then loses special moves for 3 rounds",
  auditor:"next hit +4 and +1 crate",headsman:"7 to 10 damage",occultist:"5 damage (9 in the dark), +2 stress",
  alchemist:"+2 HP to everyone"
 };
@@ -3125,9 +3138,9 @@ function choose(i,win){
  if(T.oil<=0&&!T.dark){T.dark=true;party().forEach(w=>stUp(w));out+=" The lantern gutters out. +1 stress for everyone.";sfx("oilOut")}
  T.oil=oil1(T.oil);if(T.oil>0)T.dark=false;
  const gs=S.items.find(x=>x.n=="Stores Department sample sack");
- if(gs&&/ \+\d+ crate/.test(out)){gs.u--;if(gs.u<=0)S.items=S.items.filter(i=>i!==gs)}
+ if(gs&&/ \+\d+ crate/.test(out)){S.items=S.items.filter(i=>i!==gs)}
  if(used.some(x=>x.n=="Clerk's provisional exemption"))party().forEach(w=>stUp(w));
- used.forEach(x=>{x.u--;if(x.u<=0){S.items=S.items.filter(i=>i!==x);out+=" The loan period for "+esc(x.n)+" has expired. The department has been informed."}});
+ used.forEach(x=>{S.items=S.items.filter(i=>i!==x);out+=" "+esc(x.n)+" has been used once and is now considered consumed. The department has been informed."});
  P=party();
  const m=P.find(w=>w.role=="medic");
  if(m){const h=P.filter(w=>w.hp<w.max);if(h.length){pick(h).hp++;S.healsCount=(S.healsCount||0)+1;out+=" The medic patches someone up."}}
