@@ -401,11 +401,122 @@ main{padding-bottom:calc(var(--dockH,110px) + 16px)}
  .fight-window{max-height:96vh}
 }
 .guild-shortcut b:before{content:"⚒";display:inline-block;margin-right:7px;color:var(--gold);font-size:.92em;vertical-align:baseline}
+
+/* v3.6: field-office layout pass. More ledger, less stack of boxes. */
+main{max-width:860px;padding:9px 12px 88px}
+h2{margin:8px 0 4px}
+h3.s{margin:7px 0 3px}
+.tag{margin:3px 0 7px}
+.row{gap:6px;margin:6px 0}
+button.b{padding:6px 9px;min-height:40px;border-width:1px;border-radius:1px;gap:2px}
+button.b>small{font-size:.76rem;line-height:1.18}
+.box{background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px dashed var(--line);border-radius:0;padding:7px 2px;margin:7px 0}
+.opsgrid{gap:5px;margin:5px 0}
+.opc{background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px dashed var(--line);border-radius:0;padding:4px 3px;gap:2px}
+.opc.sel{border-color:var(--gold);box-shadow:none;background:color-mix(in srgb,var(--gold) 7%,transparent)}
+.opc-face{border-radius:2px}
+#crew{gap:6px}
+#crew .person{gap:2px}
+#crew .w{border-width:1px;border-radius:1px;padding:4px;background:transparent}
+#crew .w.sel{box-shadow:inset 0 0 0 1px var(--gold)}
+#crew .w .pbd{height:72px;margin:-1px -1px 3px;background:radial-gradient(ellipse at 50% 92%,color-mix(in srgb,var(--rc) 30%,transparent),transparent 72%)}
+#crew .w .pbd svg{width:49px;height:68px}
+#crew .w .meta{margin-top:3px;padding-top:3px}
+#crew .w .meta small{font-size:.68rem;line-height:1.12;margin-top:1px}
+#crew .w .qk{margin-top:3px;padding-top:2px}
+#crew .filebtn{min-height:30px;padding:3px 7px;font-size:.8rem;border-width:1px}
+.contract-grid{gap:5px}
+.contract-opt{padding:5px 7px!important;min-height:0!important}
+.dispatch-panel{margin:8px 0 10px;padding:7px 8px;border-width:1px;background:transparent}
+.dispatch-grid{gap:7px}
+.dispatch-head{padding-bottom:3px;margin-bottom:5px}
+.expedition-crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:7px;margin:0 0 5px}
+.expedition-opsgrid{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));margin:0 0 5px}
+.field-warning{margin:5px 0;padding:4px 7px;border-left:2px solid var(--gold);font-size:.84rem;text-align:left;background:color-mix(in srgb,var(--gold) 5%,transparent)}
+.field-warning small{display:block;line-height:1.15}
+.expedition-actions{gap:5px;margin:7px 0}
+.expedition-actions .b{flex:1 1 155px;min-height:54px;padding:5px 7px;border-width:1px;border-radius:1px}
+.expedition-actions .b>span{font-size:.96rem}
+.expedition-actions .b>small{font-size:.72rem;line-height:1.15}
+.track{max-height:150px;margin:2px 0}
+@media(max-width:520px){main{padding:7px 8px 86px}.expedition-actions .b{flex-basis:calc(50% - 5px)}}
+body.in-expedition #game-title{display:none}
+
+
+/* v4.4: one compact visual language across the whole office */
+body{font-size:17px;line-height:1.38}
+main{padding-top:7px;padding-left:10px;padding-right:10px}
+h2{margin:7px 0 3px;line-height:1.08}
+h3.s{margin:6px 0 3px}
+.tag{margin:2px 0 6px}
+.row{gap:5px;margin:5px 0}
+.box{padding:5px 2px;margin:5px 0}
+button.b{padding:5px 8px;min-height:37px;gap:2px;line-height:1.18}
+button.b>small,.row .b>small{font-size:.74rem;line-height:1.16;color:inherit;opacity:.76}
+/* Secondary information should not change colour from screen to screen. */
+.dlg-choice .dlg-risk{font-family:Alegreya,Georgia,serif;color:inherit!important;opacity:.72;font-size:.76rem;font-weight:400}
+.dlg-choice{margin:5px 0 7px;padding:4px 0;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.dlgchoices{gap:4px;margin:6px 0 1px}
+.dlg-preview{padding:3px 6px;font-size:.78rem}
+/* Same quiet separators for secondary panels and lists. */
+.contract-bar,.recruit-card,.repcard,.proj-card,.jent,.jstat button,.personnel-portrait,.spec-box{
+  border:0;border-top:1px solid var(--line);border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);
+  border-radius:0;background:transparent;box-shadow:none
+}
+.contract-bar,.recruit-card,.repcard,.proj-card{padding:5px 7px;margin:5px 0}
+.recruit-grid,.repgrid{gap:5px;margin:5px 0}
+.jent{margin:4px 0}
+.jent>summary{padding:5px 7px}
+.jent .jbody{padding:2px 8px 6px}
+.jstat{gap:5px;margin:5px 0}
+.jstat button{padding:5px 7px}
+.jstat b{font-size:1.25rem}
+.personnel-portrait{padding:5px;gap:3px}
+.spec-box{padding:5px 7px;margin:5px 0}
+.spec-choices{gap:4px;margin-top:4px}
+.department-window>header{padding:7px 10px;gap:8px}
+.department-window>.department-scroll{padding:8px 11px 11px}
+.department-window .row{margin:5px 0}
+.department-window .box{padding:4px 1px;margin:4px 0}
+.fight-window>header{padding:7px 10px;gap:8px}
+.fight-window>.fight-scroll{padding:8px 10px 11px}
+.fight-crew{gap:4px;margin-bottom:6px}
+.fight-crew>div{padding:3px 4px;border-width:1px;border-radius:1px}
+.fight-window .enemy-status{padding:6px 8px;margin-bottom:5px;border-width:1px}
+.fight-window .enemy-intent{padding:5px 7px;margin:5px 0 6px}
+.fight-window .fight-log{margin:5px 0}
+.opsgrid,.opscrew{gap:4px;margin:4px 0}
+.opc{padding:3px 3px}
+#crew{gap:5px}
+#crew .w{padding:3px}
+#dock{gap:3px}
+.dock-message{min-height:29px;max-height:32px;padding:3px 8px;font-size:.88rem}
+.settings-sheet{padding:12px!important}
+.settings-row{padding:8px 0}
+.settings-version{margin-top:12px;padding-top:7px}
+@media(max-width:600px){
+  body{font-size:16px}
+  main{padding-left:8px;padding-right:8px}
+  .department-window>.department-scroll,.fight-window>.fight-scroll{padding:7px 8px 10px}
+  .contract-bar,.recruit-card,.repcard,.proj-card{padding:4px 6px}
+}
+
+/* v4.7: restrained monochrome office insignia and item marks. */
+.office-panel-title,.guild-office-title{display:flex;align-items:center;gap:9px}
+.office-mark{display:inline-flex;align-items:center;justify-content:center;flex:0 0 27px;width:27px;height:27px;color:var(--gold);border:1px solid var(--line);border-radius:2px;opacity:.9}
+.office-mark svg{width:18px;height:18px}
+.favour-glyph{display:inline-flex;align-items:center;justify-content:center;color:var(--gold);background:transparent!important}
+.favour-glyph svg{width:21px;height:21px;display:block}
+.item-inline.favour-glyph{width:20px;height:20px;vertical-align:-5px;margin-right:4px}
+.shop-option .item-picture.favour-glyph{width:28px;height:28px;margin:0 auto 2px}
+.shop-option .item-picture.favour-glyph svg{width:23px;height:23px}
+
+
 </style>
 </head>
 <body>
 <main>
-<h1>The Reliables</h1>
+<h1 id="game-title">The Reliables</h1>
 <p class="tag">Dependable crews for undependable holes in the ground. Insurance not included.</p>
 <div id="app"></div><div id="fx" aria-hidden="true"></div><div id="toast" role="status"></div><div id="dock"></div>
 </main>
@@ -1007,14 +1118,14 @@ function charterPanel(){
  ensureCharter();
  const reqs=`<div class="charter-req-list">${CHARTER_REQ.map(r=>{const ok=r.ok();return`<p style="margin:3px 0">${ok?"☑":"☐"} ${esc(r.t)}${r.p&&!ok?` <small style="opacity:.75">(${esc(r.p())})</small>`:""}</p>`}).join("")}</div>`;
  if(!S.charter){
-  return`<h3 class="s">The Permanent Charter</h3><div class="box" style="text-align:left"><p>The final institutional milestone. Once granted, the Bank can no longer close the company, and the postgame opens: endless contracts with rotating directives, riskier expeditions, rare historic discoveries, advanced crew specialities, rival seasons, prestige projects and a legacy record.</p>${reqs}<button class="b filebtn" style="margin-top:6px" onclick="grantCharter()" ${canCharter()?"":"disabled"}><b>${canCharter()?"Sign the Permanent Charter":"Requirements not met"}</b><small>${canCharter()?"Fee: "+CHARTER_FEE+"g. The Bank can no longer close the company.":"Complete every item on the list above."}</small></button></div>`;
+  return`<div class="box" style="text-align:left"><p>The final institutional milestone. Once granted, the Bank can no longer close the company, and the postgame opens: endless contracts with rotating directives, riskier expeditions, rare historic discoveries, advanced crew specialities, rival seasons, prestige projects and a legacy record.</p>${reqs}<button class="b filebtn" style="margin-top:6px" onclick="grantCharter()" ${canCharter()?"":"disabled"}><b>${canCharter()?"Sign the Permanent Charter":"Requirements not met"}</b><small>${canCharter()?"Fee: "+CHARTER_FEE+"g. The Bank can no longer close the company.":"Complete every item on the list above."}</small></button></div>`;
  }
  const mod=ensureCharterMod();
  const se=S.season||{n:1,end:S.day,pts:0,rivals:{}};
  const rv=Object.entries(se.rivals||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);
  const tiers=["Standard","Elevated","Severe","Absurd"];
  const pr=PRESTIGE_PROJECTS.map(p=>{const done=prestigeHas(p.id);return`<div class="proj-card"><div class="proj-head"><div><b>${esc(p.name)}</b> — <span class="g">${p.goldCost}g</span> <small>(+${p.pts} legacy)</small><br><small>${esc(p.desc)}</small></div><button class="b filebtn" onclick="buildPrestige('${p.id}')" ${done||S.gold<p.goldCost?"disabled":""}>${done?"Built":"Commission"}</button></div></div>`}).join("");
- return`<h3 class="s">The Permanent Charter · ${esc(legacyTitle())}</h3><div class="box" style="text-align:left"><p><b>Chartered Day ${S.charter.day}.</b> Legacy points: <b class="g">${S.legacy.pts}</b> · Institutional overhead: <b class="d">+${charterOverhead()}g/day</b></p><p><b>Current directive:</b> ${esc(mod.name)} — <small>${esc(mod.desc)}</small> <small>(until Day ${S.charterModUntil})</small></p><p><b>Charter Season ${se.n}</b> (ends Day ${se.end}): company <b>${se.pts}</b> pts vs ${rv.map(r=>esc(r[0])+" "+r[1]).join(" · ")}</p><p><b>Expedition hazard tier:</b> ${tiers.map((t,i)=>`<button class="b filebtn ${(S.charterTier||0)===i?"on":""}" onclick="setCharterTier(${i})">${t}</button>`).join(" ")}<br><small>Each tier: +3% danger, +20% crate value, +8g bonus; Severe and Absurd cost oil. Also improves historic-find odds.</small></p></div><h3 class="s">Prestige projects</h3><div class="box" style="text-align:left">${pr}</div>`;
+ return`<div class="box" style="text-align:left"><p><b>Chartered Day ${S.charter.day}.</b> Legacy points: <b class="g">${S.legacy.pts}</b> · Institutional overhead: <b class="d">+${charterOverhead()}g/day</b></p><p><b>Current directive:</b> ${esc(mod.name)} — <small>${esc(mod.desc)}</small> <small>(until Day ${S.charterModUntil})</small></p><p><b>Charter Season ${se.n}</b> (ends Day ${se.end}): company <b>${se.pts}</b> pts vs ${rv.map(r=>esc(r[0])+" "+r[1]).join(" · ")}</p><p><b>Expedition hazard tier:</b> ${tiers.map((t,i)=>`<button class="b filebtn ${(S.charterTier||0)===i?"on":""}" onclick="setCharterTier(${i})">${t}</button>`).join(" ")}<br><small>Each tier: +3% danger, +20% crate value, +8g bonus; Severe and Absurd cost oil. Also improves historic-find odds.</small></p></div><h3 class="s">Prestige projects</h3><div class="box" style="text-align:left">${pr}</div>`;
 }
 function legacyBlock(){
  ensureCharter();
@@ -1255,6 +1366,12 @@ const mk=(r,cand)=>{
 const MEMO=["","Memo: Thank you for your prompt payment. Should you find anything labelled “LEDGER”, it belongs to us. Do not read it. Previous shift records are not to be copied, discussed, or believed.","Memo: Our founder, Mr Gripe, is buried at the bottom with his favourite pen. Please do not disturb him. Please bring the pen. The Collections Department has requested that all staff avoid the First Receiver.","Memo: The Original Works predate the Bank’s current charter. Do not operate machinery marked PROPERTY OF THE FIRST RECEIVER. The warranty expired before the present accounting system.","Memo: The Unpaid City is not a settlement. It is a temporary accommodation arrangement for former debtors. Residents are not employees, citizens, or customers. Please do not ask which.","Memo: The First Account is not a department. It is a place. The Receiver is not a person. Please use the correct title in all correspondence."],FIN="At the bottom of the First Account you find Mr Gripe’s office, the First Receiver, and the Master Ledger. Its first entry predates the Bank. Its final entry is waiting for your signature. The loan is paid. The Bank now holds the deed to your name. The Reliables are promoted to Collections.";
 const finalText=()=>S.story&&S.story.final_account?FIN:S.story&&S.story.gripe_office?"You find Mr Gripe's office and the original deed, but the Master Ledger's final entry remains blank. The Bank accepts your payment and declines to answer further questions.":S.story&&S.story.receiver_met?"The First Receiver acknowledges your company, but the original account remains incomplete. The Bank accepts your payment without comment.":"The sixth account is settled. The Bank accepts the money, declines to explain the First Account, and offers you another contract.";
 const grave=()=>S.dead.length?`<h2>Graveyard</h2><div class="box">${S.dead.slice().reverse().map(d=>`<p><svg viewBox="0 0 20 24" width="16" height="20" aria-hidden="true"><path d="M2 24V9a8 8 0 0116 0v15z" fill="var(--line)"/><path d="M10 8v8M7 11h6" stroke="var(--bg)" stroke-width="1.6"/></svg> <b>${esc(d.n)}</b> the ${esc(d.r)}, day ${d.day}. Deepest: ${d.d}. Earned ${d.g}g for the company. Killed by ${esc(d.by)}. <span class="stamp">WRITTEN OFF</span></p>`).join("")}</div>`:"";
+const officeGlyph=(kind)=>{
+ const common='viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
+ const paths={guild:'<path d="M5 19 18 6M13 5l6 1-1 6M4 20l3-1-2-2z"/><path d="m9 15 3 3"/>',hr:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M10 12h5M10 16h5"/>',baton:'<path d="M8 4 17 20"/><path d="m6 5 3-2 2 3-3 2zM15 18l3-2 2 3-3 2z"/>',mirror:'<circle cx="12" cy="9" r="6"/><path d="M10 15v5h4v-5"/>',broom:'<path d="m6 4 12 12M4 17l5 3 4-5-5-3z"/>',stamp:'<path d="M9 4h6v5l2 3H7l2-3zM6 14h12v6H6z"/><path d="M9 17h6"/>',wick:'<path d="M12 3c-2 2-2 3 0 4 2-1 2-2 0-4zM8 9h8v11H8zM6 20h12"/>',sack:'<path d="M9 4h6l-1 4c4 2 5 5 4 9-1 4-11 4-12 0-1-4 0-7 4-9z"/><path d="M9 4c1 2 5 2 6 0"/>',exemption:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h4M10 12h6M10 16h6"/>'};
+ return `<svg ${common}>${paths[kind]||paths.stamp}</svg>`;
+};
+const favourGlyph=d=>officeGlyph(({baton:'baton',mirror:'mirror',broom:'broom',stamp:'stamp',wick:'wick',sack:'sack',exemption:'exemption'})[d.id]);
 const ITEMS=[
  {id:"baton",n:"Security's confiscated baton",icon:"🏏",dept:"Security",y:"f",r:.08,u:1,rank:0,cost:0,d:"Your next fight choice has −8% danger. Adds +1 crate if successful, then is used up.",approval:"Security approves the loan after confirming that the baton was confiscated from someone who is no longer on the premises. The form asks no further questions.",reprimand:"SECURITY REPRIMAND: Company property has been damaged beyond its authorised service life. Your name has been entered in the register of persons who should not be issued batons."},
  {id:"mirror",n:"Agatha's hand mirror",icon:"🪞",dept:"Sales",y:"t",r:.10,u:1,rank:0,cost:0,d:"Your next talk choice has −10% danger, then it is used up.",approval:"Agatha agrees to lend it in exchange for an IOU. The IOU is perfumed, notarised, and has no expiry date. Agatha says this is standard practice.",reprimand:"AGATHA’S PERSONAL ACCOUNT: The mirror is returned in pieces. Agatha records that you owe her a sexual favour, to be arranged after hours at her convenience. The terms are not attached. You are hoping convenience never arrives."},
@@ -1268,8 +1385,8 @@ const TAGN={f:"fight",t:"talk",s:"sneak"};
 const sneakQualified=()=>party().some(w=>w.k==="nimble")||S.items.some(x=>x.n==="Janitor's good broom");
 const LEGACY_ITEMS={"Rusty sword":"Security's confiscated baton","Silver tongue medal":"Agatha's hand mirror","Skeleton key set":"Janitor's good broom","Lucky coin":"Auditor's lucky stamp","Oil-soaked wick":"Maintenance emergency wick","Gilded sack":"Stores Department sample sack","Cursed ring":"Clerk's provisional exemption"};
 const itd=n=>ITEMS.find(i=>i.n==(LEGACY_ITEMS[n]||n)),itm=c=>S.items.filter(x=>{const d=itd(x.n);return d&&(d.y==c.y||d.y[0]=="*")}).sort((a,b)=>itd(b.n).r-itd(a.n).r).slice(0,1);
-const sat=()=>S.items.length?`<h2>Staff-issued equipment</h2><div class="box"><p class="tag">Every issue is single-use. The departments insist that “used up” and “returned” are legally distinct outcomes.</p>${S.items.map(x=>`<p><span class="item-inline">${itd(x.n).icon||"📦"}</span> <b>${esc(itd(x.n).n)}</b> (single use): ${esc(itd(x.n).d)}</p>`).join("")}</div>`:"";
-function favourShop(){const own=S.items.map(x=>itd(x.n)).filter(Boolean);return `<div class="box"><h3>Staff favours · single-use issue</h3><p>Staff will lend you useful objects free of charge, for one approved use. The departments are relaxed about issuing property and considerably less relaxed about what happens to it.</p><div class="row">${ITEMS.map(d=>{const held=own.some(x=>x.y===d.y||(x.y[0]==="*"&&d.y[0]==="*"));const locked=(S.pres||0)<d.rank;const full=S.items.length>=6;const status=locked?`Available at rank ${d.rank}`:held?"Already issued":full?"Satchel full":"FREE · one use";return `<button class="b shop-option" onclick="requestFavor('${d.id}')" ${held||locked||full?"disabled":""}><span class="item-picture" aria-hidden="true">${d.icon||"📦"}</span><b>${esc(d.n)}</b><small>${esc(d.d)}</small><small>${esc(status)}</small></button>`}).join("")}</div><p class="tag">Issuance is free. Accountability is billed separately, in writing.</p><button class="b" onclick="toggleFavours()"><b>Close requests</b></button></div>`}
+const sat=()=>S.items.length?`<h2>Staff-issued equipment</h2><div class="box"><p class="tag">Every issue is single-use. The departments insist that “used up” and “returned” are legally distinct outcomes.</p>${S.items.map(x=>`<p><span class="item-inline favour-glyph" aria-hidden="true">${favourGlyph(itd(x.n))}</span> <b>${esc(itd(x.n).n)}</b> (single use): ${esc(itd(x.n).d)}</p>`).join("")}</div>`:"";
+function favourShop(){const own=S.items.map(x=>itd(x.n)).filter(Boolean);return `<div class="box"><p>Staff will lend you useful objects free of charge, for one approved use. The departments are relaxed about issuing property and considerably less relaxed about what happens to it.</p><div class="row">${ITEMS.map(d=>{const held=own.some(x=>x.y===d.y||(x.y[0]==="*"&&d.y[0]==="*"));const locked=(S.pres||0)<d.rank;const full=S.items.length>=6;const status=locked?`Available at rank ${d.rank}`:held?"Already issued":full?"Satchel full":"FREE · one use";return `<button class="b shop-option" onclick="requestFavor('${d.id}')" ${held||locked||full?"disabled":""}><span class="item-picture favour-glyph" aria-hidden="true">${favourGlyph(d)}</span><b>${esc(d.n)}</b><small>${esc(d.d)}</small><small>${esc(status)}</small></button>`}).join("")}</div><p class="tag">Issuance is free. Accountability is billed separately, in writing.</p></div>`}
 const RECRUIT_GRADE=["General applicant","Qualified specialist","Senior specialist","Exceptional specialist"];
 const recruitCost=r=>35+20*(RN[r]||0);
 function refreshRecruitment(){
@@ -1284,7 +1401,7 @@ function toggleRecruitment(){S.deptWin=null;S.recruitShop=!S.recruitShop;if(S.re
 function recruitmentShop(){
  const offers=S.recruitOffers||[];
  const maxCrew=8+((S.projects&&S.projects.hq)?1:0);
- return `<div class="box"><h3>Recruitment office</h3><p class="recruit-intro">The Bank maintains a list of people who have expressed an interest in employment. Some have qualifications. Others have references. A few have both, which has made them difficult to place.</p><p class="tag">Current applicants · Day ${S.day} · Hiring limit: ${Math.max(0,maxCrew-S.crew.length)} place${Math.max(0,maxCrew-S.crew.length)===1?"":"s"}</p>${offers.length?`<div class="recruit-grid">${offers.map(w=>{const tier=RN[w.role]||0,cost=recruitCost(w.role),blocked=S.crew.length>=maxCrew||S.gold<cost;return `<div class="recruit-card"><div class="recruit-tier">${RECRUIT_GRADE[tier]} · ${RANKS[tier]}</div>${card(w,"",null)}<button class="b shop-option" onclick="hireCandidate(${w.id})" ${blocked?"disabled":""}><b>Hire ${esc(w.name)}</b><small>${esc(ROLES[w.role].d)}</small><small>${cost}g · ${blocked?(S.crew.length>=maxCrew?"Company roster full":"Insufficient funds"):"Available immediately"}</small></button></div>`}).join("")}</div>`:`<p>No applicants remain on today's list. Recruitment is a slow process, particularly when conducted by the Bank.</p>`}<p class="tag">New applicants arrive tomorrow. The present ones have already been disappointed.</p><button class="b" onclick="toggleRecruitment()"><b>Close recruitment</b></button></div>`
+ return `<div class="box"><p class="recruit-intro">The Bank maintains a list of people who have expressed an interest in employment. Some have qualifications. Others have references. A few have both, which has made them difficult to place.</p><p class="tag">Current applicants · Day ${S.day} · Hiring limit: ${Math.max(0,maxCrew-S.crew.length)} place${Math.max(0,maxCrew-S.crew.length)===1?"":"s"}</p>${offers.length?`<div class="recruit-grid">${offers.map(w=>{const tier=RN[w.role]||0,cost=recruitCost(w.role),blocked=S.crew.length>=maxCrew||S.gold<cost;return `<div class="recruit-card"><div class="recruit-tier">${RECRUIT_GRADE[tier]} · ${RANKS[tier]}</div>${card(w,"",null)}<button class="b shop-option" onclick="hireCandidate(${w.id})" ${blocked?"disabled":""}><b>Hire ${esc(w.name)}</b><small>${esc(ROLES[w.role].d)}</small><small>${cost}g · ${blocked?(S.crew.length>=maxCrew?"Company roster full":"Insufficient funds"):"Available immediately"}</small></button></div>`}).join("")}</div>`:`<p>No applicants remain on today's list. Recruitment is a slow process, particularly when conducted by the Bank.</p>`}<p class="tag">New applicants arrive tomorrow. The present ones have already been disappointed.</p></div>`
 }
 function hireCandidate(id){const maxCrew=8+((S.projects&&S.projects.hq)?1:0);const i=(S.recruitOffers||[]).findIndex(w=>w.id===id);if(i<0||S.trip||S.crew.length>=maxCrew)return;const w=S.recruitOffers[i],cost=recruitCost(w.role);if(S.gold<cost)return;S.gold-=cost;S.spent=1;S.sp=(S.sp||0)+cost;S.crew.push(w);if(w.cand){w.cand=0;w.max+=(S.dorm||0);w.hp+=(S.dorm||0)}S.recruitOffers.splice(i,1);A("hire");S.msg=`${esc(w.name)} has joined the company as ${esc(w.role)}. Their references have been accepted provisionally.`;sfx("stamp");render()}
 
@@ -1294,7 +1411,7 @@ function flash(){sfx("hurt");const f=$("#fx");f.classList.remove("on");void f.of
 const LI=`<svg viewBox="0 0 20 28" width="13" height="19" aria-hidden="true" style="vertical-align:-3px"><path d="M5 7q5-8 10 0" stroke="currentColor" fill="none" stroke-width="2"/><rect x="4" y="7" width="12" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="10" cy="16" rx="3" ry="5" fill="#ffb43a"/></svg>`;
 
 const foe=(n,x)=>{let g;
- if(/\brat\b/i.test(n))g=`<g transform="scale(-1,1)"><ellipse cx="0" cy="36" rx="12" ry="8" fill="#8a7a6a"/><circle cx="10" cy="31" r="6" fill="#8a7a6a"/><circle cx="9" cy="25" r="3" fill="#b89a8a"/><circle cx="12" cy="30" r="1.3" fill="#c01818"/><path d="M-12 38q-10 2-12-8" stroke="#b89a8a" stroke-width="2" fill="none"/></g>`;
+ if(/\brat\b/i.test(n))g=`<g transform="scale(-1,1)"><path d="M-19 39l-5-7 8-2 5-9 12-4 12 5 5 10-7 8-15 3z" fill="#65564d" stroke="#211d1a" stroke-width="2" stroke-linejoin="miter"/><path d="M-8 22l-5-13 12 6 4 5M7 21l8-12 2 15" fill="#65564d" stroke="#211d1a" stroke-width="2" stroke-linejoin="miter"/><path d="M8 28l17 3-10 7-11-3z" fill="#9b786b" stroke="#211d1a" stroke-width="1.5"/><path d="M12 34l5 1-3 4z" fill="#eee1ce"/><circle cx="8" cy="25" r="2.1" fill="#d21f20"/><path d="M-17 39l-5 6m14-4-3 7m22-9 4 6" stroke="#211d1a" stroke-width="2.5"/><path d="M-18 37q-17 8-21-5" stroke="#786052" stroke-width="2.5" fill="none"/></g>`;
  else if(/skeleton|clerk|undertaker/i.test(n))g=`<circle cx="0" cy="18" r="9" fill="#e8e4d0"/><circle cx="-3.5" cy="17" r="2.4" fill="#222"/><circle cx="3.5" cy="17" r="2.4" fill="#222"/><path d="M-4 25h8M-3 25v3M0 25v3M3 25v3" stroke="#222"/><path d="M-6 29v16M6 29v16M-6 33h12M-6 38h12" stroke="#e8e4d0" stroke-width="2"/>`;
  else if(/cultist|agent|foreman|representatives/i.test(n))g=`<path d="M0 8L-12 46h24z" fill="#6a2a4a"/><circle cx="0" cy="22" r="6" fill="#1a1a1a"/><circle cx="-2" cy="22" r="1.2" fill="#ff4040"/><circle cx="2" cy="22" r="1.2" fill="#ff4040"/>`;
  else if(/dragon/i.test(n))g=`<path d="M-14 44q4-20 14-24l14 10-6 4z" fill="#4f7a5a"/><path d="M-4 20l-4-10 8 6zM4 22l2-10 5 8z" fill="#c9b27a"/><circle cx="4" cy="27" r="2" fill="#ffd36b"/><path d="M12 30l8 3" stroke="#ff7a3a" stroke-width="2"/>`;
@@ -1443,21 +1560,21 @@ const NEGOTIATIONS={
   id:"rat_council",npc:"ratCouncil",title:"The Rat Council",tag:"Negotiation encounter · Sub-floor Chamber",
   opening:()=>{
    const m=S.npcMem.ratCouncil||{};
-   if(m.status==="allied")return"The Rat Council adjusts its tiny spectacles. “Ah, recognised signatories. Your footwear remains questionable, though your union dues are current.”";
-   if(m.status==="offended")return"The Speaker bangs a thimble gavel. “You are the ones who demanded management. Management is currently sharpening its incisors.”";
-   return"The council recognises your presence. It has concerns regarding your footwear, your standing, and the absence of a signed declaration that your boots are not a form of hostile architecture.";
+   if(m.status==="allied")return"The Rat Council squints at your papers. “You are on the list. Your boots are still ugly, but the dues are paid.”";
+   if(m.status==="offended")return"The Speaker bangs a tiny hammer. “You wanted management. Here we are. And we are hungry.”";
+   return"The rats block the way. Their leader points at your boots. “Those look like trouble. Got papers saying otherwise?”";
   },
   speakerHint:P=>pickSpeaker(P,["union","negotiator","scout","bureaucrat"]),
   options:[
-   {key:"A",label:"Offer a reasonable bribe",approach:"Transactional · Low risk",desc:"Pay 8g (or 4g if favoured). Safe passage and a nearby stash.",costGold:()=>((S.rep.ratFavour||0)>=2?4:8),baseRisk:.16,roles:["accountant","negotiator","scout"],repKey:"ratFavour",
+   {key:"A",label:"Pay them off",approach:"Transactional · Low risk",desc:"Pay 8g (4g if they like you). Get through and find a stash.",costGold:()=>((S.rep.ratFavour||0)>=2?4:8),baseRisk:.16,roles:["accountant","negotiator","scout"],repKey:"ratFavour",
     ok:{text:"The treasurer bites each coin, nods solemnly, and stamps your boots ‘TEMPORARILY PERMITTED’. A side tunnel opens onto an unguarded stash.",crates:2,rep:{ratFavour:1},mem:"bribed",pass:true},
     part:{text:"They pocket the silver, mutter about inflation, and point you towards a half-empty locker. The Council has recorded this as a successful monetary policy.",crates:1,stress:1,mem:"bribed"},
     fail:{text:"They take the coins as an admission of guilt and levy an immediate footwear surcharge on your shins.",hp:2,stress:1,rep:{ratFavour:-1},mem:"fined"}},
-   {key:"B",label:"Recognise their union authority",approach:"Diplomatic · Long-term benefit",desc:"Formally acknowledge the Rodent Amalgamated Local.",baseRisk:.22,roles:["union","lawyer","bureaucrat","negotiator"],traits:["silver"],repKey:"ratFavour",
+   {key:"B",label:"Respect the rat union",approach:"Diplomatic · Long-term benefit",desc:"Tell them their union is the real boss.",baseRisk:.22,roles:["union","lawyer","bureaucrat","negotiator"],traits:["silver"],repKey:"ratFavour",
     ok:{text:"A tiny gavel falls in unison. You are entered into the minutes as Fraternal Observers. They gift a courtesy crate and promise future assistance.",crates:1,rep:{ratFavour:2,underRep:1},mem:"allied",pass:true},
     part:{text:"The council accepts provisional recognition pending a thirty-day inspection of your soles. Modest goodwill earned.",rep:{ratFavour:1},stress:1,mem:"allied"},
     fail:{text:"Your wording violates Clause 9 of the Whisker Accord. You are cited for unlicenced cobbling.",stress:2,rep:{ratFavour:-1},mem:"offended"}},
-   {key:"C",label:"Demand to speak to management",approach:"Confrontational · High risk",desc:"Escalate immediately. High risk of a fight or heavy stress.",baseRisk:.62,roles:["brawler","lawyer"],repKey:"ratFavour",
+   {key:"C",label:"Ask for the boss",approach:"Confrontational · High risk",desc:"Pick a fight with the people in charge. High risk.",baseRisk:.62,roles:["brawler","lawyer"],repKey:"ratFavour",
     ok:{text:"Your sheer audacity convinces them you must be Senior Regional Rat Management. They scatter in panic, dropping two crates of tribute.",crates:2,rep:{ratFavour:-2,underRep:1},mem:"offended"},
     part:{text:"“We ARE management,” the Speaker hisses. You retreat hastily under a hail of gavel blows and insults.",hp:2,stress:2,crates:-1,rep:{ratFavour:-2},mem:"offended"},
     fail:{text:"The council adjourns into a teeth-first subcommittee. Quorum is achieved immediately.",stress:2,rep:{ratFavour:-2},mem:"offended",clash:true}}
@@ -1477,11 +1594,11 @@ const NEGOTIATIONS={
     ok:{text:"Every box initialled in damp ink. The Foreman stamps an official Access Document and waves you through with a crate of unclaimed hazard pay.",crates:1,doc:"Access Document",rep:{underRep:1},mem:"paperwork",pass:true},
     part:{text:"Halfway through page four the wick sputters, but he accepts the draft and hands over a provisional Access Document.",doc:"Access Document",stress:1,mem:"paperwork",pass:true},
     fail:{text:"Wrong column on Form 19C. He confiscates your draft and lectures you until the oil is wasted.",stress:2,mem:"annoyed"}},
-   {key:"B",label:"Explain that the company has changed ownership",approach:"Persuasion check · Bypass encounter",desc:"Argue jurisdictional transfer under the new Bank charter.",baseRisk:.32,roles:["lawyer","negotiator","accountant","bureaucrat"],traits:["silver"],repKey:"bankStanding",
+   {key:"B",label:"Explain that the company has changed ownership",approach:"Persuasion check · Bypass encounter",desc:"Tell him the Bank has a new owner now.",baseRisk:.32,roles:["lawyer","negotiator","accountant","bureaucrat"],traits:["silver"],repKey:"bankStanding",
     ok:{text:"He checks his charter, sighs like a leaky boiler, and concludes you belong to another department entirely. Clear passage granted.",crates:1,rep:{underRep:1},mem:"bypassed",pass:true},
     part:{text:"He disputes the merger date, yet grudgingly lets you pass while he drafts a query to Head Office.",stress:1,mem:"bypassed",pass:true},
     fail:{text:"“Then you owe back-dues under both regimes.” Cold spectral fingers seize your collars.",hp:2,stress:2,rep:{underRep:-1},clash:true}},
-   {key:"C",label:"Ask whether he has completed his own timesheet",approach:"Misdirection · Slip past",desc:"Turn his own bureaucracy against him so the crew slips by.",baseRisk:.26,roles:["scout","union","bureaucrat","cutpurse"],repKey:"underRep",
+   {key:"C",label:"Ask whether he has completed his own timesheet",approach:"Misdirection · Slip past",desc:"Keep him busy with his own forms while you sneak past.",baseRisk:.26,roles:["scout","union","bureaucrat","cutpurse"],repKey:"underRep",
     ok:{text:"He freezes, muttering about unpaid twilight differentials in 1894. The dispute predates the current wage structure, the current calendar, and possibly the tunnel. Your crew slips past and pockets a petty-cash tin.",crates:2,mem:"tricked",pass:true},
     part:{text:"He begins arguing with himself about meal breaks. You slip past safely, though his muttering rattles everyone’s nerves.",stress:1,mem:"tricked",pass:true},
     fail:{text:"“I am salaried, you insolent casual!” He slams the spectral gate across the tunnel.",hp:1,stress:2,mem:"annoyed",clash:true}}
@@ -1501,7 +1618,7 @@ const NEGOTIATIONS={
     ok:{text:"He enters the 12g remittance in neat red ink, reduces your debt, and notes your cooperative attitude in the margin.",debtDelta:-12,rep:{bankStanding:2},mem:"paid",pass:true},
     part:{text:"He credits 12g to your account after deducting a 2g field-receipt fee. Standing slightly improved.",debtDelta:-10,rep:{bankStanding:1},stress:1,mem:"paid",pass:true},
     fail:{text:"He pockets the gold as ‘accrued stationary interest’ without touching the principal.",stress:2,rep:{bankStanding:0},mem:"paid"}},
-   {key:"B",label:"Challenge the validity of the debt",approach:"Legal / Financial · Accountant/Lawyer bonus",desc:"Dispute compound clauses and missing signatures.",baseRisk:.38,roles:["accountant","lawyer","auditor","bureaucrat"],traits:["silver"],repKey:"bankStanding",
+   {key:"B",label:"Challenge the validity of the debt",approach:"Legal / Financial · Accountant/Lawyer bonus",desc:"Point out the missing signatures and dodgy fees.",baseRisk:.38,roles:["accountant","lawyer","auditor","bureaucrat"],traits:["silver"],repKey:"bankStanding",
     ok:{text:"Your citation of unratified sub-clauses forces him to write off 25g of phantom interest and surrender a seized crate. He requests the citations in triplicate, for future disputes.",debtDelta:-25,crates:1,rep:{bankStanding:1,underRep:1},mem:"disputed",pass:true},
     part:{text:"He concedes a clerical irregularity and trims 10g from your balance, though he promises a stricter audit next time.",debtDelta:-10,stress:1,rep:{bankStanding:-1},mem:"disputed",pass:true},
     fail:{text:"He produces your wet signature on page forty. The penalty fee is added immediately—and he reaches for his truncheon.",debtDelta:15,stress:2,rep:{bankStanding:-2},clash:true}},
@@ -1516,15 +1633,15 @@ const NEGOTIATIONS={
   opening:()=>"“We are authorised representatives of the Bank.”\nA long pause from the dark.\n“We know. We ate your last representatives.”",
   speakerHint:P=>pickSpeaker(P,["brawler","scout","lawyer","negotiator"]),
   options:[
-   {key:"A",label:"Disavow the Bank entirely",approach:"Damage control · Sacrifice Bank Standing",desc:"Claim you are independent scavengers.",baseRisk:.35,roles:["union","scout","negotiator"],traits:["silver"],repKey:"underRep",
+   {key:"A",label:"Disavow the Bank entirely",approach:"Damage control · Sacrifice Bank Standing",desc:"Say you are just here for the junk, not the Bank.",baseRisk:.35,roles:["union","scout","negotiator"],traits:["silver"],repKey:"underRep",
     ok:{text:"They laugh—a wet, echoing sound—and toss you a half-eaten satchel of crates so long as you never mention banking again.",crates:2,rep:{bankStanding:-2,underRep:1},pass:true},
     part:{text:"They spare your throats on condition you leave immediately. Nerves are shredded, but everyone keeps their limbs.",stress:3,rep:{bankStanding:-2},pass:true},
     fail:{text:"“You’re wearing their lanyard.” They lunge before you can unclip it.",hp:2,stress:3,rep:{bankStanding:-1},clash:true}},
-   {key:"B",label:"Offer a ‘field settlement’ of supplies",approach:"Appeasement · Spend 1 oil",desc:"Drop 1 crate and 1 oil while backing out.",costOil:1,baseRisk:.28,roles:["brawler","accountant"],
+   {key:"B",label:"Offer a ‘field settlement’ of supplies",approach:"Appeasement · Spend 1 oil",desc:"Leave a crate and some oil, then get out.",costOil:1,baseRisk:.28,roles:["brawler","accountant"],
     ok:{text:"Distracted by the rummaging, they let your crew slip back into the corridor unbitten.",crates:-1,stress:1,pass:true},
     part:{text:"They take the offering and take a parting swipe at the rearguard as you scramble out.",crates:-1,hp:2,stress:2,pass:true},
     fail:{text:"The offering only whets their appetite. Combat is unavoidable.",crates:-1,hp:2,stress:3,clash:true}},
-   {key:"C",label:"Cite the Bank’s anti-consumption liability clause",approach:"Absurd bravado · Extreme risk",desc:"Threaten posthumous litigation.",baseRisk:.76,roles:["lawyer","bureaucrat"],traits:["silver"],
+   {key:"C",label:"Cite the Bank’s anti-consumption liability clause",approach:"Absurd bravado · Extreme risk",desc:"Threaten to sue them after you are dead.",baseRisk:.76,roles:["lawyer","bureaucrat"],traits:["silver"],
     ok:{text:"A Lawyer’s sheer deadpan delivery triggers an acute bout of indigestion. They retreat, leaving behind the previous representatives’ briefcase.",crates:3,gold:10,rep:{bankStanding:2},pass:true},
     part:{text:"They pause just long enough to chew on the legal terminology, allowing a bruised withdrawal.",hp:3,stress:3},
     fail:{text:"“Delicious. Paperwork.” They attack immediately with full enthusiasm.",hp:3,stress:4,clash:true}}
@@ -1561,15 +1678,15 @@ const NEGOTIATIONS={
   },
   speakerHint:P=>pickSpeaker(P,["clerk","bureaucrat","lawyer","union","negotiator","scout"]),
   options:[
-   {key:"A",label:"Sign the sheet under a false name",approach:"Clerical · Unclaimed wages or dock",desc:"Log an alias on the attendance sheet.",baseRisk:.26,roles:["clerk","bureaucrat","scout","cutpurse"],traits:["silver"],repKey:"underRep",
+   {key:"A",label:"Sign the sheet under a false name",approach:"Clerical · Unclaimed wages or dock",desc:"Write a fake name on the sheet.",baseRisk:.26,roles:["clerk","bureaucrat","scout","cutpurse"],traits:["silver"],repKey:"underRep",
     ok:{text:"He files your signature under Night Shift without looking up and slides over a rusted lunch tin full of old wages.",crates:2,rep:{underRep:1},mem:"signed",pass:true},
     part:{text:"The alias passes inspection, though he marks you down as late and adds a minor clerical surcharge.",crates:1,stress:1,mem:"signed",pass:true},
     fail:{text:"He recognises the handwriting from a previous fatal accident and docks you on the spot.",hp:2,stress:2,rep:{underRep:-1},mem:"hostile",clash:true}},
-   {key:"B",label:"Request a retroactive bereavement exemption",approach:"Procedural · Clause 9 waiver",desc:"Argue prior crew losses qualify for waiver.",baseRisk:.34,roles:["lawyer","accountant","bureaucrat"],traits:["silver"],repKey:"bankStanding",
+   {key:"B",label:"Request a retroactive bereavement exemption",approach:"Procedural · Clause 9 waiver",desc:"Say the dead crew count as bereavement leave.",baseRisk:.34,roles:["lawyer","accountant","bureaucrat"],traits:["silver"],repKey:"bankStanding",
     ok:{text:"Technically valid under Clause 9. He stamps your paperwork and waves you past with a crate of petty salvage.",crates:1,rep:{underRep:1},mem:"exempt",pass:true},
     part:{text:"He accepts the exemption in principle and lets you pass, though he insists the paperwork remains open.",stress:1,mem:"exempt",pass:true},
     fail:{text:"Exemptions require a death certificate. He offers to issue one immediately.",hp:2,stress:2,mem:"hostile",clash:true}},
-   {key:"C",label:"Point out the mine closed decades ago",approach:"Direct · Redundancy dispute",desc:"Note that operations ceased long ago.",baseRisk:.42,roles:["union","negotiator","auditor"],repKey:"underRep",
+   {key:"C",label:"Point out the mine closed decades ago",approach:"Direct · Redundancy dispute",desc:"Tell him the mine shut years ago.",baseRisk:.42,roles:["union","negotiator","auditor"],repKey:"underRep",
     ok:{text:"He stares at his pocket watch, accepts redundancy, and leaves his keys on the crate.",crates:2,rep:{underRep:1},mem:"redundant",pass:true},
     part:{text:"He mutters about unapproved restructuring and steps aside while drafting a formal protest.",stress:1,mem:"redundant",pass:true},
     fail:{text:"He insists closure is a management rumour and swings his pickaxe to prove operational readiness.",hp:2,stress:2,rep:{underRep:-1},mem:"hostile",clash:true}}
@@ -1589,11 +1706,11 @@ const NEGOTIATIONS={
     ok:{text:"The assessor logs a Goodwill Gesture, pockets the coin, and points toward an unguarded deposit box.",crates:2,rep:{bankStanding:1},mem:"paid",pass:true},
     part:{text:"He takes the 10g and halts the valuation for now, though your nerves do not improve.",stress:1,rep:{bankStanding:1},mem:"paid",pass:true},
     fail:{text:"Cash payments require a receipt book he left upstairs. He confiscates a crate as collateral instead.",crates:-1,stress:2,rep:{bankStanding:-1},mem:"hostile"}},
-   {key:"B",label:"Dispute the depreciation rate on your crew",approach:"Accounting · Rebate or claim",desc:"Argue workers were worn down on arrival.",baseRisk:.34,roles:["accountant","auditor","lawyer"],traits:["silver"],repKey:"bankStanding",
+   {key:"B",label:"Dispute the depreciation rate on your crew",approach:"Accounting · Rebate or claim",desc:"Say the crew was already falling apart when you got them.",baseRisk:.34,roles:["accountant","auditor","lawyer"],traits:["silver"],repKey:"bankStanding",
     ok:{text:"You prove your workers were already broken on arrival. He adjusts the ledger in your favour and leaves a rebate.",gold:12,crates:1,rep:{bankStanding:1},mem:"disputed",pass:true},
     part:{text:"He trims a fraction off the valuation and lets you move on without further filing.",stress:1,mem:"disputed",pass:true},
     fail:{text:"He agrees, reclassifies the crew as Scrap, and attempts to collect them. The valuation is disputed on the grounds that several are still speaking.",hp:2,stress:2,rep:{bankStanding:-1},mem:"hostile",clash:true}},
-   {key:"C",label:"Ask to see his Bank identification",approach:"Inspection · Check credentials",desc:"Demand to inspect his Bank badge.",baseRisk:.38,roles:["bureaucrat","scout","clerk"],repKey:"underRep",
+   {key:"C",label:"Ask to see his Bank identification",approach:"Inspection · Check credentials",desc:"Ask to see his Bank badge.",baseRisk:.38,roles:["bureaucrat","scout","clerk"],repKey:"underRep",
     ok:{text:"His badge expired three receivers ago. Embarrassed, he drops his briefcase and retreats.",crates:2,rep:{underRep:1},mem:"disputed",pass:true},
     part:{text:"His credentials are barely legible, so he hurries along rather than argue the margin.",stress:1,pass:true},
     fail:{text:"His badge is a brass knuckle. He presents it at close range.",hp:2,stress:2,mem:"hostile",clash:true}}
@@ -1613,11 +1730,11 @@ const NEGOTIATIONS={
     ok:{text:"Warm, bitter, and surprisingly restorative. There is a tarnished coin at the bottom of the mug.",gold:10,crates:1,rep:{underRep:1},pass:true},
     part:{text:"The tea is lukewarm and thin, but you finish the shift without incident.",stress:1,pass:true},
     fail:{text:"The tea is cold bog water. The Canteen Ghost records a satisfactory serving temperature. Morale declines, but the form is complete.",stress:2,rep:{underRep:-1}}},
-   {key:"B",label:"File a complaint about the biscuit shortage",approach:"Grievance · Union Rep/Brawler",desc:"Challenge the single-biscuit ration.",baseRisk:.32,roles:["union","brawler"],repKey:"underRep",
+   {key:"B",label:"File a complaint about the biscuit shortage",approach:"Grievance · Union Rep/Brawler",desc:"Kick up a fuss about the one-biscuit rule.",baseRisk:.32,roles:["union","brawler"],repKey:"underRep",
     ok:{text:"The ghost respects industrial action and slides an unopened tin across the counter.",crates:2,rep:{underRep:1},mem:"union",pass:true},
     part:{text:"A single extra crumb is conceded after a lengthy lecture on pantry budgets.",stress:1,mem:"union",pass:true},
     fail:{text:"Complaints are handled behind the counter. The ladle comes out.",hp:2,stress:2,rep:{underRep:-1},clash:true}},
-   {key:"C",label:"Ask who paid for the last round",approach:"Inquiry · Negotiator/Silver Tongue",desc:"Check the ledger slate behind the urn.",baseRisk:.28,roles:["negotiator","accountant","clerk"],traits:["silver"],repKey:"bankStanding",
+   {key:"C",label:"Ask who paid for the last round",approach:"Inquiry · Negotiator/Silver Tongue",desc:"Look at the tab behind the tea urn.",baseRisk:.28,roles:["negotiator","accountant","clerk"],traits:["silver"],repKey:"bankStanding",
     ok:{text:"It remembers an unpaid tab from Mr Gripe himself and hands over a sealed petty-cash envelope.",crates:2,gold:8,mem:"tab",pass:true},
     part:{text:"The slate is smudged, so you settle with a polite nod and slip past.",stress:1,mem:"tab",pass:true},
     fail:{text:"It checks the slate and discovers the tab belongs to you.",stress:2,crates:-1,rep:{bankStanding:-1}}}
@@ -1637,11 +1754,11 @@ const NEGOTIATIONS={
     ok:{text:"He spits, shakes hands, and points out a trap his own scout nearly walked into.",crates:2,rep:{rivalRel:1},pass:true},
     part:{text:"You share the passage quietly, taking only what fits without an argument.",crates:1,stress:1,rep:{rivalRel:1},pass:true},
     fail:{text:"He agrees to a fifty-fifty division, takes the upper half of your crates, and leaves you with the floor. The contract is technically fulfilled.",crates:-1,stress:2,rep:{rivalRel:-1}}},
-   {key:"B",label:"Threaten to report their unlicensed dig to the Bank",approach:"Leverage · Lawyer/Brawler",desc:"Warn of a Bank audit.",baseRisk:.38,roles:["lawyer","brawler","auditor"],repKey:"rivalRel",
+   {key:"B",label:"Threaten to report their unlicensed dig to the Bank",approach:"Leverage · Lawyer/Brawler",desc:"Threaten to send the Bank after them.",baseRisk:.38,roles:["lawyer","brawler","auditor"],repKey:"rivalRel",
     ok:{text:"Nobody wants an audit. They back off quickly, leaving a heavy sack behind.",crates:2,rep:{rivalRel:-1},pass:true},
     part:{text:"They grumble and clear the passage, though nobody parts friendly.",stress:1,rep:{rivalRel:-1},pass:true},
     fail:{text:"They laugh—they already work for Collections—and move in to collect.",hp:2,stress:2,rep:{rivalRel:-2,bankStanding:1},clash:true}},
-   {key:"C",label:"Trade local route notes for passage",approach:"Exchange · Scout/Bureaucrat",desc:"Swap corridor markings for safe passage.",baseRisk:.24,roles:["scout","bureaucrat","clerk"],repKey:"rivalRel",
+   {key:"C",label:"Trade local route notes for passage",approach:"Exchange · Scout/Bureaucrat",desc:"Trade your map notes for a clear way through.",baseRisk:.24,roles:["scout","bureaucrat","clerk"],repKey:"rivalRel",
     ok:{text:"A clean exchange. You get safe passage and a marked map of a side stash.",crates:2,rep:{rivalRel:1},pass:true},
     part:{text:"They accept your notes and let you through without further trouble.",stress:1,pass:true},
     fail:{text:"Their map leads straight into a collapsed shaft.",hp:2,stress:2,rep:{rivalRel:-1}}}
@@ -1835,7 +1952,6 @@ function evalDlgOption(opt,P,sp){
   const best=matchedRoles[0];
   const info=ROLE_DLG[best.role]||{label:best.role,bonus:.12};
   risk-=info.bonus;
-  tags.push({t:`${best.name} (${info.label}): −${Math.round(info.bonus*100)}% risk`,cls:"adv"});
  }
  if(P.some(w=>w.k==="silver")&&((opt.traits&&opt.traits.includes("silver"))||opt.key!=="C")){
   risk-=.07;
@@ -2653,8 +2769,8 @@ function opsCard(w){
  return `<div class="opc ${sel?"sel":""} ${av?"":"off"}" style="--rc:${rc}">
   <div class="opc-top"><div class="opc-face">${faceOf(w)}</div><div class="opc-id"><b>${esc(w.name)} <span class="opc-i">${ico}</span></b><small>${esc(w.role)} · Lv.${lvl}</small><div class="opc-t">${esc(statusTag(w,sel))}</div></div></div>
   <div class="opc-meters">
-   <div class="opc-meter"><span><b>🔏 ${w.hp}/${w.max}</b><small>Condition</small></span><div class="bar"><i style="width:${Math.max(0,w.hp)/w.max*100}%;background:var(--blood)"></i></div></div>
-   <div class="opc-meter"><span><b>⚠ ${w.st}/10</b><small>Stress</small></span><div class="bar"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div></div>
+   <div class="opc-meter"><span><b>${w.hp}/${w.max}</b><small>Condition</small></span><div class="bar"><i style="width:${Math.max(0,w.hp)/w.max*100}%;background:var(--blood)"></i></div></div>
+   <div class="opc-meter"><span><b>${w.st}/10</b><small>Stress</small></span><div class="bar"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div></div>
   </div>
  </div>`;
 }
@@ -2664,7 +2780,7 @@ function card(w,cls,fn,full){
  const nextXp=nextLevelXp(lvl);
  const pend=(w.pendingSpecs&&w.pendingSpecs.length)?`<span class="stamp" style="color:var(--gold);border-color:var(--gold)">SPEC READY</span>`:"";
  const rc=ROLES[w.role].c;
- const body=`${w.hurt?`<span class="fl">−${w.hurt}</span>`:""}<div class="pbd" style="--rc:${rc}">${fig(w)}</div><b>${esc(w.name)}</b><small class="rl"><span style="color:${rc};font-weight:700">${esc(w.role)}</span> · <span style="color:var(--gold)">Lv.${lvl}${lvl>=10?" Vet":""}</span></small><div class="stamps">${pend}${w.hp/w.max<=.34?'<span class="stamp">PROVISIONALLY ALIVE</span>':""}${cls.includes("sel")?'<span class="stamp" style="color:var(--gold);border-color:var(--gold)">ASSIGNED</span>':""}${w.inj?'<span class="stamp">LIABILITY</span>':""}${w.st>=10&&!S.trip?'<span class="stamp">MAX STRESS · WON\'T DEPLOY</span>':""}</div><div class="bar" title="HP"><i style="width:${w.hp/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small><span class="hp-mark" title="Official condition seal">🔏</span> ${w.hp}/${w.max} · stress ${w.st}/10${w.inj?" · injured x"+w.inj:""}</small><div class="meta"><small>${esc(ROLES[w.role].d)}</small><small>XP ${w.xp||0}${lvl<10?"/"+nextXp:" (MAX)"}</small>${rDlg?`<small style="color:var(--moss)">Talk: ${esc(rDlg.domain)}</small>`:""}${w.k&&TRAITS[w.k]?`<small>Trait: <span class="trait-name">${esc(TRAITS[w.k].n)}</span> · ${esc(KD[w.k])}</small>`:""}<small class="qk"><i>${esc(w.q)}</i></small>${full?dossier(w):""}</div>`;
+ const body=`${w.hurt?`<span class="fl">−${w.hurt}</span>`:""}<div class="pbd" style="--rc:${rc}">${fig(w)}</div><b>${esc(w.name)}</b><small class="rl"><span style="color:${rc};font-weight:700">${esc(w.role)}</span> · <span style="color:var(--gold)">Lv.${lvl}${lvl>=10?" Vet":""}</span></small><div class="stamps">${pend}${w.hp/w.max<=.34?'<span class="stamp">PROVISIONALLY ALIVE</span>':""}${cls.includes("sel")?'<span class="stamp" style="color:var(--gold);border-color:var(--gold)">ASSIGNED</span>':""}${w.inj?'<span class="stamp">LIABILITY</span>':""}${w.st>=10&&!S.trip?'<span class="stamp">MAX STRESS · WON\'T DEPLOY</span>':""}</div><div class="bar" title="HP"><i style="width:${w.hp/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>${w.hp}/${w.max} · stress ${w.st}/10${w.inj?" · injured x"+w.inj:""}</small><div class="meta"><small>${esc(ROLES[w.role].d)}</small><small>XP ${w.xp||0}${lvl<10?"/"+nextXp:" (MAX)"}</small>${rDlg?`<small style="color:var(--moss)">Talk: ${esc(rDlg.domain)}</small>`:""}${w.k&&TRAITS[w.k]?`<small>Trait: <span class="trait-name">${esc(TRAITS[w.k].n)}</span> · ${esc(KD[w.k])}</small>`:""}<small class="qk"><i>${esc(w.q)}</i></small>${full?dossier(w):""}</div>`;
  return fn
   ?`<div class="person"><button class="w ${cls}" style="border-top:5px solid ${ROLES[w.role].c}" onclick="${fn}">${body}</button><button class="b filebtn" onclick="inspect(${w.id})">Personnel file</button></div>`
   :`<button class="w ${cls}" style="border-top:5px solid ${ROLES[w.role].c}">${body}</button>`;
@@ -2756,28 +2872,30 @@ function guildPanel(){
  const perks=[[1,"Registered","Hazard insurance and Official Recovery contracts."],[2,"In Good Standing","Clinic and surgery cost 15% less; +1 Form R-19 every 3 days."],[3,"Accredited","Safe extraction costs 20% less; required for the Permanent Charter."],[4,"Board Fellow","Guild commissions pay +15% bonus gold."]];
  const pk=perks.map(x=>`<p class="lg ${g>=x[0]?"crew":"foe"}" style="opacity:${g>=x[0]?1:.55}"><b>+${x[0]}</b> <b>${x[1]}:</b> ${x[2]}</p>`).join("");
  const bad=g<=-2?`<p class="lg foe"><b>Censured</b> Surprise audits add +1 stress on return and safe extraction costs 25% more. Pay dues or file Form R-19 to recover.</p>`:"";
- return `<div class="box"><h3 class="s">The Guild of Subterranean Contractors</h3><p class="tag">Safety, certification and dues. The Bank wants crates; the Guild wants paperwork.</p><p style="text-align:center">Standing: <b>${g>0?"+":""}${g}</b> · ${gTier(g)} · Form R-19s held: <b>${S.r19Forms||0}</b></p>${bad}${pk}<div class="row" style="margin-top:8px">${stBtn("","Pay Guild dues · "+duesCost()+"g",max?"Standing is already at maximum.":used?"One advance per day.":"Advance standing by 1.",max||used||S.gold<duesCost(),"guildAdvance('gold')")}${stBtn("","File 2 Form R-19",max?"Standing is already at maximum.":used?"One advance per day.":"Turn in two signed copies to advance standing by 1.",max||used||(S.r19Forms||0)<2,"guildAdvance('forms')")}${stBtn("",S.insured?"Hazard policy active · cancel (refund 15g)":"Hazard insurance · 15g",S.insured?"Covers your next expedition.":g<1?"Requires standing +1.":"Single run. If anyone dies, the Guild repays 20g per casualty.",!S.insured&&(g<1||S.gold<15),"toggleInsurance()")}</div>${guildExtras()}</div>`;
+ return `<div class="box"><p class="tag">Safety, certification and dues. The Bank wants crates; the Guild wants paperwork.</p><p style="text-align:center">Standing: <b>${g>0?"+":""}${g}</b> · ${gTier(g)} · Form R-19s held: <b>${S.r19Forms||0}</b></p>${bad}${pk}<div class="row" style="margin-top:8px">${stBtn("","Pay Guild dues · "+duesCost()+"g",max?"Standing is already at maximum.":used?"One advance per day.":"Advance standing by 1.",max||used||S.gold<duesCost(),"guildAdvance('gold')")}${stBtn("","File 2 Form R-19",max?"Standing is already at maximum.":used?"One advance per day.":"Turn in two signed copies to advance standing by 1.",max||used||(S.r19Forms||0)<2,"guildAdvance('forms')")}${stBtn("",S.insured?"Hazard policy active · cancel (refund 15g)":"Hazard insurance · 15g",S.insured?"Covers your next expedition.":g<1?"Requires standing +1.":"Single run. If anyone dies, the Guild repays 20g per casualty.",!S.insured&&(g<1||S.gold<15),"toggleInsurance()")}</div>${guildExtras()}</div>`;
 }
-function deptShell(title,body,close,label){
- return `<div class="department-overlay" role="dialog" aria-modal="true" aria-label="${esc(title)}" onclick="if(event.target===this){${close}}"><section class="department-window"><div class="department-scroll">${body}${label?`<div class="row win-close"><button class="b" onclick="${close}"><b>${esc(label)}</b></button></div>`:""}</div></section></div>`;
+function deptShell(title,body,close,label,mark=""){
+ const seal=mark?`<span class="department-identity-mark" aria-hidden="true">${officeGlyph(mark)}</span>`:"";
+ const closeBtn=label?`<button class="b dept-close" aria-label="${esc(label)}" title="${esc(label)}" onclick="${close}">×</button>`:"";
+ return `<div class="department-overlay" role="dialog" aria-modal="true" aria-label="${esc(title)}" onclick="if(event.target===this){${close}}"><section class="department-window ${mark?"has-department-mark":""}"><header class="department-header"><h2>${esc(title)}</h2>${seal}${closeBtn}</header><div class="department-scroll">${body}</div></section></div>`;
 }
 function personnelWindowMarkup(){
  if(!S||S.screen!=="base"||S.trip||S.inspect==null)return "";
  const w=S.crew.find(x=>x.id===S.inspect);
  if(!w)return "";
- return deptShell("Personnel file: "+w.name,`<h3 class="s">Personnel file: ${esc(w.name)}</h3>${personnel()}`,"S.inspect=null;sfx('panelClose');render()","Close file");
+ return deptShell("Personnel file: "+w.name,`${personnel()}`,"S.inspect=null;sfx('panelClose');render()","Close file");
 }
 function openDeptWin(w){S.deptWin=w;S.favourShop=false;S.recruitShop=false;sfx("panelOpen");render()}
 function closeDeptWin(){S.deptWin=null;sfx("panelClose");render()}
 function departmentWindowMarkup(){
  if(S&&S.deptWin&&!S.trip&&(S.screen==="base"||(S.screen==="journal"&&S.deptWin==="charter"))){
   const ch=S.deptWin==="charter";
-  if(S.deptWin==="guild")return deptShell("Guild Hall",guildPanel(),"closeDeptWin()","Close Guild Hall");
-  return deptShell(ch?"The Permanent Charter":"Major company projects",ch?charterPanel():`<h3 class="s">Major company projects</h3>${projectsPanel()}`,"closeDeptWin()",ch?"Close charter":"Close projects");
+  if(S.deptWin==="guild")return deptShell("Guild Hall",guildPanel(),"closeDeptWin()","Close Guild Hall","guild");
+  return deptShell(ch?"The Permanent Charter":"Major company projects",ch?charterPanel():`${projectsPanel()}`,"closeDeptWin()",ch?"Close charter":"Close projects");
  }
  if(!S||S.screen!=="base"||S.trip||(!S.favourShop&&!S.recruitShop))return "";
  const recruitment=!!S.recruitShop;
- return deptShell(recruitment?"Recruitment office":"Staff favours · single-use issue",recruitment?recruitmentShop():favourShop(),recruitment?"toggleRecruitment()":"toggleFavours()",null);
+ return deptShell(recruitment?"Recruitment office":"Staff favours · single-use issue",recruitment?recruitmentShop():favourShop(),recruitment?"toggleRecruitment()":"toggleFavours()",recruitment?"Close recruitment":"Close requests",recruitment?"hr":"stamp");
 }
 
 function hdr(){
@@ -2789,7 +2907,7 @@ function hdr(){
 }
 
 function toggleTheme(){const root=document.documentElement;const next=root.getAttribute("data-theme")==="light"?"dark":"light";root.setAttribute("data-theme",next);try{localStorage.setItem("rel_theme",next)}catch(e){}sfx("paperClick");render()}
-function settingsMarkup(){const lightMode=document.documentElement.getAttribute("data-theme")==="light";return `<div id="settings-panel" onclick="if(event.target===this){settingsOpen=false;resetConfirm=false;sfx('panelClose');render()}"><section class="settings-sheet"><div class="close-header"><h2>Company settings</h2><button class="b filebtn" onclick="settingsOpen=false;resetConfirm=false;sfx('panelClose');render()">Close</button></div><div class="settings-row"><div><b>Sound</b><p>Enable or silence game audio</p></div><button class="b settings-choice" onclick="toggleMute()">${mute?"Muted":"Enabled"}</button></div><div class="settings-row"><div><b>Display</b><p>Choose the company's paperwork appearance</p></div><button class="b settings-choice" onclick="toggleTheme()">${lightMode?"Light mode":"Dark mode"}</button></div><div class="settings-row" style="display:block"><b>Company administration</b><p>Close the current company and begin again. Existing progress will be lost.</p><div class="settings-actions" style="margin-top:10px">${resetConfirm?`<button class="b settings-danger" onclick="settingsOpen=false;resetConfirm=false;init()">Confirm: start a new company</button><button class="b" onclick="resetConfirm=false;sfx('paperClick');render()">Cancel</button>`:`<button class="b settings-danger" onclick="resetConfirm=true;sfx('paperClick');render()">Start a new company</button>`}</div></div><div class="settings-version">The Reliables · Version 3.4</div></section></div>`}
+function settingsMarkup(){const lightMode=document.documentElement.getAttribute("data-theme")==="light";return `<div id="settings-panel" onclick="if(event.target===this){settingsOpen=false;resetConfirm=false;sfx('panelClose');render()}"><section class="settings-sheet"><div class="close-header"><h2>Company settings</h2><button class="b filebtn" onclick="settingsOpen=false;resetConfirm=false;sfx('panelClose');render()">Close</button></div><div class="settings-row"><div><b>Sound</b><p>Enable or silence game audio</p></div><button class="b settings-choice" onclick="toggleMute()">${mute?"Muted":"Enabled"}</button></div><div class="settings-row"><div><b>Display</b><p>Choose the company's paperwork appearance</p></div><button class="b settings-choice" onclick="toggleTheme()">${lightMode?"Light mode":"Dark mode"}</button></div><div class="settings-row" style="display:block"><b>Company administration</b><p>Close the current company and begin again. Existing progress will be lost.</p><div class="settings-actions" style="margin-top:10px">${resetConfirm?`<button class="b settings-danger" onclick="settingsOpen=false;resetConfirm=false;init()">Confirm: start a new company</button><button class="b" onclick="resetConfirm=false;sfx('paperClick');render()">Cancel</button>`:`<button class="b settings-danger" onclick="resetConfirm=true;sfx('paperClick');render()">Start a new company</button>`}</div></div><div class="settings-version">The Reliables · Version 5.0</div></section></div>`}
 
 function projectsPanel(){
  const st=computeStanding();
@@ -2850,28 +2968,25 @@ function renderDialogueBox(T,P){
  return `<div class="box dlgbox ${def.disaster?"disaster":""}">
   <h2>${esc(def.title)}</h2>
   <div class="dlgquote">${openingText}</div>
-  ${(()=>{const nt=NPC_TEMPER[T.dlg.id];if(!nt)return "";const ins=P.find(w=>w.role==="scout"||w.role==="auditor"||w.k==="sharp");return ins?`<p class="tag"><b class="skill-name">Reading intentions (${esc(ins.name)}):</b> ${esc(nt.read)}</p>`:`<p class="tag"><b>Intentions unclear.</b> Nobody here reads people well. A Scout, Auditor or Sharp-eyed worker would help.</p>`})()}
   <div class="dlgchoices">${def.options.map((opt,idx)=>{
    const evInfo=evalDlgOption(opt,P,sp);
    const successPct=Math.round((1-evInfo.risk)*100),partialPct=opt.part?Math.round(evInfo.risk*.48*100):0,failPct=Math.max(0,100-successPct-partialPct);
    const bits=[];if(opt.desc)bits.push(opt.desc);
-   if(opt.tactic)bits.push("Approach: "+TACT[opt.tactic]);
-   if(evInfo.matchedRoles&&evInfo.matchedRoles.length){
-    const rLabel=(ROLE_DLG[evInfo.matchedRoles[0].role]||{label:evInfo.matchedRoles[0].role.charAt(0).toUpperCase()+evInfo.matchedRoles[0].role.slice(1)}).label;
-    bits.push(`${rLabel} advantage`);
-   }
    evInfo.tags.filter(t=>t.show||(t.hid&&evInfo.insightful)).forEach(t=>bits.push(t.t));
    if(evInfo.gCost>0)bits.push(`Costs ${evInfo.gCost}g`);
    if(evInfo.oCost>0)bits.push(`Costs ${evInfo.oCost} oil`);
    if(!evInfo.affordable)bits.push("insufficient funds or oil");
    const outcomePreview=(tier,pack)=>pack?`<div class="dlg-preview ${tier.toLowerCase().replace(/ /g,'-')}"><b>${esc(tier)}:</b> ${dlgPackPreview(pack)}</div>`:"";
-   return `<div class="dlg-choice"><button class="b dlgopt" onclick="resolveDialogue(${idx})" ${evInfo.affordable?"":"disabled"}><span>${esc(opt.key)}. ${esc(opt.label)}</span><small class="dlg-risk">Negotiation failure risk: ${Math.round(evInfo.risk*100)}%</small>${bits.length?`<small>${buttonResources(bits.join(" · "))}</small>`:""}</button></div>`;
+   const choiceLabel=opt.tactic?`${opt.label} (${TACT[opt.tactic].toLowerCase()})`:opt.label;
+   return `<div class="dlg-choice"><button class="b dlgopt" onclick="resolveDialogue(${idx})" ${evInfo.affordable?"":"disabled"}><span>${esc(choiceLabel)}</span><small class="dlg-risk">Chance this goes wrong: ${Math.round(evInfo.risk*100)}%</small>${bits.length?`<small>${buttonResources(bits.join(" · "))}</small>`:""}</button></div>`;
   }).join("")}</div>
  </div>`;
 }
 
 function render0(){
  save();
+ document.body.classList.toggle("in-expedition",!!(S&&S.trip));
+ document.body.classList.toggle("game-active",!!(S&&S.screen!=="intro"));
  document.documentElement.dataset.z=S?S.round||1:1;
  const a=$("#app");
  a.dataset.tab=S&&S.tab||"roster";
@@ -2899,7 +3014,7 @@ function render0(){
   const availContracts=EXP_CONTRACTS.filter(c=>(!c.charter||S.charter)&&st.rank>=c.minStanding&&(S.rep.guildStanding||0)>=c.reqGuild&&!offLock(c));
   const pickedContract=availContracts.find(c=>c.id===S.selectedContract)||availContracts[0];
   if(pickedContract)S.selectedContract=pickedContract.id;
-  a.innerHTML=tabs()+`<div class="ros"><h2>Your crew (pick up to 3 to send)</h2><div id="crew">${S.crew.map(w=>card(w,S.sel.includes(w.id)?"sel":"",`tog(${w.id})`,true)).join("")}</div><div class="contract-bar"><b>Expedition contract &amp; operation type</b><div class="contract-grid">${availContracts.map(c=>`<button class="b contract-opt ${S.selectedContract===c.id?"picked":""}" onclick="S.selectedContract='${c.id}';sfx('paperClick');render()"><span>${esc(c.name)}</span><small>${esc(c.desc)}</small></button>`).join("")}</div></div></div><div class="ops"><h2>Spend wisely, or at all</h2>${S.contract?`<p class="tag">Continuing contract: ${esc(S.contract)}.</p>`:""}<h3 class="s">Crew condition</h3><div class="opsgrid">${S.crew.slice().sort((a,b)=>(isAvail(b)-isAvail(a))).map(opsCard).join("")}</div>${sat()}${dispatchPanel()}<h3 class="s">Company offices</h3><div class="row store-shortcuts"><button class="b shop-trigger" onclick="openDeptWin('projects')"><b>Major company projects</b><small>${MAJOR_PROJECTS.filter(p=>S.projects&&S.projects[p.id]).length}/${MAJOR_PROJECTS.length} built</small></button></div>${shopHtml(n,maxCrew)}${oblHtml()}</div>
+  a.innerHTML=tabs()+`<div class="ros"><h2>Your crew (pick up to 3 to send)</h2><div id="crew">${S.crew.map(w=>card(w,S.sel.includes(w.id)?"sel":"",`tog(${w.id})`,true)).join("")}</div><div class="contract-bar"><b>Expedition contract &amp; operation type</b><div class="contract-grid">${availContracts.map(c=>`<button class="b contract-opt ${S.selectedContract===c.id?"picked":""}" onclick="S.selectedContract='${c.id}';sfx('paperClick');render()"><span>${esc(c.name)}</span><small>${esc(c.desc)}</small></button>`).join("")}</div></div></div><div class="ops"><h2>Spend wisely, or at all</h2>${S.contract?`<p class="tag">Continuing contract: ${esc(S.contract)}.</p>`:""}<h3 class="s">Crew condition</h3><div class="opsgrid">${S.crew.slice().sort((a,b)=>(isAvail(b)-isAvail(a))).map(opsCard).join("")}</div>${sat()}${dispatchPanel()}<h3 class="s">Company offices</h3><div class="row store-shortcuts"><button class="b shop-trigger" onclick="openDeptWin('projects')"><b>Major company projects</b><small>${MAJOR_PROJECTS.filter(p=>S.projects&&S.projects[p.id]).length}/${MAJOR_PROJECTS.length} built</small></button><button class="b shop-trigger" onclick="toggleFavours()" ${S.items.length>=6?"disabled":""}><b>Staff favours</b><small>Request departmental equipment</small></button><button class="b shop-trigger guild-shortcut" onclick="openDeptWin('guild')"><b>Guild Hall</b><small>Dues, insurance, standing perks</small></button><button class="b shop-trigger" onclick="toggleRecruitment()" ${n>=maxCrew?"disabled":""}><b>Recruitment office</b><small>Review applicants and hire (${n}/${maxCrew})</small></button></div>${shopHtml(n,maxCrew)}${oblHtml()}</div>
   </div>`;
   return;
  }
@@ -2922,7 +3037,9 @@ function render0(){
  const unease=P.filter(w=>w.st>=5).map(w=>`<small><b>${esc(w.name)}</b> (stress ${w.st}): ${w.st>=7?"may slip now. ":"getting uneasy. "}${esc(slipForecast(w))}</small>`).join("<br>");
  const hz=depthHazard(T.depth),qk=QUIRK[(T.contract||{}).id];
  const zinfo=`<p class="tag" style="margin:4px 0">Depth ${T.depth}${hz?" · hazard +"+Math.round(hz*100)+"% danger":""}${T.depth>=8?" · cargo draws ambushes":""}${qk?" · "+esc(qk.txt):""}</p>`;
- a.innerHTML=`<div id="crew" class="opsgrid">${P.map(w=>opsCard(w)).join("")}</div>`+zinfo+(unease?`<div class="box" style="border-color:var(--gold)"><b>Crew unease</b><br>${unease}</div>`:"")+sv+body;
+ const nt=T.dlg?NPC_TEMPER[T.dlg.id]:null,reader=nt&&P.find(w=>w.role==="scout"||w.role==="auditor"||w.k==="sharp");
+ const fieldRead=reader?`<p class="tag" style="margin:3px 0 7px"><b>Field note · ${esc(reader.name)}:</b> ${esc(nt.read)}</p>`:"";
+ a.innerHTML=`<div class="opsgrid expedition-opsgrid">${P.map(opsCard).join("")}</div>`+zinfo+fieldRead+(unease?`<div class="field-warning"><b>Crew unease</b><br>${unease}</div>`:"")+sv+body;
 
  if(T.cb){
   const B=T.cb;
@@ -2988,8 +3105,7 @@ function shopHtml(n,maxCrew){
  const gear=`<h3 class="s">Gear and staff</h3><div class="row">`+
   upBtn("sack","+1 carry per worker.")+
   upBtn("lamp","−4% danger, +2 max oil.")+
-  stBtn("","Lamp oil","Now "+oil1(S.oil)+"/"+oilCap+". Refill cost: "+oilCost+"g.",S.oil>=oilCap||S.gold<oilCost,"buy('oil')")+`</div>`+
-  `<div class="row store-shortcuts"><button class="b shop-trigger" onclick="toggleFavours()" ${S.items.length>=6?"disabled":""}><b>Staff favours</b><small>Request departmental equipment</small></button><button class="b shop-trigger guild-shortcut" onclick="openDeptWin('guild')"><b>Guild Hall</b><small>Dues, insurance, standing perks</small></button><button class="b shop-trigger" onclick="toggleRecruitment()" ${n>=maxCrew?"disabled":""}><b>Recruitment office</b><small>Review applicants and hire (${n}/${maxCrew})</small></button></div>`;
+  stBtn("","Lamp oil","Now "+oil1(S.oil)+"/"+oilCap+". Refill cost: "+oilCost+"g.",S.oil>=oilCap||S.gold<oilCost,"buy('oil')")+`</div>`;
  const biz=`<h3 class="s">The business</h3><div class="row">`+
   upBtn("mkt","Crates sell for +"+(UP.mkt.max>S.mkt?[4,4,4,3,3][S.mkt]:0)+"g more (now +"+mktB()+"g each).")+
   upBtn("dorm","+1 max HP for all. Leave: +"+(S.dorm<UP.dorm.max?Math.floor((S.dorm+1)/2):dormRestHP())+" HP, −"+(S.dorm<UP.dorm.max?3+((S.dorm+1)>=3?1:0)+((S.dorm+1)>=5?1:0):3+dormRestSt())+" stress. Recovery services 10% cheaper (now −"+dp+"%).")+`</div>`;
@@ -3349,6 +3465,147 @@ function end(ok){
 (function(){try{const saved=localStorage.getItem("rel_theme");if(saved==="light"||saved==="dark")document.documentElement.setAttribute("data-theme",saved)}catch(e){}})();
 boot();
 </script>
+
+<style>
+/* v3.8: keep the original palette; remove the nested-card look. */
+/* Main sections remain legible, but their contents should flow like a game page, not a dashboard. */
+.box{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:0!important;border-radius:0!important;box-shadow:none!important;padding:7px 2px!important;margin:9px 0!important}
+.box .box{border:0!important;padding:3px 0!important;margin:5px 0!important}
+.dispatch-panel{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:7px 2px!important}
+.dispatch-head{border-bottom:1px dashed var(--line)!important}
+/* Crew retain identity and portraits, but lose the little picture-frame around every person. */
+#crew .w{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px dashed var(--line)!important;border-radius:0!important;box-shadow:none!important}
+#crew .w.sel{border-top:2px solid var(--gold)!important;border-bottom:2px solid var(--gold)!important;box-shadow:none!important;background:color-mix(in srgb,var(--gold) 6%,transparent)!important}
+/* Operations choices read as a roster, not a grid of tiles. */
+.opc{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px dashed var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:5px 3px!important}
+.opc.sel{background:color-mix(in srgb,var(--gold) 7%,transparent)!important;border-color:var(--gold)!important;box-shadow:none!important}
+/* Secondary information is separated by typography and rules, not nested frames. */
+.spec-box,.proj-card,.recruit-card,.dlgbox,.jent,.jstat button{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important}
+.spec-box{border-top:1px dashed var(--gold)!important;padding:6px 2px!important}
+.proj-card,.recruit-card{padding:7px 2px!important}
+.dlgbox{border-left:0!important;border-bottom:1px dashed var(--line)!important;padding:7px 2px!important}
+.jent{border-bottom:1px dashed var(--line)!important;margin:5px 0!important}
+.jent .jbody{padding:2px 5px 8px!important}
+.jstat button{border-bottom:1px dashed var(--line)!important;padding:5px 3px!important}
+/* Keep actual choices and action buttons tactile and obvious. */
+button.b{border-radius:2px}
+.contract-opt.b{border-width:1px!important;border-radius:2px!important}
+.repcard{background:transparent!important;border:0!important;border-bottom:1px dashed var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:6px 2px!important}
+
+
+</style>
+
+
+<style>
+/* v4.6: bring the three Company Offices back onto one visual system. */
+.department-window .box{background:transparent!important;border:0!important;padding:4px 1px!important;margin:4px 0!important;box-shadow:none!important}
+.department-window .box>h3{color:var(--ink)!important;margin:5px 0 3px!important}
+.department-window .box p{margin:4px 0 7px}
+.department-window .row{display:flex;flex-wrap:wrap;gap:6px!important;margin:6px 0!important}
+.department-window .row>.b,
+.department-window .row>.b.up,
+.department-window .shop-option.b{flex:1 1 175px!important;min-width:0!important;min-height:54px!important;height:auto!important;padding:6px 8px!important;gap:3px!important;border:1px solid color-mix(in srgb,var(--ink) 72%,var(--gold))!important;border-bottom:2px solid color-mix(in srgb,var(--ink) 72%,var(--gold))!important;border-radius:2px!important;background:color-mix(in srgb,var(--card) 72%,transparent)!important;color:var(--ink)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)!important}
+.department-window .row>.b:hover:not(:disabled),
+.department-window .shop-option.b:hover:not(:disabled){background:var(--btn)!important;color:var(--btnink)!important}
+.department-window .row>.b:disabled,
+.department-window .shop-option.b:disabled{opacity:.48}
+.department-window .row>.b b,
+.department-window .shop-option.b b{font-size:.94rem;line-height:1.15}
+.department-window .row>.b small,
+.department-window .shop-option.b small{font-size:.75rem!important;line-height:1.18!important}
+.department-window .item-picture{font-size:1.45rem!important;line-height:1!important;margin:0 auto 2px!important}
+.department-window .recruit-grid{gap:7px!important;margin:6px 0!important}
+.department-window .recruit-card{display:flex;flex-direction:column;gap:5px!important;padding:6px 7px!important;margin:0!important;background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px dashed var(--line)!important;border-radius:0!important;box-shadow:none!important}
+.department-window .recruit-card .w{width:100%;flex:1 1 auto;background:transparent!important;border:0!important;box-shadow:none!important;padding:3px!important}
+.department-window .recruit-card .shop-option.b{flex:0 0 auto!important;width:100%!important;min-height:52px!important}
+.department-window .recruit-tier{font-size:.68rem!important}
+.department-window .guild-shortcut,.department-window .guild-shortcut *{color:inherit}
+.department-window .lg{margin:4px 0!important}
+@media(max-width:520px){.department-window .row>.b,.department-window .shop-option.b{flex-basis:145px!important;min-height:50px!important}}
+
+
+</style>
+
+
+<style>
+/* v5.0: reclaim mobile height across the game; keep department identity inside its title bar. */
+.department-window>.department-header{gap:5px;padding:5px 9px!important}
+.department-identity-mark{flex-basis:48px;width:48px;height:42px;border:0;border-left:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 7%,transparent));}
+.department-identity-mark svg{width:39px;height:39px}
+@media(max-width:600px){
+ body.game-active #game-title,body.game-active>main>.tag{display:none}
+ main{padding-top:2px!important}
+ #app>h2:first-child{margin-top:3px}
+ /* Roster cards: identity and condition stay visible; detailed history belongs in the personnel file. */
+ #crew{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #crew .person{gap:1px}
+ #crew .w{padding:3px!important;line-height:1.12}
+ #crew .w .pbd{height:43px!important;margin:0 0 2px!important}
+ #crew .w .pbd svg{width:34px!important;height:42px!important}
+ #crew .w .rl{font-size:.68rem;margin:0 0 2px}
+ #crew .w .stamps{font-size:.6rem;line-height:1}
+ #crew .w .bar{height:4px;margin:1px 0}
+ #crew .w .qk{font-size:.65rem;line-height:1.1;margin-top:2px;padding-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+ #crew .w .meta{display:none!important}
+ #crew .filebtn{min-height:26px!important;padding:2px 5px!important;font-size:.72rem!important}
+ /* Reduce vertical gaps in every ordinary screen, not just modal windows. */
+ .box{padding:5px 2px;margin:4px 0}
+ .opsgrid{gap:3px;margin:3px 0}
+ .opc{padding:3px 2px;gap:2px}
+ .dispatch-panel{margin:4px 0 6px;padding:5px 6px}
+ .dispatch-head{margin-bottom:3px;padding-bottom:2px}
+ .dispatch-column h4{margin:1px 0 3px}
+ .contract-grid,.dispatch-grid{gap:4px}
+ .field-warning{margin:3px 0;padding:3px 5px;font-size:.76rem}
+ .expedition-actions{gap:3px;margin:4px 0}
+ .expedition-actions .b{min-height:42px;padding:3px 5px}
+ .track{max-height:105px}
+ .department-overlay{padding:env(safe-area-inset-top,0px) 2px env(safe-area-inset-bottom,0px)}
+ .department-window{border-radius:0}
+ .department-window>.department-header{min-height:40px;padding:2px 5px!important;gap:4px}
+ .department-window>.department-header h2{font-size:1.05rem}
+ .department-identity-mark{flex-basis:34px;width:34px;height:32px;background:none;border:0}
+ .department-identity-mark svg{width:31px;height:31px}
+ .dept-close{flex-basis:27px!important;width:27px;height:27px;min-height:27px!important}
+ .department-window>.department-scroll{padding:4px 6px calc(5px + env(safe-area-inset-bottom,0px))!important}
+ .department-window .row{gap:3px!important;margin:3px 0!important}
+ .department-window .row>.b,.department-window .shop-option.b{min-height:38px!important;padding:3px 4px!important}
+ .department-window .recruit-card{padding:3px!important;gap:2px}
+ .department-window .recruit-grid{gap:3px!important;margin:3px 0!important}
+ .department-window .recruit-intro{margin:2px 0 4px;font-size:.9rem}
+ .department-window .personnel-top{grid-template-columns:64px minmax(0,1fr)!important;gap:5px!important}
+ .department-window .personnel-portrait svg{max-width:42px;max-height:56px}
+ .department-window .personnel-summary p{margin:1px 0}
+ .department-window table{font-size:.72rem}
+ .department-window td{padding:1px 2px}
+ /* Fight, report and settings windows share the same tight mobile edges. */
+ .fight-overlay{padding:2px!important}
+ .fight-window{border-radius:0}
+ .fight-window>header{min-height:36px;padding:3px 6px!important}
+ .fight-window>.fight-scroll{padding:4px 6px 6px!important}
+ .fight-window .enemy-status{padding:3px 5px;margin-bottom:2px}
+ .fight-window .enemy-hp{height:9px;margin-top:3px}
+ .fight-window .enemy-intent{padding:3px 5px;margin:2px 0 3px}
+ .fight-window .fight-log{max-height:70px;margin:2px 0}
+ .fight-window .fight-actions{gap:3px}
+ .fight-window .fight-actions .b{min-height:35px;padding:3px!important}
+ .fight-window .fight-actions .b small{font-size:.62rem}
+ .fight-crew{gap:2px;margin:2px 0}
+ .fight-crew>div{padding:1px 2px}
+ #settings-panel .settings-sheet{padding:8px!important;margin:3px 0}
+ #settings-panel .settings-row{padding:4px 0}
+ .rpt .rstamp{margin:8px auto 5px}
+ .rpt .box{padding:3px 0!important}
+}
+@media(max-width:380px){
+ #crew .w .pbd{height:38px!important}
+ #crew .w .pbd svg{height:37px!important}
+ .department-window>.department-header h2{font-size:.98rem}
+ .department-identity-mark{flex-basis:30px;width:30px}
+ .department-identity-mark svg{width:27px;height:27px}
+}
+</style>
+
 </body>
 </html>
 <style>
@@ -3366,6 +3623,8 @@ h2,.s{letter-spacing:.025em}
 .w{border-radius:2px}
 .dock-message{border:1px solid var(--gold);border-bottom-width:2px;border-radius:2px;background:var(--card);font-family:"Pirata One",Georgia,serif}
 .dock-message .logtag{font-family:"Pirata One",Georgia,serif;font-size:.85rem;font-weight:400;letter-spacing:.04em}
+
+
 </style>
 
 <style>
@@ -3379,6 +3638,8 @@ h2,.s{letter-spacing:.025em}
 body.ticker-open main{padding-bottom:calc(30vh + 190px)}
 body.ticker-open .fight-overlay{bottom:calc(var(--dockH,110px) + 190px)}
 @media(max-width:600px){body.ticker-open main{padding-bottom:calc(30vh + 180px)}body.ticker-open .fight-overlay{bottom:calc(var(--dockH,110px) + 180px)}}
+
+
 </style>
 
 <style>
@@ -3417,6 +3678,8 @@ body.ticker-open main{padding-bottom:calc(30vh + 150px)}
 .opc-meter .bar{height:5px;margin:0}
 .risk-mark{color:var(--blood);filter:saturate(1.3);font-size:1.05em;text-shadow:0 0 1px var(--blood)}
 .res-coin,.res-crate{display:inline-block;margin-left:.12em;font-family:Arial,sans-serif;font-size:.92em;vertical-align:-.02em}
+
+
 </style>
 
 <style>
@@ -3428,6 +3691,8 @@ body.ticker-open main{padding-bottom:calc(30vh + 150px)}
 .dock-company-status strong{font-weight:700}
 .skill-name{font-family:"Pirata One",Georgia,serif!important;font-weight:400!important;font-size:1.08em;letter-spacing:.015em}
 @media(max-width:600px){.dock-company-status{gap:2px 8px;font-size:.7rem;padding:3px 4px}.dock-company-status span{white-space:nowrap}}
+
+
 </style>
 
 <style>
@@ -3448,4 +3713,111 @@ body.ticker-open main{padding-bottom:calc(30vh + 150px)}
 .dispatch-column .rival-note p{margin:3px 0;font-size:.88rem}
 .dispatch-column>.b{margin-top:5px;width:100%}
 @media(max-width:620px){.dispatch-grid{grid-template-columns:1fr}.dispatch-panel{padding:8px}}
+
+
+
+/* v4.9: mobile-first space pass. Department marks now live in their title bar. */
+.department-window>.department-header{display:flex;align-items:center;gap:8px;min-height:54px;padding:5px 8px!important;background:var(--bg);border-bottom:1px solid var(--line)!important;flex:0 0 auto}
+.department-window>.department-header h2{flex:1;min-width:0;margin:0!important;font:400 1.28rem/1.05 "Pirata One",Georgia,serif;text-align:left!important}
+.department-identity-mark{display:flex;align-items:center;justify-content:center;flex:0 0 56px;width:56px;height:48px;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 65%,var(--line));border-radius:2px;opacity:.92}
+.department-identity-mark svg{width:39px;height:39px;stroke-width:1.2}
+.dept-close{flex:0 0 32px!important;width:32px;min-height:32px!important;height:32px;padding:0!important;font:400 1.35rem/1 "Alegreya",Georgia,serif!important;border:1px solid var(--line)!important}
+.department-window>.department-scroll{padding:7px 10px 9px}
+.department-window .box{padding:2px 0!important;margin:2px 0!important}
+.department-window .box>p:first-child{margin-top:3px}
+.department-window .row{gap:5px!important;margin:5px 0!important}
+.department-window .shop-option.b{min-height:58px;padding:5px 6px!important}
+.department-window .recruit-card{gap:4px;padding:5px!important}
+.department-window .recruit-intro{margin:3px 0 6px;font-size:1rem}
+.department-window .person .w{padding:3px!important}
+.department-window .person .w .pbd{height:56px!important}
+.department-window .person .w .pbd svg{width:42px!important;height:53px!important}
+.department-window .person .w .meta{display:none}
+.department-window .recruit-grid{gap:5px!important;margin:5px 0!important}
+.department-window .recruit-card .filebtn{margin-top:3px}
+#settings-panel{padding:env(safe-area-inset-top,0px) 6px env(safe-area-inset-bottom,0px);align-items:flex-start}
+#settings-panel .settings-sheet{padding:10px!important;margin:6px 0;width:100%;max-width:520px}
+#settings-panel .close-header{flex-direction:row;justify-content:space-between;margin-bottom:3px}
+#settings-panel .close-header .b{align-self:center;min-width:72px}
+#settings-panel .settings-row{padding:6px 0;gap:8px}
+#settings-panel .settings-row p{font-size:.82rem;line-height:1.2}
+#settings-panel .settings-version{margin-top:7px;padding-top:5px}
+@media(max-width:600px){
+ body{font-size:15px;line-height:1.32}
+ main{padding:4px 6px calc(var(--dockH,100px) + 10px)!important}
+ h2{margin:5px 0 2px;line-height:1.05}
+ h3.s{margin:4px 0 2px}
+ .tag{font-size:.96rem;line-height:1.18;margin:2px 0 4px}
+ .row{gap:4px;margin:4px 0}
+ button.b{min-height:33px;padding:4px 6px;line-height:1.12}
+ button.b>small,.row .b>small{font-size:.7rem;line-height:1.12}
+ #top{margin-bottom:4px}
+ #dock{max-height:116px;gap:3px;padding:0 4px calc(4px + env(safe-area-inset-bottom,0px))}
+ #dock #top{padding:3px 5px;gap:1px 4px}
+ #top .top-stat label{font-size:.52rem}
+ #top .top-stat strong,#top .top-stat.crates strong,#top .top-stat.oil strong,#top .top-stat.level strong{font-size:.92rem;line-height:1}
+ #top .top-stat.debt strong{font-size:.84rem}
+ #top .top-oil-tools .settings-cog{width:29px;height:29px;min-height:29px;flex-basis:29px;font-size:1.15rem}
+ #dock .dock-deploy{min-height:32px;padding:3px 8px;font-size:.88rem}
+ #dock .b{min-height:30px;padding:3px 6px;font-size:.84rem}
+ .dock-message{height:23px;min-height:23px;max-height:23px;padding:2px 6px;font-size:.76rem}
+ .department-overlay{padding:env(safe-area-inset-top,0px) 3px env(safe-area-inset-bottom,0px);align-items:stretch}
+ .department-window{width:100%;max-height:100%;height:auto;border-width:1px;border-radius:2px}
+ .department-window>.department-header{min-height:47px;padding:3px 6px!important;gap:6px}
+ .department-window>.department-header h2{font-size:1.12rem}
+ .department-identity-mark{flex-basis:45px;width:45px;height:39px}
+ .department-identity-mark svg{width:33px;height:33px}
+ .dept-close{flex-basis:29px!important;width:29px;height:29px;min-height:29px!important}
+ .department-window>.department-scroll{padding:5px 7px calc(7px + env(safe-area-inset-bottom,0px));}
+ .department-window .box{padding:1px 0!important;margin:1px 0!important}
+ .department-window .row{gap:4px!important;margin:4px 0!important}
+ .department-window .row>.b,.department-window .shop-option.b{flex:1 1 125px!important;min-height:43px!important;padding:4px 5px!important}
+ .department-window .shop-option .item-picture{font-size:1.35rem;line-height:1}
+ .department-window .shop-option .item-picture.favour-glyph{width:22px;height:22px}
+ .department-window .shop-option .item-picture.favour-glyph svg{width:19px;height:19px}
+ .department-window .recruit-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
+ .department-window .recruit-card{padding:4px!important;gap:3px}
+ .department-window .recruit-card .w .pbd{height:43px!important}
+ .department-window .recruit-card .w .pbd svg{width:33px!important;height:40px!important}
+ .department-window .recruit-card .w small{font-size:.65rem}
+ .department-window .recruit-card .w .meta{display:none}
+ .department-window .recruit-card .shop-option{min-height:38px!important}
+ .department-window .recruit-card .shop-option small{font-size:.65rem}
+ .department-window .personnel-top{grid-template-columns:76px minmax(0,1fr)!important;gap:6px!important}
+ .department-window .personnel-portrait{padding:3px!important}
+ .department-window .personnel-portrait svg{max-width:48px;max-height:64px}
+ .department-window .personnel-summary p{margin:2px 0}
+ .department-window table{font-size:.76rem}
+ .department-window td{padding:2px 3px}
+ .settings-row .settings-choice{min-width:88px}
+ .fight-overlay{padding:3px;inset:0 0 var(--dockH,100px)!important;align-items:stretch}
+ .fight-window{width:100%;max-height:100%;height:100%;border-width:1px;border-radius:2px}
+ .fight-window>header{min-height:40px;padding:4px 7px!important;gap:5px}
+ .fight-window>header h2{font-size:1.15rem}
+ .fight-window>.fight-scroll{padding:5px 7px 7px!important}
+ .fight-window .enemy-status{padding:4px 6px;margin-bottom:3px}
+ .fight-window .enemy-intent{padding:4px 6px;margin:3px 0 4px}
+ .fight-window .fight-log{margin:3px 0;max-height:92px;overflow:auto}
+ .fight-window .fight-log p{margin:2px 0;font-size:.78rem}
+ .fight-window .fight-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .fight-window .fight-actions .b{min-height:40px;padding:4px!important}
+ .fight-window .fight-actions .b small{font-size:.66rem;line-height:1.08}
+ .fight-crew{gap:3px;margin:3px 0}
+ .fight-crew>div{padding:2px 3px}
+ .fight-crew small{font-size:.65rem}
+ .msglog-sheet{bottom:calc(var(--dockH,100px) + 3px);max-height:150px;padding:5px 7px}
+ #msglog-list{max-height:125px}
+ body.ticker-open main{padding-bottom:calc(var(--dockH,100px) + 155px)!important}
+ body.ticker-open .fight-overlay{bottom:calc(var(--dockH,100px) + 155px)!important}
+ .intro{margin:3vh auto 12px;padding:14px 12px}
+ .intro h1{font-size:clamp(2.5rem,12vw,3.5rem)}
+ .intro .introlead{margin:7px auto;font-size:1.05rem}
+ .intro .introcopy{margin:7px auto;font-size:.98rem}
+}
+@media(max-width:360px){
+ .department-window>.department-header h2{font-size:1rem}
+ .department-window .recruit-grid{grid-template-columns:1fr!important}
+ .fight-window .fight-actions{grid-template-columns:1fr}
+ #top .top-stat strong{font-size:.82rem}
+}
 </style>
