@@ -1074,19 +1074,6 @@ const EV=[
 ];
 
 const ZONES=["The Leaky Cellar","The Gut Mines","The Bank’s Basement","The Original Works","The Unpaid City","The First Account"];
-const HOME_TIPS=[
- "Light level changes both the danger and the value of what you find. The Bank accepts no responsibility for either.",
- "A Scout lowers the odds of a bad turn and spots deception during negotiations.",
- "A Lamplighter makes each descent cost less oil. The lantern still expects overtime.",
- "A Brawler can take the edge off a hit—and adds intimidation weight in tense talks.",
- "The crew left at home recover fully when the expedition returns. They have discovered the benefits of not going down there.",
- "Safe extraction costs gold. Walking out costs nerve. The Bank has priced both accordingly.",
- "Accountants, Lawyers, Union Reps, and Bureaucrats each open sharper arguments at the bargaining table.",
- "Company standing unlocks specialized contracts and attracts rival outfits.",
- "Veteran crew at Level 5+ can retire with 12g and 3 signed Form R-19 copies to staff Headquarters.",
- "Major company projects spend surplus gold on lasting institutional upgrades and facilities."
-];
-function nextTip(){const pool=HOME_TIPS.filter(x=>x!==S.lastTip);S.lastTip=pick(pool.length?pool:HOME_TIPS);return S.lastTip}
 let S,uid=0;
 const TRAITS={
  dark:{n:"Night hauler",d:"Finds +1 crate from depth 3"},
@@ -2492,7 +2479,7 @@ function render0(){
  else if(T.dlg){body=renderDialogueBox(T,P)}
  else if(T.ev&&EN.test(T.ev.n)){body=encounterPanel(T,P)}
  else if(T.ev){body=`<div class="box"><h2>${esc(T.ev.n)}</h2>${T.ev.c.map((c,i)=>choiceBtn(c,i)).join("")}</div>`}
- else {body=`<div class="row expedition-actions"><button class="b" onclick="deeper()" ${!P.length||T.oil<=0||T.depth>=maxD()||T.stopWorkDepth===T.depth?"disabled":""}><span>${T.stopWorkDepth===T.depth?"Stop-Work Order active":T.depth>=maxD()?"Depth limit reached":"Push deeper"}</span><small>Costs oil. Harder encounters.</small></button><button class="b" onclick="home()"><span>Walk out</span><small>${Math.round(amb(T)*100)}% ambush chance. Keep haul; ambush risks fight or retreat.</small></button><button class="b" onclick="home(1)" ${S.gold<xc(T)?"disabled":""}><span>Safe extraction · ${xc(T)}g</span><small>No ambush. Paid now.</small></button></div><p class="tag">${esc(T.tip||(T.tip=nextTip()))}</p>`}
+ else {body=`<div class="row expedition-actions"><button class="b" onclick="deeper()" ${!P.length||T.oil<=0||T.depth>=maxD()||T.stopWorkDepth===T.depth?"disabled":""}><span>${T.stopWorkDepth===T.depth?"Stop-Work Order active":T.depth>=maxD()?"Depth limit reached":"Push deeper"}</span><small>Costs oil. Harder encounters.</small></button><button class="b" onclick="home()"><span>Walk out</span><small>${Math.round(amb(T)*100)}% ambush chance. Keep haul; ambush risks fight or retreat.</small></button><button class="b" onclick="home(1)" ${S.gold<xc(T)?"disabled":""}><span>Safe extraction · ${xc(T)}g</span><small>No ambush. Paid now.</small></button></div>`}
 
  a.innerHTML=`<div id="crew">${P.map(w=>card(w,(T.hit||[]).includes(w.id)?"hit":"")).join("")}</div>`+sv+body;
 
@@ -2590,7 +2577,7 @@ function go(){
  }
  const depotOil=(S.projects&&S.projects.depot)?1:0;
  const startOil=oil1(Math.max(2,S.oil-(S.contract==="Fuel Rationing"?1:0)+(ct.oilMod||0)+depotOil));
- S.trip={depth:1,crates:0,oil:startOil,hit:[],party:[...S.sel],departed:S.sel.length,deadStart:(S.dead||[]).length,ev:null,dlg:null,res:"",tip:nextTip(),lockedModes:{},lockedAbility:{},slipRisk:0,contained:0,contract:ct};
+ S.trip={depth:1,crates:0,oil:startOil,hit:[],party:[...S.sel],departed:S.sel.length,deadStart:(S.dead||[]).length,ev:null,dlg:null,res:"",lockedModes:{},lockedAbility:{},slipRisk:0,contained:0,contract:ct};
  S.screen="trip";S.msg="";ev();
  const initSlip=checkStressSlips("go");
  if(initSlip)S.trip.res=initSlip.trim();
