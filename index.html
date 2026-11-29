@@ -2922,7 +2922,7 @@ function render0(){
  const unease=P.filter(w=>w.st>=5).map(w=>`<small><b>${esc(w.name)}</b> (stress ${w.st}): ${w.st>=7?"may slip now. ":"getting uneasy. "}${esc(slipForecast(w))}</small>`).join("<br>");
  const hz=depthHazard(T.depth),qk=QUIRK[(T.contract||{}).id];
  const zinfo=`<p class="tag" style="margin:4px 0">Depth ${T.depth}${hz?" · hazard +"+Math.round(hz*100)+"% danger":""}${T.depth>=8?" · cargo draws ambushes":""}${qk?" · "+esc(qk.txt):""}</p>`;
- a.innerHTML=`<div id="crew">${P.map(w=>card(w,(T.hit||[]).includes(w.id)?"hit":"")).join("")}</div>`+zinfo+(unease?`<div class="box" style="border-color:var(--gold)"><b>Crew unease</b><br>${unease}</div>`:"")+sv+body;
+ a.innerHTML=`<div id="crew" class="opsgrid">${P.map(w=>opsCard(w)).join("")}</div>`+zinfo+(unease?`<div class="box" style="border-color:var(--gold)"><b>Crew unease</b><br>${unease}</div>`:"")+sv+body;
 
  if(T.cb){
   const B=T.cb;
