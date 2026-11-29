@@ -1225,6 +1225,7 @@ const ITEMS=[
  {id:"exemption",n:"Clerk's provisional exemption",dept:"Registry",y:"*x",r:.12,u:1,rank:2,cost:45,d:"Your next choice has −12% danger, but adds +1 stress to everyone. Then it is used up.",approval:"The Clerk issues a provisional exemption from one or more consequences. The exemption is valid until challenged, noticed, or read. The crew are advised not to read it."}
 ];
 const TAGN={f:"fight",t:"talk",s:"sneak"};
+const sneakQualified=()=>party().some(w=>w.k==="nimble")||S.items.some(x=>x.n==="Janitor's good broom");
 const LEGACY_ITEMS={"Rusty sword":"Security's confiscated baton","Silver tongue medal":"Agatha's hand mirror","Skeleton key set":"Janitor's good broom","Lucky coin":"Auditor's lucky stamp","Oil-soaked wick":"Maintenance emergency wick","Gilded sack":"Stores Department sample sack","Cursed ring":"Clerk's provisional exemption"};
 const itd=n=>ITEMS.find(i=>i.n==(LEGACY_ITEMS[n]||n)),itm=c=>S.items.filter(x=>{const d=itd(x.n);return d&&(d.y==c.y||d.y[0]=="*")}).sort((a,b)=>itd(b.n).r-itd(a.n).r).slice(0,1);
 const sat=()=>S.items.length?`<h2>Staff-issued equipment</h2><div class="box"><p class="tag">Every issue is single-use. The departments insist that “used up” and “returned” are legally distinct outcomes.</p>${S.items.map(x=>`<p><b>${esc(itd(x.n).n)}</b> (single use): ${esc(itd(x.n).d)}</p>`).join("")}</div>`:"";
@@ -2128,7 +2129,7 @@ function takeDeal(){
  if(dl.clue){S.clues.push({n:"[Field Record] "+T.ev.n,detail:dl.res,day:S.day,zone:ZONES[S.round-1]});if(S.clues.length>40)S.clues.shift()}
  T.ev=null;T.res=out;sfx("paperwork");render();
 }
-const choiceBtn=(c,i)=>{const T=S.trip,lk=T.lockedModes&&T.lockedModes[c.y];return `<button class="b ch" onclick="choose(${i})" ${(c.cost&&S.gold<c.cost)||lk?"disabled":""}><span>${esc(c.t)}</span><small>(${lk?"ruined by stressed crew":c.dlg?`negotiate · ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses: ${dlgTactics(c.dlg)}`:TAGN[c.y]||"gamble"}${c.cost?`; ${c.cost}g`:""}${c.y=="f"&&!c.dlg?", costs ½ oil":""}${itm(c).length?"; using "+itm(c).map(x=>x.n).join(", "):""})</small><small>${c.dlg?`Opens a negotiation: you pick one of ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses.`:esc(stk(c))}</small></button>`};
+const choiceBtn=(c,i)=>{const T=S.trip,lk=T.lockedModes&&T.lockedModes[c.y],sneakLocked=c.y==="s"&&!sneakQualified();return `<button class="b ch" onclick="choose(${i})" ${(c.cost&&S.gold<c.cost)||lk||sneakLocked?"disabled":""}><span>${esc(c.t)}</span><small>(${sneakLocked?"requires Light-footed crew or Janitor’s good broom":lk?"ruined by stressed crew":c.dlg?`negotiate · ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses: ${dlgTactics(c.dlg)}`:TAGN[c.y]||"gamble"}${c.cost?`; ${c.cost}g`:""}${c.y=="f"&&!c.dlg?", costs ½ oil":""}${itm(c).length?"; using "+itm(c).map(x=>x.n).join(", "):""})</small><small>${c.dlg?`Opens a negotiation: you pick one of ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses.`:sneakLocked?"A successful sneak needs someone who knows how to move quietly, or suitable equipment.":esc(stk(c))}</small></button>`};
 function encounterPanel(T,P){
  const ev=T.ev,arch=archetypeOf(ev.n),A=ARCH[arch];
  const fi=ev.c.findIndex(c=>c.y==="f"),di=ev.c.findIndex(c=>c.dlg);
@@ -3082,6 +3083,7 @@ const stk=c=>{
 function choose(i,win){
  const T=S.trip,c=T.ev.c[i];if(!c)return;
  if(T.lockedModes&&T.lockedModes[c.y])return;
+ if(c.y==="s"&&!sneakQualified()){T.res="The crew cannot attempt a proper sneak without someone Light-footed or the Janitor’s good broom. The company declines to classify blind stumbling as stealth.";render();return;}
  if(c.dlg){startDialogue(c.dlg);return}
  if(!win&&c.y=="f"&&EN.test(T.ev.n)){startClash(i);return}
  if(c.cost&&!win){if(S.gold<c.cost)return;S.gold-=c.cost;S.sp=(S.sp||0)+c.cost;S.spent=1}
