@@ -11,6 +11,36 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b2321;--ink:#dad5bf;--card:#25302d;--line:#46544e;--gold:#e0b84a;--blood:#d0605a;--moss:#7fa889;--btn:#dad5bf;--btnink:#1b2321;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#1b2321;--ink:#dad5bf;--card:#25302d;--line:#46544e;--gold:#e0b84a;--blood:#d0605a;--moss:#7fa889;--btn:#dad5bf;--btnink:#1b2321;color-scheme:dark}
 *{box-sizing:border-box}
+#crew,.opscrew{align-items:stretch}
+.person{height:100%}
+.person .w{flex:1;display:flex;flex-direction:column;align-items:stretch;height:100%}
+.w .pbd{flex-shrink:0;height:80px;overflow:hidden}
+.w .stamps{display:flex;flex-wrap:wrap;justify-content:center;gap:1px}
+.w .meta{margin-top:auto}
+.w .meta small,.w .qk{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.person .filebtn{margin-top:auto;flex-shrink:0}
+.obl{margin:6px 0;text-align:left}
+button.repcard{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+button.repcard:hover,button.repcard:focus-visible{border-color:var(--gold)}
+.repgo{display:block;margin-top:3px;color:var(--gold);font-weight:700;font-size:.72rem}
+.replog td{padding:2px 5px;border-bottom:1px solid var(--line);font-size:.85rem;text-align:left;vertical-align:top}
+.replog td:first-child,.replog td:nth-child(2){white-space:nowrap}
+.jtabs{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:8px 0;border-bottom:2px solid var(--line);padding-bottom:6px}
+.jtabs .b{flex:0 1 auto;min-width:0;padding:4px 10px}
+.jchips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.jchips .b{flex:0 1 auto;min-width:0;padding:2px 8px;font-size:.85rem}
+.jpager{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0}
+.jpager .b{flex:0 0 auto;min-width:0;padding:3px 12px}
+.jent{border:1px solid var(--line);border-radius:3px;background:var(--card);margin:5px 0;text-align:left}
+.jent>summary{cursor:pointer;padding:6px 10px;list-style:none}
+.jent>summary::-webkit-details-marker{display:none}
+.jent>summary::before{content:"▸ ";color:var(--gold)}
+.jent[open]>summary::before{content:"▾ "}
+.jent .jbody{padding:2px 12px 8px}
+.jstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.jstat button{font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:3px;padding:8px 10px}
+.jstat button:hover{border-color:var(--gold)}
+.jstat b{display:block;font-size:1.5rem;font-family:"Pirata One",Georgia,serif;font-weight:400}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{text-align:center;margin:0;background:var(--bg);color:var(--ink);font-family:Alegreya,Georgia,serif;font-size:18px;line-height:1.45}
 main{max-width:780px;margin:0 auto;padding:12px 12px 96px}
@@ -505,15 +535,34 @@ const MAJOR_PROJECTS=[
 ];
 
 /* ===== THE PERMANENT CHARTER (endgame) ===== */
-const CHARTER_FEE=300;
+const CHARTER_FEE=550;
+const CHARTER_RESERVE=150;
+const CHARTER_FACTIONS=["bankStanding","guildStanding","settlements","underRep","rivalRel"];
+const charterStoryRecords=()=>(S.clues||[]).filter(c=>c&&c.n&&!/^\[(Incident|Rival Company Report|Founding Record)\]/.test(c.n)).length;
+const lvlOf=w=>w.level||levelFromXp(w.xp||0);
+const upTiers=()=>["sacks","lamp","mkt","dorm"].filter(k=>(S[k]||0)>=2).length;
 const CHARTER_REQ=[
- {k:"rank",t:"Company Standing Rank 7 (Historical Institution)",ok:()=>computeStanding()&&S.standingRank>=7},
- {k:"proj",t:"All eight major projects built",ok:()=>MAJOR_PROJECTS.every(p=>S.projects[p.id])},
- {k:"rec",t:"8+ recovered records on file",ok:()=>(S.clues||[]).length>=8},
- {k:"bank",t:"Bank Standing +3 or better",ok:()=>(S.rep.bankStanding||0)>=3},
- {k:"guild",t:"Guild standing +3 or better",ok:()=>(S.rep.guildStanding||0)>=3},
- {k:"ret",t:"2+ retired veterans on headquarters staff",ok:()=>(S.retired||[]).length>=2},
- {k:"fee",t:CHARTER_FEE+"g filing fee (plus a notary)",ok:()=>S.gold>=CHARTER_FEE}
+ {k:"rank",t:"Company Standing Rank 7 (Historical Institution)",ok:()=>computeStanding()&&S.standingRank>=7,p:()=>"Rank "+(S.standingRank||1)+"/7"},
+ {k:"proj",t:"All eight major projects built",ok:()=>MAJOR_PROJECTS.every(p=>S.projects[p.id]),p:()=>MAJOR_PROJECTS.filter(p=>S.projects[p.id]).length+"/8"},
+ {k:"rec",t:"14+ recovered records on file",ok:()=>(S.clues||[]).length>=14,p:()=>(S.clues||[]).length+"/14"},
+ {k:"story",t:"2+ story, field or discovery records (not incident or rival filler)",ok:()=>charterStoryRecords()>=2,p:()=>Math.min(2,charterStoryRecords())+"/2"},
+ {k:"bank",t:"Bank Standing +4 or better",ok:()=>(S.rep.bankStanding||0)>=4,p:()=>(S.rep.bankStanding||0)+"/4"},
+ {k:"guild",t:"Guild standing +4 or better",ok:()=>(S.rep.guildStanding||0)>=4,p:()=>(S.rep.guildStanding||0)+"/4"},
+ {k:"settle",t:"Settlements +2 or better, or no faction below -1",ok:()=>(S.rep.settlements||0)>=2||CHARTER_FACTIONS.every(f=>(S.rep[f]||0)>=-1)},
+ {k:"under",t:"Underground Reputation +2 or better",ok:()=>(S.rep.underRep||0)>=2,p:()=>(S.rep.underRep||0)+"/2"},
+ {k:"rat",t:"Rat Council Favour +2 or better",ok:()=>(S.rep.ratFavour||0)>=2,p:()=>(S.rep.ratFavour||0)+"/2"},
+ {k:"ret",t:"3+ retired veterans on headquarters staff",ok:()=>(S.retired||[]).length>=3,p:()=>(S.retired||[]).length+"/3"},
+ {k:"retlv",t:"At least one veteran retired at Level 7+",ok:()=>(S.retired||[]).some(r=>(r.level||0)>=7)},
+ {k:"crew6",t:"A full roster of 6+ active crew",ok:()=>S.crew.length>=6,p:()=>S.crew.length+"/6"},
+ {k:"lv5",t:"Two active crew at Level 5 or higher",ok:()=>S.crew.filter(w=>lvlOf(w)>=5).length>=2,p:()=>Math.min(2,S.crew.filter(w=>lvlOf(w)>=5).length)+"/2"},
+ {k:"deep",t:"One expedition at depth 7+ with the full quota met",ok:()=>(S.deepQuota||0)>=7,p:()=>"best "+(S.deepQuota||0)+"/7"},
+ {k:"quota5",t:"Meet the quota on 5 expeditions",ok:()=>(S.quotaRuns||0)>=5,p:()=>Math.min(5,S.quotaRuns||0)+"/5"},
+ {k:"types",t:"Complete 4 different contract types",ok:()=>Object.keys(S.contractsDone||{}).length>=4,p:()=>Math.min(4,Object.keys(S.contractsDone||{}).length)+"/4"},
+ {k:"flaw",t:"3 expeditions with quota met and nobody lost",ok:()=>(S.cleanRuns||0)>=3,p:()=>Math.min(3,S.cleanRuns||0)+"/3"},
+ {k:"clean",t:"No defaults on the ledger (or debt settled at least once)",ok:()=>(S.defs||0)===0||!!S.debtPaidOnce},
+ {k:"earn",t:"1,500g earned over the company's lifetime",ok:()=>(S.total||0)>=1500,p:()=>Math.min(1500,S.total||0)+"/1500"},
+ {k:"outfit",t:"Sacks, lamp, market and dormitory each upgraded to tier 2+",ok:()=>upTiers()>=4,p:()=>upTiers()+"/4"},
+ {k:"fee",t:CHARTER_FEE+"g filing fee plus "+CHARTER_RESERVE+"g reserve ("+(CHARTER_FEE+CHARTER_RESERVE)+"g on hand)",ok:()=>S.gold>=CHARTER_FEE+CHARTER_RESERVE,p:()=>S.gold+"/"+(CHARTER_FEE+CHARTER_RESERVE)+"g"}
 ];
 const CHARTER_MODS=[
  {id:"ceremonial",name:"Ceremonial Year",desc:"Rewards +15%, but the Guild wants a speech: risk +3%.",rewardMult:1.15,riskMod:.03,bonusGold:0,oilMod:0},
@@ -563,6 +612,20 @@ const ABSURD_DUTIES=[
 const LEGACY_TITLES=[[0,"Newly Chartered"],[10,"Established Fixture"],[25,"Local Landmark"],[45,"National Monument"],[70,"Institution Beyond Reason"],[100,"Geological Feature"]];
 
 EXP_CONTRACTS.push(...CHARTER_CONTRACTS);
+const QUIRK={
+ recovery:{ambCrate:.03,txt:"Company crates attract thieves: +3% ambush chance per crate carried."},
+ rival_comm:{sneak:.06,talk:-.04,txt:"Rivals are watching: sneak choices +6% risk, talk choices −4%."},
+ high_stakes:{deepStress:1,txt:"Every descent below depth 4 adds +1 stress to the whole party."},
+ property:{sneak:.08,txt:"Bypassing is trespass: sneak choices +8% risk."},
+ investigation:{talk:-.06,fight:.04,txt:"Witnesses cooperate: talk −6% risk, fighting +4%."},
+ creature_debt:{talk:.08,fight:-.04,txt:"Creatures ignore money: talk +8% risk, fighting −4%."},
+ gov_sponsored:{sneak:.06,xc:1.25,txt:"Paperwork forbids stealth (+6% sneak risk) and safe extraction costs 25% more."}
+};
+EXP_CONTRACTS.forEach(c=>{if(QUIRK[c.id])c.desc+=" Wrinkle: "+QUIRK[c.id].txt});
+const quirkRisk=(ct,c)=>{const q=QUIRK[ct&&ct.id]||{};return c.y==="s"?(q.sneak||0):c.y==="t"?(q.talk||0):c.y==="f"?(q.fight||0):0};
+const depthHazard=d=>d>=12?.10:d>=8?.06:d>=5?.03:0;
+const ambExtra=T=>{const q=QUIRK[(T.contract||{}).id]||{};return (T.depth>=8?.02:0)*T.crates+(q.ambCrate||0)*T.crates};
+const rivalLocked=c=>!!(S.rivalBlock&&S.rivalBlock.id===c.id&&S.day<S.rivalBlock.until);
 const RIVAL_OUTFITS=["The Unfortunate Associates","Gripe & Sons Salvage","The Brass Ledger Co.","Midnight Pick & Shovel","The Subterranean Receivers"];
 
 const ROLE_SPECIALITIES={
@@ -737,11 +800,33 @@ function dailyMaintenanceCost(){
  if(S.charter){base+=charterOverhead();if(prestigeHas("p_atrium"))base-=3;if(prestigeHas("p_dept"))base=Math.round(base*.85)}
  return Math.max(2,base);
 }
+const BUILD_DAYS={infirmary:1,training:1,depot:1,memorial:1,hq:2,archive:2,pension:2,legal:3};
+MAJOR_PROJECTS.forEach(p=>p.buildDays=BUILD_DAYS[p.id]||1);
+const dayWord=n=>n+" day"+(n===1?"":"s");
+function completeProject(id){
+ const p=MAJOR_PROJECTS.find(x=>x.id===id);if(!p)return "";
+ S.projects[id]=true;
+ if(id==="memorial"){LIFE.pp=(LIFE.pp||0)+2;svL();modRep("settlements",1);modRep("underRep",1)}
+ if(id==="hq"){modRep("guildStanding",1)}
+ computeStanding();
+ S.projNote=`<span class="stamp">PROJECT BUILT</span> Completed <b>${esc(p.name)}</b>. ${esc(p.desc)}`;
+ sfx("upgrade");
+ return S.projNote;
+}
+function tickProjectConstruction(){
+ const a=S&&S.activeProject;if(!a)return "";
+ a.daysLeft--;
+ if(a.daysLeft>0)return "";
+ S.activeProject=null;
+ const note=completeProject(a.id);
+ S.msg=(S.msg?S.msg+" ":"")+note;
+ return note;
+}
 function buildProject(id){
  const p=MAJOR_PROJECTS.find(x=>x.id===id);
  if(!p||S.trip)return;
  ensureRep();
- if(S.projects[id])return;
+ if(S.projects[id]||S.activeProject)return;
  const st=computeStanding();
  const totalTrips=(S.crew||[]).reduce((a,w)=>a+(w.trips||0),0)+(S.retired||[]).reduce((a,r)=>a+(r.trips||0),0);
  const heals=S.healsCount||0;
@@ -751,12 +836,10 @@ function buildProject(id){
  S.gold-=p.goldCost;
  S.spent=1;
  S.sp=(S.sp||0)+p.goldCost;
- S.projects[id]=true;
- if(id==="memorial"){LIFE.pp=(LIFE.pp||0)+2;svL();modRep("settlements",1);modRep("underRep",1)}
- if(id==="hq"){modRep("guildStanding",1)}
- computeStanding();
- S.msg=`<span class="stamp">PROJECT BUILT</span> Completed <b>${esc(p.name)}</b>. ${esc(p.desc)}`;
- sfx("upgrade");
+ S.activeProject={id,daysLeft:p.buildDays,total:p.buildDays,start:S.day};
+ S.projNote="";
+ S.msg=`<span class="stamp">CONSTRUCTION STARTED</span> <b>${esc(p.name)}</b> will be ready in ${dayWord(p.buildDays)}. Its benefits only apply once it is finished.`;
+ sfx("paperwork");
  render();
 }
 
@@ -852,7 +935,7 @@ function charterOverhead(){
 }
 function charterPanel(){
  ensureCharter();
- const reqs=CHARTER_REQ.map(r=>{const ok=r.ok();return`<p style="margin:3px 0">${ok?"☑":"☐"} ${esc(r.t)}</p>`}).join("");
+ const reqs=CHARTER_REQ.map(r=>{const ok=r.ok();return`<p style="margin:3px 0">${ok?"☑":"☐"} ${esc(r.t)}${r.p&&!ok?` <small style="opacity:.75">(${esc(r.p())})</small>`:""}</p>`}).join("");
  if(!S.charter){
   return`<h3 class="s">The Permanent Charter</h3><div class="box" style="text-align:left"><p>The final institutional milestone. Once granted, the Bank can no longer close the company, and the postgame opens: endless contracts with rotating directives, riskier expeditions, rare historic discoveries, advanced crew specialities, rival seasons, prestige projects and a legacy record.</p>${reqs}<button class="b filebtn" style="margin-top:6px" onclick="grantCharter()" ${canCharter()?"":"disabled"}><b>${canCharter()?"Sign the Permanent Charter":"Requirements not met"}</b><small>${canCharter()?"Fee: "+CHARTER_FEE+"g. The Bank can no longer close the company.":"Complete every item on the list above."}</small></button></div>`;
  }
@@ -885,6 +968,7 @@ function generateRivalReport(){
  S.rivalReports.unshift({day:S.day,zone:ZONES[S.round-1],outfit,text:pickOut.text});
  if(S.charter){const rp=1+rnd(3);rivalSeasonTick(outfit,rp);pickOut.text+=` (+${rp} season points to ${outfit}.)`;S.rivalReports[0].text=pickOut.text}
  if(S.rivalReports.length>12)S.rivalReports.pop();
+ if(Math.random()<.35){const bid=pick(["recovery","rival_comm","high_stakes","property"]),bc=EXP_CONTRACTS.find(x=>x.id===bid);if(bc){S.rivalBlock={id:bid,until:S.day+3,outfit};const add=` ${outfit} also grabbed the "${bc.name}" contract; it is off the board until Day ${S.day+3} unless you contest it.`;pickOut.text+=add;S.rivalReports[0].text=pickOut.text;if(S.selectedContract===bid)S.selectedContract="salvage"}}
  S.clues.push({n:`[Rival Company Report] ${outfit}`,detail:pickOut.text,day:S.day,zone:ZONES[S.round-1]});
  if(S.clues.length>40)S.clues.shift();
 }
@@ -1179,9 +1263,28 @@ function ensureRep(){
  S.healsCount=S.healsCount||0;
  if(S.charter)ensureCharter();
 }
-function modRep(k,delta){
+const REP_WHY={retireCrewMember:"Retired a veteran into headquarters staff",buildProject:"Built a major company project",completeProject:"Finished a major company project",grantCharter:"Signed the Permanent Charter",buildPrestige:"Funded a prestige project",resolveSeason:"Charter season result",generateRivalReport:"Rival company activity",triggerBreakdown:"Crew breakdown incident",resolveDialogue:"Negotiation outcome",takeDeal:"Took a deal",combatRewards:"Combat aftermath",guildAdvance:"Guild advancement",home:"Expedition return (contract terms)",takeObl:"Side obligation",contestRival:"Contested a rival claim"};
+const BANK_WHY={pay:"Paid off the debt",def:"Defaulted on the loan",ext:"Took a loan extension"};
+function repWhy(k,delta,stack){
+ try{
+  const fr=(stack||"").split("\n").slice(2);
+  for(const l of fr){const m=l.match(/at\s+(?:async\s+)?([A-Za-z_$][\w$]*)|^([A-Za-z_$][\w$]*)@/);const n=m&&(m[1]||m[2]);if(!n||n==="modRep"||n==="repWhy"||n==="forEach"||n==="map"||n==="Array")continue;
+   if(n==="bank"&&S._bankK)return BANK_WHY[S._bankK]||"Bank dealings";
+   if(n==="resolveDialogue"){const T=S.trip,t=T&&(T.dlgTitle||(T.dlg&&(T.dlg.title||(T.dlg.neg&&T.dlg.neg.title))));return t?"Negotiation: "+t:REP_WHY[n]}
+   if(n==="choose"||n==="chooseOption"){const T=S.trip;return T&&T.ev?"Encounter: "+T.ev.n:"Expedition encounter"}
+   if(REP_WHY[n])return REP_WHY[n];
+   if(n==="bank")return "Bank dealings";
+  }
+ }catch(e){}
+ if(S.trip&&S.trip.ev&&S.trip.ev.n)return "Encounter: "+S.trip.ev.n;
+ return "Company business";
+}
+function modRep(k,delta,why){
  ensureRep();
- S.rep[k]=Math.max(-5,Math.min(5,(S.rep[k]||0)+delta));
+ const before=S.rep[k]||0;
+ S.rep[k]=Math.max(-5,Math.min(5,before+delta));
+ {const real=S.rep[k]-before;if(real!==0||delta!==0){S.repLog=S.repLog||{};const L=S.repLog[k]=S.repLog[k]||[];
+  L.unshift({day:S.day,d:real,asked:delta,why:why||repWhy(k,delta,(new Error()).stack),now:S.rep[k]});if(L.length>25)L.pop()}}
  if(k==="ratFavour"&&S.rep[k]>=3)A("ratfriend");
 }
 function repLabel(v){
@@ -1193,11 +1296,74 @@ function repLabel(v){
  if(v>=-3)return"Hostile";
  return"Blacklisted";
 }
+function openRep(k){S.repView=k;sfx("panelOpen");render()}
+function closeRep(){S.repView=null;sfx("panelClose");render()}
+function repTierInfo(v){
+ const cur=repLabel(v);let up=null,down=null;
+ for(let x=v+1;x<=5;x++)if(repLabel(x)!==cur){up=[x,repLabel(x)];break}
+ for(let x=v-1;x>=-5;x--)if(repLabel(x)!==cur){down=[x,repLabel(x)];break}
+ return {cur,up,down};
+}
+function repEffects(k){
+ const v=S.rep[k]||0,E=[];
+ const add=(t,on)=>E.push({t,on});
+ if(k==="ratFavour"){
+  add("Rat Council toll costs 8g, but only 4g once Favoured (+2).",v>=2);
+  add("At +3 the rats consider you friends (achievement).",v>=3);
+  add("Council negotiations open warmer or colder depending on how you have treated it.",true);
+  add("The Permanent Charter needs +2.",v>=2);
+ }else if(k==="bankStanding"){
+  add("Adds to your Company Standing score, which sets your rank.",true);
+  add("At −2 or worse, daily upkeep rises by 3g.",v<=-2);
+  add("Paying the debt gives +1. A default costs −2.",true);
+  add("The Permanent Charter needs +4.",v>=4);
+ }else if(k==="guildStanding"){
+  add("Adds to your Company Standing score, which sets your rank.",true);
+  add("At +3, safe extraction costs 20% less.",v>=3);
+  add("At +4 (Board Fellow), contract bonus gold is 15% higher.",v>=4);
+  add("At −2 or worse, safe extraction costs 25% more, each run adds +1 stress for the whole party and official contracts are locked.",v<=-2);
+  add("The Permanent Charter needs +4.",v>=4);
+ }else if(k==="underRep"){
+  add("Shifts when you win or lose underground negotiations and guard or thief fights.",true);
+  add("Higher standing makes ghosts and workers easier to talk past; it has no flat number attached.",v>=1);
+  add("The Permanent Charter needs +2.",v>=2);
+ }else if(k==="rivalRel"){
+  add("At +2 or better, rival crews open with cooperation instead of suspicion.",v>=2);
+  add("Rival commissions and sold tips push this down; mapping and trading push it up.",true);
+ }else if(k==="settlements"){
+  add("Rises from combat aftermath (recovered supplies) and investigation contracts.",true);
+  add("The Permanent Charter needs +2, or no faction below −1.",v>=2);
+ }
+ return E;
+}
+const REP_DOCS={bankStanding:["Debtor Contract"],underRep:["Access Document"]};
+const REP_NPCS={ratFavour:["ratCouncil"],bankStanding:["collectionAgent","debtAssessor"],underRep:["foremanGhost","shiftSupervisor","canteenGhost"]};
+function repWindowMarkup(){
+ if(!S||!S.repView||S.trip)return "";
+ ensureRep();
+ const m=REP_META.find(x=>x.k===S.repView);if(!m)return "";
+ const k=m.k,v=S.rep[k]||0,sgn=v>0?"+"+v:String(v),ti=repTierInfo(v);
+ const log=(S.repLog&&S.repLog[k])||[];
+ let h=`<h3 class="s">${esc(m.n)}</h3><p style="text-align:center"><b>${sgn} (${esc(ti.cur)})</b><br><small>${esc(m.d)}</small></p>`;
+ h+=`<p style="text-align:center"><small>${ti.up?"Next tier up: <b>"+esc(ti.up[1])+"</b> at "+(ti.up[0]>0?"+":"")+ti.up[0]:"Top tier reached."} · ${ti.down?"Falls to <b>"+esc(ti.down[1])+"</b> at "+ti.down[0]:"Bottom tier."}</small></p>`;
+ h+='<h3 class="s">What this does</h3><div class="box" style="text-align:left">'+repEffects(k).map(e=>`<p style="margin:3px 0">${e.on?"●":"○"} ${esc(e.t)}</p>`).join("")+"</div>";
+ const cs=EXP_CONTRACTS.filter(c=>!c.charter&&((c.reputation&&c.reputation[k])||(k==="guildStanding"&&c.reqGuild>-5)));
+ if(cs.length)h+='<h3 class="s">Contracts tied to it</h3><div class="box" style="text-align:left">'+cs.map(c=>{const r=c.reputation&&c.reputation[k];const gate=k==="guildStanding"?` · needs Guild ${c.reqGuild>0?"+":""}${c.reqGuild}${(S.rep.guildStanding||0)>=c.reqGuild?" ✓":""}`:"";return `<p style="margin:3px 0"><b>${esc(c.name)}</b>${gate}${r?" · moves it "+(r>0?"+":"")+r:""}</p>`}).join("")+"</div>";
+ h+='<h3 class="s">Ledger (latest first)</h3>';
+ h+=log.length?`<table class="replog" style="width:100%;border-collapse:collapse">${log.map(e=>`<tr><td>Day ${e.day}</td><td><b class="${e.d>0?"reppos":e.d<0?"repneg":"repneu"}">${e.d>0?"+":""}${e.d}</b>${e.d!==e.asked?` <small>(capped, wanted ${e.asked>0?"+":""}${e.asked})</small>`:""}</td><td>${esc(e.why)}</td><td>${e.now>0?"+":""}${e.now}</td></tr>`).join("")}</table>`:'<div class="box"><small>No movements recorded yet. Changes made before this ledger existed are not shown.</small></div>';
+ const docs=(S.docs||[]).filter(d=>(REP_DOCS[k]||[]).includes(d));
+ const npcs=(REP_NPCS[k]||[]).filter(n=>S.npcMem&&S.npcMem[n]);
+ if(docs.length||npcs.length){h+='<h3 class="s">Papers &amp; memory</h3><div class="box" style="text-align:left">';
+  h+=docs.map(d=>`<p style="margin:3px 0"><span class="pill gold">${esc(d)}</span> held</p>`).join("");
+  h+=npcs.map(n=>{const o=S.npcMem[n];const st=typeof o==="object"?Object.entries(o).filter(([a,b])=>typeof b!=="object").map(([a,b])=>a+": "+b).join(", "):String(o);return `<p style="margin:3px 0"><b>${esc(n)}</b>: ${esc(st)}</p>`}).join("")+"</div>"}
+ if(k==="rivalRel"&&(S.rivalReports||[]).length)h+='<h3 class="s">Recent rival reports</h3><div class="box" style="text-align:left">'+S.rivalReports.slice(0,5).map(r=>`<p style="margin:3px 0"><small>Day ${r.day}</small> ${esc(r.text)}</p>`).join("")+"</div>";
+ return deptShell(m.n+" ledger",h,"closeRep()","Close ledger");
+}
 function repBlock(){
  ensureRep();
  return `<section class="rep-section"><h2>Relations Department</h2><p class="tag">Company standing &amp; relations. All correspondence is considered binding unless the Bank says otherwise.</p><div class="repgrid">${REP_META.map(m=>{
   const v=S.rep[m.k]||0,cls=v>0?"reppos":v<0?"repneg":"repneu",sgn=v>0?"+"+v:String(v);
-  return `<div class="repcard"><b>${esc(m.n)}</b><span class="repval ${cls}">${sgn} (${repLabel(v)})</span><br><small style="opacity:.8">${esc(m.d)}</small></div>`;
+  return `<button class="repcard" onclick="openRep('${m.k}')" aria-label="Inspect ${esc(m.n)} ledger"><b>${esc(m.n)}</b><span class="repval ${cls}">${sgn} (${repLabel(v)})</span><br><small style="opacity:.8">${esc(m.d)}</small><small class="repgo">Inspect ledger ›</small></button>`;
  }).join("")}</div>${S.docs.length?`<div class="note" style="text-align:left"><b>Active Company Papers &amp; Contracts:</b> ${S.docs.map(d=>`<span class="pill gold">${esc(d)}</span>`).join(" ")}</div>`:""}</section>`;
 }
 
@@ -1780,31 +1946,58 @@ function resolveDialogue(idx){
 }
 
 const charterOffice=()=>`<div class="box"><h3 class="s">Office of the Permanent Charter</h3><p class="tag">The Records Office holds the Bank's final institutional paperwork.</p><div class="row store-shortcuts"><button class="b shop-trigger" onclick="openDeptWin('charter')"><b>The Permanent Charter</b><small>${S.charter?"Granted · "+esc(legacyTitle()):"Final institutional milestone"}</small></button></div></div>`;
+const JSEC=[["all","Overview"],["clues","Story Records"],["dlg","Negotiation Minutes"],["rep","Relations"],["rivals","Rival Reports"],["retired","Retired Staff"],["legacy","Legacy"],["ach","Commendations"]];
+const clueType=n=>{const m=/^\[([^\]]+)\]/.exec(n||"");return m?m[1].replace(/ Record$/,"").replace(/^Rival Company Report$/,"Rival"):"Story"};
+function jSet(sec,v){S.jc=S.jc||{};S.jp=S.jp||{};S.jc[sec]=v;S.jp[sec]=0;sfx("paperClick");render()}
+function jGo(sec,n){S.jp=S.jp||{};S.jp[sec]=Math.max(0,n);sfx("paperClick");render()}
+function jTab(k){S.jFilter=k;sfx("paperClick");render()}
+function jPaged(sec,items,per,draw,chipOf){
+ S.jc=S.jc||{};S.jp=S.jp||{};
+ const counts={};items.forEach(x=>{const c=chipOf(x);counts[c]=(counts[c]||0)+1});
+ const cur=S.jc[sec]||"All";
+ const list=cur==="All"?items:items.filter(x=>chipOf(x)===cur);
+ const pages=Math.max(1,Math.ceil(list.length/per));
+ const pg=Math.min(S.jp[sec]||0,pages-1);
+ const chips=Object.keys(counts).length>1?`<div class="jchips">${["All",...Object.keys(counts)].map(c=>`<button class="b filebtn ${cur===c?"on":""}" onclick="jSet('${sec}','${esc(c)}')">${esc(c)} (${c==="All"?items.length:counts[c]})</button>`).join("")}</div>`:"";
+ const pager=pages>1?`<div class="jpager"><button class="b filebtn" onclick="jGo('${sec}',${pg-1})" ${pg<=0?"disabled":""}>‹ Newer</button><small>Page ${pg+1} of ${pages} · entries ${pg*per+1}–${Math.min(list.length,pg*per+per)} of ${list.length}</small><button class="b filebtn" onclick="jGo('${sec}',${pg+1})" ${pg>=pages-1?"disabled":""}>Older ›</button></div>`:"";
+ return chips+pager+list.slice(pg*per,pg*per+per).map(draw).join("")+(list.length>per?pager:"");
+}
+const storyEntry=x=>`<details class="jent"><summary><b>${esc(x.n)}</b> <small>· Day ${x.day} · ${esc(x.zone||"")}</small></summary><div class="jbody"><p style="margin:4px 0">${esc(x.detail)}</p></div></details>`;
+const dlgEntry=d=>`<details class="jent"><summary><b>${esc(d.title)}</b> <span class="pill ${d.tier==="Success"?"adv":d.tier==="Failure"?"risk":"gold"}">${esc(d.tier)}</span> <small>· Day ${d.day}</small></summary><div class="jbody"><small>${esc(d.zone)} (Depth ${d.depth}) · Lead: ${esc(d.speaker)}</small><p style="margin:4px 0"><b>Response ${esc(d.choice)}:</b> ${esc(d.outcome)}</p><small><i>Outcome: ${esc(d.effects)}</i></small></div></details>`;
 const journal=()=>{
  ensureRep();
  const st=computeStanding();
- const f=S.jFilter||"all";
+ let f=S.jFilter||"all";if(!JSEC.some(x=>x[0]===f))f="all";
  const clues=(S.clues||[]).slice().reverse();
  const dlgs=S.dialogueLog||[];
  const rivals=S.rivalReports||[];
  const retired=S.retired||[];
+ const counts={all:"",clues:clues.length,dlg:dlgs.length,rep:"",rivals:rivals.length,retired:retired.length,legacy:S.charter?"":"locked",ach:Object.keys(ACH).filter(k=>LIFE[k]).length+"/"+Object.keys(ACH).length};
+ const tabs=`<div class="jtabs">${JSEC.map(([k,n])=>`<button class="b filebtn ${f===k?"on":""}" onclick="jTab('${k}')">${n}${counts[k]!==""?" ("+counts[k]+")":""}</button>`).join("")}</div>`;
+ let body="";
+ if(f==="all"){
+  const tile=(k,n,sub)=>`<button onclick="jTab('${k}')"><small>${n}</small><b>${sub}</b></button>`;
+  body=`<div class="jstat">${tile("clues","Story Records",clues.length)}${tile("dlg","Negotiation Minutes",dlgs.length)}${tile("rep","Relations",REP_META.filter(m=>(S.rep[m.k]||0)!==0).length+" active")}${tile("rivals","Rival Reports",rivals.length)}${tile("retired","Retired Staff",retired.length)}${tile("ach","Commendations",counts.ach)}</div>`
+   +`<h3 class="s">Latest story records</h3>${clues.length?clues.slice(0,3).map(storyEntry).join("")+(clues.length>3?`<p style="text-align:center"><button class="b filebtn" onclick="jTab('clues')">All ${clues.length} story records ›</button></p>`:""):`<p>No story records recovered yet. The hole is keeping its own minutes.</p>`}`
+   +`<h3 class="s">Latest negotiations</h3>${dlgs.length?dlgs.slice(0,3).map(dlgEntry).join("")+(dlgs.length>3?`<p style="text-align:center"><button class="b filebtn" onclick="jTab('dlg')">All ${dlgs.length} negotiation minutes ›</button></p>`:""):`<p>No negotiations logged yet. Use Talk during an encounter to open dialogue.</p>`}`;
+ }else if(f==="clues"){
+  body=`<div class="box" style="text-align:left"><h3>Recovered Story Records</h3>${clues.length?jPaged("clues",clues,8,storyEntry,x=>clueType(x.n)):`<p>No story records recovered yet. The hole is keeping its own minutes.</p>`}</div>`;
+ }else if(f==="dlg"){
+  body=`<div class="box" style="text-align:left"><h3>Dialogue &amp; Negotiation Minutes</h3>${dlgs.length?jPaged("dlg",dlgs,6,dlgEntry,d=>d.tier||"Other"):`<p>No negotiations logged yet. Use Talk during an encounter to open dialogue.</p>`}</div>`;
+ }else if(f==="rep"){
+  body=repBlock();
+ }else if(f==="rivals"){
+  body=`<div class="box" style="text-align:left"><h3>Rival Company Reports</h3>${rivals.length?rivals.map(r=>`<div class="rival-note"><b>${esc(r.outfit)}</b> <small>(Day ${r.day} · ${esc(r.zone)})</small><p style="margin:4px 0">${esc(r.text)}</p></div>`).join(""):`<p>No rival company dispatches filed yet. Rival outfits appear as expeditions and standing progress.</p>`}</div>`;
+ }else if(f==="retired"){
+  body=`<div class="box" style="text-align:left"><h3>Retired Headquarters Staff</h3>${retired.length?retired.map((r,idx)=>`<div class="note"><b>${esc(r.name)}</b> — ${esc(r.role)} (Lv.${r.level}, ${r.trips} trips)<br><small>${esc(r.benefitText)}</small><div style="margin-top:6px"><button class="b filebtn" onclick="claimRetiredFavour(${idx})" ${r.favourUsedDay===S.day?"disabled":""}>${r.favourUsedDay===S.day?"Favour claimed today":"Request HQ favour"}</button></div></div>`).join(""):`<p>No crew members have retired to Headquarters yet. Level 5+ veterans may retire with 12g and 3 signed Form R-19 copies.</p>`}</div>`;
+ }else if(f==="legacy"){
+  body=legacyBlock();
+ }else if(f==="ach"){
+  body=`<div class="box" style="text-align:left"><h3>Company commendations &amp; filed achievements</h3>${Object.keys(ACH).map(k=>{const a=ACH[k],u=LIFE[k];return `<p style="opacity:${u?1:.65}">${u?'<i class="seal"></i>':'☐ '}${u?"<b>"+esc(a[0])+"</b>, filed day "+u+": "+esc(a[1]):a[2]?"<b>???</b> Classified.":"<b>"+esc(a[0])+"</b>: "+esc(a[1])}</p>`}).join("")}</div>`;
+ }
  return `<div class="archive-display journal"><h2>Department of Records &amp; Correspondence</h2>
  <p class="tag">Company Standing: <b>Rank ${st.rank} — ${esc(st.title)}</b> (${esc(st.pressure)}) · Form R-19s: <b class="g">${S.r19Forms||0}</b> · Daily Upkeep: <b class="d">${dailyMaintenanceCost()}g/day</b></p>
- ${repBlock()}
- <div class="jfilt">
-  <button class="b filebtn ${f==="all"?"on":""}" onclick="S.jFilter='all';sfx('paperClick');render()">All Entries (${clues.length+dlgs.length+rivals.length})</button>
-  <button class="b filebtn ${f==="rivals"?"on":""}" onclick="S.jFilter='rivals';sfx('paperClick');render()">Rival Reports (${rivals.length})</button>
-  <button class="b filebtn ${f==="legacy"?"on":""}" onclick="S.jFilter='legacy';sfx('paperClick');render()">Legacy${S.charter?"":" (locked)"}</button>
-  <button class="b filebtn ${f==="retired"?"on":""}" onclick="S.jFilter='retired';sfx('paperClick');render()">Retired Staff (${retired.length})</button>
-  <button class="b filebtn ${f==="dlg"?"on":""}" onclick="S.jFilter='dlg';sfx('paperClick');render()">Negotiation Log (${dlgs.length})</button>
-  <button class="b filebtn ${f==="clues"?"on":""}" onclick="S.jFilter='clues';sfx('paperClick');render()">Recovered Records (${clues.length})</button>
- </div>
- ${f==="legacy"?legacyBlock():""}
- ${(f==="all"||f==="rivals")?`<div class="box" style="text-align:left"><h3>Rival Company Reports</h3>${rivals.length?rivals.map(r=>`<div class="rival-note"><b>${esc(r.outfit)}</b> <small>(Day ${r.day} · ${esc(r.zone)})</small><p style="margin:4px 0">${esc(r.text)}</p></div>`).join(""):`<p>No rival company dispatches filed yet. Rival outfits appear as expeditions and standing progress.</p>`}</div>`:""}
- ${(f==="all"||f==="retired")?`<div class="box" style="text-align:left"><h3>Retired Headquarters Staff</h3>${retired.length?retired.map((r,idx)=>`<div class="note"><b>${esc(r.name)}</b> — ${esc(r.role)} (Lv.${r.level}, ${r.trips} trips)<br><small>${esc(r.benefitText)}</small><div style="margin-top:6px"><button class="b filebtn" onclick="claimRetiredFavour(${idx})" ${r.favourUsedDay===S.day?"disabled":""}>${r.favourUsedDay===S.day?"Favour claimed today":"Request HQ favour"}</button></div></div>`).join(""):`<p>No crew members have retired to Headquarters yet. Level 5+ veterans may retire with 12g and 3 signed Form R-19 copies.</p>`}</div>`:""}
- ${(f==="all"||f==="dlg")?`<div class="box" style="text-align:left"><h3>Dialogue &amp; Negotiation Minutes</h3>${dlgs.length?dlgs.map(d=>`<div class="note"><b>${esc(d.title)}</b> — <span class="pill ${d.tier==="Success"?"adv":d.tier==="Failure"?"risk":"gold"}">${esc(d.tier)}</span><br><small>Day ${d.day} · ${esc(d.zone)} (Depth ${d.depth}) · Lead: ${esc(d.speaker)}</small><p style="margin:4px 0"><b>Response ${esc(d.choice)}:</b> ${esc(d.outcome)}</p><small><i>Outcome: ${esc(d.effects)}</i></small></div>`).join(""):`<p>No negotiations logged yet. Use Talk during an encounter to open dialogue.</p>`}</div>`:""}
- ${(f==="all"||f==="clues")?`<div class="box" style="text-align:left"><h3>Recovered Story Records</h3>${clues.length?clues.map(x=>`<div class="note"><b>${esc(x.n)}</b><br><small>Day ${x.day} · ${esc(x.zone)}</small><p>${esc(x.detail)}</p></div>`).join(""):`<p>No story records recovered yet. The hole is keeping its own minutes.</p>`}</div>`:""}
- ${(f==="all")?`<div class="box" style="text-align:left"><h3>Company commendations &amp; filed achievements</h3>${Object.keys(ACH).map(k=>{const a=ACH[k],u=LIFE[k];return `<p style="opacity:${u?1:.65}">${u?'<i class="seal"></i>':'☐ '}${u?"<b>"+esc(a[0])+"</b>, filed day "+u+": "+esc(a[1]):a[2]?"<b>???</b> Classified.":"<b>"+esc(a[0])+"</b>: "+esc(a[1])}</p>`}).join("")}</div>`:""}
+ ${tabs}${body}
  </div>`;
 };
 const recs=()=>journal();
@@ -1932,12 +2125,14 @@ function combatRewards(T,B){
 function winClash(T,B,L){
  L.push("It falls.");B.log.push(...L);if(T.depth>=4)T.bFight=1;T.cb=null;sfx("victory");
  if(B.home)return fin();
- if(T.ev&&T.ev.c[B.i])choose(B.i,true);
- else{T.ev=null;T.res="You drive them off and carry on.";render()}
+ const hadChoice=!!(T.ev&&T.ev.c[B.i]);
+ if(hadChoice)choose(B.i,true);
+ else{T.ev=null;T.res="You drive them off and carry on.";}
  if(S.trip===T&&!T.cb&&!T.ev&&T.res!=null&&party().length){
   const extra=combatRewards(T,B)+(B.r<=3?" A short, decisive fight: nobody is much the worse for it.":"");
-  if(extra.trim()){T.res=(T.res||"")+" "+extra;T.crates=Math.min(T.crates,cap());render()}
+  if(extra.trim()){T.res=(T.res||"")+" "+extra;T.crates=Math.min(T.crates,cap());}
  }
+ if(!hadChoice||S.trip===T)render();
 }
 
 function enemyTurn(T,B,L){
@@ -1954,8 +2149,8 @@ function enemyTurn(T,B,L){
  else if(pat==="heavy"){dm=base+2;B.tele=0;verb="slams"}
  else if(pat==="special"){
   if(fam==="swarm"){const o=P.filter(x=>true);const x=pick(o);x.hp-=1;x.hurt=1;L.push("The rest of the swarm bites "+x.name+" for 1.");if(x.hp<=0)L.push(kill(x));P=party();if(!P.length)return}
-  else if(fam==="cult"){P.forEach(w=>w.st++);L.push("The chanting gets in your heads. +1 stress for everyone.")}
-  else if(fam==="hollow"){if(light(T)>=2){P.forEach(w=>w.st++);L.push("It feeds on the dark. +1 stress for everyone.")}else{pick(P).st++;L.push("It stares at someone for too long. +1 stress.")}}
+  else if(fam==="cult"){P.forEach(w=>stUp(w));L.push("The chanting gets in your heads. +1 stress for everyone.")}
+  else if(fam==="hollow"){if(light(T)>=2){P.forEach(w=>stUp(w));L.push("It feeds on the dark. +1 stress for everyone.")}else{stUp(pick(P));L.push("It stares at someone for too long. +1 stress.")}}
   else if(fam==="guard"){dm=base+2;verb="strikes hard at"}
   else if(fam==="thief"){if(T.crates>0&&Math.random()<.5){T.crates--;T.cb=null;T.ev=null;T.res="It snatches a crate and bolts. Professional.";sfx("flee");render();return"fled"}dm=base+1;verb="lunges at"}
   else{dm=base+1;verb="lunges at"}
@@ -1968,7 +2163,7 @@ function enemyTurn(T,B,L){
  if(B.shield&&v.hp-dm<=0){B.shield=0;v.hp=1;A("tech");sfx("parry");L.push("The blow on "+v.name+" is disputed on a technicality. 1 HP remains.")}
  else{
   if(dm>=3){T.oil=Math.max(0,T.oil-.5);L.push("The lamp sloshes. -\u00bd oil.");sfx("oilSlosh")}
-  v.hp-=dm;v.st++;v.hurt=dm;if(B.fx){B.fx.e=1;B.fx.ed=dm;B.fx.t=v.id}T.hit=[v.id];T.bad=1;flash();
+  v.hp-=dm;stUp(v);v.hurt=dm;if(B.fx){B.fx.e=1;B.fx.ed=dm;B.fx.t=v.id}T.hit=[v.id];T.bad=1;flash();
   L.push("It "+verb+" "+v.name+" for "+dm+".");
   if(!B.noInj){const ij=inj(v,dm,(B.r<=3?.6:1)*(P.some(w=>w.role==="medic")?.75:1));if(ij)L.push(ij)}else if(dm>=3)L.push("The medic's quick work prevents any lasting injury.");
   if(v.hp<=0)L.push(kill(v));
@@ -1987,7 +2182,7 @@ function clash(a){
  const T=S.trip,B=T.cb;let P=party(),dmg=0;const L=[];
  if(a=="v"){
   if(T.oil<=0)return;
-  S.gold=Math.max(0,S.gold-15);T.oil=0;P.forEach(w=>w.st++);
+  S.gold=Math.max(0,S.gold-15);T.oil=0;P.forEach(w=>stUp(w));
   sfx("oilOut");
   const q="'Uh-uh. Not on company time.' The lamp goes into its face and you vanish into the dark. HR logs a 15g reprimand and replacement fee. The lantern is gone: pitch black. ";
   T.cb=null;if(B.home){T.pre=q;return fin()}T.ev=null;T.res=q;return render();
@@ -2036,7 +2231,7 @@ function clash(a){
   if(r=="lawyer"){B.shield=1+(lvl>=9?1:0);sfx("parry");L.push(w.name+" raises a technicality. The next killing blow will be disputed.")}
  }
  {const P2=party();B.r++;
-  if(T.oil<=0){P2.forEach(w=>w.st++);if(dmg>0&&Math.random()<.3){dmg=0;L.push("Swung blindly in zero visibility; clipped "+pick(P2).name+"\u2019s shin instead.")}else L.push("Zero illumination. Stress rising per incident.")}
+  if(T.oil<=0){P2.forEach(w=>stUp(w));if(dmg>0&&Math.random()<.3){dmg=0;L.push("Swung blindly in zero visibility; clipped "+pick(P2).name+"\u2019s shin instead.")}else L.push("Zero illumination. Stress rising per incident.")}
   if(B.expose&&dmg>0)dmg+=1;
  }
  B.hp-=dmg;B.fx={p:1,pd:dmg,ab:a[0]=="b"?B.abl:"Attack"};
@@ -2095,9 +2290,10 @@ function boot(){
 function continueCollections(){if(!S||!S.over||S.over.t!=="Debt paid")return;S.over=null;S.post=1;S.round=6;S.pres=5;S.debt=Math.round(S.debt*1.6/10)*10;S.due+=8;S.ext=0;S.contract=pick(POST_CONTRACTS).n;S.rec=[];S.storySeen=S.storySeen||[];S.msg=`<span class="stamp">CONTINUING OPERATIONS</span> Collections contract renewed. Current clause: <b>${esc(S.contract)}</b>. ${esc(POST_CONTRACTS.find(x=>x.n===S.contract).d)}`;S.screen="base";sfx("promotion");render()}
 
 function bank(k){
+ S._bankK=k;
  const D=S.debt;ensureRep();
  if(k=="pay"){
-  if(S.gold<D)return;S.gold-=D;modRep("bankStanding",1);sfx("promotion");
+  if(S.gold<D)return;S.gold-=D;S.debtPaidOnce=1;modRep("bankStanding",1);sfx("promotion");
   if(S.charter&&S.round>=6){S.debt=Math.round(D*1.15/10)*10;S.due+=8;S.ext=0;S.gold+=60;S.total+=60;S.crew.forEach(w=>{w.hp=w.max;w.st=0});addLegacy(1,"Annual Charter Levy of "+D+"g settled. The Bank sent a thank-you card it then billed for.");S.msg=`<span class="stamp">LEVY SETTLED</span> The Bank accepts ${D}g and renews the Charter levy at a new, larger figure. Charter bonus: +60g and a fully rested crew.`}
   else if(S.round>=6){S.over={t:"Debt paid",m:`You settle the sixth account: ${D}g. The Bank acknowledges receipt, then asks whether you would like to continue handling its other accounts. ${S.crew.length} crew members survived to see it.`}}
   else{S.round++;S.pres=Math.min(5,(S.pres||0)+1);S.gold+=50*S.pres;S.crew.forEach(w=>{w.hp=w.max;w.st=0});A("paid");if(S.round===6)A("final");S.debt=Math.round(D*1.6/10)*10;S.due+=8;S.ext=0;S.msg=`<span class="stamp">PAID</span> Debt paid! You are promoted to ${RANKS[Math.min(S.pres,5)]}. Promotion bonus: +${50*S.pres}g, and the crew is rested and fully patched up. The bank lends you more. Welcome to ${ZONES[S.round-1]}. ${MEMO[S.round-1]}`}
@@ -2118,7 +2314,7 @@ const ABX={
  bureaucrat:(w,B,T,L)=>{B.skip=Math.max(B.skip,1);B.noSpecial=3;B.tele=0;B.weak=Math.max(B.weak,(w.level||1)>=5?2:1);A("admin");L.push(w.name+" opens a dispute over jurisdiction. It loses its next action, then its special moves and heavy blows are struck from the record for 3 rounds.");return 0},
  auditor:(w,B,T,L)=>{B.next+=4;T.crates=Math.min(cap(),T.crates+1);L.push(w.name+" inspects it: weakness exposed (+4 next hit) and a hidden crate found.");return 0},
  headsman:(w,B,T,L)=>{const d=7+rnd(4);L.push(w.name+" swings for "+d+".");return d},
- occultist:(w,B,T,L)=>{const d=5+(light(T)>=2?4:0);w.st+=2;L.push(w.name+" makes a pact for "+d+" damage. +2 stress.");return d},
+ occultist:(w,B,T,L)=>{const d=5+(light(T)>=2?4:0);stUp(w,2);L.push(w.name+" makes a pact for "+d+" damage. +2 stress.");return d},
  alchemist:(w,B,T,L,P)=>{P.forEach(x=>x.hp=Math.min(x.max,x.hp+2));S.healsCount=(S.healsCount||0)+1;L.push(w.name+" brews a round of tonic. +2 HP for everyone.");return 0}
 };
 
@@ -2126,9 +2322,9 @@ const amb=T=>{
  const P=party();
  const quickBonus=P.some(w=>hasSpec(w,"quick_escape"))?.12:0;
  const scoutRet=(S.retired||[]).some(r=>r.role==="scout")?.06:0;
- return Math.max(.03,Math.min(.6,.06*T.depth-.03*S.lamp+(T.oil<=0?.25:0)-quickBonus-scoutRet-(T.gv&&T.gv.lamp?.05:0)));
+ return Math.max(.03,Math.min(.6,.06*T.depth-.03*S.lamp+(T.oil<=0?.25:0)-quickBonus-scoutRet-(T.gv&&T.gv.lamp?.05:0)+ambExtra(T)));
 };
-const xc=T=>Math.round((6*T.depth+2*T.crates)*(gS()>=3?.8:gS()<=-2?1.25:1));
+const xc=T=>Math.round((6*T.depth+2*T.crates)*(gS()>=3?.8:gS()<=-2?1.25:1)*((QUIRK[(T.contract||{}).id]||{}).xc||1));
 
 function rest(){
  ensureRep();
@@ -2143,6 +2339,7 @@ function rest(){
  if(S.day%2===0)generateRivalReport();
  computeStanding();
  S.msg=`The crew took a day of leave (paid ${maint}g daily upkeep).`;
+ tickProjectConstruction();
  if(S.day>=S.due)S.screen="bank";
  sfx(S.day>=S.due?"bankWarn":"paperClick");
  render();
@@ -2314,13 +2511,23 @@ function fig(w){
  return h+"</g></svg>";
 }
 
+function slipForecast(w){
+ const r=w.role;
+ if(r==="lamplighter"||r==="occultist")return "Likely to burn extra oil fiddling with the wick.";
+ if(r==="accountant"||r==="bureaucrat")return "Likely to stop and audit the crates, raising danger and spreading stress.";
+ if(r==="scout"||r==="cutpurse")return "Likely to bolt ahead without checking the ceiling.";
+ if(r==="brawler"||r==="headsman")return "Likely to ruin a talk or sneak attempt by swinging at shadows.";
+ if(r==="medic"||r==="physician")return "Likely to over-prescribe and burn supplies.";
+ if(r==="union"||r==="lawyer")return "Likely to declare a recess and lock out their combat ability.";
+ return "Likely to lose composure at a bad moment.";
+}
 function card(w,cls,fn){
  const rDlg=ROLE_DLG[w.role];
  const lvl=w.level||levelFromXp(w.xp||0);
  const nextXp=nextLevelXp(lvl);
  const pend=(w.pendingSpecs&&w.pendingSpecs.length)?`<span class="stamp" style="color:var(--gold);border-color:var(--gold)">SPEC READY</span>`:"";
  const rc=ROLES[w.role].c;
- const body=`${w.hurt?`<span class="fl">−${w.hurt}</span>`:""}<div class="pbd" style="--rc:${rc}">${fig(w)}</div><b>${esc(w.name)}</b><small class="rl"><span style="color:${rc};font-weight:700">${esc(w.role)}</span> · <span style="color:var(--gold)">Lv.${lvl}${lvl>=10?" Vet":""}</span></small>${pend}${w.hp/w.max<=.34?'<span class="stamp">PROVISIONALLY ALIVE</span>':""}${cls.includes("sel")?'<span class="stamp" style="color:var(--gold);border-color:var(--gold)">ASSIGNED</span>':""}${w.inj?'<span class="stamp">LIABILITY</span>':""}<div class="bar" title="HP"><i style="width:${w.hp/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>HP ${w.hp}/${w.max} · stress ${w.st}/10${w.inj?" · injured x"+w.inj:""}</small><div class="meta"><small>${esc(ROLES[w.role].d)}</small><small>XP ${w.xp||0}${lvl<10?"/"+nextXp:" (MAX)"}</small>${rDlg?`<small style="color:var(--moss)">Talk: ${esc(rDlg.domain)}</small>`:""}${w.k&&TRAITS[w.k]?`<small>Trait: ${esc(TRAITS[w.k].n)} · ${esc(KD[w.k])}</small>`:""}<small class="qk"><i>${esc(w.q)}</i></small></div>`;
+ const body=`${w.hurt?`<span class="fl">−${w.hurt}</span>`:""}<div class="pbd" style="--rc:${rc}">${fig(w)}</div><b>${esc(w.name)}</b><small class="rl"><span style="color:${rc};font-weight:700">${esc(w.role)}</span> · <span style="color:var(--gold)">Lv.${lvl}${lvl>=10?" Vet":""}</span></small><div class="stamps">${pend}${w.hp/w.max<=.34?'<span class="stamp">PROVISIONALLY ALIVE</span>':""}${cls.includes("sel")?'<span class="stamp" style="color:var(--gold);border-color:var(--gold)">ASSIGNED</span>':""}${w.inj?'<span class="stamp">LIABILITY</span>':""}${w.st>=10&&!S.trip?'<span class="stamp">MAX STRESS · WON\'T DEPLOY</span>':""}</div><div class="bar" title="HP"><i style="width:${w.hp/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>HP ${w.hp}/${w.max} · stress ${w.st}/10${w.inj?" · injured x"+w.inj:""}</small><div class="meta"><small>${esc(ROLES[w.role].d)}</small><small>XP ${w.xp||0}${lvl<10?"/"+nextXp:" (MAX)"}</small>${rDlg?`<small style="color:var(--moss)">Talk: ${esc(rDlg.domain)}</small>`:""}${w.k&&TRAITS[w.k]?`<small>Trait: ${esc(TRAITS[w.k].n)} · ${esc(KD[w.k])}</small>`:""}<small class="qk"><i>${esc(w.q)}</i></small></div>`;
  return fn
   ?`<div class="person"><button class="w ${cls}" style="border-top:5px solid ${ROLES[w.role].c}" onclick="${fn}">${body}</button><button class="b filebtn" onclick="inspect(${w.id})">Personnel file</button></div>`
   :`<button class="w ${cls}" style="border-top:5px solid ${ROLES[w.role].c}">${body}</button>`;
@@ -2363,7 +2570,7 @@ function personnel(){
 }
 
 const OFFICIAL=["recovery","gov_sponsored","ch_commission"];
-const offLock=c=>{if(gS()>-2)S.reinstated=0;return OFFICIAL.includes(c.id)&&gS()<=-2&&!S.reinstated};
+const offLock=c=>{if(gS()>-2)S.reinstated=0;return rivalLocked(c)||(OFFICIAL.includes(c.id)&&gS()<=-2&&!S.reinstated)};
 const gS=()=>(S.rep&&S.rep.guildStanding)||0;
 const gTier=n=>n>=4?"Board Fellow":n>=3?"Accredited":n>=2?"In Good Standing":n>=1?"Registered":n>=0?"Unregistered":n>=-1?"Warned":"Censured";
 const gMed=()=>gS()>=2?.85:1,cSur=()=>Math.round(45*gMed()),duesCost=()=>20+10*Math.max(0,gS());
@@ -2450,11 +2657,14 @@ function settingsMarkup(){const lightMode=document.documentElement.getAttribute(
 function projectsPanel(){
  const st=computeStanding();
  const totalTrips=(S.crew||[]).reduce((a,w)=>a+(w.trips||0),0)+(S.retired||[]).reduce((a,r)=>a+(r.trips||0),0);
- return `<div class="box" style="text-align:left">${MAJOR_PROJECTS.map(p=>{
+ const a0=S.activeProject,ap=a0&&MAJOR_PROJECTS.find(x=>x.id===a0.id);
+ const banner=ap?`<div class="note" style="text-align:left;border:2px solid var(--gold);padding:6px;margin-bottom:6px"><b>Under construction:</b> ${esc(ap.name)} · <b>${dayWord(a0.daysLeft)}</b> remaining (ready around Day ${S.day+a0.daysLeft}). Only one project can be built at a time, and its benefits start when it is finished.</div>`:(S.projNote?`<div class="note" style="text-align:left;margin-bottom:6px">${S.projNote}</div>`:`<div class="note" style="text-align:left;margin-bottom:6px"><small>One project at a time. Costs are paid up front, and benefits start when construction finishes (days pass when you rest or return from an expedition).</small></div>`);
+ return `<div class="box" style="text-align:left">${banner}${MAJOR_PROJECTS.map(p=>{
    const done=!!(S.projects&&S.projects[p.id]);
-   const ok=S.gold>=p.goldCost&&st.rank>=p.minStanding&&totalTrips>=p.minTrips&&(S.clues||[]).length>=p.reqClues&&(S.healsCount||0)>=p.reqHeals&&(S.retired||[]).length>=p.reqRetired;
+   const act=S.activeProject,building=!!act&&act.id===p.id,busy=!!act&&!building;
+   const ok=!busy&&!building&&S.gold>=p.goldCost&&st.rank>=p.minStanding&&totalTrips>=p.minTrips&&(S.clues||[]).length>=p.reqClues&&(S.healsCount||0)>=p.reqHeals&&(S.retired||[]).length>=p.reqRetired;
    const reqs=[`Rank ${p.minStanding}+`,`${p.minTrips} trips`,...(p.reqClues?[`${p.reqClues} records`]:[]),...(p.reqHeals?[`${p.reqHeals} medical acts`]:[]),...(p.reqRetired?[`${p.reqRetired} retired staff`]:[])].join(" · ");
-   return `<div class="proj-card"><div class="proj-head"><div><b>${esc(p.name)}</b> — <span class="g">${p.goldCost}g</span> <small>(${esc(reqs)})</small><br><small>${esc(p.desc)}</small></div><button class="b filebtn" onclick="buildProject('${p.id}')" ${done||!ok?"disabled":""}>${done?"Built":"Commission"}</button></div></div>`;
+   return `<div class="proj-card"><div class="proj-head"><div><b>${esc(p.name)}</b> — <span class="g">${p.goldCost}g</span> <small>(${esc(reqs)} · ${dayWord(p.buildDays)} to build)</small><br><small>${esc(p.desc)}</small></div><button class="b filebtn" onclick="buildProject('${p.id}')" ${done||!ok?"disabled":""}>${done?"Built":building?"Building · "+dayWord(act.daysLeft)+" left":busy?"Slot busy":"Commission"}</button></div></div>`;
   }).join("")}`;
 }
 
@@ -2463,6 +2673,7 @@ function render(){
  if(settingsOpen&&S)$("#app").insertAdjacentHTML("beforeend",settingsMarkup());
  if(S)$("#app").insertAdjacentHTML("beforeend",personnelWindowMarkup());
  if(S)$("#app").insertAdjacentHTML("beforeend",departmentWindowMarkup());
+ if(S)$("#app").insertAdjacentHTML("beforeend",repWindowMarkup());
  $("#dock").innerHTML=dock();
  if(S&&S.extractReport&&S.screen!=="intro")$("#app").insertAdjacentHTML("beforeend",reportMarkup());
  if(logOpen&&S&&S.screen!=="intro"){$("#app").insertAdjacentHTML("beforeend",logMarkup());const l=$("#msglog-list");if(l)l.scrollTop=l.scrollHeight}
@@ -2541,7 +2752,7 @@ function render0(){
   const availContracts=EXP_CONTRACTS.filter(c=>(!c.charter||S.charter)&&st.rank>=c.minStanding&&(S.rep.guildStanding||0)>=c.reqGuild&&!offLock(c));
   const pickedContract=availContracts.find(c=>c.id===S.selectedContract)||availContracts[0];
   if(pickedContract)S.selectedContract=pickedContract.id;
-  a.innerHTML=tabs()+`<div class="ros"><h2>Your crew (pick up to 3 to send)</h2><p class="tag">Standing: <b>Rank ${st.rank} — ${esc(st.title)}</b> (${esc(st.pressure)}) · Form R-19s: <b class="g">${S.r19Forms||0}</b> · Daily maintenance: <b class="d">${maint}g</b></p><div id="crew">${S.crew.map(w=>card(w,S.sel.includes(w.id)?"sel":"",`tog(${w.id})`)).join("")}</div><div class="contract-bar"><b>Expedition contract &amp; operation type</b><div class="contract-grid">${availContracts.map(c=>`<button class="b contract-opt ${S.selectedContract===c.id?"picked":""}" onclick="S.selectedContract='${c.id}';sfx('paperClick');render()"><span>${esc(c.name)}</span><small>${esc(c.desc)}</small></button>`).join("")}</div></div></div><div class="ops"><h2>Spend wisely, or at all</h2><p class="tag">${esc(rankBenefit())}${S.contract?` Continuing contract: ${esc(S.contract)}.`:""} · Daily maintenance: <b class="d">${maint}g</b></p><h3 class="s">Crew condition</h3><div class="opscrew">${S.crew.map(w=>`<div class="person">${card(w,"",null)}</div>`).join("")}</div>${shopHtml(n,maxCrew)}<h3 class="s">Company offices</h3><div class="row store-shortcuts"><button class="b shop-trigger" onclick="openDeptWin('projects')"><b>Major company projects</b><small>${MAJOR_PROJECTS.filter(p=>S.projects&&S.projects[p.id]).length}/${MAJOR_PROJECTS.length} built</small></button></div></div>
+  a.innerHTML=tabs()+`<div class="ros"><h2>Your crew (pick up to 3 to send)</h2><p class="tag">Standing: <b>Rank ${st.rank} — ${esc(st.title)}</b> (${esc(st.pressure)}) · Form R-19s: <b class="g">${S.r19Forms||0}</b> · Daily maintenance: <b class="d">${maint}g</b></p><div id="crew">${S.crew.map(w=>card(w,S.sel.includes(w.id)?"sel":"",`tog(${w.id})`)).join("")}</div><div class="contract-bar"><b>Expedition contract &amp; operation type</b><div class="contract-grid">${availContracts.map(c=>`<button class="b contract-opt ${S.selectedContract===c.id?"picked":""}" onclick="S.selectedContract='${c.id}';sfx('paperClick');render()"><span>${esc(c.name)}</span><small>${esc(c.desc)}</small></button>`).join("")}</div></div></div><div class="ops"><h2>Spend wisely, or at all</h2><p class="tag">${esc(rankBenefit())}${S.contract?` Continuing contract: ${esc(S.contract)}.`:""} · Daily maintenance: <b class="d">${maint}g</b></p><h3 class="s">Crew condition</h3><div class="opscrew">${S.crew.map(w=>`<div class="person">${card(w,"",null)}</div>`).join("")}</div>${shopHtml(n,maxCrew)}${oblHtml()}<h3 class="s">Company offices</h3><div class="row store-shortcuts"><button class="b shop-trigger" onclick="openDeptWin('projects')"><b>Major company projects</b><small>${MAJOR_PROJECTS.filter(p=>S.projects&&S.projects[p.id]).length}/${MAJOR_PROJECTS.length} built</small></button></div></div>
   </div><button class="b" style="width:100%;font-size:1.2rem" onclick="go()" ${S.sel.length?"":"disabled"}>Send ${S.sel.length} into the hole</button><div class="ops">`+sat()+`</div>`;
   return;
  }
@@ -2559,9 +2770,12 @@ function render0(){
  else if(T.dlg){body=renderDialogueBox(T,P)}
  else if(T.ev&&EN.test(T.ev.n)){body=encounterPanel(T,P)}
  else if(T.ev){body=`<div class="box"><h2>${esc(T.ev.n)}</h2>${T.ev.c.map((c,i)=>choiceBtn(c,i)).join("")}</div>`}
- else {body=`<div class="row expedition-actions"><button class="b" onclick="deeper()" ${!P.length||T.oil<=0||T.depth>=maxD()||T.stopWorkDepth===T.depth?"disabled":""}><span>${T.stopWorkDepth===T.depth?"Stop-Work Order active":T.depth>=maxD()?"Depth limit reached":"Push deeper"}</span><small>Costs oil. Harder encounters.</small></button><button class="b" onclick="home()"><span>Walk out</span><small>${Math.round(amb(T)*100)}% ambush chance. Keep haul; ambush risks fight or retreat.</small></button><button class="b" onclick="home(1)" ${S.gold<xc(T)?"disabled":""}><span>Safe extraction · ${xc(T)}g</span><small>No ambush. Paid now.</small></button></div>`}
+ else {body=`<div class="row expedition-actions"><button class="b" onclick="deeper()" ${!P.length||T.oil<=0||T.depth>=maxD()||T.stopWorkDepth===T.depth?"disabled":""}><span>${T.stopWorkDepth===T.depth?"Stop-Work Order active":T.depth>=maxD()?"Depth limit reached":"Push deeper"}</span><small>Costs oil. Harder encounters.</small></button><button class="b" onclick="home()"><span>Walk out</span><small>${Math.round(amb(T)*100)}% ambush chance. Keep haul; ambush risks fight or retreat.</small></button><button class="b" onclick="steady()" ${(T.steady&&T.steady[T.depth])||T.oil<.5||!P.some(w=>w.st>=4)?"disabled":""}><span>Steady the crew · 0.5 oil</span><small>−2 stress (−3 with a medic or steady hand) for anyone at 4+. Once per depth.</small></button><button class="b" onclick="home(1)" ${S.gold<xc(T)?"disabled":""}><span>Safe extraction · ${xc(T)}g</span><small>No ambush. Paid now.</small></button></div>`}
 
- a.innerHTML=`<div id="crew">${P.map(w=>card(w,(T.hit||[]).includes(w.id)?"hit":"")).join("")}</div>`+sv+body;
+ const unease=P.filter(w=>w.st>=5).map(w=>`<small><b>${esc(w.name)}</b> (stress ${w.st}): ${w.st>=7?"may slip now. ":"getting uneasy. "}${esc(slipForecast(w))}</small>`).join("<br>");
+ const hz=depthHazard(T.depth),qk=QUIRK[(T.contract||{}).id];
+ const zinfo=`<p class="tag" style="margin:4px 0">Depth ${T.depth}${hz?" · hazard +"+Math.round(hz*100)+"% danger":""}${T.depth>=8?" · cargo draws ambushes":""}${qk?" · "+esc(qk.txt):""}</p>`;
+ a.innerHTML=`<div id="crew">${P.map(w=>card(w,(T.hit||[]).includes(w.id)?"hit":"")).join("")}</div>`+zinfo+(unease?`<div class="box" style="border-color:var(--gold)"><b>Crew unease</b><br>${unease}</div>`:"")+sv+body;
 
  if(T.cb){
   const B=T.cb;
@@ -2572,7 +2786,11 @@ function render0(){
  }
  P.forEach(w=>delete w.hurt);
 }
-function tog(id){const i=S.sel.indexOf(id);if(i>=0)S.sel.splice(i,1);else if(S.sel.length<3)S.sel.push(id);sfx("select");render()}
+const stUp=(w,n=1)=>{w.st=Math.max(0,Math.min(10,(w.st||0)+n))};
+function tog(id){
+ const w=S.crew.find(x=>x.id===id),i=S.sel.indexOf(id);
+ if(i<0&&w&&w.st>=10){S.msg=`<span class="stamp">MAX STRESS</span> ${esc(w.name)} is at 10/10 stress and refuses to go into the hole. Send them to the tavern or give them a day of leave.`;sfx("paperClick");render();return}
+ if(i>=0)S.sel.splice(i,1);else if(S.sel.length<3)S.sel.push(id);sfx("select");render()}
 function toggleFavours(){S.deptWin=null;S.favourShop=!S.favourShop;if(S.favourShop)S.recruitShop=false;sfx(S.favourShop?"panelOpen":"panelClose");render()}
 function requestFavor(id){const d=ITEMS.find(x=>x.id===id);if(!d||S.trip||S.items.length>=6||(S.pres||0)<d.rank||S.gold<d.cost)return;if(S.items.some(x=>{const q=itd(x.n);return q&&(q.y===d.y||(q.y[0]==="*"&&d.y[0]==="*"))}))return;S.gold-=d.cost;S.spent=1;S.sp=(S.sp||0)+d.cost;S.items.push({n:d.n,u:d.u});S.favourShop=false;S.msg=`${esc(d.approval)} <b>${esc(d.n)}</b> issued: ${esc(d.d)}`;sfx("paperwork");render()}
 
@@ -2590,6 +2808,27 @@ function upBtn(k,desc){
  return `<button class="b up${m?" maxed":""}" onclick="buy('${k}')" ${m||used||S.gold<c?"disabled":""}><b>${m?U.nm[U.max-1]:U.nm[lv]} <span class="lv">(${lv}/${U.max})</span></b><small>${desc}${m?" Fully upgraded.":" Cost: "+c+"g."+(used?" One gear upgrade per day, resets tomorrow.":"")}</small></button>`;
 }
 function stBtn(id,title,desc,dis,fn){return `<button class="b up" ${id?`id="${id}"`:""} onclick="${fn}" ${dis?"disabled":""}><b>${title}</b><small>${desc}</small></button>`}
+const OBLS=[
+ {n:"Shady courier errand",d:"+55g now. Bank standing −1 and one random crew member +2 stress.",ok:()=>true,fn:()=>{S.gold+=55;S.total+=55;modRep("bankStanding",-1);const w=pick(S.crew);if(w)stUp(w,2);return"The parcel was not addressed to anyone. +55g, Bank −1"+(w?", "+w.name+" +2 stress":"")+"."}},
+ {n:"Moonlight as oil decanters",d:"+35g now, but 2 oil leaves the stores.",ok:()=>S.oil>=2,fn:()=>{S.gold+=35;S.total+=35;S.oil=Math.max(0,S.oil-2);return"A quiet sale of lamp oil. +35g, −2 oil."}},
+ {n:"Sell a tip to a rival outfit",d:"+40g. Rival relations −1 and Guild standing −1.",ok:()=>true,fn:()=>{S.gold+=40;S.total+=40;modRep("rivalRel",-1);modRep("guildStanding",-1);return"Information changed hands. +40g, Rivals −1, Guild −1."}}
+];
+function takeObl(i){
+ const o=OBLS[i];if(!o||S.oblDay===S.day||!o.ok())return;
+ S.oblDay=S.day;S.msg='<span class="stamp">SIDE OBLIGATION</span> '+o.fn();sfx("paperwork");render();
+}
+function contestRival(){
+ const b=S.rivalBlock;if(!b||S.day>=b.until||S.gold<25)return;
+ S.gold-=25;S.sp=(S.sp||0)+25;S.spent=1;modRep("rivalRel",-1);S.rivalBlock=null;
+ S.msg='<span class="stamp">CONTESTED</span> You filed a counter-claim (25g, Rivals −1). The contract is back on the board.';sfx("stamp");render();
+}
+function oblHtml(){
+ let h='<h3 class="s">Side obligations &amp; rival moves</h3>';
+ const b=S.rivalBlock;
+ if(b&&S.day<b.until){const c=EXP_CONTRACTS.find(x=>x.id===b.id);h+=`<div class="box obl"><b>${esc(b.outfit)}</b> has locked <b>${esc(c?c.name:b.id)}</b> until Day ${b.until}.<br><button class="b filebtn" onclick="contestRival()" ${S.gold<25?"disabled":""}><b>Contest it · 25g</b><small>Rivals −1. Reopens the contract now.</small></button></div>`}
+ h+='<div class="row">'+OBLS.map((o,i)=>`<button class="b" onclick="takeObl(${i})" ${S.oblDay===S.day||!o.ok()?"disabled":""}><b>${esc(o.n)}</b><small>${esc(o.d)}${S.oblDay===S.day?" One obligation per day.":""}</small></button>`).join("")+'</div>';
+ return h;
+}
 function shopHtml(n,maxCrew){
  const done=k=>S.svc&&S.svc[k]==S.day,maint=dailyMaintenanceCost(),dp=Math.round((1-disc())*100);
  const oilCap=8+2*S.lamp,oilCost=Math.ceil(oilCap-S.oil)*2;
@@ -2643,7 +2882,9 @@ function buy(k){
 function go(){
  ensureRep();computeStanding();
  S.sel=S.sel.filter(id=>S.crew.some(w=>w.id==id));
- if(!S.sel.length)return;
+ {const mx=S.sel.map(id=>S.crew.find(w=>w.id==id)).filter(w=>w&&w.st>=10);
+  if(mx.length){S.sel=S.sel.filter(id=>!mx.some(w=>w.id==id));S.msg=`<span class="stamp">MAX STRESS</span> ${mx.map(w=>esc(w.name)).join(", ")} refuse${mx.length==1?"s":""} to deploy at 10/10 stress.`}}
+ if(!S.sel.length){render();return}
  let ct=EXP_CONTRACTS.find(x=>x.id===S.selectedContract&&(!x.charter||S.charter)&&!offLock(x))||EXP_CONTRACTS[0];
  if(S.charter){
   ensureCharter();const m=ensureCharterMod(),tr=S.charterTier||0;
@@ -2685,8 +2926,15 @@ function deeper(){
  const wk=S.items.find(x=>x.n=="Maintenance emergency wick");
  if(wk){T.oil+=.5;wk.u--;if(wk.u<=0)S.items=S.items.filter(i=>i!==wk)}
  T.oil=oil1(T.oil);T.hit=[];T.res="";T.dlg=null;
+ {const zq=QUIRK[(T.contract||{}).id]||{};let zn="";
+  if(T.depth===5){T.oil=oil1(T.oil-.25);zn="The Narrows: the ceiling drops and the lantern burns hard (−0.25 oil). Danger +3% from here down.";}
+  else if(T.depth===8){zn="The Flooded Galleries: danger +6%. Heavy crates slow you down, so ambush chance now climbs with every crate carried.";}
+  else if(T.depth===12){party().forEach(w=>stUp(w));zn="The Listening Dark: danger +10%. Something learns your names (+1 stress for everyone).";}
+  if(zq.deepStress&&T.depth>4){party().forEach(w=>stUp(w,zq.deepStress));zn+=(zn?" ":"")+"Contract clause: +1 stress for everyone."}
+  T._zn=zn;}
  sfx("descend");
- if(T.oil<=0){T.dark=true;party().forEach(w=>w.st++);T.res="The lantern gutters. Something in the dark has noticed you. +1 stress for everyone.";sfx("oilOut")}
+ if(T._zn)T.res=T._zn;
+ if(T.oil<=0){T.dark=true;party().forEach(w=>stUp(w));T.res="The lantern gutters. Something in the dark has noticed you. +1 stress for everyone.";sfx("oilOut")}
  if(S.round===6&&T.depth%3===0){party().forEach(w=>w.st=Math.min(10,w.st+1));T.auditNotice="The Bank's audit catches up with you. +1 stress for everyone."}
  ev();
  const slipMsg=checkStressSlips("deeper");
@@ -2694,6 +2942,19 @@ function deeper(){
  render();
 }
 
+function steady(){
+ const T=S.trip;if(!T||T.cb||T.ev||T.dlg)return;
+ T.steady=T.steady||{};
+ const P=party();
+ if(T.steady[T.depth]||T.oil<.5)return;
+ const need=P.filter(w=>w.st>=4);
+ if(!need.length){T.res="Nobody is rattled enough to warrant a team talk.";render();return}
+ const calm=P.some(w=>w.role==="medic"||w.role==="physician"||w.k==="steady")?3:2;
+ need.forEach(w=>{w.st=Math.max(0,w.st-calm)});
+ T.oil=oil1(T.oil-.5);T.steady[T.depth]=1;
+ T.res="You call a halt, share the lamp and read the safety manual aloud. "+need.length+" crew member"+(need.length>1?"s":"")+" steadied (−"+calm+" stress, −0.5 oil). Once per depth.";
+ sfx("paperClick");render();
+}
 const ABD={
  hauler:"3 damage, blocks the next hits (-2) and breaks wind-ups",scout:"next hit +3, then every hit +1",brawler:"5 to 7 damage, cancels its wind-up",medic:"+3 HP, -1 stress, no new injuries this round",
  accountant:"2 damage, weakens its attacks and freezes its special moves",clerk:"enemy skips its next action",union:"enemy skips its next action",
@@ -2713,6 +2974,7 @@ function riskOf(c){
  if(S.charter)r-=.04*charterPerk("charter_authority")+(prestigeHas("p_rail")?.03:0)*0;
  r+=[-.06,0,.06,.12][light(T)];
  r-=itm(c).reduce((a,x)=>a+itd(x.n).r,0);
+ r+=depthHazard(T.depth)+quirkRisk(ct,c);
  return Math.max(.05,Math.min(.9,r));
 }
 
@@ -2727,7 +2989,7 @@ function choose(i,win){
  if(T.lockedModes&&T.lockedModes[c.y])return;
  if(c.dlg){startDialogue(c.dlg);return}
  if(!win&&c.y=="f"&&EN.test(T.ev.n)){startClash(i);return}
- if(c.cost){if(S.gold<c.cost)return;S.gold-=c.cost;S.sp=(S.sp||0)+c.cost;S.spent=1}
+ if(c.cost&&!win){if(S.gold<c.cost)return;S.gold-=c.cost;S.sp=(S.sp||0)+c.cost;S.spent=1}
  let P=party(),r=riskOf(c)+(T.slipRisk||0);T.slipRisk=0;if(T.intel&&!win)T.intel--;
  const lv=light(T);if(lv==3)A("dark");
  const used=itm(c);r=Math.max(.05,Math.min(.9,r));
@@ -2770,11 +3032,11 @@ function choose(i,win){
  if(/ \+\d+ crate/.test(out)&&Math.random()<.1+.05*(S.pres||0)&&S.items.length<6){const d=pick(ITEMS.filter(q=>q.rank<=(S.pres||0)));if(S.items.some(x=>{const q=itd(x.n);return x.n==d.n||(q&&(q.y==d.y||(q.y[0]==="*"&&d.y[0]==="*")))})){S.gold+=8;out+=" You find a spare departmental issue, already have one, and sell it to Stores for scrap. +8g."}else{S.items.push({n:d.n,u:d.u});A("found");out+=" You also find a mislaid departmental issue: "+esc(d.n)+". Its return date was last Tuesday."}}
  if(/ \+\d+ crate/.test(out)&&Math.random()<.12){T.oil=Math.min(8+2*S.lamp,T.oil+2);out+=" You find a flask of lamp oil. +2 oil.";sfx("oilRefill")}
  if(c.y=="f"&&!win)T.oil-=.5;
- if(T.oil<=0&&!T.dark){T.dark=true;party().forEach(w=>w.st++);out+=" The lantern gutters out. +1 stress for everyone.";sfx("oilOut")}
+ if(T.oil<=0&&!T.dark){T.dark=true;party().forEach(w=>stUp(w));out+=" The lantern gutters out. +1 stress for everyone.";sfx("oilOut")}
  T.oil=oil1(T.oil);if(T.oil>0)T.dark=false;
  const gs=S.items.find(x=>x.n=="Stores Department sample sack");
  if(gs&&/ \+\d+ crate/.test(out)){gs.u--;if(gs.u<=0)S.items=S.items.filter(i=>i!==gs)}
- if(used.some(x=>x.n=="Clerk's provisional exemption"))party().forEach(w=>w.st++);
+ if(used.some(x=>x.n=="Clerk's provisional exemption"))party().forEach(w=>stUp(w));
  used.forEach(x=>{x.u--;if(x.u<=0){S.items=S.items.filter(i=>i!==x);out+=" The loan period for "+esc(x.n)+" has expired. The department has been informed."}});
  P=party();
  const m=P.find(w=>w.role=="medic");
@@ -2815,12 +3077,15 @@ function home(pay){
  let docBonus=0;
  if(S.docs.includes("Access Document")){S.docs=S.docs.filter(d=>d!=="Access Document");docBonus+=20;n+="Access Document redeemed (+20g). "}
  if(S.docs.includes("Debtor Contract")){S.docs=S.docs.filter(d=>d!=="Debtor Contract");docBonus+=25;modRep("bankStanding",1);n+="Debtor Contract settled (+25g). "}
- const price=Math.round((18+mktB())*(1+.08*(T.depth-1))*(S.pres>=3?1.1:1)*(S.contract==="Hazard Pay"?1.2:1)*(prestigeHas("p_statue")?1.1:1)*(ct.rewardMult||1));
+ const price=Math.round((18+mktB())*(1+.08*(T.depth-1))*(S.pres>=3?1.1:1)*(S.contract==="Hazard Pay"?1.2:1)*(prestigeHas("p_statue")?1.1:1)*(ct.rewardMult||1)*(pay?1.08:1));
+ if(!pay&&!T.arr&&T.depth>=8&&T.crates>0){party().forEach(w=>stUp(w));n+="Hurried walk-out from the deep: +1 stress for everyone. "}
+ if(pay)n+="Clean manifest: crates sell for 8% more. "
  const archBonus=(S.projects&&S.projects.archive)?(S.clues||[]).length*2:0;
  const bg=Math.round((ct.bonusGold||0)*(gS()>=4?1.15:1));
  const earn=T.crates*price+docBonus+bg+archBonus;
  S.gold+=earn;S.total+=earn;
  const objMet=T.crates>=(ct.quota||1);
+ if(objMet){S.deepQuota=Math.max(S.deepQuota||0,T.depth);S.quotaRuns=(S.quotaRuns||0)+1;S.contractsDone=S.contractsDone||{};S.contractsDone[ct.id]=1;if(S.dead.length-(T.deadStart==null?S.dead.length:T.deadStart)===0)S.cleanRuns=(S.cleanRuns||0)+1}
  let charterNote="";
  if(S.charter){
   ensureCharter();S.legacy.charterRuns++;
@@ -2886,6 +3151,7 @@ function end(ok){
  S.sp=(S.sp||0)+maint;
  if(S.extractReport&&!S.extractReport.done)Object.assign(S.extractReport,{maint,gold:S.gold,debt:S.debt,done:1});
  S.day++;S.spent=0;
+ tickProjectConstruction();
  if(gS()>=2&&S.day%3===0)S.r19Forms=(S.r19Forms||0)+1;
  if(S.charter){
   let extra="";
