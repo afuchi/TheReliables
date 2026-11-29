@@ -328,6 +328,17 @@ small,p,td,th,li{font-family:Alegreya,Georgia,serif}
 .dlg-preview.success{border-color:var(--moss)}
 .dlg-preview.partial{border-color:var(--gold)}
 .dlg-preview.failure{border-color:var(--blood)}
+/* Dialogue typography and unmistakable outcome signals */
+.dlgquote,.dlgquote *{font-family:"Pirata One",Georgia,serif!important;font-style:normal!important;color:var(--gold)!important}
+.trait-name{font-family:"Pirata One",Georgia,serif!important;font-weight:400!important;font-size:1.08em;letter-spacing:.01em}
+.dlg-result-label{display:inline-block;margin-right:6px;padding:1px 5px;border:1px solid currentColor;border-radius:2px;font:400 .9em "Pirata One",Georgia,serif;letter-spacing:.04em;white-space:nowrap}
+.dlg-result-label.success{color:var(--moss)}
+.dlg-result-label.partial{color:var(--gold)}
+.dlg-result-label.failed,.dlg-result-label.damage,.dlg-result-label.fight{color:var(--blood)}
+.dlg-result-label.damage{background:rgba(168,64,58,.12)}
+.dlg-choice .dlgopt>span:first-child{font-family:"Pirata One",Georgia,serif;font-weight:400}
+.dlg-choice .dlg-risk{font-family:Alegreya,Georgia,serif;color:var(--gold)}
+
 @media(max-width:520px){.fight-overlay{padding:7px;inset:0 0 max(112px,15vh)}.fight-window{max-height:calc(100% - 8px)}.fight-window>.fight-scroll{padding:7px 9px 12px}}
 /* ===== Compact dock (all widths) ===== */
 #dock{max-height:140px;gap:4px;padding:0 6px calc(6px + env(safe-area-inset-bottom,0px))}
@@ -357,10 +368,11 @@ main{padding-bottom:calc(var(--dockH,110px) + 16px)}
 }
 .dock-message .logtag{font:700 .62rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--gold);margin-right:4px;white-space:nowrap}
 .dock-message{cursor:pointer}
-#msglog-panel{position:fixed;inset:0 0 var(--dockH,0px);z-index:85;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;padding:10px 10px 8px}
-.msglog-sheet{width:min(100%,520px);max-height:100%;display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:4px;padding:10px 12px;box-shadow:0 12px 40px rgba(0,0,0,.4);text-align:left}
-.msglog-sheet h2{margin:0;font-size:1.3rem}
-#msglog-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:6px}
+.msglog-sheet{position:fixed;left:50%;bottom:calc(var(--dockH,110px) + 5px);transform:translateX(-50%);z-index:19;width:min(780px,calc(100% - 16px));max-height:190px;display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-bottom:3px solid var(--gold);border-radius:3px 3px 0 0;padding:9px 13px 10px;box-shadow:0 -8px 26px rgba(0,0,0,.22);text-align:left;animation:tickerSlide .22s ease-out both}
+@keyframes tickerSlide{from{opacity:0;transform:translate(-50%,18px)}to{opacity:1;transform:translate(-50%,0)}}
+#msglog-list{flex:1 1 auto;min-height:0;max-height:170px;overflow-y:auto;overscroll-behavior:contain;margin:0}
+.msglog-sheet .lg{margin:5px 0;padding:5px 7px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+@media(max-width:600px){.msglog-sheet{max-height:180px;padding:7px 9px}#msglog-list{max-height:160px}}
 .msglog-sheet .lg b{min-width:74px}
 .lg.trp{border-color:var(--moss)}.lg.trp b{color:var(--moss)}
 .rpt{text-align:center}
@@ -368,6 +380,27 @@ main{padding-bottom:calc(var(--dockH,110px) + 16px)}
 .rstamp.bad{border-color:var(--blood);color:var(--blood)}
 .rstamp b{display:block;font:400 clamp(1.05rem,6.2vw,1.6rem) "Pirata One",Georgia,serif;letter-spacing:.08em;white-space:nowrap}
 .rstamp small{display:block;font:700 .6rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+
+/* Readable event notices, with a quiet permanent log entry */
+.dock-message{height:auto;max-height:34px;min-height:32px;padding:4px 10px;gap:8px;font-size:.94rem;line-height:1.2;white-space:nowrap;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:3px;display:flex;align-items:center;text-align:left}
+.dock-message .logtag{flex:0 0 auto;font-size:.72rem}
+.dock-last{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dock-ticker{animation:none}
+.item-picture{display:block;font-size:2.1rem;line-height:1.2;margin:0 auto 2px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
+.item-inline{font-size:1.25rem;vertical-align:-2px;margin-right:3px}
+.shop-option.b{min-height:132px}
+.department-window{width:min(100%,820px);max-height:92vh}
+.department-window>.department-scroll{padding:12px 18px 18px}
+.fight-window{width:min(100%,860px);max-height:94vh}
+.fight-window>.fight-scroll{padding:12px 18px 18px}
+.msglog-sheet{width:min(100%,720px)}
+#settings-panel .settings-sheet{width:min(100%,620px)}
+@media(max-width:600px){
+ .department-window{max-height:94vh}
+ .department-window>.department-scroll{padding:9px 11px 14px}
+ .fight-window{max-height:96vh}
+}
+.guild-shortcut b:before{content:"⚒";display:inline-block;margin-right:7px;color:var(--gold);font-size:.92em;vertical-align:baseline}
 </style>
 </head>
 <body>
@@ -379,9 +412,16 @@ main{padding-bottom:calc(var(--dockH,110px) + 16px)}
 <script>
 const $=s=>document.querySelector(s),rnd=n=>Math.random()*n|0,pick=a=>a[rnd(a.length)];
 const oil1=n=>Math.round(Math.max(0,n)*10)/10;
+const OIL='<i class="oil-drop" aria-label="oil"></i>';
+const coinMark=n=>`${n}<span class="res-coin" aria-label="gold">🪙</span>`;
+const buttonResources=value=>esc(value)
+ .replace(/([+−-]?\d+(?:\.\d+)?)\s*g\b/gi,'$1<span class="res-coin" aria-label="gold">🪙</span>')
+ .replace(/([+−-]?\d+(?:\.\d+)?)\s*oil\b/gi,'$1 <i class="oil-drop" aria-label="oil"></i>')
+ .replace(/([+−-]?\d+(?:\.\d+)?)\s*crates?\b/gi,'$1 <span class="res-crate" aria-label="crates">📦</span>');
+
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
-/* ===== v2.7 Audio Engine ===== */
+/* ===== v3.1 Audio Engine ===== */
 let mute=false,ac,masterBus,compNode,noiseBuf,activeVoices=0,settingsOpen=false,resetConfirm=false,logOpen=false;
 const MAX_VOICES=10;
 function ensureAudio(){
@@ -1093,7 +1133,7 @@ function triggerBreakdown(w){
   {w:3,fn:()=>{
    const spill=Math.min(T.oil,1+(rnd(2)*0.5));
    T.oil=Math.max(0,T.oil-spill);
-   return`smashes the reserve flask, spilling ${spill.toFixed(1)} lantern oil.`;
+   return`smashes the reserve flask, spilling ${spill.toFixed(1)} oil.`;
   }},
   {w:3,fn:()=>{
    party().filter(x=>x.id!==w.id).forEach(x=>x.st=Math.min(10,x.st+2));
@@ -1195,7 +1235,7 @@ const TRAITS={
  tough:{n:"Hard case",d:"Takes 1 less damage"},
  steady:{n:"Steady nerves",d:"Gains 1 less stress on a bad turn"},
  lucky:{n:"Fortunate",d:"Reduces danger by 5%"},
- frugal:{n:"Oil miser",d:"Uses 0.25 less lantern oil per descent"},
+ frugal:{n:"Oil miser",d:"Uses 0.25 less oil per descent"},
  silver:{n:"Silver tongue",d:"Reduces talk danger by 7%; unlocks persuasive lines"},
  nimble:{n:"Light-footed",d:"Reduces sneak danger by 7%"},
  sharp:{n:"Sharp-eyed",d:"Finds +1 crate on a successful sneak"},
@@ -1216,20 +1256,20 @@ const MEMO=["","Memo: Thank you for your prompt payment. Should you find anythin
 const finalText=()=>S.story&&S.story.final_account?FIN:S.story&&S.story.gripe_office?"You find Mr Gripe's office and the original deed, but the Master Ledger's final entry remains blank. The Bank accepts your payment and declines to answer further questions.":S.story&&S.story.receiver_met?"The First Receiver acknowledges your company, but the original account remains incomplete. The Bank accepts your payment without comment.":"The sixth account is settled. The Bank accepts the money, declines to explain the First Account, and offers you another contract.";
 const grave=()=>S.dead.length?`<h2>Graveyard</h2><div class="box">${S.dead.slice().reverse().map(d=>`<p><svg viewBox="0 0 20 24" width="16" height="20" aria-hidden="true"><path d="M2 24V9a8 8 0 0116 0v15z" fill="var(--line)"/><path d="M10 8v8M7 11h6" stroke="var(--bg)" stroke-width="1.6"/></svg> <b>${esc(d.n)}</b> the ${esc(d.r)}, day ${d.day}. Deepest: ${d.d}. Earned ${d.g}g for the company. Killed by ${esc(d.by)}. <span class="stamp">WRITTEN OFF</span></p>`).join("")}</div>`:"";
 const ITEMS=[
- {id:"baton",n:"Security's confiscated baton",dept:"Security",y:"f",r:.08,u:1,rank:0,cost:30,d:"Your next fight choice has −8% danger. Adds +1 crate if successful, then is used up.",approval:"Security approves the loan after confirming that the baton was confiscated from someone who is no longer on the premises. The form asks no further questions."},
- {id:"mirror",n:"Agatha's hand mirror",dept:"Sales",y:"t",r:.10,u:1,rank:0,cost:25,d:"Your next talk choice has −10% danger, then it is used up.",approval:"Agatha agrees to lend it in exchange for an IOU. The IOU is perfumed, notarised, and has no expiry date. Agatha says this is standard practice."},
- {id:"broom",n:"Janitor's good broom",dept:"Maintenance",y:"s",r:.10,u:1,rank:0,cost:20,d:"Your next sneak choice has −10% danger, then it is used up.",approval:"The Janitor approves the loan after a lengthy inspection of your footwear. You are reminded that the broom is older than the current Board and has seniority."},
- {id:"stamp",n:"Auditor's lucky stamp",dept:"Accounts",y:"*",r:.04,u:1,rank:0,cost:35,d:"Your next choice has −4% danger, then it is used up.",approval:"The Auditor stamps the request APPROVED, then stamps the approval, then stamps the copy of the approval. One stamp is apparently lucky. Nobody knows which."},
- {id:"wick",n:"Maintenance emergency wick",dept:"Maintenance",y:"o",r:0,u:1,rank:0,cost:25,d:"On your next descent, restores 0.5 lantern oil, then burns out.",approval:"Maintenance issues a wick from the emergency cupboard. It is not technically a wick. It is a length of something that burns, which is close enough for the department."},
- {id:"sack",n:"Stores Department sample sack",dept:"Stores",y:"c",r:0,u:1,rank:0,cost:35,d:"Adds +1 crate to your next successful encounter, then is used up.",approval:"Stores provides a sack marked SAMPLE. The sample is the sack. The contents are not included, and the sack must be returned with all contents still inside."},
- {id:"exemption",n:"Clerk's provisional exemption",dept:"Registry",y:"*x",r:.12,u:1,rank:2,cost:45,d:"Your next choice has −12% danger, but adds +1 stress to everyone. Then it is used up.",approval:"The Clerk issues a provisional exemption from one or more consequences. The exemption is valid until challenged, noticed, or read. The crew are advised not to read it."}
+ {id:"baton",n:"Security's confiscated baton",icon:"🏏",dept:"Security",y:"f",r:.08,u:1,rank:0,cost:0,d:"Your next fight choice has −8% danger. Adds +1 crate if successful, then is used up.",approval:"Security approves the loan after confirming that the baton was confiscated from someone who is no longer on the premises. The form asks no further questions.",reprimand:"SECURITY REPRIMAND: Company property has been damaged beyond its authorised service life. Your name has been entered in the register of persons who should not be issued batons."},
+ {id:"mirror",n:"Agatha's hand mirror",icon:"🪞",dept:"Sales",y:"t",r:.10,u:1,rank:0,cost:0,d:"Your next talk choice has −10% danger, then it is used up.",approval:"Agatha agrees to lend it in exchange for an IOU. The IOU is perfumed, notarised, and has no expiry date. Agatha says this is standard practice.",reprimand:"AGATHA’S PERSONAL ACCOUNT: The mirror is returned in pieces. Agatha records that you owe her a sexual favour, to be arranged after hours at her convenience. The terms are not attached. You are hoping convenience never arrives."},
+ {id:"broom",n:"Janitor's good broom",icon:"🧹",dept:"Maintenance",y:"s",r:.10,u:1,rank:0,cost:0,d:"Your next sneak choice has −10% danger, then it is used up.",approval:"The Janitor approves the loan after a lengthy inspection of your footwear. You are reminded that the broom is older than the current Board and has seniority.",reprimand:"MAINTENANCE REPRIMAND: The broom has suffered unauthorised wear. The replacement cost has been assessed at one week of your dignity."},
+ {id:"stamp",n:"Auditor's lucky stamp",icon:"🔖",dept:"Accounts",y:"*",r:.04,u:1,rank:0,cost:0,d:"Your next choice has −4% danger, then it is used up.",approval:"The Auditor stamps the request APPROVED, then stamps the approval, then stamps the copy of the approval. One stamp is apparently lucky. Nobody knows which.",reprimand:"ACCOUNTS REPRIMAND: The stamp pad has been ruined. The Auditor has issued a formal notice concerning the improper destruction of a perfectly serviceable stamp."},
+ {id:"wick",n:"Maintenance emergency wick",icon:"🕯️",dept:"Maintenance",y:"o",r:0,u:1,rank:0,cost:0,d:"On your next descent, restores 0.5 oil, then burns out.",approval:"Maintenance issues a wick from the emergency cupboard. It is not technically a wick. It is a length of something that burns, which is close enough for the department.",reprimand:"MAINTENANCE REPRIMAND: The emergency wick has been burned. This was its intended purpose, but the department maintains that the manner of burning was excessive."},
+ {id:"sack",n:"Stores Department sample sack",icon:"🎒",dept:"Stores",y:"c",r:0,u:1,rank:0,cost:0,d:"Adds +1 crate to your next successful encounter, then is used up.",approval:"Stores provides a sack marked SAMPLE. The sample is the sack. The contents are not included, and the sack must be returned with all contents still inside.",reprimand:"STORES REPRIMAND: The sample sack has been used for carrying actual goods. Stores considers this a serious breach of the sample-only designation."},
+ {id:"exemption",n:"Clerk's provisional exemption",icon:"📜",dept:"Registry",y:"*x",r:.12,u:1,rank:2,cost:0,d:"Your next choice has −12% danger, but adds +1 stress to everyone. Then it is used up.",approval:"The Clerk issues a provisional exemption from one or more consequences. The exemption is valid until challenged, noticed, or read. The crew are advised not to read it.",reprimand:"REGISTRY REPRIMAND: The exemption has been used. The Clerk has filed a complaint against the consequences for occurring without prior authorisation."}
 ];
 const TAGN={f:"fight",t:"talk",s:"sneak"};
 const sneakQualified=()=>party().some(w=>w.k==="nimble")||S.items.some(x=>x.n==="Janitor's good broom");
 const LEGACY_ITEMS={"Rusty sword":"Security's confiscated baton","Silver tongue medal":"Agatha's hand mirror","Skeleton key set":"Janitor's good broom","Lucky coin":"Auditor's lucky stamp","Oil-soaked wick":"Maintenance emergency wick","Gilded sack":"Stores Department sample sack","Cursed ring":"Clerk's provisional exemption"};
 const itd=n=>ITEMS.find(i=>i.n==(LEGACY_ITEMS[n]||n)),itm=c=>S.items.filter(x=>{const d=itd(x.n);return d&&(d.y==c.y||d.y[0]=="*")}).sort((a,b)=>itd(b.n).r-itd(a.n).r).slice(0,1);
-const sat=()=>S.items.length?`<h2>Staff-issued equipment</h2><div class="box"><p class="tag">Every issue is single-use. The departments insist that “used up” and “returned” are legally distinct outcomes.</p>${S.items.map(x=>`<p><b>${esc(itd(x.n).n)}</b> (single use): ${esc(itd(x.n).d)}</p>`).join("")}</div>`:"";
-function favourShop(){const own=S.items.map(x=>itd(x.n)).filter(Boolean);return `<div class="box"><h3>Staff favours · single-use issue</h3><p>The Bank issues useful objects for one approved use. Once used, they are considered consumed, lost, or transferred to a department that denies having seen them.</p><div class="row">${ITEMS.map(d=>{const held=own.some(x=>x.y===d.y||(x.y[0]==="*"&&d.y[0]==="*"));const locked=(S.pres||0)<d.rank;const full=S.items.length>=6;const status=locked?`Available at rank ${d.rank}`:held?"Already issued":full?"Satchel full":S.gold<d.cost?"Insufficient funds":`${d.cost}g · single use`;return `<button class="b shop-option" onclick="requestFavor('${d.id}')" ${held||locked||full||S.gold<d.cost?"disabled":""}><b>${esc(d.n)}</b><small>${esc(d.d)}</small><small>${esc(status)}</small></button>`}).join("")}</div><p class="tag">Approval is included in the price. Enthusiasm is not.</p><button class="b" onclick="toggleFavours()"><b>Close requests</b></button></div>`}
+const sat=()=>S.items.length?`<h2>Staff-issued equipment</h2><div class="box"><p class="tag">Every issue is single-use. The departments insist that “used up” and “returned” are legally distinct outcomes.</p>${S.items.map(x=>`<p><span class="item-inline">${itd(x.n).icon||"📦"}</span> <b>${esc(itd(x.n).n)}</b> (single use): ${esc(itd(x.n).d)}</p>`).join("")}</div>`:"";
+function favourShop(){const own=S.items.map(x=>itd(x.n)).filter(Boolean);return `<div class="box"><h3>Staff favours · single-use issue</h3><p>Staff will lend you useful objects free of charge, for one approved use. The departments are relaxed about issuing property and considerably less relaxed about what happens to it.</p><div class="row">${ITEMS.map(d=>{const held=own.some(x=>x.y===d.y||(x.y[0]==="*"&&d.y[0]==="*"));const locked=(S.pres||0)<d.rank;const full=S.items.length>=6;const status=locked?`Available at rank ${d.rank}`:held?"Already issued":full?"Satchel full":"FREE · one use";return `<button class="b shop-option" onclick="requestFavor('${d.id}')" ${held||locked||full?"disabled":""}><span class="item-picture" aria-hidden="true">${d.icon||"📦"}</span><b>${esc(d.n)}</b><small>${esc(d.d)}</small><small>${esc(status)}</small></button>`}).join("")}</div><p class="tag">Issuance is free. Accountability is billed separately, in writing.</p><button class="b" onclick="toggleFavours()"><b>Close requests</b></button></div>`}
 const RECRUIT_GRADE=["General applicant","Qualified specialist","Senior specialist","Exceptional specialist"];
 const recruitCost=r=>35+20*(RN[r]||0);
 function refreshRecruitment(){
@@ -1433,10 +1473,10 @@ const NEGOTIATIONS={
   },
   speakerHint:P=>pickSpeaker(P,["bureaucrat","clerk","accountant","union","scout"]),
   options:[
-   {key:"A",label:"Fill out the paperwork",approach:"Procedural · Spend oil for Access Document",desc:"Burn 1 lantern oil while completing triplicate shift forms.",costOil:1,baseRisk:.15,roles:["bureaucrat","clerk","accountant"],repKey:"underRep",
+   {key:"A",label:"Fill out the paperwork",approach:"Procedural · Spend oil for Access Document",desc:"Burn 1 oil while completing triplicate shift forms.",costOil:1,baseRisk:.15,roles:["bureaucrat","clerk","accountant"],repKey:"underRep",
     ok:{text:"Every box initialled in damp ink. The Foreman stamps an official Access Document and waves you through with a crate of unclaimed hazard pay.",crates:1,doc:"Access Document",rep:{underRep:1},mem:"paperwork",pass:true},
     part:{text:"Halfway through page four the wick sputters, but he accepts the draft and hands over a provisional Access Document.",doc:"Access Document",stress:1,mem:"paperwork",pass:true},
-    fail:{text:"Wrong column on Form 19C. He confiscates your draft and lectures you until the lantern oil is wasted.",stress:2,mem:"annoyed"}},
+    fail:{text:"Wrong column on Form 19C. He confiscates your draft and lectures you until the oil is wasted.",stress:2,mem:"annoyed"}},
    {key:"B",label:"Explain that the company has changed ownership",approach:"Persuasion check · Bypass encounter",desc:"Argue jurisdictional transfer under the new Bank charter.",baseRisk:.32,roles:["lawyer","negotiator","accountant","bureaucrat"],traits:["silver"],repKey:"bankStanding",
     ok:{text:"He checks his charter, sighs like a leaky boiler, and concludes you belong to another department entirely. Clear passage granted.",crates:1,rep:{underRep:1},mem:"bypassed",pass:true},
     part:{text:"He disputes the merger date, yet grudgingly lets you pass while he drafts a query to Head Office.",stress:1,mem:"bypassed",pass:true},
@@ -1694,7 +1734,7 @@ addTactic("hr_representative","E","persuade","Appeal to her wish to go home on t
 const dlgTactics=id=>{const d=NEGOTIATIONS[id];return d?[...new Set(d.options.map(o=>o.tactic).filter(Boolean))].map(t=>TACT[t].toLowerCase()).join(", "):""};
 
 NEGOTIATIONS.guild_inspector={id:"guild_inspector",npc:"guildInspector",title:"Guild Safety Inspector",tag:"Negotiation encounter · Safety Checkpoint",
- opening:()=>{const g=gS();return g>=2?"The Inspector glances at your lantern, then at your stamps, and almost smiles. “Registered crew. Let us keep this brief.”":g<=-2?"The Inspector turns to a page headed with your company name. “Ah. Censured. How convenient for my morning.”":"A figure in a hard hat blocks the corridor with a clipboard. “Guild safety inspection. Lantern oil, injuries, Form R-19. Whichever you are missing.”"},
+ opening:()=>{const g=gS();return g>=2?"The Inspector glances at your lantern, then at your stamps, and almost smiles. “Registered crew. Let us keep this brief.”":g<=-2?"The Inspector turns to a page headed with your company name. “Ah. Censured. How convenient for my morning.”":"A figure in a hard hat blocks the corridor with a clipboard. “Guild safety inspection. Oil, injuries, Form R-19. Whichever you are missing.”"},
  speakerHint:P=>pickSpeaker(P,["bureaucrat","clerk","lawyer","union","accountant","negotiator"]),
  options:[
   {key:"A",label:"Present clean papers and a Form R-19",approach:"Compliance · Low risk",desc:"Best with a Form R-19 on hand. Standing +1 and a 10g hazard rebate.",baseRisk:.24,roles:["bureaucrat","clerk","accountant"],forms:1,repKey:"guildStanding",
@@ -1856,7 +1896,7 @@ function evalDlgOption(opt,P,sp){
  {const did=S.trip&&S.trip.dlg&&S.trip.dlg.id;if(gS()>=4&&(did==="rival_expedition"||did==="rival_foreman")){risk-=.10;tags.push({t:"Board Fellow: rivals hesitate (−10% risk)",cls:"adv"})}}
  const gCost=opt.costGold?opt.costGold():0;
  const oCost=opt.costOil||0;
- if(gCost>0)tags.push({t:`Costs ${gCost}g`,cls:"gold"});
+ if(gCost>0)tags.push({t:`Costs 🪙 ${gCost}g`,cls:"gold"});
  if(oCost>0)tags.push({t:`Costs ${oCost} oil`,cls:"gold"});
  risk=Math.max(.05,Math.min(.92,risk));
  const affordable=(!gCost||S.gold>=gCost)&&(!oCost||S.trip.oil>=oCost);
@@ -1961,7 +2001,10 @@ function resolveDialogue(idx){
  }
 
  const tierLabel=tier==="ok"?"Success":tier==="part"?"Partial Success":"Failure";
- const summary=`[${def.title} · ${tierLabel}] ${pack.text}${notes.length?" ("+notes.join(", ")+")":""}`;
+ const resultKind=tier==="ok"?"success":tier==="part"?"partial":(pack.hp?"damage":(pack.clash?"fight":"failed"));
+ T.resKind=resultKind;
+ const resultLabel=tier==="ok"?"NEGOTIATION SUCCEEDED":tier==="part"?"PARTIAL AGREEMENT":pack.hp?"NEGOTIATION FAILED · CREW HURT":pack.clash?"NEGOTIATION FAILED · FIGHT": "NEGOTIATION FAILED";
+ const summary=`[${resultLabel}] ${pack.text}${notes.length?" ("+notes.join(", ")+")":""}`;
 
  S.dialogueLog=S.dialogueLog||[];
  S.dialogueLog.unshift({
@@ -1979,7 +2022,7 @@ function resolveDialogue(idx){
  if(pack.clash){
   T.res=summary;
   startClash(0);
-  T.cb.log.unshift(pack.text);
+  T.cb.log.unshift(`${resultLabel}: ${pack.text}`);
   return;
  }
  T.ev=null;
@@ -2006,6 +2049,12 @@ function jPaged(sec,items,per,draw,chipOf){
 }
 const storyEntry=x=>`<details class="jent"><summary><b>${esc(x.n)}</b> <small>· Day ${x.day} · ${esc(x.zone||"")}</small></summary><div class="jbody"><p style="margin:4px 0">${esc(x.detail)}</p></div></details>`;
 const dlgEntry=d=>`<details class="jent"><summary><b>${esc(d.title)}</b> <span class="pill ${d.tier==="Success"?"adv":d.tier==="Failure"?"risk":"gold"}">${esc(d.tier)}</span> <small>· Day ${d.day}</small></summary><div class="jbody"><small>${esc(d.zone)} (Depth ${d.depth}) · Lead: ${esc(d.speaker)}</small><p style="margin:4px 0"><b>Response ${esc(d.choice)}:</b> ${esc(d.outcome)}</p><small><i>Outcome: ${esc(d.effects)}</i></small></div></details>`;
+const dispatchPanel=()=>{
+ const dlgs=(S.dialogueLog||[]),rivals=(S.rivalReports||[]);
+ if(!dlgs.length&&!rivals.length)return "";
+ const jump=k=>`S.screen='journal';S.jFilter='${k}';sfx('paperClick');render()`;
+ return `<section class="dispatch-panel"><div class="dispatch-head"><h3 class="s">Field correspondence</h3><span class="tag">Recent dispatches</span></div><div class="dispatch-grid"><div class="dispatch-column"><h4>Dialogue &amp; negotiation</h4>${dlgs.length?dlgs.slice(0,2).map(dlgEntry).join(""):`<p class="tag">No negotiation minutes filed.</p>`}<button class="b filebtn" onclick="${jump('dlg')}">All negotiation minutes · ${dlgs.length} ›</button></div><div class="dispatch-column"><h4>Rival company reports</h4>${rivals.length?rivals.slice(0,2).map(r=>`<div class="rival-note"><b>${esc(r.outfit)}</b> <small>· Day ${r.day} · ${esc(r.zone)}</small><p>${esc(r.text)}</p></div>`).join(""):`<p class="tag">No rival dispatches received.</p>`}<button class="b filebtn" onclick="${jump('rivals')}">All rival reports · ${rivals.length} ›</button></div></div></section>`;
+};
 const journal=()=>{
  ensureRep();
  const st=computeStanding();
@@ -2065,7 +2114,7 @@ function retreatCost(T){
 function retreatText(T){
  const c=retreatCost(T);
  const parts=[];
- parts.push(c.oil>0?`Lose ${c.oil} lantern oil`:"No oil to spend (you stumble out in the dark)");
+ parts.push(c.oil>0?`Lose ${c.oil} oil`:"No oil to spend (you stumble out in the dark)");
  parts.push(c.crates>0?`Abandon ${c.crates} crate${c.crates>1?"s":""}`:"Keep your cargo");
  return parts.join(". ")+". The crew remains safe. This outcome has been entered as the principal deliverable.";
 }
@@ -2108,7 +2157,7 @@ function encounterDeal(T,arch){
 }
 function dealParts(dl){
  const c=[];
- if(dl.g)c.push(dl.g+"g");if(dl.crates)c.push(dl.crates+" crate"+(dl.crates>1?"s":""));if(dl.oil)c.push(dl.oil+" lantern oil");if(dl.forms)c.push(dl.forms+" Form R-19");if(dl.stress)c.push("+"+dl.stress+" stress to the crew");
+ if(dl.g)c.push(dl.g+"g");if(dl.crates)c.push(dl.crates+" crate"+(dl.crates>1?"s":""));if(dl.oil)c.push(dl.oil+" oil");if(dl.forms)c.push(dl.forms+" Form R-19");if(dl.stress)c.push("+"+dl.stress+" stress to the crew");
  const g=[];if(dl.intel)g.push("intelligence on what lies ahead");if(dl.crate)g.push("a "+Math.round(dl.crate*100)+"% chance of a crate");if(dl.rep)g.push("better relations");
  return{cost:c.join(", ")||"nothing",gain:g};
 }
@@ -2129,7 +2178,7 @@ function takeDeal(){
  if(dl.clue){S.clues.push({n:"[Field Record] "+T.ev.n,detail:dl.res,day:S.day,zone:ZONES[S.round-1]});if(S.clues.length>40)S.clues.shift()}
  T.ev=null;T.res=out;sfx("paperwork");render();
 }
-const choiceBtn=(c,i)=>{const T=S.trip,lk=T.lockedModes&&T.lockedModes[c.y],sneakLocked=c.y==="s"&&!sneakQualified();return `<button class="b ch" onclick="choose(${i})" ${(c.cost&&S.gold<c.cost)||lk||sneakLocked?"disabled":""}><span>${esc(c.t)}</span><small>(${sneakLocked?"requires Light-footed crew or Janitor’s good broom":lk?"ruined by stressed crew":c.dlg?`negotiate · ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses: ${dlgTactics(c.dlg)}`:TAGN[c.y]||"gamble"}${c.cost?`; ${c.cost}g`:""}${c.y=="f"&&!c.dlg?", costs ½ oil":""}${itm(c).length?"; using "+itm(c).map(x=>x.n).join(", "):""})</small><small>${c.dlg?`Opens a negotiation: you pick one of ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses.`:sneakLocked?"A successful sneak needs someone who knows how to move quietly, or suitable equipment.":esc(stk(c))}</small></button>`};
+const choiceBtn=(c,i)=>{const T=S.trip,lk=T.lockedModes&&T.lockedModes[c.y],sneakLocked=c.y==="s"&&!sneakQualified(),ico=c.dlg?"🗣️":c.y==="f"?"🗡️":c.y==="s"?"👣":c.y==="t"?"🗨️":"⚠️",risk=c.p==null?"":`<span class="risk-mark">🗡️</span> ${Math.round(riskOf(c)*100)}%`;return `<button class="b ch" onclick="choose(${i})" ${(c.cost&&S.gold<c.cost)||lk||sneakLocked?"disabled":""}><span>${ico} ${esc(c.t)} ${risk}</span><small>(${sneakLocked?"requires Light-footed crew or Janitor’s good broom":lk?"ruined by stressed crew":c.dlg?`negotiate · ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses: ${dlgTactics(c.dlg)}`:TAGN[c.y]||"gamble"}${c.cost?`; ${coinMark(c.cost)}`:""}${c.y=="f"&&!c.dlg?", costs "+OIL+" ½":""}${itm(c).length?"; using "+itm(c).map(x=>x.n).join(", "):""})</small><small>${c.dlg?`Opens a negotiation: you pick one of ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses.`:sneakLocked?"A successful sneak needs someone who knows how to move quietly, or suitable equipment.":stk(c)}</small></button>`};
 function encounterPanel(T,P){
  const ev=T.ev,arch=archetypeOf(ev.n),A=ARCH[arch];
  const fi=ev.c.findIndex(c=>c.y==="f"),di=ev.c.findIndex(c=>c.dlg);
@@ -2138,10 +2187,10 @@ function encounterPanel(T,P){
  const dl=encounterDeal(T,arch),dp=dealParts(dl),aff=dealAffordable(dl,T);
  const nOpts=di>=0&&NEGOTIATIONS[ev.c[di].dlg]?NEGOTIATIONS[ev.c[di].dlg].options.length:3;
  const neg=di>=0
-  ?`<button class="b" onclick="choose(${di})" ${lock("t")?"disabled":""}><span>Negotiate</span><small>Opens a negotiation with ${nOpts} responses: ${esc(dlgTactics(ev.c[di].dlg))}. Aim: avoid injury, gain passage or information.</small></button>`
-  :`<button class="b" onclick="takeDeal()" ${aff?"":"disabled"}><span>${esc(dl.t)}</span><small>Cost: ${esc(dp.cost)}. Guaranteed passage, no combat.${dp.gain.length?" Also: "+esc(dp.gain.join(", "))+".":""}${aff?"":" You cannot afford this."}</small></button>`;
- const fight=`<button class="b" onclick="${fi>=0?`choose(${fi})`:"fightEvent()"}" ${lock("f")?"disabled":""}><span>Fight</span><small>${danger} danger. Usually 2 to 4 rounds. Cost: HP, stress, possible injury. Possible reward: salvage, supplies, intelligence, reputation.</small></button>`;
- const ret=`<button class="b" onclick="retreatEvent()"><span>Retreat</span><small>${esc(retreatText(T))}</small></button>`;
+  ?`<button class="b" onclick="choose(${di})" ${lock("t")?"disabled":""}><span>🗣️ Negotiate</span><small>Opens a negotiation with ${nOpts} responses: ${esc(dlgTactics(ev.c[di].dlg))}. Aim: avoid injury, gain passage or information.</small></button>`
+  :`<button class="b" onclick="takeDeal()" ${aff?"":"disabled"}><span>📜 ${esc(dl.t)}</span><small>Cost: ${buttonResources(dp.cost)}. Guaranteed passage, no combat.${dp.gain.length?" Also: "+esc(dp.gain.join(", "))+".":""}${aff?"":" You cannot afford this."}</small></button>`;
+ const fight=`<button class="b" onclick="${fi>=0?`choose(${fi})`:"fightEvent()"}" ${lock("f")?"disabled":""}><span>🗡️ Fight</span><small>${danger} danger. Usually 2 to 4 rounds. Cost: HP, stress, possible injury. Possible reward: salvage, supplies, intelligence, reputation.</small></button>`;
+ const ret=`<button class="b" onclick="retreatEvent()"><span>↩️ Retreat</span><small>${esc(retreatText(T))}</small></button>`;
  const others=ev.c.map((c,i)=>({c,i})).filter(x=>x.i!==fi&&x.i!==di);
  return `<div class="box"><h2>${esc(ev.n)}</h2><p class="tag"><b>${esc(A.label)}.</b> ${esc(A.note)}</p><div class="row expedition-actions">${neg}${fight}${ret}</div>${others.length?`<p class="tag">Other approaches</p>${others.map(x=>choiceBtn(x.c,x.i)).join("")}`:""}</div>`;
 }
@@ -2151,10 +2200,10 @@ function combatRewards(T,B){
  const notes=[],quick=B.r<=3,r=()=>Math.random();
  if(r()<(quick?.55:.4)){
   if(T.crates<cap()){T.crates++;notes.push("Salvage: +1 crate from the wreckage.")}
-  else{const g=4+T.depth*2;S.gold+=g;S.total+=g;notes.push(`Salvage: sold on the spot for ${g}g.`)}
+  else{const g=4+T.depth*2;S.gold+=g;S.total+=g;notes.push(`Salvage: sold on the spot for 🪙 ${g}g.`)}
  }
  if(r()<.25){
-  if(r()<.5){const add=Math.min(1,8+2*S.lamp-T.oil);if(add>0){T.oil=oil1(T.oil+add);notes.push("Supplies: a flask of lamp oil. +1 oil.")}}
+  if(r()<.5){const add=Math.min(1,8+2*S.lamp-T.oil);if(add>0){T.oil=oil1(T.oil+add);notes.push("Supplies: a flask of lamp oil. "+buttonResources("+1 oil")+".")}}
   else{const h=party().filter(w=>w.hp<w.max).sort((a,b)=>a.hp-b.hp)[0];if(h){h.hp=Math.min(h.max,h.hp+2);S.healsCount=(S.healsCount||0)+1;notes.push(`Supplies: a medical kit. ${h.name} recovers 2 HP.`)}}
  }
  if(r()<.2){T.intel=(T.intel||0)+1;notes.push("Intelligence: a shortcut sketched on its belongings. The next choice is 10% less dangerous.")}
@@ -2402,7 +2451,7 @@ function reportMarkup(){
  const bon=[["Documents",R.docBonus],["Contract",R.bonus],["Archive",R.arch]].filter(x=>x[1]>0).map(x=>x[0]+" +"+x[1]+"g").join(" · ");
  let m=h("Haul &amp; finances");
  if(R.failed&&!R.crates&&!R.price)m+=p("No crates were recovered. The expedition nevertheless generated several pages of documentation.");
- else m+=p(`Crates ${R.crates}/${R.cap} × ${R.price}g = ${R.crates*R.price}g`)+(bon?p(bon):"")+p(`Total earned <b class="g">+${R.earn}g</b>`);
+ else m+=p(`📦 Crates ${R.crates}/${R.cap} × ${R.price}g = ${R.crates*R.price}g`)+(bon?p(bon):"")+p(`Total earned <b class="g">+${R.earn}g</b>`);
  if(R.bounty)m+=p(R.bounty.done?`Guild bounty “${esc(R.bounty.n)}” <b class="g">completed</b>: standing +1, +${R.bounty.forms} Form R-19`:`Guild bounty “${esc(R.bounty.n)}” not met.`);
  if(R.ins)m+=p(`Guild hazard policy repaid <b class="g">+${R.ins}g</b>`);
  m+=p(`Upkeep −${R.maint||0}g · Funds <b>${R.gold}g</b> vs debt <b class="d">${R.debt}g</b> (${Math.max(0,R.debt-R.gold)}g still needed)`);
@@ -2419,12 +2468,18 @@ function logMsg(cur,trip){
  if(S.mlast===cur)return;
  S.mlast=cur;
  S.mlog=S.mlog||[];
- S.mlog.push({d:S.day,k:trip?"T":"H",t:cur});
+ const entry={d:S.day,k:trip?"T":"H",t:cur};
+ S.mlog.push(entry);
  while(S.mlog.length>40)S.mlog.shift();
 }
 function logMarkup(){
  const L=(S&&S.mlog)||[];
- return `<div id="msglog-panel" onclick="if(event.target===this){logOpen=false;sfx('panelClose');render()}"><section class="msglog-sheet" role="dialog" aria-label="Message log"><div class="close-header"><h2>Message log</h2><button class="b filebtn" onclick="logOpen=false;sfx('panelClose');render()">Close</button></div><div id="msglog-list">${L.length?L.map(e=>`<p class="lg ${e.k==="T"?"trp":"crew"}"><b>${e.k==="T"?"TRIP":"HQ"} · D${e.d}</b> ${e.t}</p>`).join(""):'<p class="tag">No notices have been received. This should not be interpreted as evidence that nothing happened.</p>'}</div></section></div>`;
+ return `<section class="msglog-sheet" role="region" aria-label="Company ticker history"><div id="msglog-list">${L.length?L.map(e=>`<p class="lg ${e.k==="T"?"trp":"crew"}"><b>${e.k==="T"?"TRIP":"HQ"} · D${e.d}</b> ${e.t}</p>`).join(""):'<p class="tag">No notices have been received. This should not be interpreted as evidence that nothing happened.</p>'}</div></section>`;
+}
+function toggleLog(){
+ logOpen=!logOpen;
+ sfx(logOpen?'panelOpen':'panelClose');
+ render();
 }
 function dock(){
  if(!S||S.screen=="intro"||S.over)return"";
@@ -2432,9 +2487,13 @@ function dock(){
  const shown=(S.screen==="base"&&S.msg)?S.msg:(T&&T.res?T.res:"");
  logMsg(shown,!!T);
  const lastLog=(S.mlog||[]).slice(-1)[0];
- const notice=lastLog?`<div class="dock-message note" title="Open message log" onclick="logOpen=true;sfx('panelOpen');render()"><b class="logtag">LOG ▴</b><span class="dock-ticker">${lastLog.k==="T"?"TRIP":"HQ"} · D${lastLog.d} · ${esc(lastLog.t)}</span></div>`:"";
- const deploy=(!S.trip&&S.screen==="base")?`<button class="b dock-deploy" onclick="go()" ${S.sel.length?"":"disabled"}>Deploy ${S.sel.length} worker${S.sel.length==1?"":"s"}</button>`:"";
- return notice+hdr()+deploy;
+ const resultKind=T&&T.resKind;
+ const resultLabel=resultKind?`<span class="dlg-result-label ${resultKind}">${resultKind==="success"?"AGREED":resultKind==="partial"?"PARTIAL":resultKind==="damage"?"CREW HURT":resultKind==="fight"?"FIGHT": "FAILED"}</span>`:"";
+ const notice=`<button class="dock-message" title="${logOpen?"Close":"Open"} ticker history" aria-expanded="${logOpen}" onclick="toggleLog()"><b class="logtag">TICKER · ${S.mlog.length}</b><span class="dock-last">${resultLabel}${lastLog?`${lastLog.k==="T"?"TRIP":"HQ"} · D${lastLog.d} · ${esc(lastLog.t.replace(/<[^>]*>/g,""))}`:"No notices yet. The company is enjoying a brief administrative silence."}</span></button>`;
+ const deploy=(!S.trip&&S.screen==="base")?`<button class="b dock-deploy" onclick="go()" ${S.sel.length?"":"disabled"}>↧ DEPLOY · ${S.sel.length}</button>`:"";
+ const st=computeStanding(),maint=dailyMaintenanceCost();
+ const status=`<div class="dock-company-status"><span><b>Standing</b> · Rank ${st.rank} — ${esc(st.title)} <i>(${esc(st.pressure)})</i></span><span><b>Forms R-19</b> · ${S.r19Forms||0}</span><span><b>Daily maintenance</b> · <strong class="d">${maint}g</strong></span></div>`;
+ return `<div class="dock-topline">${notice}${deploy}</div>`+hdr()+status;
 }
 
 function stage(T){const B=T.cb,P=party(),fx=B.fx||{};delete B.fx;
@@ -2473,13 +2532,13 @@ function init(){
   rep:{ratFavour:0,bankStanding:0,underRep:0,rivalRel:0,guildStanding:0,settlements:0},
   npcMem:{},projects:{},retired:[],rivalReports:[],r19Forms:1,selectedContract:"salvage",healsCount:0,
   deep:1,total:0,round:1,dorm:0,mkt:0,day:1,gold:50,debt:350,due:9,
-  crew:["hauler","scout","brawler","medic"].map(mk),
+  crew:["hauler","scout"].map(mk),
   sacks:0,lamp:0,sel:[],recruitOffers:[],recruitDay:0,recruitShop:false,favourShop:false,
   screen:"base",msg:"Day one. The Bank of Mild Threats has advanced you 350g and issued one courteous instruction: descend beneath the basement and recover what is “owed”. It has declined to define “what”, “owed”, or the precise legal status of the hole.",
   trip:null,over:null
  };
  const pk=LIFE.pk||{};S.pres=pk.rank?1:0;if(pk.seed)S.gold+=30;if(pk.kit){const d=pick(ITEMS.filter(d=>d.rank<=(S.pres||0)));S.items.push({n:d.n,u:d.u})}
- S.sel=S.crew.slice(0,3).map(w=>w.id);
+ S.sel=S.crew.map(w=>w.id);
  computeStanding();sfx("stamp");render();
 }
 
@@ -2591,7 +2650,13 @@ const faceOf=w=>fig(w).replace('viewBox="0 0 40 56"','viewBox="9 1 22 23"');
 function opsCard(w){
  const sel=S.sel.includes(w.id),av=isAvail(w),lvl=w.level||levelFromXp(w.xp||0),rc=ROLES[w.role].c;
  const ico=`${w.pendingSpecs&&w.pendingSpecs.length?'<span title="Speciality ready" style="color:var(--gold)">★</span>':""}${w.inj?'<span title="Permanent injury" style="color:var(--blood)">✚</span>':""}${w.st>=7?'<span title="Slip risk" style="color:var(--blood)">⚠</span>':""}`;
- return `<div class="opc ${sel?"sel":""} ${av?"":"off"}" style="border-top:3px solid ${rc}"><div class="opc-top"><div class="opc-face" style="--rc:${rc}">${faceOf(w)}</div><div class="opc-id"><b>${esc(w.name)}</b> <span class="opc-i">${ico}</span><small>${esc(w.role)} · Lv.${lvl}</small><div class="opc-t">${esc(statusTag(w,sel))}</div></div></div><div class="opc-b" title="HP ${w.hp}/${w.max} · stress ${w.st}/10"><div class="bar"><i style="width:${w.hp/w.max*100}%;background:var(--blood)"></i></div><div class="bar"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div></div></div>`;
+ return `<div class="opc ${sel?"sel":""} ${av?"":"off"}" style="--rc:${rc}">
+  <div class="opc-top"><div class="opc-face">${faceOf(w)}</div><div class="opc-id"><b>${esc(w.name)} <span class="opc-i">${ico}</span></b><small>${esc(w.role)} · Lv.${lvl}</small><div class="opc-t">${esc(statusTag(w,sel))}</div></div></div>
+  <div class="opc-meters">
+   <div class="opc-meter"><span><b>🔏 ${w.hp}/${w.max}</b><small>Condition</small></span><div class="bar"><i style="width:${Math.max(0,w.hp)/w.max*100}%;background:var(--blood)"></i></div></div>
+   <div class="opc-meter"><span><b>⚠ ${w.st}/10</b><small>Stress</small></span><div class="bar"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div></div>
+  </div>
+ </div>`;
 }
 function card(w,cls,fn,full){
  const rDlg=ROLE_DLG[w.role];
@@ -2599,7 +2664,7 @@ function card(w,cls,fn,full){
  const nextXp=nextLevelXp(lvl);
  const pend=(w.pendingSpecs&&w.pendingSpecs.length)?`<span class="stamp" style="color:var(--gold);border-color:var(--gold)">SPEC READY</span>`:"";
  const rc=ROLES[w.role].c;
- const body=`${w.hurt?`<span class="fl">−${w.hurt}</span>`:""}<div class="pbd" style="--rc:${rc}">${fig(w)}</div><b>${esc(w.name)}</b><small class="rl"><span style="color:${rc};font-weight:700">${esc(w.role)}</span> · <span style="color:var(--gold)">Lv.${lvl}${lvl>=10?" Vet":""}</span></small><div class="stamps">${pend}${w.hp/w.max<=.34?'<span class="stamp">PROVISIONALLY ALIVE</span>':""}${cls.includes("sel")?'<span class="stamp" style="color:var(--gold);border-color:var(--gold)">ASSIGNED</span>':""}${w.inj?'<span class="stamp">LIABILITY</span>':""}${w.st>=10&&!S.trip?'<span class="stamp">MAX STRESS · WON\'T DEPLOY</span>':""}</div><div class="bar" title="HP"><i style="width:${w.hp/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>HP ${w.hp}/${w.max} · stress ${w.st}/10${w.inj?" · injured x"+w.inj:""}</small><div class="meta"><small>${esc(ROLES[w.role].d)}</small><small>XP ${w.xp||0}${lvl<10?"/"+nextXp:" (MAX)"}</small>${rDlg?`<small style="color:var(--moss)">Talk: ${esc(rDlg.domain)}</small>`:""}${w.k&&TRAITS[w.k]?`<small>Trait: ${esc(TRAITS[w.k].n)} · ${esc(KD[w.k])}</small>`:""}<small class="qk"><i>${esc(w.q)}</i></small>${full?dossier(w):""}</div>`;
+ const body=`${w.hurt?`<span class="fl">−${w.hurt}</span>`:""}<div class="pbd" style="--rc:${rc}">${fig(w)}</div><b>${esc(w.name)}</b><small class="rl"><span style="color:${rc};font-weight:700">${esc(w.role)}</span> · <span style="color:var(--gold)">Lv.${lvl}${lvl>=10?" Vet":""}</span></small><div class="stamps">${pend}${w.hp/w.max<=.34?'<span class="stamp">PROVISIONALLY ALIVE</span>':""}${cls.includes("sel")?'<span class="stamp" style="color:var(--gold);border-color:var(--gold)">ASSIGNED</span>':""}${w.inj?'<span class="stamp">LIABILITY</span>':""}${w.st>=10&&!S.trip?'<span class="stamp">MAX STRESS · WON\'T DEPLOY</span>':""}</div><div class="bar" title="HP"><i style="width:${w.hp/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small><span class="hp-mark" title="Official condition seal">🔏</span> ${w.hp}/${w.max} · stress ${w.st}/10${w.inj?" · injured x"+w.inj:""}</small><div class="meta"><small>${esc(ROLES[w.role].d)}</small><small>XP ${w.xp||0}${lvl<10?"/"+nextXp:" (MAX)"}</small>${rDlg?`<small style="color:var(--moss)">Talk: ${esc(rDlg.domain)}</small>`:""}${w.k&&TRAITS[w.k]?`<small>Trait: <span class="trait-name">${esc(TRAITS[w.k].n)}</span> · ${esc(KD[w.k])}</small>`:""}<small class="qk"><i>${esc(w.q)}</i></small>${full?dossier(w):""}</div>`;
  return fn
   ?`<div class="person"><button class="w ${cls}" style="border-top:5px solid ${ROLES[w.role].c}" onclick="${fn}">${body}</button><button class="b filebtn" onclick="inspect(${w.id})">Personnel file</button></div>`
   :`<button class="w ${cls}" style="border-top:5px solid ${ROLES[w.role].c}">${body}</button>`;
@@ -2632,13 +2697,13 @@ function personnel(){
  const canRetire=lvl>=5&&(S.gold>=12)&&((S.r19Forms||0)>=3);
  const animFig=`<svg viewBox="0 0 40 56" role="img" aria-label="${esc(w.name)} portrait"><g class="pidle${w.st>=6?" pj":""}"><g class="${w.hp/w.max<=.45?"slp":""}">${fig(w).replace(/<svg[^>]*>|<\/svg>/g,"")}</g></g></svg>`;
  const specHtml=specs.length
-  ?specs.map(sid=>{const so=specsForRole(w.role).find(x=>x.id===sid)||DEFAULT_SPECS.concat(ADV_SPECS).find(x=>x.id===sid);return so?`<p style="margin:3px 0"><b>${esc(so.name)}:</b> ${esc(so.desc)}</p>`:""}).join("")
+  ?specs.map(sid=>{const so=specsForRole(w.role).find(x=>x.id===sid)||DEFAULT_SPECS.concat(ADV_SPECS).find(x=>x.id===sid);return so?`<p style="margin:3px 0"><b class="skill-name">${esc(so.name)}:</b> ${esc(so.desc)}</p>`:""}).join("")
   :"<p>None chosen yet (unlocks at Level 3 and Level 7"+(S.charter?"; Charter speciality at Level 10":"")+").</p>";
  const pendingHtml=pending.map(p=>{
   const pool=p.slot===3?ADV_SPECS:specsForRole(w.role);
-  return `<div class="spec-box"><b>${p.slot===3?"Select Charter Speciality (Veteran, Slot 3)":"Select Level "+p.level+" Speciality (Slot "+p.slot+")"}</b><div class="spec-choices">${pool.map(s=>`<button class="b spec-btn" onclick="chooseSpeciality(${w.id},${p.slot},'${s.id}')"><span>${esc(s.name)}</span><small>${esc(s.desc)}</small></button>`).join("")}</div></div>`;
+  return `<div class="spec-box"><b>${p.slot===3?"Select Charter Speciality (Veteran, Slot 3)":"Select Level "+p.level+" Speciality (Slot "+p.slot+")"}</b><div class="spec-choices">${pool.map(s=>`<button class="b spec-btn" onclick="chooseSpeciality(${w.id},${p.slot},'${s.id}')"><span class="skill-name">${esc(s.name)}</span><small>${esc(s.desc)}</small></button>`).join("")}</div></div>`;
  }).join("");
- return `<div class="personnel personnel-modal"><div class="personnel-top"><div class="personnel-portrait" style="border-top:5px solid ${ROLES[w.role].c}">${animFig}<b>${esc(w.name)}</b><small>Level ${lvl}${lvl>=10?" · Veteran":""} · ${w.xp||0}${lvl<10?"/"+nextXp:" (Max)"} XP</small>${w.hp/w.max<=.34?'<span class="stamp">PROVISIONALLY ALIVE</span>':""}${S.sel.includes(w.id)?'<span class="stamp" style="color:var(--gold);border-color:var(--gold)">ASSIGNED</span>':""}${w.inj?'<span class="stamp">LIABILITY</span>':""}<div class="bar" title="HP"><i style="width:${w.hp/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>HP ${w.hp}/${w.max} · Stress ${w.st}/10</small></div><div class="personnel-summary"><p><b>${esc(w.role)}</b> · ${esc(ROLES[w.role].d)}${rDlg?`<br><small>Negotiation specialty: ${esc(rDlg.domain)}</small>`:""}</p><p><i>“${esc(w.q)}”</i>${w.k&&TRAITS[w.k]?`<br><small>Trait: ${esc(TRAITS[w.k].n)} · ${esc(KD[w.k])}</small>`:""}</p><h3>Service record</h3><table><tr><td>Level / XP</td><td>Lv.${lvl} (${w.xp||0} XP)</td></tr><tr><td>Expeditions completed</td><td>${w.trips||0}</td></tr><tr><td>Company earnings credited</td><td>${w.earn||0}g</td></tr><tr><td>Deepest descent</td><td>${w.best||0}</td></tr><tr><td>Injuries sustained</td><td>${w.injuries||0}</td></tr><tr><td>Permanent injuries</td><td>${w.inj||0}</td></tr><tr><td>Stress slips / Sabotage incidents</td><td>${w.incidents||0} / ${w.sabotages||0}</td></tr><tr><td>Current condition</td><td>${w.hp}/${w.max} HP · ${w.st}/10 stress</td></tr><tr><td>Current assignment</td><td>${S.sel.includes(w.id)?"Selected for expedition":"Available"}</td></tr></table></div></div>${pendingHtml}<h3>Specialities</h3><div class="box">${specHtml}</div><h3>Personal history</h3><div class="box">${bio.length?bio.map(b=>`<p style="margin:3px 0">• ${esc(b)}</p>`).join(""):"<p>No personal notes recorded yet.</p>"}</div><h3>Recent expedition history</h3>${h.length?`<table>${h.map(x=>`<tr><td>Day ${x.day}: depth ${x.depth}, ${x.crates} crates</td><td>+${x.earned}g</td></tr>`).join("")}</table>`:"<p>No completed expeditions recorded.</p>"}<h3>Management assessment</h3>${notes.map(n=>`<p class="assessment">${esc(n)}</p>`).join("")}${lvl>=5?`<div class="row" style="justify-content:flex-start"><button class="b" onclick="retireCrewMember(${w.id})" ${canRetire?"":"disabled"}><b>Retire to Headquarters</b><small>12g + 3 Form R-19 (you have ${S.r19Forms||0})</small></button></div>`:""}</div>`;
+ return `<div class="personnel personnel-modal"><div class="personnel-top"><div class="personnel-portrait" style="border-top:5px solid ${ROLES[w.role].c}">${animFig}<b>${esc(w.name)}</b><small>Level ${lvl}${lvl>=10?" · Veteran":""} · ${w.xp||0}${lvl<10?"/"+nextXp:" (Max)"} XP</small>${w.hp/w.max<=.34?'<span class="stamp">PROVISIONALLY ALIVE</span>':""}${S.sel.includes(w.id)?'<span class="stamp" style="color:var(--gold);border-color:var(--gold)">ASSIGNED</span>':""}${w.inj?'<span class="stamp">LIABILITY</span>':""}<div class="bar" title="HP"><i style="width:${w.hp/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>HP ${w.hp}/${w.max} · Stress ${w.st}/10</small></div><div class="personnel-summary"><p><b>${esc(w.role)}</b> · ${esc(ROLES[w.role].d)}${rDlg?`<br><small>Negotiation specialty: ${esc(rDlg.domain)}</small>`:""}</p><p><i>“${esc(w.q)}”</i>${w.k&&TRAITS[w.k]?`<br><small>Trait: <span class="trait-name">${esc(TRAITS[w.k].n)}</span> · ${esc(KD[w.k])}</small>`:""}</p><h3>Service record</h3><table><tr><td>Level / XP</td><td>Lv.${lvl} (${w.xp||0} XP)</td></tr><tr><td>Expeditions completed</td><td>${w.trips||0}</td></tr><tr><td>Company earnings credited</td><td>${w.earn||0}g</td></tr><tr><td>Deepest descent</td><td>${w.best||0}</td></tr><tr><td>Injuries sustained</td><td>${w.injuries||0}</td></tr><tr><td>Permanent injuries</td><td>${w.inj||0}</td></tr><tr><td>Stress slips / Sabotage incidents</td><td>${w.incidents||0} / ${w.sabotages||0}</td></tr><tr><td>Current condition</td><td>${w.hp}/${w.max} HP · ${w.st}/10 stress</td></tr><tr><td>Current assignment</td><td>${S.sel.includes(w.id)?"Selected for expedition":"Available"}</td></tr></table></div></div>${pendingHtml}<h3>Specialities</h3><div class="box">${specHtml}</div><h3>Personal history</h3><div class="box">${bio.length?bio.map(b=>`<p style="margin:3px 0">• ${esc(b)}</p>`).join(""):"<p>No personal notes recorded yet.</p>"}</div><h3>Recent expedition history</h3>${h.length?`<table>${h.map(x=>`<tr><td>Day ${x.day}: depth ${x.depth}, ${x.crates} crates</td><td>+${x.earned}g</td></tr>`).join("")}</table>`:"<p>No completed expeditions recorded.</p>"}<h3>Management assessment</h3>${notes.map(n=>`<p class="assessment">${esc(n)}</p>`).join("")}${lvl>=5?`<div class="row" style="justify-content:flex-start"><button class="b" onclick="retireCrewMember(${w.id})" ${canRetire?"":"disabled"}><b>Retire to Headquarters</b><small>12g + 3 Form R-19 (you have ${S.r19Forms||0})</small></button></div>`:""}</div>`;
 }
 
 const OFFICIAL=["recovery","gov_sponsored","ch_commission"];
@@ -2719,12 +2784,12 @@ function hdr(){
  const T=S.trip,exp=!!T,st=computeStanding(),maint=dailyMaintenanceCost();
  const depth=exp?`<span class="substat">Depth ${T.depth}/${maxD()}</span>`:"";
  const crates=exp?`<span class="top-stat crates"><label data-s="Crates">Crates · ${Math.round((18+mktB())*(1+.08*(T.depth-1)))}g each</label><strong>${T.crates}/${cap()}</strong></span>`:"";
- const oil=exp?`<span class="top-stat oil"><label data-s="Oil">Lantern oil · light</label><strong>${LI} ${oil1(T.oil)}/${8+2*S.lamp}</strong><span class="substat">${LN[light(T)]} · ${LD[light(T)]}</span></span>`:`<span class="top-stat oil"><label data-s="Oil">Lantern oil</label><strong>${LI} ${oil1(S.oil)}/${8+2*S.lamp}</strong><span class="substat">R-19: ${S.r19Forms||0} · Upkeep ${maint}g/d</span></span>`;
+ const oil=exp?`<span class="top-stat oil"><label data-s="Oil">Oil</label><strong>${OIL} ${oil1(T.oil)}/${8+2*S.lamp}</strong><span class="substat">${LN[light(T)]} · ${LD[light(T)]}</span></span>`:`<span class="top-stat oil"><label data-s="Oil">Oil</label><strong>${OIL} ${oil1(S.oil)}/${8+2*S.lamp}</strong></span>`;
  return `<div id="top"><span class="top-stat level"><label>Current location · Rank ${st.rank}</label><strong>${esc(ZONES[S.round-1])}</strong><span class="substat">${esc(st.title)}${depth?" · "+depth.replace(/<[^>]+>/g,""):""}</span></span><span class="top-stat"><label>Company rank</label><strong>${RANKS[Math.min(S.pres||0,5)]}</strong></span><span class="top-stat"><label>Day</label><strong>${S.day} <small style="font:400 .72em Alegreya,Georgia,serif">of ${S.due-1}</small></strong></span><span class="top-stat"><label data-s="Funds">Company funds</label><strong class="g">${S.gold}g</strong></span>${crates}<span class="top-oil-tools">${oil}<button class="b top-action settings-cog" aria-label="Settings" title="Company settings" onclick="settingsOpen=!settingsOpen;resetConfirm=false;sfx(settingsOpen?'panelOpen':'panelClose');render()">⚙</button></span><span class="top-stat debt"><label data-s="Debt · due D${S.due}">Outstanding debt · due day ${S.due}</label><strong class="d">${S.debt}g <small style="font:400 .68em Alegreya,Georgia,serif">· ${Math.max(0,S.debt-S.gold)}g still needed · ${S.due-S.day} days left</small></strong><i class="m"><u style="width:${Math.min(100,S.gold/S.debt*100)}%"></u></i></span>${S.trip||S.screen=="bank"?"":`<button class="b top-action" onclick="S.screen=S.screen=='rec'?'base':'rec';sfx('paperClick');render()">Records</button>`}</div>`;
 }
 
 function toggleTheme(){const root=document.documentElement;const next=root.getAttribute("data-theme")==="light"?"dark":"light";root.setAttribute("data-theme",next);try{localStorage.setItem("rel_theme",next)}catch(e){}sfx("paperClick");render()}
-function settingsMarkup(){const lightMode=document.documentElement.getAttribute("data-theme")==="light";return `<div id="settings-panel" onclick="if(event.target===this){settingsOpen=false;resetConfirm=false;sfx('panelClose');render()}"><section class="settings-sheet"><div class="close-header"><h2>Company settings</h2><button class="b filebtn" onclick="settingsOpen=false;resetConfirm=false;sfx('panelClose');render()">Close</button></div><div class="settings-row"><div><b>Sound</b><p>Enable or silence game audio</p></div><button class="b settings-choice" onclick="toggleMute()">${mute?"Muted":"Enabled"}</button></div><div class="settings-row"><div><b>Message log</b><p>Review recent notices and results</p></div><button class="b settings-choice" onclick="settingsOpen=false;logOpen=true;sfx('panelOpen');render()">Open</button></div><div class="settings-row"><div><b>Display</b><p>Choose the company's paperwork appearance</p></div><button class="b settings-choice" onclick="toggleTheme()">${lightMode?"Light mode":"Dark mode"}</button></div><div class="settings-row" style="display:block"><b>Company administration</b><p>Close the current company and begin again. Existing progress will be lost.</p><div class="settings-actions" style="margin-top:10px">${resetConfirm?`<button class="b settings-danger" onclick="settingsOpen=false;resetConfirm=false;init()">Confirm: start a new company</button><button class="b" onclick="resetConfirm=false;sfx('paperClick');render()">Cancel</button>`:`<button class="b settings-danger" onclick="resetConfirm=true;sfx('paperClick');render()">Start a new company</button>`}</div></div><div class="settings-version">The Reliables · Version 2.7</div></section></div>`}
+function settingsMarkup(){const lightMode=document.documentElement.getAttribute("data-theme")==="light";return `<div id="settings-panel" onclick="if(event.target===this){settingsOpen=false;resetConfirm=false;sfx('panelClose');render()}"><section class="settings-sheet"><div class="close-header"><h2>Company settings</h2><button class="b filebtn" onclick="settingsOpen=false;resetConfirm=false;sfx('panelClose');render()">Close</button></div><div class="settings-row"><div><b>Sound</b><p>Enable or silence game audio</p></div><button class="b settings-choice" onclick="toggleMute()">${mute?"Muted":"Enabled"}</button></div><div class="settings-row"><div><b>Display</b><p>Choose the company's paperwork appearance</p></div><button class="b settings-choice" onclick="toggleTheme()">${lightMode?"Light mode":"Dark mode"}</button></div><div class="settings-row" style="display:block"><b>Company administration</b><p>Close the current company and begin again. Existing progress will be lost.</p><div class="settings-actions" style="margin-top:10px">${resetConfirm?`<button class="b settings-danger" onclick="settingsOpen=false;resetConfirm=false;init()">Confirm: start a new company</button><button class="b" onclick="resetConfirm=false;sfx('paperClick');render()">Cancel</button>`:`<button class="b settings-danger" onclick="resetConfirm=true;sfx('paperClick');render()">Start a new company</button>`}</div></div><div class="settings-version">The Reliables · Version 3.4</div></section></div>`}
 
 function projectsPanel(){
  const st=computeStanding();
@@ -2740,6 +2805,14 @@ function projectsPanel(){
   }).join("")}`;
 }
 
+function cleanButtonTitles(){
+ const re=/\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*/gu;
+ document.querySelectorAll("button.b > span:first-child, button.b > b:first-child").forEach(el=>{
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(n=>{n.nodeValue=n.nodeValue.replace(re,"").replace(/^[\s·]+/,"")});
+  el.querySelectorAll(".res-coin,.res-crate,.oil-drop").forEach(n=>n.remove());
+ });
+}
 function render(){
  render0();
  if(settingsOpen&&S)$("#app").insertAdjacentHTML("beforeend",settingsMarkup());
@@ -2747,8 +2820,10 @@ function render(){
  if(S)$("#app").insertAdjacentHTML("beforeend",departmentWindowMarkup());
  if(S)$("#app").insertAdjacentHTML("beforeend",repWindowMarkup());
  $("#dock").innerHTML=dock();
+ document.body.classList.toggle("ticker-open",!!(logOpen&&S&&S.screen!=="intro"));
  if(S&&S.extractReport&&S.screen!=="intro")$("#app").insertAdjacentHTML("beforeend",reportMarkup());
  if(logOpen&&S&&S.screen!=="intro"){$("#app").insertAdjacentHTML("beforeend",logMarkup());const l=$("#msglog-list");if(l)l.scrollTop=l.scrollHeight}
+ cleanButtonTitles();
 }
 if(window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--dockH",$("#dock").offsetHeight+"px")).observe($("#dock"));
 
@@ -2765,7 +2840,7 @@ function dlgPackPreview(pack){
  if(pack.pass)effects.push("encounter resolved without combat");
  if(pack.clash)effects.push("combat begins");
  if(pack.mem)effects.push("changes this contact's future response");
- return `${esc(pack.text)}${effects.length?` <i>(${esc(effects.join(" · "))})</i>`:""}`;
+ return `${esc(pack.text)}${effects.length?` <i>(${buttonResources(effects.join(" · "))})</i>`:""}`;
 }
 
 function renderDialogueBox(T,P){
@@ -2775,7 +2850,7 @@ function renderDialogueBox(T,P){
  return `<div class="box dlgbox ${def.disaster?"disaster":""}">
   <h2>${esc(def.title)}</h2>
   <div class="dlgquote">${openingText}</div>
-  ${(()=>{const nt=NPC_TEMPER[T.dlg.id];if(!nt)return "";const ins=P.find(w=>w.role==="scout"||w.role==="auditor"||w.k==="sharp");return ins?`<p class="tag"><b>Reading intentions (${esc(ins.name)}):</b> ${esc(nt.read)}</p>`:`<p class="tag"><b>Intentions unclear.</b> Nobody here reads people well. A Scout, Auditor or Sharp-eyed worker would help.</p>`})()}
+  ${(()=>{const nt=NPC_TEMPER[T.dlg.id];if(!nt)return "";const ins=P.find(w=>w.role==="scout"||w.role==="auditor"||w.k==="sharp");return ins?`<p class="tag"><b class="skill-name">Reading intentions (${esc(ins.name)}):</b> ${esc(nt.read)}</p>`:`<p class="tag"><b>Intentions unclear.</b> Nobody here reads people well. A Scout, Auditor or Sharp-eyed worker would help.</p>`})()}
   <div class="dlgchoices">${def.options.map((opt,idx)=>{
    const evInfo=evalDlgOption(opt,P,sp);
    const successPct=Math.round((1-evInfo.risk)*100),partialPct=opt.part?Math.round(evInfo.risk*.48*100):0,failPct=Math.max(0,100-successPct-partialPct);
@@ -2790,7 +2865,7 @@ function renderDialogueBox(T,P){
    if(evInfo.oCost>0)bits.push(`Costs ${evInfo.oCost} oil`);
    if(!evInfo.affordable)bits.push("insufficient funds or oil");
    const outcomePreview=(tier,pack)=>pack?`<div class="dlg-preview ${tier.toLowerCase().replace(/ /g,'-')}"><b>${esc(tier)}:</b> ${dlgPackPreview(pack)}</div>`:"";
-   return `<div class="dlg-choice"><button class="b dlgopt" onclick="resolveDialogue(${idx})" ${evInfo.affordable?"":"disabled"}><span>${esc(opt.key)}. ${esc(opt.label)}</span>${bits.length?`<small>${esc(bits.join(" · "))}</small>`:""}</button></div>`;
+   return `<div class="dlg-choice"><button class="b dlgopt" onclick="resolveDialogue(${idx})" ${evInfo.affordable?"":"disabled"}><span>${esc(opt.key)}. ${esc(opt.label)}</span><small class="dlg-risk">Negotiation failure risk: ${Math.round(evInfo.risk*100)}%</small>${bits.length?`<small>${buttonResources(bits.join(" · "))}</small>`:""}</button></div>`;
   }).join("")}</div>
  </div>`;
 }
@@ -2801,7 +2876,7 @@ function render0(){
  const a=$("#app");
  a.dataset.tab=S&&S.tab||"roster";
  if(!S||S.screen==="intro"){
-  a.innerHTML=`<section class="intro"><div class="seal" aria-hidden="true"></div><h1>The Reliables</h1><p class="tag">A subsidiary of the Bank of Mild Threats</p><p class="introlead">The Bank has a straightforward proposition: descend into its cellars, recover the crates, and repay what you owe. The Bank considers the arrangement simple because it will not be doing any of the descending.</p><div class="introcopy"><p>Your company has been advanced <b class="g">350g</b> and given <b>eight days</b> to make good on the loan. The Bank assures you that the cellars contain valuable goods. It has declined to provide an inventory, a map, or an explanation that would survive cross-examination.</p><p>Hire and manage a crew, choose up to three workers for each expedition, keep the lantern burning, and bring as many crates back as you can. Sell the salvage to meet the deadline. Injuries, stress, dwindling oil, and disagreements with the locals are classified as operational expenses. The Bank has specifically declined to classify them as its problem.</p><p><b>The assignment:</b> recover the Bank’s property, settle the debt, and avoid becoming another line in its ledger. There is no bonus for becoming a particularly legible line.</p></div><button class="b introstart" onclick="init()">Start company</button></section>`;
+  a.innerHTML=`<section class="intro"><div class="seal" aria-hidden="true"></div><h1>The Reliables</h1><p class="tag">A subsidiary of the Bank of Mild Threats</p><p class="introlead">The Bank has a straightforward proposition: descend into its cellars, recover the crates, and repay what you owe. The Bank considers the arrangement simple because it will not be doing any of the descending.</p><div class="introcopy"><p>Your company has been advanced <b class="g">350g</b> and given <b>eight days</b> to make good on the loan. The Bank assures you that the cellars contain valuable goods. It has declined to provide an inventory, a map, or an explanation that would survive cross-examination.</p><p>Begin with two workers, then hire and manage a larger crew. Choose up to three workers for each expedition, keep the lantern burning, and bring as many crates back as you can. Sell the salvage to meet the deadline. Injuries, stress, dwindling oil, and disagreements with the locals are classified as operational expenses. The Bank has specifically declined to classify them as its problem.</p><p><b>The assignment:</b> recover the Bank’s property, settle the debt, and avoid becoming another line in its ledger. There is no bonus for becoming a particularly legible line.</p></div><button class="b introstart" onclick="init()">Start company</button></section>`;
   return;
  }
  if(S.over){
@@ -2824,8 +2899,8 @@ function render0(){
   const availContracts=EXP_CONTRACTS.filter(c=>(!c.charter||S.charter)&&st.rank>=c.minStanding&&(S.rep.guildStanding||0)>=c.reqGuild&&!offLock(c));
   const pickedContract=availContracts.find(c=>c.id===S.selectedContract)||availContracts[0];
   if(pickedContract)S.selectedContract=pickedContract.id;
-  a.innerHTML=tabs()+`<div class="ros"><h2>Your crew (pick up to 3 to send)</h2><p class="tag">Standing: <b>Rank ${st.rank} — ${esc(st.title)}</b> (${esc(st.pressure)}) · Form R-19s: <b class="g">${S.r19Forms||0}</b> · Daily maintenance: <b class="d">${maint}g</b></p><div id="crew">${S.crew.map(w=>card(w,S.sel.includes(w.id)?"sel":"",`tog(${w.id})`,true)).join("")}</div><div class="contract-bar"><b>Expedition contract &amp; operation type</b><div class="contract-grid">${availContracts.map(c=>`<button class="b contract-opt ${S.selectedContract===c.id?"picked":""}" onclick="S.selectedContract='${c.id}';sfx('paperClick');render()"><span>${esc(c.name)}</span><small>${esc(c.desc)}</small></button>`).join("")}</div></div></div><div class="ops"><h2>Spend wisely, or at all</h2><p class="tag">${esc(rankBenefit())}${S.contract?` Continuing contract: ${esc(S.contract)}.`:""} · Daily maintenance: <b class="d">${maint}g</b></p><h3 class="s">Crew condition</h3><div class="opsgrid">${S.crew.slice().sort((a,b)=>(isAvail(b)-isAvail(a))).map(opsCard).join("")}</div>${sat()}${shopHtml(n,maxCrew)}${oblHtml()}<h3 class="s">Company offices</h3><div class="row store-shortcuts"><button class="b shop-trigger" onclick="openDeptWin('projects')"><b>Major company projects</b><small>${MAJOR_PROJECTS.filter(p=>S.projects&&S.projects[p.id]).length}/${MAJOR_PROJECTS.length} built</small></button></div></div>
-  </div><button class="b" style="width:100%;font-size:1.2rem" onclick="go()" ${S.sel.length?"":"disabled"}>Send ${S.sel.length} into the hole</button>`;
+  a.innerHTML=tabs()+`<div class="ros"><h2>Your crew (pick up to 3 to send)</h2><div id="crew">${S.crew.map(w=>card(w,S.sel.includes(w.id)?"sel":"",`tog(${w.id})`,true)).join("")}</div><div class="contract-bar"><b>Expedition contract &amp; operation type</b><div class="contract-grid">${availContracts.map(c=>`<button class="b contract-opt ${S.selectedContract===c.id?"picked":""}" onclick="S.selectedContract='${c.id}';sfx('paperClick');render()"><span>${esc(c.name)}</span><small>${esc(c.desc)}</small></button>`).join("")}</div></div></div><div class="ops"><h2>Spend wisely, or at all</h2>${S.contract?`<p class="tag">Continuing contract: ${esc(S.contract)}.</p>`:""}<h3 class="s">Crew condition</h3><div class="opsgrid">${S.crew.slice().sort((a,b)=>(isAvail(b)-isAvail(a))).map(opsCard).join("")}</div>${sat()}${dispatchPanel()}<h3 class="s">Company offices</h3><div class="row store-shortcuts"><button class="b shop-trigger" onclick="openDeptWin('projects')"><b>Major company projects</b><small>${MAJOR_PROJECTS.filter(p=>S.projects&&S.projects[p.id]).length}/${MAJOR_PROJECTS.length} built</small></button></div>${shopHtml(n,maxCrew)}${oblHtml()}</div>
+  </div>`;
   return;
  }
 
@@ -2842,7 +2917,7 @@ function render0(){
  else if(T.dlg){body=renderDialogueBox(T,P)}
  else if(T.ev&&EN.test(T.ev.n)){body=encounterPanel(T,P)}
  else if(T.ev){body=`<div class="box"><h2>${esc(T.ev.n)}</h2>${T.ev.c.map((c,i)=>choiceBtn(c,i)).join("")}</div>`}
- else {body=`<div class="row expedition-actions"><button class="b" onclick="deeper()" ${!P.length||T.oil<=0||T.depth>=maxD()||T.stopWorkDepth===T.depth?"disabled":""}><span>${T.stopWorkDepth===T.depth?"Stop-Work Order active":T.depth>=maxD()?"Depth limit reached":"Push deeper"}</span><small>Costs oil. Harder encounters.</small></button><button class="b" onclick="home()"><span>Walk out</span><small>${Math.round(amb(T)*100)}% ambush chance. Keep haul; ambush risks fight or retreat.</small></button><button class="b" onclick="steady()" ${(T.steady&&T.steady[T.depth])||T.oil<.5||!P.some(w=>w.st>=4)?"disabled":""}><span>Steady the crew · 0.5 oil</span><small>−2 stress (−3 with a medic or steady hand) for anyone at 4+. Once per depth.</small></button><button class="b" onclick="home(1)" ${S.gold<xc(T)?"disabled":""}><span>Safe extraction · ${xc(T)}g</span><small>No ambush. Paid now.</small></button></div>`}
+ else {body=`<div class="row expedition-actions"><button class="b" onclick="deeper()" ${!P.length||T.oil<=0||T.depth>=maxD()||T.stopWorkDepth===T.depth?"disabled":""}><span>⬇️ ${T.stopWorkDepth===T.depth?"Stop-Work Order active":T.depth>=maxD()?"Depth limit reached":"Push deeper"}</span><small>Costs ${OIL}. Harder encounters.</small></button><button class="b" onclick="home()"><span>🗡️ Walk out</span><small><span class="risk-mark">🗡️</span> ${Math.round(amb(T)*100)}% ambush chance. Keep haul; ambush risks fight or retreat.</small></button><button class="b" onclick="steady()" ${(T.steady&&T.steady[T.depth])||T.oil<.5||!P.some(w=>w.st>=4)?"disabled":""}><span>🔏 Steady the crew · 0.5 ${OIL}</span><small>−2 stress (−3 with a medic or steady hand) for anyone at 4+. Once per depth.</small></button><button class="b" onclick="home(1)" ${S.gold<xc(T)?"disabled":""}><span>Safe extraction · ${coinMark(xc(T))}</span><small>No ambush. Paid now.</small></button></div>`}
 
  const unease=P.filter(w=>w.st>=5).map(w=>`<small><b>${esc(w.name)}</b> (stress ${w.st}): ${w.st>=7?"may slip now. ":"getting uneasy. "}${esc(slipForecast(w))}</small>`).join("<br>");
  const hz=depthHazard(T.depth),qk=QUIRK[(T.contract||{}).id];
@@ -2854,7 +2929,7 @@ function render0(){
   const retLabel=B.home?"Flee":T.oil<=0?"Buy out":"Retreat";
   const retDesc=B.home?"Abandon a little of the haul (15%, halved with Quick Escape). Crew stays safe.":T.oil<=0?`Pay ${8*T.depth}g or drop half your crates`:retreatText(T);
   const intent=enemyIntent(B),enemyHp=Math.max(0,B.hp),hpPct=Math.max(0,Math.min(100,enemyHp/B.max*100));
-  const fight=`<div class="fight-overlay" role="dialog" aria-modal="true" aria-label="Combat encounter"><section class="fight-window"><header><h2>${esc(B.n)}</h2><span>Tier ${B.t}: ${esc(TF[B.t-1])}</span></header><div class="fight-scroll"><div class="enemy-status"><div class="enemy-status-top"><span>ENEMY CONDITION</span><strong>${enemyHp} / ${B.max} HP · ${B.hp<=B.max*.25?"STAGGERING":B.hp<=B.max*.5?"BLOODIED":"STEADY"}</strong></div><div class="enemy-hp" role="progressbar" aria-label="Enemy health" aria-valuemin="0" aria-valuemax="${B.max}" aria-valuenow="${enemyHp}"><i style="width:${hpPct}%"></i></div></div>${stage(T)}<div class="fight-crew">${P.map(w=>`<div class="${w.hp<=0?"down":""}"><b>${esc(w.name)}</b><div class="bar" title="HP"><i style="width:${Math.max(0,w.hp)/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>HP ${Math.max(0,w.hp)}/${w.max} · stress ${w.st}/10</small></div>`).join("")}</div><div class="enemy-intent"><b>TELEGRAPH: ${esc(intent.kind)}</b><div>${esc(intent.detail)}</div></div><div class="fight-log">${B.log.slice(-6).map(l=>{const f=/^(It |The rest of the swarm|The chanting|The guardian|The blow|The lamp)/.test(l);return '<p class="lg '+(f?"foe":"crew")+'"><b>'+(f?"ENEMY":"CREW")+'</b> '+esc(l)+'</p>'}).join("")}</div><div class="fight-actions"><button class="b" onclick="clash('a:0')"><span>Attack</span><small>Deal 3–5 base damage plus crew bonuses. Advances the enemy turn.</small></button><button class="b guard-action" onclick="clash('g')"><span>Brace</span><small>Reduce the next direct hit by 2. No damage dealt.</small></button>${P.filter(w=>ABL[w.role]&&!B.used[w.id]).map(w=>`<button class="b" onclick="clash('b:${w.id}')"><span>${esc(w.name)}: ${esc(ABL[w.role][0])}</span><small>${esc(ABD[w.role]||"Role action")}</small></button>`).join("")}<button class="b" onclick="clash('v')" ${T.oil<=0?"disabled":""}><span>Vanish</span><small>Smash lamp, pay 15g and escape into darkness.</small></button><button class="b" onclick="clash('run')"><span>${esc(retLabel)}</span><small>${esc(retDesc)}</small></button></div></div></section></div>`;
+  const fight=`<div class="fight-overlay" role="dialog" aria-modal="true" aria-label="Combat encounter"><section class="fight-window"><header><h2>${esc(B.n)}</h2><span>Tier ${B.t}: ${esc(TF[B.t-1])}</span></header><div class="fight-scroll"><div class="enemy-status"><div class="enemy-status-top"><span>ENEMY CONDITION</span><strong>${enemyHp} / ${B.max} HP · ${B.hp<=B.max*.25?"STAGGERING":B.hp<=B.max*.5?"BLOODIED":"STEADY"}</strong></div><div class="enemy-hp" role="progressbar" aria-label="Enemy health" aria-valuemin="0" aria-valuemax="${B.max}" aria-valuenow="${enemyHp}"><i style="width:${hpPct}%"></i></div></div>${stage(T)}<div class="fight-crew">${P.map(w=>`<div class="${w.hp<=0?"down":""}"><b>${esc(w.name)}</b><div class="bar" title="HP"><i style="width:${Math.max(0,w.hp)/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>🔏 ${Math.max(0,w.hp)}/${w.max} · stress ${w.st}/10</small></div>`).join("")}</div><div class="enemy-intent"><b>TELEGRAPH: ${esc(intent.kind)}</b><div>${esc(intent.detail)}</div></div><div class="fight-log">${B.log.slice(-6).map(l=>{const f=/^(It |The rest of the swarm|The chanting|The guardian|The blow|The lamp)/.test(l);return '<p class="lg '+(f?"foe":"crew")+'"><b>'+(f?"ENEMY":"CREW")+'</b> '+esc(l)+'</p>'}).join("")}</div><div class="fight-actions"><button class="b" onclick="clash('a:0')"><span>🗡️ Attack</span><small>Deal 3–5 base damage plus crew bonuses. Advances the enemy turn.</small></button><button class="b guard-action" onclick="clash('g')"><span>🛡️ Brace</span><small>Reduce the next direct hit by 2. No damage dealt.</small></button>${P.filter(w=>ABL[w.role]&&!B.used[w.id]).map(w=>`<button class="b" onclick="clash('b:${w.id}')"><span>⚙️ ${esc(w.name)}: ${esc(ABL[w.role][0])}</span><small>${esc(ABD[w.role]||"Role action")}</small></button>`).join("")}<button class="b" onclick="clash('v')" ${T.oil<=0?"disabled":""}><span>💨 Vanish</span><small>Smash lamp, pay ${coinMark(15)} and escape into darkness.</small></button><button class="b" onclick="clash('run')"><span>↩️ ${esc(retLabel)}</span><small>${buttonResources(retDesc)}</small></button></div></div></section></div>`;
   a.insertAdjacentHTML("beforeend",fight);
  }
  P.forEach(w=>delete w.hurt);
@@ -2865,7 +2940,7 @@ function tog(id){
  if(i<0&&w&&w.st>=10){S.msg=`<span class="stamp">MAX STRESS</span> ${esc(w.name)} is at 10/10 stress and refuses to go into the hole. Send them to the tavern or give them a day of leave.`;sfx("paperClick");render();return}
  if(i>=0)S.sel.splice(i,1);else if(S.sel.length<3)S.sel.push(id);sfx("select");render()}
 function toggleFavours(){S.deptWin=null;S.favourShop=!S.favourShop;if(S.favourShop)S.recruitShop=false;sfx(S.favourShop?"panelOpen":"panelClose");render()}
-function requestFavor(id){const d=ITEMS.find(x=>x.id===id);if(!d||S.trip||S.items.length>=6||(S.pres||0)<d.rank||S.gold<d.cost)return;if(S.items.some(x=>{const q=itd(x.n);return q&&(q.y===d.y||(q.y[0]==="*"&&d.y[0]==="*"))}))return;S.gold-=d.cost;S.spent=1;S.sp=(S.sp||0)+d.cost;S.items.push({n:d.n,u:d.u});S.favourShop=false;S.msg=`${esc(d.approval)} <b>${esc(d.n)}</b> issued: ${esc(d.d)}`;sfx("paperwork");render()}
+function requestFavor(id){const d=ITEMS.find(x=>x.id===id);if(!d||S.trip||S.items.length>=6||(S.pres||0)<d.rank)return;if(S.items.some(x=>{const q=itd(x.n);return q&&(q.y===d.y||(q.y[0]==="*"&&d.y[0]==="*"))}))return;S.items.push({n:d.n,u:d.u});S.favourShop=false;S.msg=`${esc(d.approval)} <b>${esc(d.n)}</b> issued: ${esc(d.d)}`;sfx("paperwork");render()}
 
 const UP={
  sack:{max:5,cost:[50,70,95,125,165],nm:["Stitched sacks","Waxed canvas sacks","Frame packs","Hauler's harnesses","Company pack-mule rigs"]},
@@ -2878,9 +2953,9 @@ const mktB=()=>[0,4,8,12,15,18][Math.min(S.mkt,5)];
 const dormRestHP=()=>Math.floor(S.dorm/2),dormRestSt=()=>(S.dorm>=3?1:0)+(S.dorm>=5?1:0);
 function upBtn(k,desc){
  const key=k==="sack"?"sacks":k,lv=S[key],U=UP[k],m=lv>=U.max,c=m?0:upCost(k),used=S.upDay===S.day;
- return `<button class="b up${m?" maxed":""}" onclick="buy('${k}')" ${m||used||S.gold<c?"disabled":""}><b>${m?U.nm[U.max-1]:U.nm[lv]} <span class="lv">(${lv}/${U.max})</span></b><small>${desc}${m?" Fully upgraded.":" Cost: "+c+"g."+(used?" One gear upgrade per day, resets tomorrow.":"")}</small></button>`;
+ return `<button class="b up${m?" maxed":""}" onclick="buy('${k}')" ${m||used||S.gold<c?"disabled":""}><b>${m?U.nm[U.max-1]:U.nm[lv]} <span class="lv">(${lv}/${U.max})</span></b><small>${buttonResources(desc)}${m?" Fully upgraded.":" Cost: "+c+"g."+(used?" One gear upgrade per day, resets tomorrow.":"")}</small></button>`;
 }
-function stBtn(id,title,desc,dis,fn){return `<button class="b up" ${id?`id="${id}"`:""} onclick="${fn}" ${dis?"disabled":""}><b>${title}</b><small>${desc}</small></button>`}
+function stBtn(id,title,desc,dis,fn){return `<button class="b up" ${id?`id="${id}"`:""} onclick="${fn}" ${dis?"disabled":""}><b>${title}</b><small>${buttonResources(desc)}</small></button>`}
 const OBLS=[
  {n:"Shady courier errand",d:"+55g now. Bank standing −1 and one random crew member +2 stress.",ok:()=>true,fn:()=>{S.gold+=55;S.total+=55;modRep("bankStanding",-1);const w=pick(S.crew);if(w)stUp(w,2);return"The parcel was not addressed to anyone. +55g, Bank −1"+(w?", "+w.name+" +2 stress":"")+"."}},
  {n:"Moonlight as oil decanters",d:"+35g now, but 2 oil leaves the stores.",ok:()=>S.oil>=2,fn:()=>{S.gold+=35;S.total+=35;S.oil=Math.max(0,S.oil-2);return"A quiet sale of lamp oil. +35g, −2 oil."}},
@@ -2899,13 +2974,13 @@ function oblHtml(){
  let h='<h3 class="s">Side obligations &amp; rival moves</h3>';
  const b=S.rivalBlock;
  if(b&&S.day<b.until){const c=EXP_CONTRACTS.find(x=>x.id===b.id);h+=`<div class="box obl"><b>${esc(b.outfit)}</b> has locked <b>${esc(c?c.name:b.id)}</b> until Day ${b.until}.<br><button class="b filebtn" onclick="contestRival()" ${S.gold<25?"disabled":""}><b>Contest it · 25g</b><small>Rivals −1. Reopens the contract now.</small></button></div>`}
- h+='<div class="row">'+OBLS.map((o,i)=>`<button class="b" onclick="takeObl(${i})" ${S.oblDay===S.day||!o.ok()?"disabled":""}><b>${esc(o.n)}</b><small>${esc(o.d)}${S.oblDay===S.day?" One obligation per day.":""}</small></button>`).join("")+'</div>';
+ h+='<div class="row">'+OBLS.map((o,i)=>`<button class="b" onclick="takeObl(${i})" ${S.oblDay===S.day||!o.ok()?"disabled":""}><b>${esc(o.n)}</b><small>${buttonResources(o.d)}${S.oblDay===S.day?" One obligation per day.":""}</small></button>`).join("")+'</div>';
  return h;
 }
 function shopHtml(n,maxCrew){
  const done=k=>S.svc&&S.svc[k]==S.day,maint=dailyMaintenanceCost(),dp=Math.round((1-disc())*100);
  const oilCap=8+2*S.lamp,oilCost=Math.ceil(oilCap-S.oil)*2;
- const rec=`<h3 class="s">Recovery (runs in real time, even while your crew is away)</h3><div class="row">`+
+ const rec=`<h3 class="s">Recovery</h3><div class="row">`+
   stBtn("b-tav","Stress relief","−4 stress each. Cost: "+cTav()+"g"+(dp?" (dormitory discount −"+dp+"%)":"")+"."+(done("tav")?" Done today.":""),S.gold<cTav()||!cTav()||done("tav"),"buy('tav')")+
   stBtn("b-doc","Clinic","+3 HP each. Cost: "+cDoc()+"g"+(dp?" (−"+dp+"%)":"")+"."+(done("doc")?" Done today.":""),S.gold<cDoc()||!cDoc()||done("doc"),"buy('doc')")+
   stBtn("b-sur","Surgery","Cure one injury. Cost: "+cSur()+"g.",S.gold<cSur()||!S.crew.some(w=>w.inj),"buy('sur')")+
@@ -2914,7 +2989,7 @@ function shopHtml(n,maxCrew){
   upBtn("sack","+1 carry per worker.")+
   upBtn("lamp","−4% danger, +2 max oil.")+
   stBtn("","Lamp oil","Now "+oil1(S.oil)+"/"+oilCap+". Refill cost: "+oilCost+"g.",S.oil>=oilCap||S.gold<oilCost,"buy('oil')")+`</div>`+
-  `<div class="row store-shortcuts"><button class="b shop-trigger" onclick="toggleFavours()" ${S.items.length>=6?"disabled":""}><b>Staff favours</b><small>Request departmental equipment</small></button><button class="b shop-trigger" onclick="openDeptWin('guild')"><b>Guild Hall</b><small>Dues, insurance, standing perks</small></button><button class="b shop-trigger" onclick="toggleRecruitment()" ${n>=maxCrew?"disabled":""}><b>Recruitment office</b><small>Review applicants and hire (${n}/${maxCrew})</small></button></div>`;
+  `<div class="row store-shortcuts"><button class="b shop-trigger" onclick="toggleFavours()" ${S.items.length>=6?"disabled":""}><b>Staff favours</b><small>Request departmental equipment</small></button><button class="b shop-trigger guild-shortcut" onclick="openDeptWin('guild')"><b>Guild Hall</b><small>Dues, insurance, standing perks</small></button><button class="b shop-trigger" onclick="toggleRecruitment()" ${n>=maxCrew?"disabled":""}><b>Recruitment office</b><small>Review applicants and hire (${n}/${maxCrew})</small></button></div>`;
  const biz=`<h3 class="s">The business</h3><div class="row">`+
   upBtn("mkt","Crates sell for +"+(UP.mkt.max>S.mkt?[4,4,4,3,3][S.mkt]:0)+"g more (now +"+mktB()+"g each).")+
   upBtn("dorm","+1 max HP for all. Leave: +"+(S.dorm<UP.dorm.max?Math.floor((S.dorm+1)/2):dormRestHP())+" HP, −"+(S.dorm<UP.dorm.max?3+((S.dorm+1)>=3?1:0)+((S.dorm+1)>=5?1:0):3+dormRestSt())+" stress. Recovery services 10% cheaper (now −"+dp+"%).")+`</div>`;
@@ -3015,8 +3090,8 @@ function deeper(){
  const P=party(),saving=Math.min(.5,P.filter(w=>w.k=="frugal").length*.25);
  T.oil-=Math.max(.25,1-(P.some(w=>w.role=="lamplighter")?.5:0)-saving);
  const wk=S.items.find(x=>x.n=="Maintenance emergency wick");
- if(wk){T.oil+=.5;S.items=S.items.filter(i=>i!==wk)}
- T.oil=oil1(T.oil);T.hit=[];T.res="";T.dlg=null;
+ if(wk){T.oil+=.5;S.items=S.items.filter(i=>i!==wk);T.pre=(T.pre||"")+" "+esc(wk.n)+" has burned out. "+esc(itd(wk.n).reprimand)}
+ T.oil=oil1(T.oil);T.hit=[];T.res="";T.resKind=null;T.dlg=null;
  {const zq=QUIRK[(T.contract||{}).id]||{};let zn="";
   if(T.depth===5){T.oil=oil1(T.oil-.25);zn="The Narrows: the ceiling drops and the lantern burns hard (−0.25 oil). Danger +3% from here down.";}
   else if(T.depth===8){zn="The Flooded Galleries: danger +6%. Heavy crates slow you down, so ambush chance now climbs with every crate carried.";}
@@ -3077,7 +3152,7 @@ function riskOf(c){
 const stk=c=>{
  if(c.p==null)return"";
  const T=S.trip,r=riskOf(c),g=Math.max(1,Math.round((c.g||1)*(1+.1*(T.depth-1))*[.8,1,1.25,1.5][light(T)]));
- return (r<.25?"Low":r<.45?"Medium":"High")+" risk ("+Math.round(r*100)+"%). Win: +"+g+" crate"+(g>1?"s":"")+". Fail: up to "+((c.h||1)+(T.depth/4|0))+" damage, +"+(c.s||0)+" stress.";
+ return `<span class="risk-mark">🗡️</span> ${Math.round(r*100)}% risk · Win: +${g} <span class="res-crate" aria-label="crates">📦</span>. Fail: up to ${(c.h||1)+(T.depth/4|0)} damage, +${c.s||0} stress.`;
 };
 
 function choose(i,win){
@@ -3135,14 +3210,14 @@ function choose(i,win){
   if(v.hp<=0)out+=" "+kill(v);
  }
  if(/ \+\d+ crate/.test(out)&&Math.random()<.1+.05*(S.pres||0)&&S.items.length<6){const d=pick(ITEMS.filter(q=>q.rank<=(S.pres||0)));if(S.items.some(x=>{const q=itd(x.n);return x.n==d.n||(q&&(q.y==d.y||(q.y[0]==="*"&&d.y[0]==="*")))})){S.gold+=8;out+=" You find a spare departmental issue, already have one, and sell it to Stores for scrap. +8g."}else{S.items.push({n:d.n,u:d.u});A("found");out+=" You also find a mislaid departmental issue: "+esc(d.n)+". Its return date was last Tuesday."}}
- if(/ \+\d+ crate/.test(out)&&Math.random()<.12){T.oil=Math.min(8+2*S.lamp,T.oil+2);out+=" You find a flask of lamp oil. +2 oil.";sfx("oilRefill")}
+ if(/ \+\d+ crate/.test(out)&&Math.random()<.12){T.oil=Math.min(8+2*S.lamp,T.oil+2);out+=" You find a flask of lamp oil. "+buttonResources("+2 oil")+".";sfx("oilRefill")}
  if(c.y=="f"&&!win)T.oil-=.5;
  if(T.oil<=0&&!T.dark){T.dark=true;party().forEach(w=>stUp(w));out+=" The lantern gutters out. +1 stress for everyone.";sfx("oilOut")}
  T.oil=oil1(T.oil);if(T.oil>0)T.dark=false;
  const gs=S.items.find(x=>x.n=="Stores Department sample sack");
- if(gs&&/ \+\d+ crate/.test(out)){S.items=S.items.filter(i=>i!==gs)}
+ if(gs&&/ \+\d+ crate/.test(out)){S.items=S.items.filter(i=>i!==gs);out+=" "+esc(gs.n)+" has been used. "+esc(itd(gs.n).reprimand);const gi=used.indexOf(gs);if(gi>=0)used.splice(gi,1)}
  if(used.some(x=>x.n=="Clerk's provisional exemption"))party().forEach(w=>stUp(w));
- used.forEach(x=>{S.items=S.items.filter(i=>i!==x);out+=" "+esc(x.n)+" has been used once and is now considered consumed. The department has been informed."});
+ used.forEach(x=>{S.items=S.items.filter(i=>i!==x);const d=itd(x.n);out+=" "+esc(x.n)+" has been used once. "+esc(d&&d.reprimand||"The department has been informed.")});
  P=party();
  const m=P.find(w=>w.role=="medic");
  if(m){const h=P.filter(w=>w.hp<w.max);if(h.length){pick(h).hp++;S.healsCount=(S.healsCount||0)+1;out+=" The medic patches someone up."}}
@@ -3230,7 +3305,7 @@ function home(pay){
   });
  }
  if(P.length==3&&P.every(w=>(w.trips||0)>=10))A("usual");
- S.crew.filter(w=>!T.party.includes(w.id)).forEach(w=>{w.hp=w.max;w.st=0});
+ // Crew left at headquarters do not recover automatically. Medical recovery must be purchased.
  if((S.r19Forms||0)<3&&S.day%2===0)S.r19Forms=(S.r19Forms||0)+1;
  if(S.day%2===0||computeStanding().rank>=3)generateRivalReport();
  computeStanding();
@@ -3240,7 +3315,7 @@ function home(pay){
  S.extractReport={day:S.day,depth:T.depth,ct:ct.name,quota:ct.quota||1,met:objMet,crates:T.crates,cap:cap(),price,docBonus,bonus:bg,arch:archBonus,earn,oil:oil1(T.oil),dep,alive,mult:xpMult,dead:S.dead.slice(T.deadStart==null?S.dead.length:T.deadStart),xp:xpRows,done:0};
  if(T.insured&&S.extractReport.dead.length){const r=20*S.extractReport.dead.length;S.gold+=r;S.extractReport.ins=r}
  if(T.bounty&&BOUNTIES[T.bounty]){const bo=BOUNTIES[T.bounty],dn=!!bo.test(T,alive,dep);S.extractReport.bounty={n:bo.n,done:dn,forms:bo.forms};if(dn){modRep("guildStanding",1);S.r19Forms=(S.r19Forms||0)+bo.forms}}
- S.msg=`${esc(n)}Returned from depth ${T.depth} (${esc(ct.name)}) with ${T.crates} crate${T.crates==1?"":"s"}, earning <b class="g">${earn}g</b>${objMet?" (quota met)":""}.${charterNote}`;
+ S.msg=`${esc(n)}Returned from depth ${T.depth} (${esc(ct.name)}) with 📦 ${T.crates} crate${T.crates==1?"":"s"}, earning <b class="g">${earn}g</b>${objMet?" (quota met)":""}.${charterNote}`;
  sfx("coin");
  end(1);
 }
@@ -3276,3 +3351,101 @@ boot();
 </script>
 </body>
 </html>
+<style>
+/* Resource marks sit beside values, never inside extra containers. */
+.g::before{content:"🪙";font-family:Arial,sans-serif;font-size:.78em;margin-right:.22em;vertical-align:.04em}
+.top-stat.crates label::before{content:"📦 ";font-size:1.05em}
+.top-stat.oil label::before{content:"";font-size:1.05em}
+.hp-mark{font-family:Arial,sans-serif;font-size:.9em;vertical-align:0}
+/* Warmer, ink-and-paper controls that sit naturally with Pirata One. */
+button.b{border:1px solid color-mix(in srgb,var(--ink) 72%,var(--gold));border-bottom:3px solid color-mix(in srgb,var(--ink) 72%,var(--gold));border-radius:2px;background:color-mix(in srgb,var(--card) 72%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);letter-spacing:.015em}
+button.b:hover:not(:disabled){border-color:var(--gold);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent)}
+h2,.s{letter-spacing:.025em}
+.s{font-family:"Pirata One",Georgia,serif;font-size:1.12rem;font-weight:400;opacity:1}
+.box{border-width:1px;border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.w{border-radius:2px}
+.dock-message{border:1px solid var(--gold);border-bottom-width:2px;border-radius:2px;background:var(--card);font-family:"Pirata One",Georgia,serif}
+.dock-message .logtag{font-family:"Pirata One",Georgia,serif;font-size:.85rem;font-weight:400;letter-spacing:.04em}
+</style>
+
+<style>
+/* Oil is a drop, not a barrel. */
+.oil-drop{display:inline-block;width:.56em;height:.76em;margin:0 .13em 0 .04em;vertical-align:-.08em;background:#171b19;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:inset -1px -1px 0 rgba(255,255,255,.16);position:relative}
+.top-stat.oil label::before{content:none}
+.risk-mark{color:var(--blood);filter:saturate(1.35);font-family:Arial,sans-serif}
+.dlg-risk{display:block;color:var(--blood);font-weight:700}
+.msglog-sheet{max-height:190px;overflow:hidden}
+#msglog-list{max-height:170px;overflow-y:auto}
+body.ticker-open main{padding-bottom:calc(30vh + 190px)}
+body.ticker-open .fight-overlay{bottom:calc(var(--dockH,110px) + 190px)}
+@media(max-width:600px){body.ticker-open main{padding-bottom:calc(30vh + 180px)}body.ticker-open .fight-overlay{bottom:calc(var(--dockH,110px) + 180px)}}
+</style>
+
+<style>
+/* v3.2: deployment is a compact dock action beside the ticker. */
+.dock-topline{display:flex;align-items:stretch;gap:6px;width:100%;min-width:0}
+.dock-topline .dock-message{flex:1 1 auto;width:auto;min-width:0;margin:0}
+#dock .dock-deploy{flex:0 0 auto;width:auto;max-width:none;min-height:30px;align-self:stretch;margin:0;padding:3px 12px;white-space:nowrap;font:400 .95rem "Pirata One",Georgia,serif;letter-spacing:.04em;border-radius:2px}
+#dock .dock-deploy:disabled{opacity:.42}
+#dock{gap:5px}
+.dock-message .dock-last{min-width:0;overflow:hidden;text-overflow:ellipsis}
+body.ticker-open main{padding-bottom:calc(30vh + 150px)}
+.msglog-sheet{max-height:148px}
+#msglog-list{max-height:128px}
+@media(max-width:600px){
+ .dock-topline{gap:4px}
+ #dock .dock-deploy{padding:3px 8px;font-size:.85rem}
+ .dock-message{font-size:.78rem}
+ .msglog-sheet{max-height:140px}
+ #msglog-list{max-height:120px}
+}
+
+/* Operations roster: compact condition meters, no clipped tooltip markup. */
+.opsgrid{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:7px}
+.opc{padding:7px 8px;gap:6px;border-width:1px;border-radius:2px}
+.opc-top{gap:8px;min-height:42px}
+.opc-face{flex-basis:40px;width:40px;height:40px}
+.opc-face svg{width:40px;height:40px}
+.opc-id b{display:block;font-size:1.05rem;line-height:1.05}
+.opc-id small{font-size:.72rem;margin-top:3px}
+.opc-t{font-size:.72rem;margin-top:3px}
+.opc-meters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opc-meter{min-width:0}
+.opc-meter>span{display:flex;align-items:baseline;justify-content:space-between;gap:3px;margin-bottom:3px;white-space:nowrap}
+.opc-meter>span b{font-size:.72rem;font-weight:700}
+.opc-meter>span small{font-size:.62rem;opacity:.65}
+.opc-meter .bar{height:5px;margin:0}
+.risk-mark{color:var(--blood);filter:saturate(1.3);font-size:1.05em;text-shadow:0 0 1px var(--blood)}
+.res-coin,.res-crate{display:inline-block;margin-left:.12em;font-family:Arial,sans-serif;font-size:.92em;vertical-align:-.02em}
+</style>
+
+<style>
+/* v3.3: persistent company particulars and clearer skill-name typography. */
+#dock{max-height:176px}
+.dock-company-status{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 14px;width:100%;padding:3px 8px 4px;background:color-mix(in srgb,var(--card) 88%,transparent);border-top:1px solid var(--line);color:var(--ink);font:400 .78rem Alegreya,Georgia,serif;line-height:1.2;text-align:center}
+.dock-company-status b{font:400 .9rem "Pirata One",Georgia,serif;color:var(--gold);letter-spacing:.025em}
+.dock-company-status i{font-style:normal;opacity:.76}
+.dock-company-status strong{font-weight:700}
+.skill-name{font-family:"Pirata One",Georgia,serif!important;font-weight:400!important;font-size:1.08em;letter-spacing:.015em}
+@media(max-width:600px){.dock-company-status{gap:2px 8px;font-size:.7rem;padding:3px 4px}.dock-company-status span{white-space:nowrap}}
+</style>
+
+<style>
+/* v3.4: make expedition resources glance-readable and surface field correspondence. */
+#top .top-stat.crates strong,#top .top-stat.oil strong{font-size:1.55rem!important;line-height:1.12;font-weight:700}
+#top .top-stat.crates label,#top .top-stat.oil label{font-size:.82rem;letter-spacing:.025em}
+#top .top-stat.crates,#top .top-stat.oil{padding-top:7px;padding-bottom:7px}
+#top .top-stat.oil .oil-drop{width:.68em;height:.9em}
+.dispatch-panel{margin:12px 0 16px;padding:10px 11px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent)}
+.dispatch-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:8px}
+.dispatch-head h3{margin:0}
+.dispatch-head .tag{margin:0}
+.dispatch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dispatch-column{min-width:0}
+.dispatch-column h4{font:400 1rem "Pirata One",Georgia,serif;color:var(--gold);margin:2px 0 6px}
+.dispatch-column .jent{margin:4px 0}
+.dispatch-column .rival-note{margin:4px 0 7px;padding:5px 7px;border-left:2px solid var(--gold);background:color-mix(in srgb,var(--card) 88%,transparent)}
+.dispatch-column .rival-note p{margin:3px 0;font-size:.88rem}
+.dispatch-column>.b{margin-top:5px;width:100%}
+@media(max-width:620px){.dispatch-grid{grid-template-columns:1fr}.dispatch-panel{padding:8px}}
+</style>
