@@ -272,6 +272,17 @@ small,p,td,th,li{font-family:Alegreya,Georgia,serif}
 .dlg-preview.partial{border-color:var(--gold)}
 .dlg-preview.failure{border-color:var(--blood)}
 @media(max-width:520px){.fight-overlay{padding:7px;inset:0 0 max(112px,15vh)}.fight-window{max-height:calc(100% - 8px)}.fight-window>.fight-scroll{padding:7px 9px 12px}}
+/* ===== Mobile dock: stats in normal flow, dock = action + 1-2 line notice ===== */
+@media(max-width:600px){
+#dock{max-height:112px;gap:4px;padding:0 8px calc(8px + env(safe-area-inset-bottom,0px))}
+#dock.exp{max-height:42vh}
+#dock .dock-deploy{min-height:44px;width:min(320px,100%);max-width:none}
+.dock-message{margin:0;padding:4px 8px;font-size:.9rem;line-height:1.25;max-height:40px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-overflow:ellipsis;cursor:pointer}
+.dock-message.open{max-height:none;overflow:auto;display:block;-webkit-line-clamp:unset}
+main{padding-bottom:128px}
+.fight-overlay{inset:0 0 112px}
+#app>#top{margin-bottom:10px}
+}
 </style>
 </head>
 <body>
@@ -286,7 +297,7 @@ const oil1=n=>Math.round(Math.max(0,n)*10)/10;
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
 /* ===== v2.7 Audio Engine ===== */
-let mute=false,ac,masterBus,compNode,noiseBuf,activeVoices=0,dr,settingsOpen=false,resetConfirm=false;
+let mute=false,ac,masterBus,compNode,noiseBuf,activeVoices=0,settingsOpen=false,resetConfirm=false;
 const MAX_VOICES=10;
 function ensureAudio(){
  try{
@@ -307,7 +318,7 @@ function ensureAudio(){
 }
 ["pointerdown","keydown"].forEach(ev=>window.addEventListener(ev,()=>{
  if(mute)return;
- if(!ac){if(ensureAudio())drone()}
+ if(!ac)ensureAudio();
  else if(ac.state==="suspended")ac.resume();
 },{passive:true}));
 function getNoise(){
@@ -357,7 +368,7 @@ function snd(f,d){tone(f,d||0.15,"triangle",0.06)}
 function toggleMute(){
  mute=!mute;
  if(ac&&masterBus)masterBus.gain.setTargetAtTime(mute?0:0.85,ac.currentTime,0.03);
- drone();render();
+ render();
 }
 function sfx(name){
  if(mute)return;
@@ -401,66 +412,6 @@ function sfx(name){
   case"default":tone(160,0.22,"sawtooth",0.07,0,98,600);tone(110,0.32,"triangle",0.08,0.12,68);break;
  }
 }
-function drone(){
- try{
-  if(mute||!S||S.screen==="intro"||S.over){
-   if(dr&&ac){
-    dr.g1.gain.setTargetAtTime(0,ac.currentTime,0.2);
-    dr.g2.gain.setTargetAtTime(0,ac.currentTime,0.2);
-    dr.gn.gain.setTargetAtTime(0,ac.currentTime,0.2);
-   }
-   return;
-  }
-  if(!ac)return;
-  if(ac.state==="suspended")ac.resume();
-  if(!masterBus)ensureAudio();
-  if(!dr){
-   const o1=ac.createOscillator(),o2=ac.createOscillator(),lfo=ac.createOscillator();
-   const flt=ac.createBiquadFilter(),nfl=ac.createBiquadFilter();
-   const g1=ac.createGain(),g2=ac.createGain(),gn=ac.createGain(),lg=ac.createGain();
-   o1.type="triangle";o2.type="sine";lfo.type="sine";
-   flt.type="lowpass";flt.frequency.value=180;flt.Q.value=1.5;
-   nfl.type="bandpass";nfl.frequency.value=420;nfl.Q.value=0.9;
-   o1.frequency.value=55;o2.frequency.value=27.5;lfo.frequency.value=0.22;
-   g1.gain.value=0;g2.gain.value=0;gn.gain.value=0;lg.gain.value=28;
-   lfo.connect(lg);lg.connect(flt.frequency);
-   o1.connect(flt);o2.connect(flt);flt.connect(g1);
-   o2.connect(g2);
-   g1.connect(masterBus);g2.connect(masterBus);
-   const nb=getNoise();
-   if(nb){const ns=ac.createBufferSource();ns.buffer=nb;ns.loop=true;ns.connect(nfl);nfl.connect(gn);gn.connect(masterBus);ns.start()}
-   o1.start();o2.start();lfo.start();
-   dr={o1,o2,lfo,flt,nfl,g1,g2,gn};
-  }
-  const t=ac.currentTime;
-  if(S.trip){
-   const T=S.trip,f=Math.max(0,Math.min(1,T.oil/(8+2*S.lamp)));
-   const depthRatio=Math.min(1,(T.depth-1)/14+(S.round-1)*0.1);
-   const baseFreq=46+18*f-8*depthRatio+(T.cb?-4:0);
-   const cutoff=T.cb?240:T.dlg?190:120+140*f;
-   const mainVol=(T.cb?0.022:T.dlg?0.014:0.016)*(0.55+0.45*f);
-   const subVol=0.012+0.012*(1-f)+0.008*depthRatio;
-   const noiseVol=T.oil>0?(0.005+0.01*f):0.009;
-   const noiseFreq=T.oil>0?(380+340*f):220;
-   dr.o1.frequency.setTargetAtTime(baseFreq,t,0.45);
-   dr.o2.frequency.setTargetAtTime(baseFreq*0.5,t,0.45);
-   dr.flt.frequency.setTargetAtTime(cutoff,t,0.45);
-   dr.nfl.frequency.setTargetAtTime(noiseFreq,t,0.45);
-   dr.g1.gain.setTargetAtTime(mainVol,t,0.45);
-   dr.g2.gain.setTargetAtTime(subVol,t,0.45);
-   dr.gn.gain.setTargetAtTime(noiseVol,t,0.45);
-  }else{
-   dr.o1.frequency.setTargetAtTime(58,t,0.5);
-   dr.o2.frequency.setTargetAtTime(29,t,0.5);
-   dr.flt.frequency.setTargetAtTime(110,t,0.5);
-   dr.nfl.frequency.setTargetAtTime(320,t,0.5);
-   dr.g1.gain.setTargetAtTime(0.005,t,0.5);
-   dr.g2.gain.setTargetAtTime(0.003,t,0.5);
-   dr.gn.gain.setTargetAtTime(0.004,t,0.5);
-  }
- }catch(e){}
-}
-
 const ROLES={
  hauler:{c:"#8a6a3b",cap:4,d:"Carries the most"},
  scout:{c:"#4f7a5a",cap:2,d:"Lowers danger; reads intentions"},
@@ -2162,6 +2113,7 @@ function rest(){
 
 const tabs=()=>`<div class="row">${[["roster","Roster"],["ops","Operations"],["journal","Records Office"]].map(t=>`<button class="b tab${(t[0]==="journal"?S.screen==="journal":(S.screen==="base")&&(S.tab||"roster")==t[0])?" on":""}" onclick="${t[0]==="journal"?"S.screen='journal'":`S.tab='${t[0]}';S.inspect=null;S.screen='base'`};sfx('paperClick');render()">${t[1]}</button>`).join("")}</div>`;
 
+const MOBILE_Q=window.matchMedia("(max-width:600px)");
 function dock(){
  if(!S||S.screen=="intro"||S.over)return"";
  let message="";
@@ -2171,9 +2123,9 @@ function dock(){
   const parts=[T.res,T.cb&&T.cb.log&&T.cb.log.length?esc(T.cb.log[T.cb.log.length-1]):""];
   message=parts.filter(Boolean).join("<br>");
  }
- const notice=message?`<div class="dock-message note">${message}</div>`:"";
+ const notice=message?`<div class="dock-message note" onclick="this.classList.toggle('open');$('#dock').classList.toggle('exp')">${message}</div>`:"";
  const deploy=(!S.trip&&S.screen==="base")?`<button class="b dock-deploy" onclick="go()" ${S.sel.length?"":"disabled"}>Deploy ${S.sel.length} worker${S.sel.length==1?"":"s"}</button>`:"";
- return notice+hdr()+deploy;
+ return notice+(MOBILE_Q.matches?"":hdr())+deploy;
 }
 
 function stage(T){const B=T.cb,P=party(),fx=B.fx||{};delete B.fx;
@@ -2393,9 +2345,10 @@ function render(){
  if(settingsOpen&&S)$("#app").insertAdjacentHTML("beforeend",settingsMarkup());
  if(S)$("#app").insertAdjacentHTML("beforeend",personnelWindowMarkup());
  if(S)$("#app").insertAdjacentHTML("beforeend",departmentWindowMarkup());
+ if(S&&S.screen!=="intro"&&!S.over&&MOBILE_Q.matches)$("#app").insertAdjacentHTML("afterbegin",hdr());
  $("#dock").innerHTML=dock();
- drone();
 }
+MOBILE_Q.addEventListener&&MOBILE_Q.addEventListener("change",()=>{if(S)render()});
 
 function dlgPackPreview(pack){
  const effects=[];
