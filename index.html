@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Reliables</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#dfe3d6;--ink:#232a27;--card:#eef0e6;--line:#7c877c;--gold:#8a6410;--blood:#a8403a;--moss:#4f7a5a;--btn:#232a27;--btnink:#eef0e6;
@@ -511,6 +512,12 @@ button.b>small,.row .b>small{font-size:.74rem;line-height:1.16;color:inherit;opa
 .shop-option .item-picture.favour-glyph{width:28px;height:28px;margin:0 auto 2px}
 .shop-option .item-picture.favour-glyph svg{width:23px;height:23px}
 
+
+
+/* COMPANY INTEL PATCH */
+#intelTabs{display:flex;gap:6px;margin:8px 0 12px}
+#intelTabs button{flex:1}
+.intelbox{padding:10px;border:1px solid #8C7F5B;background:rgba(0,0,0,.12);margin-bottom:8px}
 
 </style>
 </head>
@@ -1386,7 +1393,7 @@ const sneakQualified=()=>party().some(w=>w.k==="nimble")||S.items.some(x=>x.n===
 const LEGACY_ITEMS={"Rusty sword":"Security's confiscated baton","Silver tongue medal":"Agatha's hand mirror","Skeleton key set":"Janitor's good broom","Lucky coin":"Auditor's lucky stamp","Oil-soaked wick":"Maintenance emergency wick","Gilded sack":"Stores Department sample sack","Cursed ring":"Clerk's provisional exemption"};
 const itd=n=>ITEMS.find(i=>i.n==(LEGACY_ITEMS[n]||n)),itm=c=>S.items.filter(x=>{const d=itd(x.n);return d&&(d.y==c.y||d.y[0]=="*")}).sort((a,b)=>itd(b.n).r-itd(a.n).r).slice(0,1);
 const sat=()=>S.items.length?`<h2>Staff-issued equipment</h2><div class="box"><p class="tag">Every issue is single-use. The departments insist that “used up” and “returned” are legally distinct outcomes.</p>${S.items.map(x=>`<p><span class="item-inline favour-glyph" aria-hidden="true">${favourGlyph(itd(x.n))}</span> <b>${esc(itd(x.n).n)}</b> (single use): ${esc(itd(x.n).d)}</p>`).join("")}</div>`:"";
-function favourShop(){const own=S.items.map(x=>itd(x.n)).filter(Boolean);return `<div class="box"><p>Staff will lend you useful objects free of charge, for one approved use. The departments are relaxed about issuing property and considerably less relaxed about what happens to it.</p><div class="row">${ITEMS.map(d=>{const held=own.some(x=>x.y===d.y||(x.y[0]==="*"&&d.y[0]==="*"));const locked=(S.pres||0)<d.rank;const full=S.items.length>=6;const status=locked?`Available at rank ${d.rank}`:held?"Already issued":full?"Satchel full":"FREE · one use";return `<button class="b shop-option" onclick="requestFavor('${d.id}')" ${held||locked||full?"disabled":""}><span class="item-picture favour-glyph" aria-hidden="true">${favourGlyph(d)}</span><b>${esc(d.n)}</b><small>${esc(d.d)}</small><small>${esc(status)}</small></button>`}).join("")}</div><p class="tag">Issuance is free. Accountability is billed separately, in writing.</p></div>`}
+function favourShop(){const own=S.items.map(x=>itd(x.n)).filter(Boolean);return `<div class="box"><div class="note">Staff will lend you useful objects free of charge, for one approved use. The departments are relaxed about issuing property and considerably less relaxed about what happens to it.</div><div class="row">${ITEMS.map(d=>{const held=own.some(x=>x.y===d.y||(x.y[0]==="*"&&d.y[0]==="*"));const locked=(S.pres||0)<d.rank;const full=S.items.length>=6;const status=locked?`Available at rank ${d.rank}`:held?"Already issued":full?"Satchel full":"FREE · one use";return `<button class="b shop-option" onclick="requestFavor('${d.id}')" ${held||locked||full?"disabled":""}><span class="item-picture favour-glyph" aria-hidden="true">${favourGlyph(d)}</span><b>${esc(d.n)}</b><small>${esc(d.d)}</small><small>${esc(status)}</small></button>`}).join("")}</div><p class="tag">Issuance is free. Accountability is billed separately, in writing.</p></div>`}
 const RECRUIT_GRADE=["General applicant","Qualified specialist","Senior specialist","Exceptional specialist"];
 const recruitCost=r=>35+20*(RN[r]||0);
 function refreshRecruitment(){
@@ -1401,7 +1408,7 @@ function toggleRecruitment(){S.deptWin=null;S.recruitShop=!S.recruitShop;if(S.re
 function recruitmentShop(){
  const offers=S.recruitOffers||[];
  const maxCrew=8+((S.projects&&S.projects.hq)?1:0);
- return `<div class="box"><p class="recruit-intro">The Bank maintains a list of people who have expressed an interest in employment. Some have qualifications. Others have references. A few have both, which has made them difficult to place.</p><p class="tag">Current applicants · Day ${S.day} · Hiring limit: ${Math.max(0,maxCrew-S.crew.length)} place${Math.max(0,maxCrew-S.crew.length)===1?"":"s"}</p>${offers.length?`<div class="recruit-grid">${offers.map(w=>{const tier=RN[w.role]||0,cost=recruitCost(w.role),blocked=S.crew.length>=maxCrew||S.gold<cost;return `<div class="recruit-card"><div class="recruit-tier">${RECRUIT_GRADE[tier]} · ${RANKS[tier]}</div>${card(w,"",null)}<button class="b shop-option" onclick="hireCandidate(${w.id})" ${blocked?"disabled":""}><b>Hire ${esc(w.name)}</b><small>${esc(ROLES[w.role].d)}</small><small>${cost}g · ${blocked?(S.crew.length>=maxCrew?"Company roster full":"Insufficient funds"):"Available immediately"}</small></button></div>`}).join("")}</div>`:`<p>No applicants remain on today's list. Recruitment is a slow process, particularly when conducted by the Bank.</p>`}<p class="tag">New applicants arrive tomorrow. The present ones have already been disappointed.</p></div>`
+ return `<div class="box"><div class="note">The Bank maintains a list of people who have expressed an interest in employment. Some have qualifications. Others have references. A few have both, which has made them difficult to place.</div><p class="tag">Current applicants · Day ${S.day} · Hiring limit: ${Math.max(0,maxCrew-S.crew.length)} place${Math.max(0,maxCrew-S.crew.length)===1?"":"s"}</p>${offers.length?`<div class="recruit-grid">${offers.map(w=>{const tier=RN[w.role]||0,cost=recruitCost(w.role),blocked=S.crew.length>=maxCrew||S.gold<cost;return `<div class="recruit-card"><div class="recruit-tier">${RECRUIT_GRADE[tier]} · ${RANKS[tier]}</div>${card(w,"",null)}<button class="b shop-option" onclick="hireCandidate(${w.id})" ${blocked?"disabled":""}><b>Hire ${esc(w.name)}</b><small>${esc(ROLES[w.role].d)}</small><small>${cost}g · ${blocked?(S.crew.length>=maxCrew?"Company roster full":"Insufficient funds"):"Available immediately"}</small></button></div>`}).join("")}</div>`:`<p>No applicants remain on today's list. Recruitment is a slow process, particularly when conducted by the Bank.</p>`}<p class="tag">New applicants arrive tomorrow. The present ones have already been disappointed.</p></div>`
 }
 function hireCandidate(id){const maxCrew=8+((S.projects&&S.projects.hq)?1:0);const i=(S.recruitOffers||[]).findIndex(w=>w.id===id);if(i<0||S.trip||S.crew.length>=maxCrew)return;const w=S.recruitOffers[i],cost=recruitCost(w.role);if(S.gold<cost)return;S.gold-=cost;S.spent=1;S.sp=(S.sp||0)+cost;S.crew.push(w);if(w.cand){w.cand=0;w.max+=(S.dorm||0);w.hp+=(S.dorm||0)}S.recruitOffers.splice(i,1);A("hire");S.msg=`${esc(w.name)} has joined the company as ${esc(w.role)}. Their references have been accepted provisionally.`;sfx("stamp");render()}
 
@@ -2590,7 +2597,7 @@ function logMsg(cur,trip){
 }
 function logMarkup(){
  const L=(S&&S.mlog)||[];
- return `<section class="msglog-sheet" role="region" aria-label="Company ticker history"><div id="msglog-list">${L.length?L.map(e=>`<p class="lg ${e.k==="T"?"trp":"crew"}"><b>${e.k==="T"?"TRIP":"HQ"} · D${e.d}</b> ${e.t}</p>`).join(""):'<p class="tag">No notices have been received. This should not be interpreted as evidence that nothing happened.</p>'}</div></section>`;
+ return `<section class="msglog-sheet" role="region" aria-label="Company ticker history"><div id="msglog-list">${L.length?L.map(e=>`<p class="lg ${e.k==="T"?"trp":"crew"}"><b>${e.k==="T"?"Trip":"HQ"} · Day ${e.d}</b> ${e.t}</p>`).join(""):'<p class="tag">No notices have been received. This should not be interpreted as evidence that nothing happened.</p>'}</div></section>`;
 }
 function toggleLog(){
  logOpen=!logOpen;
@@ -2605,7 +2612,7 @@ function dock(){
  const lastLog=(S.mlog||[]).slice(-1)[0];
  const resultKind=T&&T.resKind;
  const resultLabel=resultKind?`<span class="dlg-result-label ${resultKind}">${resultKind==="success"?"AGREED":resultKind==="partial"?"PARTIAL":resultKind==="damage"?"CREW HURT":resultKind==="fight"?"FIGHT": "FAILED"}</span>`:"";
- const notice=`<button class="dock-message" title="${logOpen?"Close":"Open"} ticker history" aria-expanded="${logOpen}" onclick="toggleLog()"><b class="logtag">TICKER · ${S.mlog.length}</b><span class="dock-last">${resultLabel}${lastLog?`${lastLog.k==="T"?"TRIP":"HQ"} · D${lastLog.d} · ${esc(lastLog.t.replace(/<[^>]*>/g,""))}`:"No notices yet. The company is enjoying a brief administrative silence."}</span></button>`;
+ const notice=`<button class="dock-message" title="${logOpen?"Close":"Open"} ticker history" aria-expanded="${logOpen}" onclick="toggleLog()"><b class="logtag">Ticker</b><span class="dock-last">${resultLabel}${lastLog?`${esc(lastLog.t.replace(/<[^>]*>/g,""))}`:"No notices yet. The company is enjoying a brief administrative silence."}</span></button>`;
  const deploy=(!S.trip&&S.screen==="base")?`<button class="b dock-deploy" onclick="go()" ${S.sel.length?"":"disabled"}>↧ DEPLOY · ${S.sel.length}</button>`:"";
  const st=computeStanding(),maint=dailyMaintenanceCost();
  const status=`<div class="dock-company-status"><span><b>Standing</b> · Rank ${st.rank} — ${esc(st.title)} <i>(${esc(st.pressure)})</i></span><span><b>Forms R-19</b> · ${S.r19Forms||0}</span><span><b>Daily maintenance</b> · <strong class="d">${maint}g</strong></span></div>`;
@@ -2870,9 +2877,9 @@ function toggleInsurance(){
 function guildPanel(){
  ensureRep();const g=gS(),used=S.guildDay===S.day,max=g>=5;
  const perks=[[1,"Registered","Hazard insurance and Official Recovery contracts."],[2,"In Good Standing","Clinic and surgery cost 15% less; +1 Form R-19 every 3 days."],[3,"Accredited","Safe extraction costs 20% less; required for the Permanent Charter."],[4,"Board Fellow","Guild commissions pay +15% bonus gold."]];
- const pk=perks.map(x=>`<p class="lg ${g>=x[0]?"crew":"foe"}" style="opacity:${g>=x[0]?1:.55}"><b>+${x[0]}</b> <b>${x[1]}:</b> ${x[2]}</p>`).join("");
- const bad=g<=-2?`<p class="lg foe"><b>Censured</b> Surprise audits add +1 stress on return and safe extraction costs 25% more. Pay dues or file Form R-19 to recover.</p>`:"";
- return `<div class="box"><p class="tag">Safety, certification and dues. The Bank wants crates; the Guild wants paperwork.</p><p style="text-align:center">Standing: <b>${g>0?"+":""}${g}</b> · ${gTier(g)} · Form R-19s held: <b>${S.r19Forms||0}</b></p>${bad}${pk}<div class="row" style="margin-top:8px">${stBtn("","Pay Guild dues · "+duesCost()+"g",max?"Standing is already at maximum.":used?"One advance per day.":"Advance standing by 1.",max||used||S.gold<duesCost(),"guildAdvance('gold')")}${stBtn("","File 2 Form R-19",max?"Standing is already at maximum.":used?"One advance per day.":"Turn in two signed copies to advance standing by 1.",max||used||(S.r19Forms||0)<2,"guildAdvance('forms')")}${stBtn("",S.insured?"Hazard policy active · cancel (refund 15g)":"Hazard insurance · 15g",S.insured?"Covers your next expedition.":g<1?"Requires standing +1.":"Single run. If anyone dies, the Guild repays 20g per casualty.",!S.insured&&(g<1||S.gold<15),"toggleInsurance()")}</div>${guildExtras()}</div>`;
+ const pk=`<div class="perk-grid">`+perks.map(x=>`<div class="perk${g>=x[0]?" on":" locked"}"><b>${x[1]}</b><small>${x[2]}</small><small class="meta">${g>=x[0]?"Unlocked":"Requires standing +"+x[0]}</small></div>`).join("")+`</div>`;
+ const bad=g<=-2?`<div class="perk-grid"><div class="perk bad"><b>Censured</b><small>Surprise audits add +1 stress on return and safe extraction costs 25% more. Pay dues or file Form R-19 to recover.</small><small class="meta">Standing ${g}</small></div></div>`:"";
+ return `<div class="box"><div class="note">Safety, certification and dues. The Bank wants crates; the Guild wants paperwork.</div><div class="tag">Standing ${g>0?"+":""}${g} · ${gTier(g)} · Form R-19s held: ${S.r19Forms||0}</div>${bad}${pk}<div class="row">${stBtn("","Pay Guild dues · "+duesCost()+"g",max?"Standing is already at maximum.":used?"One advance per day.":"Advance standing by 1.",max||used||S.gold<duesCost(),"guildAdvance('gold')")}${stBtn("","File 2 Form R-19",max?"Standing is already at maximum.":used?"One advance per day.":"Turn in two signed copies to advance standing by 1.",max||used||(S.r19Forms||0)<2,"guildAdvance('forms')")}${stBtn("",S.insured?"Hazard policy active · cancel (refund 15g)":"Hazard insurance · 15g",S.insured?"Covers your next expedition.":g<1?"Requires standing +1.":"Single run. If anyone dies, the Guild repays 20g per casualty.",!S.insured&&(g<1||S.gold<15),"toggleInsurance()")}</div>${guildExtras()}</div>`;
 }
 function deptShell(title,body,close,label,mark=""){
  const seal=mark?`<span class="department-identity-mark" aria-hidden="true">${officeGlyph(mark)}</span>`:"";
@@ -2903,23 +2910,23 @@ function hdr(){
  const depth=exp?`<span class="substat">Depth ${T.depth}/${maxD()}</span>`:"";
  const crates=exp?`<span class="top-stat crates"><label data-s="Crates">Crates · ${Math.round((18+mktB())*(1+.08*(T.depth-1)))}g each</label><strong>${T.crates}/${cap()}</strong></span>`:"";
  const oil=exp?`<span class="top-stat oil"><label data-s="Oil">Oil</label><strong>${OIL} ${oil1(T.oil)}/${8+2*S.lamp}</strong><span class="substat">${LN[light(T)]} · ${LD[light(T)]}</span></span>`:`<span class="top-stat oil"><label data-s="Oil">Oil</label><strong>${OIL} ${oil1(S.oil)}/${8+2*S.lamp}</strong></span>`;
- return `<div id="top"><span class="top-stat level"><label>Current location · Rank ${st.rank}</label><strong>${esc(ZONES[S.round-1])}</strong><span class="substat">${esc(st.title)}${depth?" · "+depth.replace(/<[^>]+>/g,""):""}</span></span><span class="top-stat"><label>Company rank</label><strong>${RANKS[Math.min(S.pres||0,5)]}</strong></span><span class="top-stat"><label>Day</label><strong>${S.day} <small style="font:400 .72em Alegreya,Georgia,serif">of ${S.due-1}</small></strong></span><span class="top-stat"><label data-s="Funds">Company funds</label><strong class="g">${S.gold}g</strong></span>${crates}<span class="top-oil-tools">${oil}<button class="b top-action settings-cog" aria-label="Settings" title="Company settings" onclick="settingsOpen=!settingsOpen;resetConfirm=false;sfx(settingsOpen?'panelOpen':'panelClose');render()">⚙</button></span><span class="top-stat debt"><label data-s="Debt · due D${S.due}">Outstanding debt · due day ${S.due}</label><strong class="d">${S.debt}g <small style="font:400 .68em Alegreya,Georgia,serif">· ${Math.max(0,S.debt-S.gold)}g still needed · ${S.due-S.day} days left</small></strong><i class="m"><u style="width:${Math.min(100,S.gold/S.debt*100)}%"></u></i></span>${S.trip||S.screen=="bank"?"":`<button class="b top-action" onclick="S.screen=S.screen=='rec'?'base':'rec';sfx('paperClick');render()">Records</button>`}</div>`;
+ return `<div id="top"><span class="top-stat level"><label>Current location · Rank ${st.rank}</label><strong>${esc(ZONES[S.round-1])}</strong><span class="substat">${esc(st.title)}${depth?" · "+depth.replace(/<[^>]+>/g,""):""}</span></span><span class="top-stat"><label>Company rank</label><strong>${RANKS[Math.min(S.pres||0,5)]}</strong></span><span class="top-stat"><label>Day</label><strong>${S.day} <small style="font:400 .72em Alegreya,Georgia,serif">of ${S.due-1}</small></strong></span><span class="top-stat"><label data-s="Funds">Company funds</label><strong class="g">${S.gold}g</strong></span>${crates}<span class="top-oil-tools">${oil}<button class="b top-action settings-cog" aria-label="Settings" title="Company settings" onclick="settingsOpen=!settingsOpen;resetConfirm=false;sfx(settingsOpen?'panelOpen':'panelClose');render()">⚙</button></span><span class="top-stat debt"><label data-s="Debt · day ${S.due}">Outstanding debt · due day ${S.due}</label><strong class="d">${S.debt}g <small style="font:400 .68em Alegreya,Georgia,serif">· ${Math.max(0,S.debt-S.gold)}g still needed · ${S.due-S.day} days left</small></strong><i class="m"><u style="width:${Math.min(100,S.gold/S.debt*100)}%"></u></i></span>${S.trip||S.screen=="bank"?"":`<button class="b top-action" onclick="S.screen=S.screen=='rec'?'base':'rec';sfx('paperClick');render()">Records</button>`}</div>`;
 }
 
 function toggleTheme(){const root=document.documentElement;const next=root.getAttribute("data-theme")==="light"?"dark":"light";root.setAttribute("data-theme",next);try{localStorage.setItem("rel_theme",next)}catch(e){}sfx("paperClick");render()}
-function settingsMarkup(){const lightMode=document.documentElement.getAttribute("data-theme")==="light";return `<div id="settings-panel" onclick="if(event.target===this){settingsOpen=false;resetConfirm=false;sfx('panelClose');render()}"><section class="settings-sheet"><div class="close-header"><h2>Company settings</h2><button class="b filebtn" onclick="settingsOpen=false;resetConfirm=false;sfx('panelClose');render()">Close</button></div><div class="settings-row"><div><b>Sound</b><p>Enable or silence game audio</p></div><button class="b settings-choice" onclick="toggleMute()">${mute?"Muted":"Enabled"}</button></div><div class="settings-row"><div><b>Display</b><p>Choose the company's paperwork appearance</p></div><button class="b settings-choice" onclick="toggleTheme()">${lightMode?"Light mode":"Dark mode"}</button></div><div class="settings-row" style="display:block"><b>Company administration</b><p>Close the current company and begin again. Existing progress will be lost.</p><div class="settings-actions" style="margin-top:10px">${resetConfirm?`<button class="b settings-danger" onclick="settingsOpen=false;resetConfirm=false;init()">Confirm: start a new company</button><button class="b" onclick="resetConfirm=false;sfx('paperClick');render()">Cancel</button>`:`<button class="b settings-danger" onclick="resetConfirm=true;sfx('paperClick');render()">Start a new company</button>`}</div></div><div class="settings-version">The Reliables · Version 5.0</div></section></div>`}
+function settingsMarkup(){const lightMode=document.documentElement.getAttribute("data-theme")==="light";return `<div id="settings-panel" onclick="if(event.target===this){settingsOpen=false;resetConfirm=false;sfx('panelClose');render()}"><section class="settings-sheet"><div class="close-header"><h2>Company settings</h2><button class="b filebtn" onclick="settingsOpen=false;resetConfirm=false;sfx('panelClose');render()">Close</button></div><div class="settings-row"><div><b>Sound</b><p>Enable or silence game audio</p></div><button class="b settings-choice" onclick="toggleMute()">${mute?"Muted":"Enabled"}</button></div><div class="settings-row"><div><b>Display</b><p>Choose the company's paperwork appearance</p></div><button class="b settings-choice" onclick="toggleTheme()">${lightMode?"Light mode":"Dark mode"}</button></div><div class="settings-row" style="display:block"><b>Company administration</b><p>Close the current company and begin again. Existing progress will be lost.</p><div class="settings-actions" style="margin-top:10px">${resetConfirm?`<button class="b settings-danger" onclick="settingsOpen=false;resetConfirm=false;init()">Confirm: start a new company</button><button class="b" onclick="resetConfirm=false;sfx('paperClick');render()">Cancel</button>`:`<button class="b settings-danger" onclick="resetConfirm=true;sfx('paperClick');render()">Start a new company</button>`}</div></div><div class="settings-version">The Reliables: Dispatch Office · skin build on v5.0</div></section></div>`}
 
 function projectsPanel(){
  const st=computeStanding();
  const totalTrips=(S.crew||[]).reduce((a,w)=>a+(w.trips||0),0)+(S.retired||[]).reduce((a,r)=>a+(r.trips||0),0);
  const a0=S.activeProject,ap=a0&&MAJOR_PROJECTS.find(x=>x.id===a0.id);
- const banner=ap?`<div class="note" style="text-align:left;border:2px solid var(--gold);padding:6px;margin-bottom:6px"><b>Under construction:</b> ${esc(ap.name)} · <b>${dayWord(a0.daysLeft)}</b> remaining (ready around Day ${S.day+a0.daysLeft}). Only one project can be built at a time, and its benefits start when it is finished.</div>`:(S.projNote?`<div class="note" style="text-align:left;margin-bottom:6px">${S.projNote}</div>`:`<div class="note" style="text-align:left;margin-bottom:6px"><small>One project at a time. Costs are paid up front, and benefits start when construction finishes (days pass when you rest or return from an expedition).</small></div>`);
- return `<div class="box" style="text-align:left">${banner}${MAJOR_PROJECTS.map(p=>{
+ const banner=ap?`<div class="note"><b>Under construction:</b> ${esc(ap.name)} · <b>${dayWord(a0.daysLeft)}</b> remaining (ready around Day ${S.day+a0.daysLeft}). Only one project can be built at a time, and its benefits start when it is finished.</div>`:(S.projNote?`<div class="note">${S.projNote}</div>`:`<div class="note"><small>One project at a time. Costs are paid up front, and benefits start when construction finishes (days pass when you rest or return from an expedition).</small></div>`);
+ return `<div class="box">${banner}${MAJOR_PROJECTS.map(p=>{
    const done=!!(S.projects&&S.projects[p.id]);
    const act=S.activeProject,building=!!act&&act.id===p.id,busy=!!act&&!building;
    const ok=!busy&&!building&&S.gold>=p.goldCost&&st.rank>=p.minStanding&&totalTrips>=p.minTrips&&(S.clues||[]).length>=p.reqClues&&(S.healsCount||0)>=p.reqHeals&&(S.retired||[]).length>=p.reqRetired;
    const reqs=[`Rank ${p.minStanding}+`,`${p.minTrips} trips`,...(p.reqClues?[`${p.reqClues} records`]:[]),...(p.reqHeals?[`${p.reqHeals} medical acts`]:[]),...(p.reqRetired?[`${p.reqRetired} retired staff`]:[])].join(" · ");
-   return `<div class="proj-card"><div class="proj-head"><div><b>${esc(p.name)}</b> — <span class="g">${p.goldCost}g</span> <small>(${esc(reqs)} · ${dayWord(p.buildDays)} to build)</small><br><small>${esc(p.desc)}</small></div><button class="b filebtn" onclick="buildProject('${p.id}')" ${done||!ok?"disabled":""}>${done?"Built":building?"Building · "+dayWord(act.daysLeft)+" left":busy?"Slot busy":"Commission"}</button></div></div>`;
+   return `<div class="proj-card"><div class="proj-head"><div class="proj-body"><b>${esc(p.name)}</b><small>${esc(p.desc)}</small><small class="meta">${p.goldCost}g · ${esc(reqs)} · ${dayWord(p.buildDays)} to build</small></div><button class="b filebtn" onclick="buildProject('${p.id}')" ${done||!ok?"disabled":""}>${done?"Built":building?"Building · "+dayWord(act.daysLeft)+" left":busy?"Slot busy":"Commission"}</button></div></div>`;
   }).join("")}`;
 }
 
@@ -3046,7 +3053,7 @@ function render0(){
   const retLabel=B.home?"Flee":T.oil<=0?"Buy out":"Retreat";
   const retDesc=B.home?"Abandon a little of the haul (15%, halved with Quick Escape). Crew stays safe.":T.oil<=0?`Pay ${8*T.depth}g or drop half your crates`:retreatText(T);
   const intent=enemyIntent(B),enemyHp=Math.max(0,B.hp),hpPct=Math.max(0,Math.min(100,enemyHp/B.max*100));
-  const fight=`<div class="fight-overlay" role="dialog" aria-modal="true" aria-label="Combat encounter"><section class="fight-window"><header><h2>${esc(B.n)}</h2><span>Tier ${B.t}: ${esc(TF[B.t-1])}</span></header><div class="fight-scroll"><div class="enemy-status"><div class="enemy-status-top"><span>ENEMY CONDITION</span><strong>${enemyHp} / ${B.max} HP · ${B.hp<=B.max*.25?"STAGGERING":B.hp<=B.max*.5?"BLOODIED":"STEADY"}</strong></div><div class="enemy-hp" role="progressbar" aria-label="Enemy health" aria-valuemin="0" aria-valuemax="${B.max}" aria-valuenow="${enemyHp}"><i style="width:${hpPct}%"></i></div></div>${stage(T)}<div class="fight-crew">${P.map(w=>`<div class="${w.hp<=0?"down":""}"><b>${esc(w.name)}</b><div class="bar" title="HP"><i style="width:${Math.max(0,w.hp)/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>🔏 ${Math.max(0,w.hp)}/${w.max} · stress ${w.st}/10</small></div>`).join("")}</div><div class="enemy-intent"><b>TELEGRAPH: ${esc(intent.kind)}</b><div>${esc(intent.detail)}</div></div><div class="fight-log">${B.log.slice(-6).map(l=>{const f=/^(It |The rest of the swarm|The chanting|The guardian|The blow|The lamp)/.test(l);return '<p class="lg '+(f?"foe":"crew")+'"><b>'+(f?"ENEMY":"CREW")+'</b> '+esc(l)+'</p>'}).join("")}</div><div class="fight-actions"><button class="b" onclick="clash('a:0')"><span>🗡️ Attack</span><small>Deal 3–5 base damage plus crew bonuses. Advances the enemy turn.</small></button><button class="b guard-action" onclick="clash('g')"><span>🛡️ Brace</span><small>Reduce the next direct hit by 2. No damage dealt.</small></button>${P.filter(w=>ABL[w.role]&&!B.used[w.id]).map(w=>`<button class="b" onclick="clash('b:${w.id}')"><span>⚙️ ${esc(w.name)}: ${esc(ABL[w.role][0])}</span><small>${esc(ABD[w.role]||"Role action")}</small></button>`).join("")}<button class="b" onclick="clash('v')" ${T.oil<=0?"disabled":""}><span>💨 Vanish</span><small>Smash lamp, pay ${coinMark(15)} and escape into darkness.</small></button><button class="b" onclick="clash('run')"><span>↩️ ${esc(retLabel)}</span><small>${buttonResources(retDesc)}</small></button></div></div></section></div>`;
+  const fight=`<div class="fight-overlay" role="dialog" aria-modal="true" aria-label="Combat encounter"><section class="fight-window"><header><h2>${esc(B.n)}</h2><span>Tier ${B.t}: ${esc(TF[B.t-1])}</span></header><div class="fight-scroll"><div class="enemy-status"><div class="enemy-status-top"><span>ENEMY CONDITION</span><strong>${enemyHp} / ${B.max} HP · ${B.hp<=B.max*.25?"STAGGERING":B.hp<=B.max*.5?"BLOODIED":"STEADY"}</strong></div><div class="enemy-hp" role="progressbar" aria-label="Enemy health" aria-valuemin="0" aria-valuemax="${B.max}" aria-valuenow="${enemyHp}"><i style="width:${hpPct}%"></i></div></div>${stage(T)}<div class="fight-crew">${P.map(w=>`<div class="${w.hp<=0?"down":""}"><b>${esc(w.name)}</b><div class="bar" title="HP"><i style="width:${Math.max(0,w.hp)/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>🔏 ${Math.max(0,w.hp)}/${w.max} · stress ${w.st}/10</small></div>`).join("")}</div><div class="enemy-intent"><b>TELEGRAPH: ${esc(intent.kind)}</b><div>${esc(intent.detail)}</div></div><div class="fight-log">${B.log.slice(innerWidth<=600?-3:-6).map(l=>{const f=/^(It |The rest of the swarm|The chanting|The guardian|The blow|The lamp)/.test(l);return '<p class="lg '+(f?"foe":"crew")+'"><b>'+(f?"ENEMY":"CREW")+'</b> '+esc(l)+'</p>'}).join("")}</div><div class="fight-actions"><button class="b" onclick="clash('a:0')"><span>🗡️ Attack</span><small>Deal 3–5 base damage plus crew bonuses. Advances the enemy turn.</small></button><button class="b guard-action" onclick="clash('g')"><span>🛡️ Brace</span><small>Reduce the next direct hit by 2. No damage dealt.</small></button>${P.filter(w=>ABL[w.role]&&!B.used[w.id]).map(w=>`<button class="b" onclick="clash('b:${w.id}')"><span>⚙️ ${esc(w.name)}: ${esc(ABL[w.role][0])}</span><small>${esc(ABD[w.role]||"Role action")}</small></button>`).join("")}<button class="b" onclick="clash('v')" ${T.oil<=0?"disabled":""}><span>💨 Vanish</span><small>Smash lamp, pay ${coinMark(15)} and escape into darkness.</small></button><button class="b" onclick="clash('run')"><span>↩️ ${esc(retLabel)}</span><small>${buttonResources(retDesc)}</small></button></div></div></section></div>`;
   a.insertAdjacentHTML("beforeend",fight);
  }
  P.forEach(w=>delete w.hurt);
@@ -3606,27 +3613,6 @@ button.b{border-radius:2px}
 }
 </style>
 
-</body>
-</html>
-<style>
-/* Resource marks sit beside values, never inside extra containers. */
-.g::before{content:"🪙";font-family:Arial,sans-serif;font-size:.78em;margin-right:.22em;vertical-align:.04em}
-.top-stat.crates label::before{content:"📦 ";font-size:1.05em}
-.top-stat.oil label::before{content:"";font-size:1.05em}
-.hp-mark{font-family:Arial,sans-serif;font-size:.9em;vertical-align:0}
-/* Warmer, ink-and-paper controls that sit naturally with Pirata One. */
-button.b{border:1px solid color-mix(in srgb,var(--ink) 72%,var(--gold));border-bottom:3px solid color-mix(in srgb,var(--ink) 72%,var(--gold));border-radius:2px;background:color-mix(in srgb,var(--card) 72%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);letter-spacing:.015em}
-button.b:hover:not(:disabled){border-color:var(--gold);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent)}
-h2,.s{letter-spacing:.025em}
-.s{font-family:"Pirata One",Georgia,serif;font-size:1.12rem;font-weight:400;opacity:1}
-.box{border-width:1px;border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.w{border-radius:2px}
-.dock-message{border:1px solid var(--gold);border-bottom-width:2px;border-radius:2px;background:var(--card);font-family:"Pirata One",Georgia,serif}
-.dock-message .logtag{font-family:"Pirata One",Georgia,serif;font-size:.85rem;font-weight:400;letter-spacing:.04em}
-
-
-</style>
-
 <style>
 /* Oil is a drop, not a barrel. */
 .oil-drop{display:inline-block;width:.56em;height:.76em;margin:0 .13em 0 .04em;vertical-align:-.08em;background:#171b19;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:inset -1px -1px 0 rgba(255,255,255,.16);position:relative}
@@ -3641,183 +3627,922 @@ body.ticker-open .fight-overlay{bottom:calc(var(--dockH,110px) + 190px)}
 
 
 </style>
+<style id="hq-skin">
+<style id="hq-direction-c">
+/* ===== DIRECTION C: charcoal holds the world, paper holds decisions, brass marks the action ===== */
+html{background:#20241F}
+body.hq{
+  --bg:#20241F;--ink:#E9DFC2;--card:#2b3029;--line:#4d5542;
+  --gold:#B89A59;--blood:#C9654A;--moss:#8E9A68;--btn:#B89A59;--btnink:#20241F;
+  --brass:#B89A59;--rust:#96563D;
+  --mono:"Share Tech Mono",ui-monospace,Menlo,Consolas,monospace;
+  --serif:Alegreya,Georgia,serif;
+  --disp:"Pirata One",Georgia,serif;
+  margin:0;background:#20241F;color:var(--ink);
+  font:17px/1.35 var(--serif);color-scheme:dark;
+  text-align:center;padding-bottom:var(--dockH,46px)
+}
+body.hq main{max-width:none;margin:0;padding:0}
+body.hq main>h1,body.hq main>.tag,#stash{display:none!important}
 
-<style>
-/* v3.2: deployment is a compact dock action beside the ticker. */
-.dock-topline{display:flex;align-items:stretch;gap:6px;width:100%;min-width:0}
-.dock-topline .dock-message{flex:1 1 auto;width:auto;min-width:0;margin:0}
-#dock .dock-deploy{flex:0 0 auto;width:auto;max-width:none;min-height:30px;align-self:stretch;margin:0;padding:3px 12px;white-space:nowrap;font:400 .95rem "Pirata One",Georgia,serif;letter-spacing:.04em;border-radius:2px}
-#dock .dock-deploy:disabled{opacity:.42}
-#dock{gap:5px}
-.dock-message .dock-last{min-width:0;overflow:hidden;text-overflow:ellipsis}
-body.ticker-open main{padding-bottom:calc(30vh + 150px)}
-.msglog-sheet{max-height:148px}
-#msglog-list{max-height:128px}
+/* Paper surfaces */
+.paper,#ws,.department-window,.fight-window,.settings-sheet,.msglog-sheet,
+body[data-mode=field] #app,body[data-mode=sheet] #app{
+  --ink:#2a2a20;--card:#CDBE97;--line:#8C7F5B;--gold:#7C5F1E;
+  --blood:#95402F;--moss:#55703F;--btn:#20241F;--btnink:#D7C9A5;--bg:#D7C9A5;
+  background:#D7C9A5;color:#2a2a20
+}
+
+/* Typography & centered section dividers */
+body.hq h1,body.hq h2,body.hq h3,body.hq h4{
+  font-family:var(--serif)!important;font-weight:700;letter-spacing:0!important;
+  text-transform:none!important;background:none;box-shadow:none;padding:0;display:block;color:inherit
+}
+body.hq h2::before{content:none!important}
+body.hq .wsh h2,body.hq .mast,body.hq .department-header h2,body.hq .intro h1{
+  font-family:var(--disp)!important;font-weight:400!important
+}
+body.hq h3.s,body.hq .s{
+  display:flex!important;align-items:center;justify-content:center;gap:14px;
+  font:400 .76rem var(--mono)!important;letter-spacing:.14em!important;
+  text-transform:uppercase!important;opacity:.85;border:0!important;
+  padding:0!important;margin:18px 0 10px!important;text-align:center!important
+}
+body.hq h3.s::before,body.hq h3.s::after{content:"";flex:1;height:1px;background:var(--line)}
+body.hq .tag,.mono{font:400 .74rem var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.9}
+body.hq .paper .tag,body.hq #ws .tag,body.hq #app .tag{color:#4a4733;text-align:center}
+body.hq .g,body.hq .d,body.hq .pill{font-family:var(--mono);font-variant-numeric:tabular-nums}
+body.hq .g{color:#6b4f12}
+body.hq .d{color:#8a3524}
+body.hq small{opacity:1}
+body.hq .note{
+  font:italic 400 1rem var(--serif);border-left:3px solid var(--gold);
+  padding:4px 10px;text-align:left;max-width:740px;margin:8px auto
+}
+body.hq :is(.w,.opc,.proj-card,.jent,.jstat button,.dlg-choice,.rival-note,.box,.contract-bar){border-radius:0!important}
+
+/* Unified button vocabulary */
+body.hq button.b{
+  font:inherit;background:#E2D6B4;color:var(--ink);
+  border:1px solid var(--line);border-radius:0;box-shadow:none;
+  padding:8px 12px;cursor:pointer;transition:none;
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;text-align:center
+}
+body.hq button.b>*{text-align:center}
+body.hq button.b>b,body.hq button.b>span:first-child{font:700 1.02rem var(--serif)}
+body.hq button.b small{display:block;font:400 .82rem var(--serif);opacity:.88}
+body.hq button.b:hover:not(:disabled){background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+body.hq button.b:disabled{opacity:.65;background:rgba(0,0,0,.06);border-style:dashed;cursor:default}
+
+/* Top ledger strip */
+#hqtop{
+  display:flex;align-items:center;flex-wrap:wrap;background:#20241F;
+  border-bottom:1px solid var(--brass);padding:10px 28px;position:sticky;top:0;z-index:30
+}
+.mast{margin:0 auto 0 0;padding-right:22px;font-size:2.4rem;line-height:1;color:#EFE5C6;text-align:left}
+.mast small{display:block;font:400 .6rem var(--mono);letter-spacing:.16em;color:var(--brass);text-transform:uppercase;margin-top:4px}
+.ts{padding:0 18px;border-left:1px solid #3b4237;min-width:116px;text-align:center}
+.ts label{display:block;font:400 .62rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#D9BC6E}
+.ts strong{display:block;font:400 1.32rem var(--serif);color:#EFE5C6}
+.ts em{display:block;font:italic 400 .82rem var(--serif);color:#CFC4A0}
+.ts.warn strong{color:#E3A06E}.ts.crit strong{color:#E5705A}
+.cog{margin-left:14px;width:40px;height:40px;background:transparent;border:1px solid #4a5143;color:#EFE5C6;font-size:1.2rem;cursor:pointer;border-radius:0}
+.cog:hover{border-color:var(--brass);color:var(--brass)}
+
+/* Headquarters yard & desk */
+#hq{display:none}
+body[data-mode=yard] #hq{
+  display:flex;flex-direction:column;
+  min-height:calc(100vh - var(--topH,70px) - var(--dockH,46px))
+}
+#stage{
+  flex:1;min-height:0;position:relative;display:grid;
+  grid-template-columns:330px minmax(0,1fr);gap:24px;
+  padding:16px 32px 10px;align-items:start
+}
+#scene{display:flex;flex-direction:column;align-items:center;text-align:center}
+.eyebrow{font:400 .66rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#D9BC6E}
+#scene h2{font-size:2rem!important;color:#EFE5C6;margin:2px 0!important}
+#scene>p{font:italic 400 1.05rem var(--serif);color:#CFC4A0;margin:2px 0 6px}
+#yard{
+  position:relative;aspect-ratio:740/480;
+  width:max(340px,min(100%,920px,calc((100vh - var(--topH,70px) - var(--dockH,46px) - 210px)*1.54)));
+  margin:0 auto
+}
+#yard svg{width:100%;height:100%;display:block}
+.bd{cursor:pointer;transition:filter .15s}.bd:hover{filter:brightness(1.14)}
+.lbl{
+  position:absolute;transform:translate(-50%,-50%);z-index:2;
+  min-width:124px;background:#22261f;border:1px solid #3b4237;color:#EFE5C6;
+  padding:5px 10px;font:inherit;text-align:center;cursor:pointer;border-radius:0
+}
+.lbl i{font:400 .68rem var(--mono);color:#D9BC6E;font-style:normal;margin-right:6px}
+.lbl b{font:700 1.05rem var(--serif)}
+.lbl small{display:block;font:400 .76rem var(--serif);color:#CFC4A0;margin:0}
+.lbl.on,.lbl:hover{border-color:var(--brass);background:#2c3127}
+
+#ledger{padding:20px 22px;align-self:start;border-top:3px solid #8C7F5B;text-align:center}
+#ledger h3{font-size:1.95rem!important;margin:6px 0 0}
+#ledger .sub{font:italic 1rem var(--serif);opacity:.82;margin:0 0 12px}
+.dk{
+  display:block;width:100%;background:transparent;border:0;border-top:1px solid #a89a72;
+  border-radius:0;padding:13px 8px;text-align:center;cursor:pointer;font:inherit;color:inherit
+}
+.dk:hover{background:rgba(32,36,31,.07)}
+.dk i{display:block;font:400 .66rem var(--mono);letter-spacing:.1em;font-style:normal;color:#6f6444;margin-bottom:3px}
+.dk b{font:700 1.25rem var(--serif);display:block}
+.dk p{margin:2px 0 0;font:400 .98rem var(--serif);color:#4a4733}
+.ledfoot{border:1px solid #8C7F5B;background:#CBBC95;padding:10px 14px;margin-top:10px;text-align:center}
+.ledfoot span{font:400 .66rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#5a5238}
+.ledfoot em{display:block;font:italic 1.05rem var(--serif);color:#4a4733}
+
+/* Bottom 5-building bar */
+#hqnav{
+  display:grid;grid-template-columns:repeat(6,1fr);margin:0 32px 10px;
+  border:1px solid #3b4237;background:#22261f
+}
+#hqnav button{
+  display:block;text-align:center;background:transparent;border:0;border-left:1px solid #3b4237;
+  color:#EFE5C6;padding:11px 8px;cursor:pointer;border-radius:0;font:inherit
+}
+#hqnav button:first-child{border-left:0}
+#hqnav i{font:400 .68rem var(--mono);color:#D9BC6E;font-style:normal;margin-right:8px}
+#hqnav b{font:700 1.25rem var(--serif)}
+#hqnav button:hover,#hqnav button.on{background:#2c3127;box-shadow:inset 0 -3px 0 var(--brass)}
+
+/* Workspace overlay */
+#ws{
+  display:none;position:absolute;z-index:20;right:32px;top:12px;bottom:0;
+  width:min(980px,67%);flex-direction:column;border:1px solid var(--brass);
+  box-shadow:0 0 0 4px #20241F,0 18px 50px #000a
+}
+#ws.on{display:flex}
+.wsh{
+  background:#20241F;color:#EFE5C6;padding:12px 64px;position:relative;
+  display:flex;justify-content:center;align-items:center;text-align:center
+}
+.wsh h2{font-size:2.1rem;line-height:1.05;margin:0;color:#EFE5C6}
+.wsh small{display:block;font:400 .64rem var(--mono);color:var(--brass);letter-spacing:.14em;text-transform:uppercase}
+.wsx{
+  position:absolute;right:12px;top:12px;width:44px;height:40px;
+  border:1px solid #5a6050;background:transparent;color:#EFE5C6;font-size:1.35rem;cursor:pointer;border-radius:0
+}
+.wsx:hover{background:var(--brass);color:#20241F}
+.wst{display:flex;flex-wrap:wrap;justify-content:center;background:#C3B48C;border-bottom:1px solid #a89a72}
+.wst button{
+  flex:1;max-width:260px;padding:11px 16px;background:transparent;border:0;border-radius:0;
+  font:700 1.08rem var(--serif);color:#4a4733;cursor:pointer;text-align:center
+}
+.wst button.on{background:#D7C9A5;color:#20241F;box-shadow:inset 0 -2px 0 var(--gold)}
+.wsb{flex:1;overflow:auto;padding:18px 24px;min-height:0}
+.wsb>*{max-width:900px;margin-left:auto;margin-right:auto}
+.wsf{
+  display:flex;justify-content:space-between;align-items:center;padding:10px 18px;
+  background:#C3B48C;border-top:1px solid #a89a72;
+  font:400 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#4a4733
+}
+.go{
+  background:var(--brass);color:#20241F;border:1px solid #6d5a2a;
+  padding:10px 28px;font:700 1.2rem var(--serif);cursor:pointer;border-radius:0
+}
+.go:hover:not(:disabled){background:#cdb06b}.go:disabled{opacity:.45;cursor:default}
+
+/* Contracts split view */
+.cx{display:grid;grid-template-columns:262px 1fr;gap:16px;text-align:center}
+.cll{padding-right:16px;border-right:1px solid #a89a72}
+.cl{
+  display:block;width:100%;text-align:center;margin:8px 0;padding:10px 12px;
+  background:#E2D6B4;border:1px solid #8C7F5B;border-radius:0;cursor:pointer;font:inherit;color:#2a2a20
+}
+.cl b{font:700 1.12rem var(--serif);display:block}
+.cl small{font:400 .72rem var(--mono);letter-spacing:.04em;text-transform:uppercase;opacity:.78}
+.cl.on{background:#BFAF86;border-left:4px solid var(--brass)}
+.cdt{padding-left:6px;text-align:center}
+.cdt h3{font-size:1.9rem!important;line-height:1.1;margin:4px 0 6px}
+.lead{font:400 1.05rem var(--serif);color:#4a4733;margin:0 auto 12px;max-width:620px}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-bottom:10px;border-bottom:1px solid #a89a72;text-align:center}
+.kv label{display:block;font:400 .62rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#6f6444}
+.kv strong{font:700 1.4rem var(--serif)}
+.asg{display:flex;justify-content:center;align-items:baseline;gap:14px;margin-top:12px}
+.asg h4{font-size:1.35rem!important;margin:0}
+.cr{display:grid;grid-template-columns:28px 1.2fr 1fr 1.2fr;gap:6px;padding:8px 12px;margin:4px auto;background:#C8B98F;align-items:center;text-align:left;max-width:640px}
+.cr b{font:700 1.1rem var(--serif)}.cr em{font:italic 1.02rem var(--serif);text-transform:capitalize}
+.ctr{display:flex;justify-content:center;margin-top:10px}
+
+/* Grids, cards & rosters inside workspace */
+body.hq .row,body.hq .opsgrid,body.hq .picks,body.hq .roster,body.hq .recruit-grid,body.hq #ws .box:has(.proj-card){
+  justify-content:center
+}
+body.hq #ws #crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+body.hq #ws .w small,body.hq #ws .opc small{opacity:1;color:#3a3829}
+body.hq .opc-t,body.hq .opc-id small{opacity:1}
+body.hq .opc-meters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:4px}
+body.hq .picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px;margin-top:8px}
+body.hq .pick{
+  display:grid;grid-template-columns:26px 40px 1fr;
+  grid-template-areas:"ck pf nm" "ck pf rl" "ck pf st";
+  column-gap:10px;align-items:center;padding:8px 12px;
+  background:#E2D6B4;border:1px solid #8C7F5B;border-radius:0;
+  font:inherit;color:#2a2a20;cursor:pointer;text-align:left
+}
+body.hq .pick .ck{grid-area:ck;width:22px;height:22px;border:2px solid #4a4733;text-align:center;font-weight:700;line-height:18px}
+body.hq .pick .pf{grid-area:pf}body.hq .pick .pf svg{width:40px;height:52px;display:block}
+body.hq .pick b{grid-area:nm;font:700 1.12rem var(--serif)}
+body.hq .pick em{grid-area:rl;font:italic .98rem var(--serif);text-transform:capitalize}
+body.hq .pick .mono{grid-area:st}
+body.hq .pick.on{background:#BFAF86;border-left:5px solid var(--brass)}
+body.hq .pick:hover{background:#cdbf98}
+body.hq .roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+body.hq .pcard{display:flex;flex-direction:column;gap:6px}
+body.hq .pcard .opc{flex:1;background:#E2D6B4}
+body.hq .pcard>button{text-align:center;font-weight:700;width:100%}
+body.hq #ws .box:has(.proj-card){display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+body.hq #ws .box:has(.proj-card)>.note{grid-column:1/-1}
+body.hq #ws .proj-card,body.hq .rival-note{
+  background:#E2D6B4;border:1px solid #8C7F5B!important;border-left:4px solid var(--gold)!important;
+  padding:10px 12px;margin:0;display:flex;text-align:left
+}
+body.hq #ws .proj-head{display:flex;flex-direction:column;justify-content:space-between;gap:10px;width:100%}
+body.hq #ws .proj-head>div{text-align:left!important}
+body.hq #ws .proj-head .b{width:100%;font-weight:700;background:var(--brass);border-color:#6d5a2a;color:#20241F}
+body.hq #ws .proj-head .b:disabled{background:rgba(0,0,0,.06);color:inherit;opacity:.75}
+body.hq svg.track{border:1px solid var(--line)}
+
+/* Records segmented tabs */
+body.hq .jtabs{display:flex;flex-wrap:wrap;justify-content:center;gap:0;border:0;margin:6px 0 12px}
+body.hq .jtabs .b{flex-direction:row;padding:6px 12px;font-size:.9rem;margin-left:-1px;font-weight:400}
+body.hq .jtabs .b[disabled],body.hq .jtabs .b.on{background:var(--btn);color:var(--btnink);opacity:1}
+body.hq .jstat button{text-align:center}
+body.hq .jent{text-align:left}
+
+/* Sheets, overlays & modals */
+body[data-mode=field] #app,body[data-mode=sheet] #app{
+  max-width:1040px;margin:18px auto;padding:20px 24px;
+  border:1px solid var(--brass);box-shadow:0 0 0 4px #20241F;text-align:center
+}
+body.hq .introstart{background:var(--brass);color:#20241F;font:700 1.25rem var(--serif);border:1px solid #6d5a2a}
+.intro h1{font-size:3.5rem!important}
+.fight-window{border:2px solid #96563D}
+.fight-window>header{background:#96563D;color:#EFE5C6}
+.department-window{border:1px solid var(--brass)}
+body.hq .department-window>.department-header,body.hq .department-header{
+  background:#20241F!important;color:#EFE5C6!important;position:relative;
+  display:flex;justify-content:center;align-items:center;text-align:center;
+  padding:10px 60px!important;border:0!important
+}
+body.hq .department-header h2{font-size:1.75rem!important;color:#EFE5C6!important;text-align:center;margin:0!important}
+body.hq .department-identity-mark{display:none}
+body.hq .dept-close{
+  position:absolute;right:10px;top:8px;width:42px;height:38px;
+  background:transparent!important;color:#EFE5C6!important;border:1px solid #5a6050!important;flex-direction:row
+}
+body.hq .dept-close:hover{background:var(--brass)!important;color:#20241F!important}
+body.hq .settings-sheet .close-header,body.hq .settings-sheet h2{text-align:center}
+.department-overlay,.fight-overlay,#settings-panel{background:rgba(20,23,19,.72)}
+
+/* Bottom ticker dock */
+body.hq #dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:25;width:auto;max-width:none;transform:none;
+  background:#1a1d18;border-top:1px solid #3b4237;padding:0;display:block;max-height:none;overflow:visible
+}
+#dock #top,#dock .dock-company-status,#dock .dock-deploy{display:none!important}
+body.hq .dock-message{
+  display:block;height:auto;min-height:0;max-height:92px;overflow:auto;white-space:normal;
+  margin:0;width:100%;background:#1a1d18!important;border:0!important;border-radius:0!important;
+  color:#d3c9a6!important;font:400 .78rem/1.4 var(--mono)!important;letter-spacing:.06em;
+  padding:9px 32px;text-align:center;box-shadow:none;cursor:pointer
+}
+body.hq .dock-message .logtag{color:var(--brass)!important;opacity:1;font:400 .7rem var(--mono)!important}
+body.hq .dock-message .logtag::after,body.hq .dock-last::after{content:none}
+.msglog-sheet{border:1px solid var(--brass)}
+
+@media(max-width:900px){
+  #stage{grid-template-columns:1fr;padding:14px;min-height:0}
+  #yard{width:100%}
+  #ws{position:fixed;inset:var(--topH,64px) 0 44px 0;width:auto;z-index:40;right:0}
+  .wsh{padding:12px 56px}
+  #hqnav{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto;margin:0 14px 12px}
+  .cx{grid-template-columns:1fr}.cll{border:0;padding:0}.cdt{padding:0}
+  .kv{grid-template-columns:repeat(2,1fr)}
+  body.hq #ws .box:has(.proj-card){grid-template-columns:1fr}
+  #hqtop{padding:8px 14px}.mast{font-size:1.8rem;flex:1 0 100%;text-align:center;padding-right:0}
+  .ts{padding:0 10px;min-width:0}
+  .lbl{min-width:0;padding:4px 7px}.lbl small{display:none}
+  body.hq .dock-message{padding:9px 14px}
+  .cr{grid-template-columns:24px 1fr 1fr}.cr span.mono{grid-column:2/4}
+}
+
+
+
+/* v6.5 unified workshop cards: upgrades, projects, staff favours (and any .row of shop buttons) */
+body.hq #ws .row:has(>.b.up,>.shop-option),
+body.hq #ws .box:has(.proj-card){
+  display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important;gap:8px!important;
+  justify-content:stretch!important;align-items:stretch;margin:6px 0!important
+}
+body.hq #ws .box:has(.proj-card)>.note,body.hq #ws .box:has(.shop-option)>.note{grid-column:1/-1;margin:2px 0 6px;max-width:none}
+body.hq #ws .box:has(.shop-option){display:block!important}
+body.hq #ws :is(.row>.b.up,.row>.shop-option.b,.proj-card){
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;
+  text-align:left!important;gap:3px!important;flex:initial!important;width:auto!important;min-width:0!important;min-height:0!important;height:auto!important;
+  margin:0!important;padding:10px 12px!important;line-height:1.25;white-space:normal;
+  background:#E2D6B4!important;color:#2a2a20!important;border:1px solid #8C7F5B!important;border-left:4px solid var(--gold)!important;
+  border-radius:0!important;box-shadow:none!important;font-family:Alegreya,Georgia,serif
+}
+body.hq #ws :is(.row>.b.up,.row>.shop-option.b):hover:not(:disabled){background:#D7C9A5!important;border-left-color:var(--brass)!important;color:#2a2a20!important}
+body.hq #ws :is(.row>.b.up,.row>.shop-option.b):disabled{opacity:.6}
+body.hq #ws :is(.b.up>b,.shop-option>b,.proj-body>b){
+  display:block;font:400 1.12rem/1.15 "Pirata One",Georgia,serif!important;letter-spacing:.02em;color:#2a2a20
+}
+body.hq #ws :is(.b.up>small,.shop-option>small,.proj-body>small){
+  display:block;font:400 .88rem/1.25 Alegreya,Georgia,serif!important;opacity:.92;color:#2a2a20
+}
+body.hq #ws :is(.shop-option>small:last-of-type,.proj-body>small.meta){
+  font:400 .7rem/1.3 var(--mono)!important;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);opacity:1;margin-top:2px
+}
+body.hq #ws .shop-option .favour-glyph{width:24px;height:24px;margin:0 0 2px!important}
+body.hq #ws .shop-option .favour-glyph svg{width:20px;height:20px}
+body.hq #ws .proj-head{display:flex;flex-direction:column;gap:8px;width:100%;height:100%;justify-content:space-between}
+body.hq #ws .proj-body{display:flex;flex-direction:column;gap:3px;text-align:left}
+body.hq #ws .proj-head .b{width:100%;min-height:34px;font:700 .9rem Alegreya,Georgia,serif}
+
+/* v6.6 whole-project card system: recruitment, guild perks, crew picks, contracts, roster */
+body.hq #ws :is(.perk,.recruit-card,.pick,.cl,.pcard>.opc,.proj-card){
+  background:#E2D6B4!important;color:#2a2a20!important;border:1px solid #8C7F5B!important;border-left:4px solid var(--gold)!important;
+  border-radius:0!important;box-shadow:none!important;padding:10px 12px!important;margin:0!important;text-align:left
+}
+body.hq #ws :is(.pick.on,.cl.on,.perk.on,.opc.sel){background:#CDBE97!important;border-left-color:var(--brass)!important}
+body.hq #ws :is(.pick,.cl):hover{background:#D7C9A5!important}
+body.hq #ws .perk.locked{opacity:.6;border-left-color:#8C7F5B!important}
+body.hq #ws .perk.bad{border-left-color:var(--blood)!important}
+body.hq #ws .perk-grid,body.hq #ws .recruit-grid,body.hq #ws .roster,body.hq #ws .picks{
+  display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important;gap:8px!important;margin:6px 0!important;justify-content:stretch!important
+}
+body.hq #ws .cll{display:flex;flex-direction:column;gap:8px}
+body.hq #ws .perk{display:flex;flex-direction:column;gap:3px}
+body.hq #ws :is(.perk>b,.pick b,.cl>b,.recruit-card .shop-option>b){font:400 1.12rem/1.15 "Pirata One",Georgia,serif!important;letter-spacing:.02em;display:block}
+body.hq #ws :is(.perk>small,.cl>small,.recruit-card .shop-option>small){display:block;font:400 .88rem/1.25 Alegreya,Georgia,serif!important;opacity:.92}
+body.hq #ws :is(.perk>small.meta,.pick .mono,.cl>small:last-child,.recruit-card .shop-option>small:last-of-type,.recruit-tier){
+  font:400 .7rem/1.3 var(--mono)!important;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);opacity:1
+}
+body.hq #ws .pick em{font:400 .88rem/1.25 Alegreya,Georgia,serif;opacity:.92}
+body.hq #ws .recruit-card{display:flex;flex-direction:column;gap:6px}
+body.hq #ws .recruit-card .shop-option.b{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;min-height:34px;margin:0;
+  background:transparent;border:1px solid #8C7F5B;border-radius:0;color:#2a2a20;padding:6px 8px;gap:2px}
+body.hq #ws .recruit-card .shop-option.b:hover:not(:disabled){background:#D7C9A5}
+body.hq #ws .recruit-card .shop-option.b:disabled{opacity:.6}
+body.hq #ws .pcard>button{background:var(--brass);color:#20241F;border:1px solid #6d5a2a;border-radius:0;min-height:34px;font:700 .9rem Alegreya,Georgia,serif}
+body.hq #ws :is(.box>.tag,#ws>.wsb>.tag,.wsb>.tag){text-align:left;margin:6px 0}
+body.hq #ws .wsb .note{font:italic 400 1rem/1.3 Alegreya,Georgia,serif;border-left:3px solid var(--gold);padding:4px 10px;text-align:left;max-width:none;margin:6px 0}
+/* v6.4 recovery crew strip + quieter yard labels */
+.recov-crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:5px;margin:0 0 10px;position:sticky;top:0;z-index:3;background:var(--bg);padding:4px 0 6px;border-bottom:1px solid var(--line)}
+.recov-crew .opc{padding:4px 6px;margin:0}
+.recov-crew .opc-face svg{width:30px;height:36px}
+.recov-crew .opc-t{font-size:.7rem}
+@media(max-width:600px){.recov-crew{grid-template-columns:repeat(2,minmax(0,1fr));max-height:38vh;overflow-y:auto}}
+#yard .lbl{min-width:0;width:auto;padding:3px 8px;opacity:.82}
+#yard .lbl b,#yard .lbl small{display:none}
+#yard .lbl i{margin:0;font-size:.74rem}
+#yard .lbl:hover,#yard .lbl:focus-visible,#yard .lbl.on{opacity:1;z-index:5}
+#yard .lbl:hover b,#yard .lbl:focus-visible b,#yard .lbl.on b{display:inline;font-size:.95rem}
+
+/* v6.1 mobile fight fixes */
+body.hq .fight-overlay{z-index:60;inset:0;padding:var(--topH,64px) 4px calc(var(--dockH,46px) + 4px)!important;align-items:stretch}
+body.hq .fight-window{max-height:100%;height:100%}
+body.hq.ticker-open .fight-overlay{bottom:0}
+.fight-window .fight-log{max-height:84px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;flex:0 0 auto}
+.fight-window .fight-log .lg{margin:1px 0;padding:1px 6px;font-size:.8rem;line-height:1.2}
+.fight-window .fight-log .lg b{min-width:0;margin-right:4px;font-size:.6rem}
+.fight-window .fight-actions{position:relative;clear:both;margin-top:4px}
 @media(max-width:600px){
- .dock-topline{gap:4px}
- #dock .dock-deploy{padding:3px 8px;font-size:.85rem}
- .dock-message{font-size:.78rem}
- .msglog-sheet{max-height:140px}
- #msglog-list{max-height:120px}
+ body.hq .fight-window .fight-actions{grid-template-columns:1fr 1fr}
+ body.hq:has(.fight-overlay) .dock-message{max-height:26px;overflow:hidden;white-space:nowrap;padding:4px 10px}
 }
 
-/* Operations roster: compact condition meters, no clipped tooltip markup. */
-.opsgrid{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:7px}
-.opc{padding:7px 8px;gap:6px;border-width:1px;border-radius:2px}
-.opc-top{gap:8px;min-height:42px}
-.opc-face{flex-basis:40px;width:40px;height:40px}
-.opc-face svg{width:40px;height:40px}
-.opc-id b{display:block;font-size:1.05rem;line-height:1.05}
-.opc-id small{font-size:.72rem;margin-top:3px}
-.opc-t{font-size:.72rem;margin-top:3px}
-.opc-meters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.opc-meter{min-width:0}
-.opc-meter>span{display:flex;align-items:baseline;justify-content:space-between;gap:3px;margin-bottom:3px;white-space:nowrap}
-.opc-meter>span b{font-size:.72rem;font-weight:700}
-.opc-meter>span small{font-size:.62rem;opacity:.65}
-.opc-meter .bar{height:5px;margin:0}
-.risk-mark{color:var(--blood);filter:saturate(1.3);font-size:1.05em;text-shadow:0 0 1px var(--blood)}
-.res-coin,.res-crate{display:inline-block;margin-left:.12em;font-family:Arial,sans-serif;font-size:.92em;vertical-align:-.02em}
 
-
-</style>
-
-<style>
-/* v3.3: persistent company particulars and clearer skill-name typography. */
-#dock{max-height:176px}
-.dock-company-status{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 14px;width:100%;padding:3px 8px 4px;background:color-mix(in srgb,var(--card) 88%,transparent);border-top:1px solid var(--line);color:var(--ink);font:400 .78rem Alegreya,Georgia,serif;line-height:1.2;text-align:center}
-.dock-company-status b{font:400 .9rem "Pirata One",Georgia,serif;color:var(--gold);letter-spacing:.025em}
-.dock-company-status i{font-style:normal;opacity:.76}
-.dock-company-status strong{font-weight:700}
-.skill-name{font-family:"Pirata One",Georgia,serif!important;font-weight:400!important;font-size:1.08em;letter-spacing:.015em}
-@media(max-width:600px){.dock-company-status{gap:2px 8px;font-size:.7rem;padding:3px 4px}.dock-company-status span{white-space:nowrap}}
-
-
-</style>
-
-<style>
-/* v3.4: make expedition resources glance-readable and surface field correspondence. */
-#top .top-stat.crates strong,#top .top-stat.oil strong{font-size:1.55rem!important;line-height:1.12;font-weight:700}
-#top .top-stat.crates label,#top .top-stat.oil label{font-size:.82rem;letter-spacing:.025em}
-#top .top-stat.crates,#top .top-stat.oil{padding-top:7px;padding-bottom:7px}
-#top .top-stat.oil .oil-drop{width:.68em;height:.9em}
-.dispatch-panel{margin:12px 0 16px;padding:10px 11px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent)}
-.dispatch-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:8px}
-.dispatch-head h3{margin:0}
-.dispatch-head .tag{margin:0}
-.dispatch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.dispatch-column{min-width:0}
-.dispatch-column h4{font:400 1rem "Pirata One",Georgia,serif;color:var(--gold);margin:2px 0 6px}
-.dispatch-column .jent{margin:4px 0}
-.dispatch-column .rival-note{margin:4px 0 7px;padding:5px 7px;border-left:2px solid var(--gold);background:color-mix(in srgb,var(--card) 88%,transparent)}
-.dispatch-column .rival-note p{margin:3px 0;font-size:.88rem}
-.dispatch-column>.b{margin-top:5px;width:100%}
-@media(max-width:620px){.dispatch-grid{grid-template-columns:1fr}.dispatch-panel{padding:8px}}
-
-
-
-/* v4.9: mobile-first space pass. Department marks now live in their title bar. */
-.department-window>.department-header{display:flex;align-items:center;gap:8px;min-height:54px;padding:5px 8px!important;background:var(--bg);border-bottom:1px solid var(--line)!important;flex:0 0 auto}
-.department-window>.department-header h2{flex:1;min-width:0;margin:0!important;font:400 1.28rem/1.05 "Pirata One",Georgia,serif;text-align:left!important}
-.department-identity-mark{display:flex;align-items:center;justify-content:center;flex:0 0 56px;width:56px;height:48px;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 65%,var(--line));border-radius:2px;opacity:.92}
-.department-identity-mark svg{width:39px;height:39px;stroke-width:1.2}
-.dept-close{flex:0 0 32px!important;width:32px;min-height:32px!important;height:32px;padding:0!important;font:400 1.35rem/1 "Alegreya",Georgia,serif!important;border:1px solid var(--line)!important}
-.department-window>.department-scroll{padding:7px 10px 9px}
-.department-window .box{padding:2px 0!important;margin:2px 0!important}
-.department-window .box>p:first-child{margin-top:3px}
-.department-window .row{gap:5px!important;margin:5px 0!important}
-.department-window .shop-option.b{min-height:58px;padding:5px 6px!important}
-.department-window .recruit-card{gap:4px;padding:5px!important}
-.department-window .recruit-intro{margin:3px 0 6px;font-size:1rem}
-.department-window .person .w{padding:3px!important}
-.department-window .person .w .pbd{height:56px!important}
-.department-window .person .w .pbd svg{width:42px!important;height:53px!important}
-.department-window .person .w .meta{display:none}
-.department-window .recruit-grid{gap:5px!important;margin:5px 0!important}
-.department-window .recruit-card .filebtn{margin-top:3px}
-#settings-panel{padding:env(safe-area-inset-top,0px) 6px env(safe-area-inset-bottom,0px);align-items:flex-start}
-#settings-panel .settings-sheet{padding:10px!important;margin:6px 0;width:100%;max-width:520px}
-#settings-panel .close-header{flex-direction:row;justify-content:space-between;margin-bottom:3px}
-#settings-panel .close-header .b{align-self:center;min-width:72px}
-#settings-panel .settings-row{padding:6px 0;gap:8px}
-#settings-panel .settings-row p{font-size:.82rem;line-height:1.2}
-#settings-panel .settings-version{margin-top:7px;padding-top:5px}
-@media(max-width:600px){
- body{font-size:15px;line-height:1.32}
- main{padding:4px 6px calc(var(--dockH,100px) + 10px)!important}
- h2{margin:5px 0 2px;line-height:1.05}
- h3.s{margin:4px 0 2px}
- .tag{font-size:.96rem;line-height:1.18;margin:2px 0 4px}
- .row{gap:4px;margin:4px 0}
- button.b{min-height:33px;padding:4px 6px;line-height:1.12}
- button.b>small,.row .b>small{font-size:.7rem;line-height:1.12}
- #top{margin-bottom:4px}
- #dock{max-height:116px;gap:3px;padding:0 4px calc(4px + env(safe-area-inset-bottom,0px))}
- #dock #top{padding:3px 5px;gap:1px 4px}
- #top .top-stat label{font-size:.52rem}
- #top .top-stat strong,#top .top-stat.crates strong,#top .top-stat.oil strong,#top .top-stat.level strong{font-size:.92rem;line-height:1}
- #top .top-stat.debt strong{font-size:.84rem}
- #top .top-oil-tools .settings-cog{width:29px;height:29px;min-height:29px;flex-basis:29px;font-size:1.15rem}
- #dock .dock-deploy{min-height:32px;padding:3px 8px;font-size:.88rem}
- #dock .b{min-height:30px;padding:3px 6px;font-size:.84rem}
- .dock-message{height:23px;min-height:23px;max-height:23px;padding:2px 6px;font-size:.76rem}
- .department-overlay{padding:env(safe-area-inset-top,0px) 3px env(safe-area-inset-bottom,0px);align-items:stretch}
- .department-window{width:100%;max-height:100%;height:auto;border-width:1px;border-radius:2px}
- .department-window>.department-header{min-height:47px;padding:3px 6px!important;gap:6px}
- .department-window>.department-header h2{font-size:1.12rem}
- .department-identity-mark{flex-basis:45px;width:45px;height:39px}
- .department-identity-mark svg{width:33px;height:33px}
- .dept-close{flex-basis:29px!important;width:29px;height:29px;min-height:29px!important}
- .department-window>.department-scroll{padding:5px 7px calc(7px + env(safe-area-inset-bottom,0px));}
- .department-window .box{padding:1px 0!important;margin:1px 0!important}
- .department-window .row{gap:4px!important;margin:4px 0!important}
- .department-window .row>.b,.department-window .shop-option.b{flex:1 1 125px!important;min-height:43px!important;padding:4px 5px!important}
- .department-window .shop-option .item-picture{font-size:1.35rem;line-height:1}
- .department-window .shop-option .item-picture.favour-glyph{width:22px;height:22px}
- .department-window .shop-option .item-picture.favour-glyph svg{width:19px;height:19px}
- .department-window .recruit-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
- .department-window .recruit-card{padding:4px!important;gap:3px}
- .department-window .recruit-card .w .pbd{height:43px!important}
- .department-window .recruit-card .w .pbd svg{width:33px!important;height:40px!important}
- .department-window .recruit-card .w small{font-size:.65rem}
- .department-window .recruit-card .w .meta{display:none}
- .department-window .recruit-card .shop-option{min-height:38px!important}
- .department-window .recruit-card .shop-option small{font-size:.65rem}
- .department-window .personnel-top{grid-template-columns:76px minmax(0,1fr)!important;gap:6px!important}
- .department-window .personnel-portrait{padding:3px!important}
- .department-window .personnel-portrait svg{max-width:48px;max-height:64px}
- .department-window .personnel-summary p{margin:2px 0}
- .department-window table{font-size:.76rem}
- .department-window td{padding:2px 3px}
- .settings-row .settings-choice{min-width:88px}
- .fight-overlay{padding:3px;inset:0 0 var(--dockH,100px)!important;align-items:stretch}
- .fight-window{width:100%;max-height:100%;height:100%;border-width:1px;border-radius:2px}
- .fight-window>header{min-height:40px;padding:4px 7px!important;gap:5px}
- .fight-window>header h2{font-size:1.15rem}
- .fight-window>.fight-scroll{padding:5px 7px 7px!important}
- .fight-window .enemy-status{padding:4px 6px;margin-bottom:3px}
- .fight-window .enemy-intent{padding:4px 6px;margin:3px 0 4px}
- .fight-window .fight-log{margin:3px 0;max-height:92px;overflow:auto}
- .fight-window .fight-log p{margin:2px 0;font-size:.78rem}
- .fight-window .fight-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
- .fight-window .fight-actions .b{min-height:40px;padding:4px!important}
- .fight-window .fight-actions .b small{font-size:.66rem;line-height:1.08}
- .fight-crew{gap:3px;margin:3px 0}
- .fight-crew>div{padding:2px 3px}
- .fight-crew small{font-size:.65rem}
- .msglog-sheet{bottom:calc(var(--dockH,100px) + 3px);max-height:150px;padding:5px 7px}
- #msglog-list{max-height:125px}
- body.ticker-open main{padding-bottom:calc(var(--dockH,100px) + 155px)!important}
- body.ticker-open .fight-overlay{bottom:calc(var(--dockH,100px) + 155px)!important}
- .intro{margin:3vh auto 12px;padding:14px 12px}
- .intro h1{font-size:clamp(2.5rem,12vw,3.5rem)}
- .intro .introlead{margin:7px auto;font-size:1.05rem}
- .intro .introcopy{margin:7px auto;font-size:.98rem}
+body.hq,body.hq button,body.hq input,body.hq select,body.hq textarea,body.hq .paper,body.hq .card,body.hq .stat,body.hq .resource{font-family:"Pirata One",Georgia,serif!important;}
+/* v6.7 typography: Pirata One for all labels, titles, buttons and stats; Alegreya only for descriptions */
+body.hq{--mono:"Pirata One",Georgia,serif;--disp:"Pirata One",Georgia,serif}
+body.hq :is(h1,h2,h3,h4,.mast,.wsh h2,.department-header h2,.intro h1){font-family:"Pirata One",Georgia,serif!important;font-weight:400!important;letter-spacing:.02em!important}
+body.hq :is(h3.s,.s,.tag,.mono,.g,.d,.pill,.eyebrow,.mast small,.ts label,.ts strong,.ts em,.lbl b,.lbl i,.dk i,.dk b,
+  #hqnav b,.wsh small,.wst button,.wsf,.go,.cl b,.cl small,.kv label,.kv strong,.cr b,.cr em,.cr .mono,.pick b,.pick em,.pick .mono,
+  .ledfoot span,.introstart,.stamp,.logtag,.perk>b,.perk>small.meta,.proj-body>b,.proj-body>small.meta,.recruit-tier,
+  button.b>b,button.b>span:first-child,.b.up>b,.shop-option>b,.opc-id b,.opc-t,.opc-meter b,.fight-crew b,.enemy-status-top,.enemy-intent b,.lg b,.dlgopt>span:first-child){
+  font-family:"Pirata One",Georgia,serif!important;font-weight:400!important;letter-spacing:.03em;text-transform:none!important;font-style:normal!important
 }
-@media(max-width:360px){
- .department-window>.department-header h2{font-size:1rem}
- .department-window .recruit-grid{grid-template-columns:1fr!important}
- .fight-window .fight-actions{grid-template-columns:1fr}
- #top .top-stat strong{font-size:.82rem}
+body.hq :is(h3.s,.s,.tag,.mono,.eyebrow,.mast small,.ts label,.lbl i,.dk i,.wsh small,.wsf,.kv label,.ledfoot span,.cl small,.pick .mono,.cr .mono,.perk>small.meta,.proj-body>small.meta,.recruit-tier,.opc-t,.shop-option>small:last-of-type,.logtag){font-size:.95rem!important;line-height:1.25}
+body.hq :is(.ts strong,.kv strong){font-size:1.4rem}
+body.hq :is(.dk b,#hqnav b,.wst button,.go,.cl b,.pick b,.cr b,.perk>b,.proj-body>b,.b.up>b,.shop-option>b){font-size:1.2rem!important}
+body.hq :is(.note,.lead,#scene>p,#ledger .sub,.dk p,.ledfoot em,.dock-message,button.b small,.b.up>small,.shop-option>small:not(:last-of-type),.perk>small:not(.meta),.proj-body>small:not(.meta),.cl+small,p,td,li){
+  font-family:Alegreya,Georgia,serif!important;font-style:normal;letter-spacing:0;text-transform:none
 }
+body.hq .dock-message{font-size:.95rem!important;letter-spacing:0}
+body.hq #hqnav i,body.hq .lbl i{display:none}
+#yard .lbl{padding:2px 8px;opacity:.9}
+#yard .lbl b{display:inline!important;font-size:1.02rem!important}
+#yard .lbl small{display:none!important}
+
+/* v6.8 top ledger layout + old-fashioned settings plaque */
+body.hq #hqtop{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:16px;row-gap:6px;padding:8px 24px}
+body.hq #hqtop .mast{margin:0;padding:0;flex:none;text-align:left;font-size:2rem}
+body.hq #hqtop .tstats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch}
+body.hq #hqtop .ts{padding:0 10px;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:1px}
+body.hq #hqtop .ts label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+body.hq #hqtop .ts strong{font-size:1.3rem;line-height:1.1}
+body.hq #hqtop .ts em{font-size:.9rem;font-family:Alegreya,Georgia,serif!important;line-height:1.1}
+body.hq #hqtop .cog{
+  margin:0;width:auto;height:auto;min-height:0;padding:5px 16px 6px;
+  font:400 1.1rem/1 "Pirata One",Georgia,serif;letter-spacing:.05em;color:#2a2a20;
+  background:#D7C9A5;border:3px double #7C5F1E;border-radius:0;
+  box-shadow:0 0 0 1px #20241F,0 0 0 2px #B89A59,inset 0 0 0 1px rgba(255,255,255,.25);
+  text-shadow:0 1px 0 rgba(255,255,255,.35);cursor:pointer
+}
+body.hq #hqtop .cog:hover{background:#B89A59;color:#20241F;border-color:#20241F}
+@media(max-width:900px){
+  body.hq #hqtop{grid-template-columns:minmax(0,1fr) auto;padding:6px 12px}
+  body.hq #hqtop .mast{grid-column:1;flex:none;text-align:left;font-size:1.5rem}
+  body.hq #hqtop .mast small{display:none}
+  body.hq #hqtop .cog{grid-column:2;grid-row:1;font-size:1rem;padding:4px 12px 5px}
+  body.hq #hqtop .tstats{grid-column:1/-1;grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:6px}
+  body.hq #hqtop .ts:nth-child(3n+1){border-left:0}
+  body.hq #hqtop .ts strong{font-size:1.1rem}
+}
+
+/* v6.9 compact top ledger, gear plaque, less scrolling on phones */
+body.hq .ts .ls{display:none}
+body.hq #hqtop .cog{display:flex;align-items:center;justify-content:center;padding:6px 8px;width:42px;height:42px}
+body.hq #hqtop .cog svg{display:block}
+@media(max-width:900px){
+  body.hq #hqtop{grid-template-columns:minmax(0,1fr) auto!important;padding:5px 8px!important;column-gap:8px;row-gap:0;align-items:center}
+  body.hq #hqtop .mast{display:none}
+  body.hq #hqtop .tstats{grid-column:1;grid-row:1;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:3px}
+  body.hq #hqtop .cog{grid-column:2;grid-row:1;width:38px;height:38px;padding:4px}
+  body.hq #hqtop .ts{padding:0 2px;gap:0;border-left:1px solid #3b4237}
+  body.hq #hqtop .ts:nth-child(4n+1){border-left:0}
+  body.hq #hqtop .ts .lf,body.hq #hqtop .ts em,body.hq #hqtop .ts.nom{display:none!important}
+  body.hq #hqtop .ts .ls{display:inline}
+  body.hq #hqtop .ts label{font-size:.78rem!important;line-height:1.05;white-space:nowrap}
+  body.hq #hqtop .ts strong{font-size:1rem!important;line-height:1.05;white-space:nowrap}
+  /* single-line ticker */
+  body.hq .dock-message{display:flex!important;align-items:center;gap:8px;white-space:nowrap;overflow:hidden!important;max-height:34px!important;padding:6px 10px!important;text-align:left!important}
+  body.hq .dock-message .logtag{flex:0 0 auto;margin:0}
+  body.hq .dock-last{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* tighter field and HQ screens */
+  body.hq .opscrew,body[data-mode=field] .opscrew{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px}
+  body.hq .opc{padding:4px 5px!important}
+  body.hq .opc-face svg{width:30px!important;height:34px!important}
+  body.hq .opc-top{gap:5px}
+  body.hq .opc-meters{gap:6px;margin-top:2px;flex-wrap:nowrap}
+  body.hq .opc-meter small{display:none}
+  body.hq .opc-t{font-size:.8rem!important}
+  body.hq main{padding-top:2px!important}
+  body.hq #stage{padding:8px 8px 6px;gap:8px}
+  body.hq #scene>p,body.hq #scene .eyebrow{display:none}
+  body.hq #scene h2{margin:2px 0;font-size:1.3rem}
+  body.hq #hqnav{margin:0 8px 8px}
+  body.hq #hqnav button{padding:8px 4px}
+}
+
+/* v6.10 compact expedition crew strip */
+body.hq .expedition-opsgrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))!important;gap:4px!important;margin:0 0 4px!important}
+body.hq .expedition-opsgrid .opc{padding:4px 6px!important;gap:3px!important;background:rgba(0,0,0,.18)!important;border:1px solid var(--line)!important;border-left:3px solid var(--gold)!important;border-radius:0!important;box-shadow:none!important}
+body.hq .expedition-opsgrid .opc-top{gap:5px;align-items:center}
+body.hq .expedition-opsgrid .opc-face{flex:0 0 26px!important;width:26px!important;height:26px!important}
+body.hq .expedition-opsgrid .opc-face svg{width:26px!important;height:26px!important}
+body.hq .expedition-opsgrid .opc-id{min-width:0;flex:1}
+body.hq .expedition-opsgrid .opc-id b{display:block;font-size:.98rem!important;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.hq .expedition-opsgrid .opc-id small,body.hq .expedition-opsgrid .opc-t{display:none!important}
+body.hq .expedition-opsgrid .opc-meters{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:2px!important;margin:0!important}
+body.hq .expedition-opsgrid .opc-meter{display:flex;align-items:center;gap:5px}
+body.hq .expedition-opsgrid .opc-meter>span{display:flex;align-items:center;gap:3px;flex:0 0 52px}
+body.hq .expedition-opsgrid .opc-meter>span::before{font:400 .8rem "Pirata One",Georgia,serif;color:var(--gold);flex:0 0 18px}
+body.hq .expedition-opsgrid .opc-meter:nth-child(1)>span::before{content:"HP"}
+body.hq .expedition-opsgrid .opc-meter:nth-child(2)>span::before{content:"St"}
+body.hq .expedition-opsgrid .opc-meter>span b{font-size:.9rem!important}
+body.hq .expedition-opsgrid .opc-meter>span small{display:none!important}
+body.hq .expedition-opsgrid .opc-meter .bar{flex:1;margin:0;height:5px}
+body.hq .expedition-opsgrid ~ p.tag{margin:2px 0!important;font-size:.9rem!important}
+body.hq .expedition-opsgrid ~ p.tag b{font-weight:400}
+
+/* v6.11 side drawer replaces the bottom department bar */
+body.hq #hqnav{
+  position:fixed!important;left:0;top:var(--topH,64px);bottom:var(--dockH,46px);z-index:50;width:min(270px,82vw);
+  display:flex!important;flex-direction:column;gap:0;margin:0!important;overflow-y:auto;
+  background:#1a1d18;border:0;border-right:2px solid var(--brass);box-shadow:6px 0 24px #000a;
+  transform:translateX(-102%);transition:transform .22s ease;visibility:hidden
+}
+body.navopen.hq #hqnav{transform:none;visibility:visible}
+body.hq #hqnav .navhead{font:400 .95rem "Pirata One",Georgia,serif;color:var(--brass);padding:10px 14px 6px;letter-spacing:.06em;border-bottom:1px solid #3b4237}
+body.hq #hqnav button{display:block;text-align:left;border:0!important;border-bottom:1px solid #3b4237!important;padding:11px 14px;background:transparent;color:#EFE5C6;border-radius:0}
+body.hq #hqnav button b{display:flex;align-items:center;gap:8px;font:400 1.3rem "Pirata One",Georgia,serif!important}
+body.hq #hqnav button small{display:block;font:400 .88rem Alegreya,Georgia,serif;color:#CFC4A0;margin-top:1px}
+body.hq #hqnav button:hover,body.hq #hqnav button.on{background:#2c3127;box-shadow:inset 4px 0 0 var(--brass)}
+.nbadge{font:400 .85rem/1 "Pirata One",Georgia,serif;font-style:normal;background:var(--blood);color:#20241F;padding:2px 6px 3px;border-radius:9px;min-width:18px;text-align:center}
+#navtab{
+  position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:45;display:none;
+  padding:12px 5px;background:#D7C9A5;color:#2a2a20;border:3px double #7C5F1E;border-left:0;border-radius:0 4px 4px 0;
+  box-shadow:0 0 0 1px #20241F,0 0 0 2px #B89A59;cursor:pointer;flex-direction:column;align-items:center;gap:6px
+}
+#navtab span{writing-mode:vertical-rl;font:400 1.05rem/1 "Pirata One",Georgia,serif;letter-spacing:.08em}
+#navtab .nbadge{position:absolute;top:-8px;left:2px}
+#navtab:hover{background:#B89A59}
+body[data-mode=yard]:not(.dept-open) #navtab{display:flex}
+#navscrim{position:fixed;inset:0;z-index:48;background:rgba(10,12,9,.55);display:none}
+body.navopen #navscrim{display:block}
+body:not([data-mode=yard]) #hqnav,body:not([data-mode=yard]) #navscrim,body.dept-open #hqnav{display:none!important}
+@media(max-width:900px){body.hq #hqnav{width:min(250px,80vw)}}
+@media(prefers-reduced-motion:reduce){body.hq #hqnav{transition:none}}
+
+/* v6.12 right drawer: crew status and ticker history */
+#sidetab{
+  position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:52;display:none;
+  padding:12px 5px;background:#D7C9A5;color:#2a2a20;border:3px double #7C5F1E;border-right:0;border-radius:4px 0 0 4px;
+  box-shadow:0 0 0 1px #20241F,0 0 0 2px #B89A59;cursor:pointer;flex-direction:column;align-items:center;gap:6px
+}
+#sidetab span{writing-mode:vertical-rl;font:400 1.05rem/1 "Pirata One",Georgia,serif;letter-spacing:.08em}
+#sidetab .nbadge{position:absolute;top:-8px;right:2px}
+#sidetab:hover{background:#B89A59}
+body[data-mode=yard] #sidetab{display:flex}
+body.sideopen #sidetab{display:none}
+#sidedrawer{
+  position:fixed;right:0;top:var(--topH,64px);bottom:var(--dockH,46px);z-index:55;width:min(320px,88vw);display:none;flex-direction:column;
+  background:#1a1d18;border-left:2px solid var(--brass);box-shadow:-6px 0 24px #000a;color:#EFE5C6
+}
+body[data-mode=yard].sideopen #sidedrawer{display:flex}
+#sidedrawer .sdhead{display:flex;align-items:stretch;border-bottom:1px solid #3b4237;flex:0 0 auto}
+#sidedrawer .sdhead button{flex:1;background:transparent;border:0;border-radius:0;color:#EFE5C6;font:400 1.15rem "Pirata One",Georgia,serif;padding:10px 6px;cursor:pointer}
+#sidedrawer .sdhead button.on{background:#2c3127;box-shadow:inset 0 -3px 0 var(--brass)}
+#sidedrawer .sdhead .sdx{flex:0 0 44px;font-size:1.4rem;border-left:1px solid #3b4237}
+#sidedrawer .sdbody{flex:1;overflow-y:auto;padding:8px;min-height:0}
+#sidedrawer .sdcrew{grid-template-columns:1fr!important}
+#sidedrawer .lg{margin:4px 0;padding:4px 8px;text-align:left;font:400 .92rem/1.25 Alegreya,Georgia,serif;color:#EFE5C6}
+#sidedrawer .lg b{display:block;font:400 .95rem "Pirata One",Georgia,serif;min-width:0;color:var(--brass);letter-spacing:.03em}
+#sidedrawer .lg.foe b{color:#E5705A}
+#sidedrawer .note{color:#CFC4A0;font:italic 400 .95rem Alegreya,Georgia,serif;margin:8px 0}
+body.sideopen #navscrim{display:block}
+body:not([data-mode=yard]) #sidetab,body:not([data-mode=yard]) #sidedrawer{display:none!important}
 </style>
+
+<script id="hq-shell">
+(()=>{
+const q=s=>document.querySelector(s);
+const W={b:null,t:{dispatch:'contracts',personnel:'crew',workshop:'upgrades',records:'ledger'}};
+const DEF={dispatch:'contracts',personnel:'crew',workshop:'upgrades',guild:'guild',relations:'relations',records:'ledger'};
+const B=[
+  ['dispatch','01','Dispatch office','Expeditions & deployment'],
+  ['personnel','02','Personnel quarters','Crew & recruitment'],
+  ['workshop','03','Workshop','Projects & upgrades'],
+  ['guild','04','Guild office','Standing, dues & perks'],
+  ['records','05','Records archive','Reports & company history']
+];
+const MENU={
+  dispatch:[['contracts','Contracts'],['crew','Crew assignment'],['records','Departure records']],
+  personnel:[['crew','Crew'],['recruit','Recruitment'],['recovery','Recovery']],
+  workshop:[['upgrades','Upgrades'],['projects','Projects'],['favours','Staff favours']],
+  guild:[['guild','Standing & perks']],
+  relations:[['relations','Relations']],
+  records:[['ledger','Company ledger'],['charter','Permanent Charter']]
+};
+const MAXC=()=>8+((S.projects&&S.projects.hq)?1:0);
+const clr=()=>{S.inspect=null;S.deptWin=null;S.favourShop=false;S.recruitShop=false};
+const syncDockH=()=>{const d=q('#dock');if(d)document.documentElement.style.setProperty('--dockH',(d.offsetHeight||44)+'px')};
+
+window.hqGo=b=>{if(!S||S.trip)return;clr();W.b=b;W.t[b]=DEF[b];S.screen=b==='records'?'journal':'base';sfx('panelOpen');render()};
+window.sideTab=t=>{W.side=t;sfx('paperClick');render()};
+window.hqClose=()=>{clr();W.b=null;S.screen='base';sfx('panelClose');render()};
+window.hqTab=t=>{
+  clr();W.t[W.b]=t;
+  if(W.b==='personnel'&&t==='recruit'){toggleRecruitment();return}
+  if(W.b==='workshop'&&t==='favours'){toggleFavours();return}
+  sfx('paperClick');render();
+};
+window.openDeptWin=k=>{
+  clr();
+  if(k==='guild')W.b='guild';
+  else if(k==='charter'){W.b='records';W.t.records='charter';S.screen='journal'}
+  else{W.b='workshop';W.t.workshop='projects'}
+  sfx('panelOpen');render();
+};
+window.closeDeptWin=()=>window.hqClose();
+
+/* ---------- The Yard: Isometric Map ---------- */
+const pt=(x,y,z)=>[400+(x-y)*22.5,150+(x+y)*13-z*26];
+const pp=a=>a.map(p=>pt(...p).map(Math.round).join(',')).join(' ');
+const P=(a,f,s='#2a1d14',w=1.4)=>`<polygon points="${pp(a)}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round"/>`;
+const L=(a,b,c='#5a3f2b',w=2)=>{const p=pt(...a),r=pt(...b);return `<line x1="${Math.round(p[0])}" y1="${Math.round(p[1])}" x2="${Math.round(r[0])}" y2="${Math.round(r[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
+
+function house(id,x,y,w,d,h,r,rf){
+  const m=y+d/2,e=x+w,f=y+d;
+  const Wn=(a,b,z0,z1,face)=>face
+    ?P([[a,f,z0],[b,f,z0],[b,f,z1],[a,f,z1]],'#E0A93C','#3a2616',1.2)
+    :P([[e,a,z0],[e,b,z0],[e,b,z1],[e,a,z1]],'#E0A93C','#3a2616',1.2);
+  let s=`<g class="bd" onclick="hqGo('${id}')">`;
+  s+=P([[x,y,h],[e,y,h],[e,m,h+r],[x,m,h+r]],'#6f3f2e');
+  s+=P([[e,y,0],[e,f,0],[e,f,h],[e,m,h+r],[e,y,h]],'#CDBE97');
+  s+=P([[x,f,0],[e,f,0],[e,f,h],[x,f,h]],'#E6DAB6');
+  for(const k of[0,.5,1])s+=L([x+w*k,f,0],[x+w*k,f,h]);
+  s+=L([x,f,h*.55],[e,f,h*.55],'#5a3f2b',1.6)+L([e,y,h*.55],[e,f,h*.55],'#5a3f2b',1.6)+L([e,y+d*.5,h],[e,y+d*.5,h+r],'#5a3f2b',1.6);
+  s+=Wn(x+w*.07,x+w*.3,h*.58,h*.9,1)+Wn(x+w*.6,x+w*.83,h*.58,h*.9,1)+Wn(y+d*.18,y+d*.42,h*.5,h*.85,0)+Wn(y+d*.58,y+d*.82,h*.5,h*.85,0);
+  s+=P([[x+w*.33,f,0],[x+w*.5,f,0],[x+w*.5,f,h*.52],[x+w*.33,f,h*.52]],'#6b4a31','#3a2616',1.2);
+  s+=P([[x,f,h],[e,f,h],[e,m,h+r],[x,m,h+r]],rf);
+  for(const t of[.35,.7])s+=L([x,f-d/2*t,h+r*t],[e,f-d/2*t,h+r*t],'rgba(30,15,8,.4)',1.2);
+  return s+L([x,m,h+r],[e,m,h+r],'#2a1d14',2)+'</g>';
+}
+const tree=(x,y)=>{const[a,b]=pt(x,y,0).map(Math.round),c='stroke="#2a331f" stroke-width="1.5"';return `<g><rect x="${a-3}" y="${b-34}" width="6" height="34" fill="#4a3524"/><circle cx="${a}" cy="${b-48}" r="22" fill="#4A5A38" ${c}/><circle cx="${a-12}" cy="${b-38}" r="14" fill="#566944" ${c}/><circle cx="${a+12}" cy="${b-40}" r="13" fill="#566944" ${c}/></g>`};
+const fg=(x,y,c)=>{const[a,b]=pt(x,y,0).map(Math.round);return `<g><ellipse cx="${a}" cy="${b-9}" rx="5" ry="9" fill="${c}" stroke="#1a1d17"/><circle cx="${a}" cy="${b-21}" r="4" fill="#d6b98f" stroke="#1a1d17"/></g>`};
+const barrel=(x,y)=>{const[a,b]=pt(x,y,0).map(Math.round);return `<g><rect x="${a-7}" y="${b-16}" width="14" height="16" fill="#8a5a33" stroke="#2a1d14"/><ellipse cx="${a}" cy="${b-16}" rx="7" ry="3" fill="#a87442" stroke="#2a1d14"/></g>`};
+const HS=[
+  ['guild',3,3.5,4,3,2.4,1.7,'#96563D'],
+  ['personnel',1,8.5,4,3,2.3,1.6,'#96563D'],
+  ['workshop',8,2.5,4,3,2.2,1.6,'#96563D'],
+  ['records',4,12,4,3,2,1.2,'#5E6E55'],
+  ['dispatch',10.5,9.5,4,3,2.2,1.7,'#96563D']
+];
+const ANCH={};HS.forEach(h=>{ANCH[h[0]]=pt(h[1]+h[3]/2,h[2]+h[4]/2,h[5]+h[6]*.6)});
+let SCENE='';
+function scene(){
+  if(SCENE)return SCENE;
+  let s='<svg viewBox="30 120 740 480" role="img" aria-label="Company headquarters: five buildings around a yard">';
+  s+=P([[0,16,0],[16,16,0],[16,16,-.5],[0,16,-.5]],'#3d4630','#1a1d17',1.5)+P([[16,0,0],[16,16,0],[16,16,-.5],[16,0,-.5]],'#323a27','#1a1d17',1.5)+P([[0,0,0],[16,0,0],[16,16,0],[0,16,0]],'#5E6A45','#1a1d17',2)+P([[5.5,6.8,0],[10,6.8,0],[10,11.5,0],[5.5,11.5,0]],'#8d8a72','#5b5a48',1);
+  for(const v of[7.9,9,10.1])s+=L([5.5,v,0],[10,v,0],'rgba(60,58,44,.45)',1);
+  const it=HS.map(h=>[h[1]+h[3]/2+h[2]+h[4]/2,house(...h)]);
+  it.push([19,tree(1.5,2.5)],[20,tree(14.5,6.5)],[27,tree(14.5,15)],[16,barrel(9.4,7.6)],[19,barrel(4.9,11.3)],[16,fg(7,8,'#3f5a7a')],[17,fg(8.8,9.8,'#7a4a3a')]);
+  const[wa,wb]=pt(7.6,9,0).map(Math.round);
+  it.push([17.5,`<g><rect x="${wa-16}" y="${wb-14}" width="32" height="14" fill="#9a9684" stroke="#3a3a2c"/><ellipse cx="${wa}" cy="${wb-14}" rx="16" ry="8" fill="#8b887a" stroke="#3a3a2c"/><ellipse cx="${wa}" cy="${wb-14}" rx="10" ry="5" fill="#2f3a3a"/></g>`]);
+  it.sort((a,b)=>a[0]-b[0]);
+  return SCENE=s+it.map(i=>i[1]).join('')+'</svg>';
+}
+
+const avail=()=>{ensureRep();const st=computeStanding();return EXP_CONTRACTS.filter(c=>(!c.charter||S.charter)&&st.rank>=c.minStanding&&(S.rep.guildStanding||0)>=c.reqGuild&&!offLock(c))};
+function info(){
+  const n=avail().length,hot=S.crew.filter(w=>w.st>=7).length;
+  const ap=S.activeProject&&MAJOR_PROJECTS.find(x=>x.id===S.activeProject.id);
+  const built=MAJOR_PROJECTS.filter(p=>S.projects&&S.projects[p.id]).length;
+  return{
+    dispatch:`${n} contract${n==1?'':'s'} available`,
+    personnel:hot?`${hot} near breaking`:'All fit for duty',
+    workshop:ap?`${dayWord(S.activeProject.daysLeft)} left on a project`:`${built}/${MAJOR_PROJECTS.length} projects built`,
+    guild:`Dues ${duesCost()}g`,
+    records:`${(S.clues||[]).length} records filed`
+  };
+}
+const flavour=()=>{
+  const l=S.due-S.day;
+  return l<=1?"The Bank's clerks have been seen near the gate."
+    :S.crew.some(w=>w.st>=7)?"Someone is crying behind the workshop."
+    :l<=3?"The ledger is open on the desk. It has been open a while."
+    :"A fair morning. The roof still leaks.";
+};
+function yard(){
+  const I=info();
+  return `<div id="yard">${scene()}${B.map(b=>{
+    const a=ANCH[b[0]];
+    return `<button class="lbl${W.b===b[0]?' on':''}" style="left:${((a[0]-30)/7.4).toFixed(1)}%;top:${((a[1]-120)/4.8).toFixed(1)}%" onclick="hqGo('${b[0]}')"><b>${b[2]}</b><small>${I[b[0]]}</small></button>`;
+  }).join('')}</div>`;
+}
+function desk(){
+  const l=S.due-S.day,need=Math.max(0,S.debt-S.gold);
+  const hot=S.crew.filter(w=>w.st>=7||w.inj||w.hp<w.max*.5).length;
+  const ap=S.activeProject&&MAJOR_PROJECTS.find(x=>x.id===S.activeProject.id);
+  const it=[
+    [avail().length?`${avail().length} contract${avail().length>1?'s':''} on the board`:'No contracts posted',l<=2?`The Bank calls on day ${S.due}. Choose a crew.`:'Choose a job order and a crew.','Dispatch office','dispatch'],
+    [hot?`${hot} hand${hot>1?'s':''} in poor shape`:'The crew is in good order',hot?'Stress, injuries or low spirits on the roll.':'Nobody is asking for leave. Yet.','Personnel quarters','personnel'],
+    [ap?'The work continues':'Nothing on the bench',ap?`${esc(ap.name)} · ${dayWord(S.activeProject.daysLeft)} left.`:'No project underway.','Workshop','workshop']
+  ];
+  return `<div class="tag">The company ledger · Day ${S.day}</div><h3>On your desk</h3><p class="sub">A little work before the road.</p>${it.map((x,i)=>`<button class="dk" title="Open ${x[2]}" onclick="hqGo('${x[3]}')"><i>${x[2]}</i><b>${x[0]}</b><p>${x[1]}</p></button>`).join('')}<div class="ledfoot"><span>${need?'Debt outstanding':'All accounts in order'}</span><em>${need?need+'g short of the Bank.':'For the time being.'}</em></div>`;
+}
+
+/* ---------- Top Ledger Strip ---------- */
+const stat=(l,v,s,c,sl,sv)=>`<div class="ts ${c||''}"><label><span class="lf">${l}</span><span class="ls">${sl||l}</span></label><strong><span class="lf">${v}</span><span class="ls">${sv==null?v:sv}</span></strong>${s?`<em>${s}</em>`:''}</div>`;
+function topHTML(){
+  const T=S.trip,st=computeStanding(),l=S.due-S.day,g=gS();
+  const gl=g<=-2?'Struck off':g<0?'In arrears':g===0?'Unlisted':g===1?'In good order':g===2?'Respected':'Honoured';
+  let h=`<div class="mast">The Reliables<small>Chartered expedition company</small></div><div class="tstats">`
+    +stat('Treasury',`${S.gold}g`)
+    +stat('Personnel',`${S.crew.length} / ${MAXC()} employed`,'','','Crew',`${S.crew.length}/${MAXC()}`)
+    +stat('Debt · due day '+S.due,`${S.debt}g`,`${l} days left`,l<=1?'crit':l<=3?'warn':'','Debt · '+l+'d');
+  if(T)h+=stat('Crates',`${T.crates} / ${cap()}`,'','','Crates',`${T.crates}/${cap()}`)+stat('Lamp oil',`${oil1(T.oil)} / ${8+2*S.lamp}`,LN[light(T)],'','Oil',`${oil1(T.oil)}/${8+2*S.lamp}`)+stat('Depth',`${T.depth} / ${maxD()}`,'','','Depth',`${T.depth}/${maxD()}`);
+  else h+=stat('Guild standing',gl,'','nom')+stat('Lamp oil',`${oil1(S.oil)} / ${8+2*S.lamp}`,'','','Oil',`${oil1(S.oil)}/${8+2*S.lamp}`);
+  return h+stat('Day '+S.day,esc(ZONES[S.round-1]),'Rank '+st.rank+' · '+esc(st.title),'','Day',S.day)
+    +`</div><button class="cog" aria-label="Settings" title="Company settings" onclick="settingsOpen=!settingsOpen;resetConfirm=false;sfx(settingsOpen?'panelOpen':'panelClose');render()"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="currentColor"><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(0 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(45 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(90 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(135 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(180 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(225 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(270 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(315 12 12)"/></g><circle cx="12" cy="12" r="6.2" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></button>`;
+}
+
+/* ---------- Workspace Panels ---------- */
+const REPN={bankStanding:'Bank',guildStanding:'Guild',rivalRel:'Rival',underRep:'Underworld',settlements:'Settlements'};
+function grp(){
+  const o=q('#stash .ops'),g={};if(!o)return g;
+  let k='_';
+  [...o.children].forEach(n=>{
+    if(/^H[23]$/.test(n.tagName))k=n.textContent.trim().toLowerCase();
+    else if(n.classList.contains('dispatch-panel'))k='dispatch';
+    (g[k]=g[k]||[]).push(n);
+  });
+  return g;
+}
+function contracts(){
+  const av=avail(),c=av.find(x=>x.id===S.selectedContract)||av[0];
+  if(!c)return '<p class="tag">No contracts are on the board.</p>';
+  const crew=S.sel.map(id=>S.crew.find(w=>w.id==id)).filter(Boolean);
+  const rp=Object.entries(c.reputation||{}).map(([k,v])=>`${REPN[k]||k} ${v>0?'+':''}${v}`).join(' · ');
+  const rows=crew.map(w=>`<div class="cr"><span>✓</span><b>${esc(w.name)}</b><em>${esc(w.role)}</em><span class="mono">${w.hp<w.max*.5?'Hurt':w.st>=7?'Strained':'Ready'} · HP ${Math.max(0,w.hp)}/${w.max}</span></div>`).join('')||'<p class="note">No crew assigned yet.</p>';
+  return `<div class="cx"><div class="cll"><div class="tag">Available contracts</div>${av.map(x=>`<button class="cl${x.id===c.id?' on':''}" onclick="S.selectedContract='${x.id}';sfx('paperClick');render()"><b>${esc(x.name)}</b><small>${x.quota} crate${x.quota>1?'s':''} · ${x.rewardMult>1?'+'+Math.round((x.rewardMult-1)*100)+'% valuation':'standard terms'}</small></button>`).join('')}</div><div class="cdt"><div class="tag">Selected contract</div><h3>${esc(c.name)}</h3><p class="lead">${esc(c.desc)}</p><div class="kv"><div><label>Quota</label><strong>${c.quota} crate${c.quota>1?'s':''}</strong></div><div><label>Valuation</label><strong>${c.rewardMult>1?'+'+Math.round((c.rewardMult-1)*100)+'%':'—'}</strong></div><div><label>Admin. fee</label><strong>${c.bonusGold?'+'+c.bonusGold+'g':'—'}</strong></div><div><label>Added risk</label><strong>${c.riskMod?'+'+Math.round(c.riskMod*100)+'%':'—'}</strong></div></div><div class="asg"><h4>Assigned crew</h4><span class="mono">${crew.length} / 3 selected</span></div>${rows}<div class="ctr"><button class="b" onclick="hqTab('crew')">Change crew</button></div>${rp?`<p class="mono" style="margin:8px 0 0">On completion: ${rp}</p>`:''}</div></div>`;
+}
+function wsBody(b,t){
+  const g=grp(),N=[],take=k=>(g[k]||[]).forEach(n=>N.push(n));
+  let h='';
+  if(b==='dispatch'){
+    if(t==='contracts'){
+      h=contracts();
+      (g['spend wisely']||[]).filter(n=>n.tagName!=='H2').forEach(n=>N.push(n));
+      (g['the business']||[]).slice(2).forEach(n=>N.push(n));
+    }else if(t==='crew'){
+      h=`<p class="tag">Pick up to 3 to send · ${S.sel.length}/3 assigned</p><div class="picks">${S.crew.map(w=>{
+        const on=S.sel.includes(w.id);
+        return `<button class="pick${on?' on':''}" onclick="tog(${w.id})"><span class="ck">${on?'✓':''}</span><span class="pf">${fig(w)}</span><b>${esc(w.name)}</b><em>${esc(w.role)} · Lv ${w.level||1}</em><span class="mono">${w.hp<w.max*.5?'Hurt':w.st>=7?'Strained':'Ready'} · HP ${Math.max(0,w.hp)}/${w.max} · stress ${w.st}/10</span></button>`;
+      }).join('')}</div>`;
+    }else{
+      take('dispatch');
+      if(!N.length)h='<p class="tag">No dispatches have been filed.</p>';
+      h+='<div class="ctr"><button class="b" onclick="hqGo(\'records\')">Open the records archive</button></div>';
+    }
+  }else if(b==='personnel'){
+    if(t==='crew'){
+      h=`<div class="tag">Crew roster · ${S.crew.length}/${MAXC()} · open a file for history, skills and retirement</div><div class="roster">${S.crew.map(w=>`<div class="pcard">${opsCard(w)}<button class="b" onclick="inspect(${w.id})">Personnel file →</button></div>`).join('')}</div>`;
+      take('staff-issued equipment');
+    }else if(t==='recruit')h=recruitmentShop();
+    else{
+      h=`<div class="tag">Crew status · ${S.crew.length}/${MAXC()}</div><div class="recov-crew">${S.crew.map(w=>opsCard(w)).join('')}</div>`;
+      take('recovery');
+    }
+  }else if(b==='workshop'){
+    if(t==='upgrades'){
+      take('gear and staff');
+      (g['the business']||[]).slice(0,2).forEach(n=>N.push(n));
+    }else if(t==='projects')h=projectsPanel();
+    else h=favourShop();
+  }else if(b==='guild'){
+    h=guildPanel();
+  }else{
+    h=t==='charter'?charterPanel():journal()+grave();
+  }
+  return{h,N};
+}
+function wsMount(){
+  const el=q('#ws');
+  if(!W.b){el.className='';el.replaceChildren();return}
+  const b=W.b,m=B.find(x=>x[0]===b),t=W.t[b]||DEF[b],body=wsBody(b,t);
+  const foot=b==='dispatch'
+    ?`<span>${S.sel.length?'Crew assigned · ready to depart':'Assign 1–3 crew to depart'}</span><button class="go" onclick="go()" ${S.sel.length?'':'disabled'}>Deploy crew →</button>`
+    :'';
+  el.className='on';
+  el.innerHTML=`<div class="wsh"><div><h2>${m[2]}</h2><small>${esc(m[3])}</small></div><button class="wsx" aria-label="Close" onclick="hqClose()">×</button></div>${MENU[b].length>1?`<div class="wst">${MENU[b].map(x=>`<button class="${x[0]===t?'on':''}" onclick="hqTab('${x[0]}')">${x[1]}</button>`).join('')}</div>`:''}<div class="wsb">${body.h}</div>${foot?`<div class="wsf">${foot}</div>`:''}`;
+  const wb=el.querySelector('.wsb');
+  body.N.forEach(n=>wb.appendChild(n));
+  // Strip redundant Back button inside journal/records view
+  wb.querySelectorAll('button').forEach(btn=>{if(/Back to company/i.test(btn.textContent))btn.remove()});
+}
+
+const EMO=/\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*/gu;
+function clean(r){
+  const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),ns=[];
+  while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{
+    const v=n.nodeValue.replace(/\u{1FA99}/gu,'g').replace(EMO,'');
+    if(v!==n.nodeValue)n.nodeValue=v;
+  });
+}
+
+function skin(){
+  const Bd=document.body;Bd.classList.add('hq');
+  let top=q('#hqtop'),hq=q('#hq'),st=q('#stash');
+  if(!hq){
+    hq=document.createElement('div');hq.id='hq';
+    hq.innerHTML='<div id="stage"><aside id="ledger" class="paper"></aside><div id="scene"></div><section id="ws"></section></div><nav id="hqnav"></nav>';
+    Bd.prepend(hq);
+    top=document.createElement('header');top.id='hqtop';Bd.prepend(top);
+    st=document.createElement('div');st.id='stash';Bd.appendChild(st);
+  }
+  const live=!!S&&S.screen!=='intro'&&!S.over;
+  const mode=!live?'sheet':S.trip?'field':S.screen==='bank'?'sheet':'yard';
+  Bd.dataset.mode=mode;top.style.display=live?'':'none';st.replaceChildren();
+  if(mode!=='yard')W.b=null;
+  else{
+    if(S.recruitShop){W.b='personnel';W.t.personnel='recruit'}
+    else if(S.favourShop){W.b='workshop';W.t.workshop='favours'}
+    if(S.screen==='journal'||S.screen==='rec')W.b='records';
+    else if(W.b==='records')W.b=null;
+  }
+  if(live)top.innerHTML=topHTML();
+  document.documentElement.style.setProperty('--topH',(top.offsetHeight||64)+'px');
+  syncDockH();
+
+  if(mode==='yard'){
+    const app=q('#app');
+    [...app.children].forEach(n=>{
+      if(getComputedStyle(n).position!=='fixed')st.appendChild(n);
+    });
+    app.querySelectorAll('.department-overlay').forEach(n=>{
+      if(/^(Recruitment office|Staff favours)/.test(n.getAttribute('aria-label')||''))n.remove();
+    });
+    q('#scene').innerHTML=`<div class="eyebrow">Company grounds</div><h2>Headquarters</h2><p>${flavour()}</p>${yard()}`;
+    q('#ledger').innerHTML=desk();
+    const NI=info(),hotN=S.crew.filter(w=>w.st>=7||w.inj||w.hp<w.max*.5).length;
+    q('#hqnav').innerHTML='<div class="navhead">Departments</div>'+B.map(b=>`<button class="${W.b===b[0]?'on':''}" onclick="document.body.classList.remove('navopen');hqGo('${b[0]}')"><b>${b[2]}${b[0]==='personnel'&&hotN?`<em class="nbadge">${hotN}</em>`:''}</b><small>${NI[b[0]]}</small></button>`).join('');
+    let nt=q('#navtab');
+    if(!nt){
+      nt=document.createElement('button');nt.id='navtab';nt.type='button';nt.setAttribute('aria-label','Departments');
+      nt.onclick=()=>{document.body.classList.remove('sideopen');document.body.classList.toggle('navopen');sfx('paperClick')};
+      Bd.appendChild(nt);
+      const sc=document.createElement('div');sc.id='navscrim';sc.onclick=()=>document.body.classList.remove('navopen','sideopen');Bd.appendChild(sc);
+    }
+    nt.innerHTML='<span>Offices</span>';
+    Bd.classList.toggle('dept-open',!!W.b);
+    if(W.b)Bd.classList.remove('navopen');
+    let st2=q('#sidetab'),sd=q('#sidedrawer');
+    if(!st2){
+      st2=document.createElement('button');st2.id='sidetab';st2.type='button';st2.setAttribute('aria-label','Crew and ticker');
+      st2.onclick=()=>{document.body.classList.remove('navopen');document.body.classList.toggle('sideopen');sfx('paperClick')};
+      Bd.appendChild(st2);
+      sd=document.createElement('aside');sd.id='sidedrawer';Bd.appendChild(sd);
+    }
+    st2.innerHTML='<span>Crew</span>'+(hotN?`<em class="nbadge">${hotN}</em>`:'');
+    const tab=W.side||'crew';
+    const logs=(S.mlog||[]).slice().reverse().map(e=>`<p class="lg ${e.k==='T'?'foe':'crew'}"><b>${e.k==='T'?'Trip':'HQ'} · Day ${e.d}</b> ${e.t}</p>`).join('')||'<p class="note">No notices yet.</p>';
+    const crewH=`<div class="opsgrid expedition-opsgrid sdcrew">${S.crew.map(opsCard).join('')}</div>`+(hotN?`<p class="note">${hotN} of ${S.crew.length} need attention. See Personnel quarters, Recovery.</p>`:'<p class="note">Everyone is fit for duty.</p>');
+    sd.innerHTML=`<div class="sdhead"><button class="${tab==='crew'?'on':''}" onclick="sideTab('crew')">Crew</button><button class="${tab==='log'?'on':''}" onclick="sideTab('log')">Ticker</button><button class="sdx" aria-label="Close" onclick="document.body.classList.remove('sideopen')">×</button></div><div class="sdbody">${tab==='log'?logs:crewH}</div>`;
+    wsMount();
+  }
+  document.querySelectorAll('#ws,#app,.department-overlay').forEach(clean);
+  document.querySelectorAll('#settings-panel .settings-row').forEach(r=>{if(/Display/.test(r.textContent))r.remove()});
+  const v=q('.settings-version');if(v)v.textContent='The Reliables · Direction C headquarters build';
+}
+
+addEventListener('keydown',e=>{
+  if(!S||S.screen==='intro'||S.over||S.trip||e.target.closest('input,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;
+  const i='12345'.indexOf(e.key);
+  if(i>=0){hqGo(B[i][0]);return}
+  if(e.key==='Escape'){
+    if(document.body.classList.contains('navopen')||document.body.classList.contains('sideopen')){document.body.classList.remove('navopen','sideopen')}
+    else if(S.inspect!=null){S.inspect=null;render()}
+    else if(W.b)hqClose();
+  }
+});
+const R=render;
+render=function(){R();try{skin()}catch(e){console.error('hq skin',e)}};
+addEventListener('resize',()=>{
+  const t=q('#hqtop');if(t)document.documentElement.style.setProperty('--topH',t.offsetHeight+'px');
+  syncDockH();
+});
+setTimeout(()=>{try{render()}catch(e){console.error(e)}},0);
+})();
+</script>
+<script id="fight-log-scroll">
+(()=>{const f=()=>document.querySelectorAll(".fight-log").forEach(e=>{e.scrollTop=e.scrollHeight});
+new MutationObserver(f).observe(document.body,{childList:true,subtree:true});})();
+</script>
+</body>
+</html>
+
+<!-- v6.12 relations placeholder patch -->
+<script>window.relations=window.relations||function(){return '<div class=paper style="padding:16px"><h2>Relations</h2><p class=sub>Standing with factions, rivals and contacts.</p></div>';};</script>
+
+<script>
+window.companyIntel=function(){
+return `<div class="paper" style="padding:12px">
+<h3>Company Intel</h3>
+<div id="intelTabs"><button class="b">Crew</button><button class="b">Relations</button></div>
+<div class="intelbox"><b>Crew Alerts</b><br>Promotion opportunities, stress warnings and injuries appear here.</div>
+<div class="intelbox"><b>Relations Snapshot</b><br>Bank, Guild, Underground and Rival standings.</div>
+<div class="intelbox"><b>Current Threats</b><br>Debt pressure, rival activity and unrest warnings.</div>
+</div>`;
+}
+</script>
+
+
+<!-- v6.14 HQ RESTRUCTURE PATCH -->
+<script>
+window.companyIntel=function(){
+ return `
+ <div class="paper" style="padding:14px">
+   <h3>Company Intel</h3>
+   <div id="intelTabs"><button class="b">Crew</button><button class="b">Relations</button></div>
+   <div class="intelbox"><b>Crew Alerts</b><br>Injured workers, high stress workers, promotion candidates, unavailable staff.</div>
+   <div class="intelbox"><b>Relations Snapshot</b><br>Bank · Guild · Underground · Rivals</div>
+   <div class="intelbox"><b>Current Threats</b><br>Debt pressure · Rival activity · Unrest risk</div>
+   <div class="intelbox"><b>Rumours</b><br>Recent intelligence and opportunities.</div>
+ </div>`;
+};
+window.relations=function(){
+ return `
+ <div class="paper" style="padding:18px">
+ <h2>Relations Department</h2>
+ <p class="sub">Standing with factions, contacts and rivals.</p>
+ <div class="intelbox"><b>Bank</b> Reputation & favours</div>
+ <div class="intelbox"><b>Guild</b> Contracts & influence</div>
+ <div class="intelbox"><b>Underground</b> Local standing</div>
+ <div class="intelbox"><b>Rivals</b> Competition status</div>
+ <div class="intelbox"><b>Contacts</b> Trusted associates and informants</div>
+ <div class="intelbox"><b>Rumours</b> Leads and opportunities</div>
+ </div>`;
+};
+</script>
