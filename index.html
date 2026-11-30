@@ -513,12 +513,6 @@ button.b>small,.row .b>small{font-size:.74rem;line-height:1.16;color:inherit;opa
 .shop-option .item-picture.favour-glyph svg{width:23px;height:23px}
 
 
-
-/* COMPANY INTEL PATCH */
-#intelTabs{display:flex;gap:6px;margin:8px 0 12px}
-#intelTabs button{flex:1}
-.intelbox{padding:10px;border:1px solid #8C7F5B;background:rgba(0,0,0,.12);margin-bottom:8px}
-
 </style>
 </head>
 <body>
@@ -3741,7 +3735,8 @@ body[data-mode=yard] #hq{
 .lbl small{display:block;font:400 .76rem var(--serif);color:#CFC4A0;margin:0}
 .lbl.on,.lbl:hover{border-color:var(--brass);background:#2c3127}
 
-#ledger{padding:20px 22px;align-self:start;border-top:3px solid #8C7F5B;text-align:center}
+#ledger{grid-column:1;grid-row:1;padding:20px 22px;align-self:start;border-top:3px solid #8C7F5B;text-align:center}
+#scene{grid-column:2;grid-row:1}
 #ledger h3{font-size:1.95rem!important;margin:6px 0 0}
 #ledger .sub{font:italic 1rem var(--serif);opacity:.82;margin:0 0 12px}
 .dk{
@@ -3758,7 +3753,7 @@ body[data-mode=yard] #hq{
 
 /* Bottom 5-building bar */
 #hqnav{
-  display:grid;grid-template-columns:repeat(6,1fr);margin:0 32px 10px;
+  display:grid;grid-template-columns:repeat(5,1fr);margin:0 32px 10px;
   border:1px solid #3b4237;background:#22261f
 }
 #hqnav button{
@@ -3918,6 +3913,7 @@ body.hq .dock-message .logtag::after,body.hq .dock-last::after{content:none}
 
 @media(max-width:900px){
   #stage{grid-template-columns:1fr;padding:14px;min-height:0}
+  #ledger,#scene{grid-column:auto;grid-row:auto}
   #yard{width:100%}
   #ws{position:fixed;inset:var(--topH,64px) 0 44px 0;width:auto;z-index:40;right:0}
   .wsh{padding:12px 56px}
@@ -4019,8 +4015,6 @@ body.hq.ticker-open .fight-overlay{bottom:0}
  body.hq:has(.fight-overlay) .dock-message{max-height:26px;overflow:hidden;white-space:nowrap;padding:4px 10px}
 }
 
-
-body.hq,body.hq button,body.hq input,body.hq select,body.hq textarea,body.hq .paper,body.hq .card,body.hq .stat,body.hq .resource{font-family:"Pirata One",Georgia,serif!important;}
 /* v6.7 typography: Pirata One for all labels, titles, buttons and stats; Alegreya only for descriptions */
 body.hq{--mono:"Pirata One",Georgia,serif;--disp:"Pirata One",Georgia,serif}
 body.hq :is(h1,h2,h3,h4,.mast,.wsh h2,.department-header h2,.intro h1){font-family:"Pirata One",Georgia,serif!important;font-weight:400!important;letter-spacing:.02em!important}
@@ -4153,7 +4147,7 @@ body:not([data-mode=yard]) #hqnav,body:not([data-mode=yard]) #navscrim,body.dept
 @media(max-width:900px){body.hq #hqnav{width:min(250px,80vw)}}
 @media(prefers-reduced-motion:reduce){body.hq #hqnav{transition:none}}
 
-/* v6.12 right drawer: crew status and ticker history */
+/* v7 right drawer: crew status and relations on one page */
 #sidetab{
   position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:52;display:none;
   padding:12px 5px;background:#D7C9A5;color:#2a2a20;border:3px double #7C5F1E;border-right:0;border-radius:4px 0 0 4px;
@@ -4181,13 +4175,68 @@ body[data-mode=yard].sideopen #sidedrawer{display:flex}
 #sidedrawer .note{color:#CFC4A0;font:italic 400 .95rem Alegreya,Georgia,serif;margin:8px 0}
 body.sideopen #navscrim{display:block}
 body:not([data-mode=yard]) #sidetab,body:not([data-mode=yard]) #sidedrawer{display:none!important}
+
+/* Dispatch: contract + party in one view */
+.dsp{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;text-align:left}
+.dsp .cll{padding-right:14px;border-right:1px solid #a89a72;align-self:start}
+.dsr{min-width:0}
+.dsr h3{font-size:1.6rem!important;line-height:1.1;margin:2px 0 4px}
+.dsr .lead{margin:0 0 8px;max-width:none;font-size:1rem}
+.dsr .kv{text-align:left;padding-bottom:8px}.dsr .kv strong{font-size:1.2rem}
+.dh{font-size:1.25rem!important;margin:14px 0 6px;display:flex;align-items:baseline;gap:12px}
+.psum{background:#D7C9A5;border:1px solid #8C7F5B;padding:8px 10px}
+.psg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ps label{display:block;font:400 .62rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#6f6444}
+.ps strong{display:block;font:700 1.25rem var(--serif);color:#2a2a20}
+.ps strong.good{color:#3f6b3f}.ps strong.bad{color:#9b3a32}
+.ps em{display:block;font:italic .85rem/1.2 Alegreya,Georgia,serif;color:#4a4733;overflow-wrap:anywhere}
+.tgs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid #a89a72}
+.tg{font:400 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border:1px solid #8C7F5B;color:#7a6f4c;background:transparent;opacity:.75}
+.tg.on{background:#3f6b3f;border-color:#3f6b3f;color:#f3ecd4;opacity:1}
+.tgn{font:italic .8rem Alegreya,Georgia,serif;color:#6f6444;margin-left:4px}
+.warns{margin:8px 0 0;padding:0 0 0 18px;font:400 .92rem/1.3 Alegreya,Georgia,serif;color:#7a2f29}
+.qf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 2px}
+.qlabel{font:400 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#6f6444;margin-right:2px}
+.qb{font:700 .92rem Alegreya,Georgia,serif;padding:5px 10px;background:#E2D6B4;border:1px solid #8C7F5B;border-radius:0;color:#2a2a20;cursor:pointer}
+.qb:hover:not(:disabled){background:#CDBE97}.qb.on{background:#BFAF86;border-left:4px solid var(--brass)}.qb:disabled{opacity:.4;cursor:default}
+.qnote{font:italic .85rem/1.3 Alegreya,Georgia,serif;color:#6f6444;margin:2px 0 0}
+.dpicks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:10px}
+.dpk{display:grid;grid-template-columns:24px 40px 1fr;grid-template-areas:"ck pf nm" "ck pf ds" "st st st" "fl fl fl" "ch ch ch";column-gap:10px;row-gap:3px;align-items:center;padding:8px 10px;background:#E2D6B4;border:1px solid #8C7F5B;border-radius:0;font:inherit;color:#2a2a20;cursor:pointer;text-align:left}
+.dpk:hover{background:#D7C9A5}.dpk.on{background:#BFAF86;border-left:5px solid var(--brass)}.dpk.off{opacity:.55;cursor:not-allowed}
+.dpk .ck{grid-area:ck;align-self:start;width:22px;height:22px;border:2px solid #4a4733;text-align:center;font-weight:700;line-height:18px}
+.dpk .pf{grid-area:pf;align-self:start}.dpk .pf svg{width:40px;height:52px;display:block}
+.dpk .dnm{grid-area:nm;display:flex;flex-direction:column}
+.dpk .dnm b{font:400 1.12rem/1.15 "Pirata One",Georgia,serif}
+.dpk .dnm em{font:italic .9rem/1.2 Alegreya,Georgia,serif;text-transform:capitalize}
+.dpk .dds{grid-area:ds;align-self:start;font:400 .82rem/1.25 Alegreya,Georgia,serif;color:#4a4733;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dpk .dst{grid-area:st;font:400 .7rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.dpk .flags{grid-area:fl;display:flex;flex-wrap:wrap;gap:4px}
+.flag{font:700 .72rem Alegreya,Georgia,serif;padding:1px 7px;color:#f3ecd4}.flag.bad{background:#9b3a32}.flag.warn{background:#9a7326}
+.dpk .chips{grid-area:ch;display:flex;flex-wrap:wrap;gap:4px}
+.chip{font:400 .75rem Alegreya,Georgia,serif;padding:0 7px;border:1px solid #8C7F5B;background:rgba(255,255,255,.25)}
+.chip.cap{font-weight:700;border-color:#6d5a2a}.chip.spec{border-style:dashed}.chip.dim{opacity:.7}
+@media(max-width:900px){.dsp{grid-template-columns:1fr}.dsp .cll{border:0;padding:0}.psg{grid-template-columns:repeat(2,minmax(0,1fr))}.dsr .kv{grid-template-columns:repeat(2,1fr)}}
+
+#sidedrawer .sdrep{display:block;width:100%;text-align:left;margin:0 0 6px;padding:7px 10px;background:#22261f;border:1px solid #3b4237;border-left:4px solid #8a8670;border-radius:0;color:#EFE5C6;cursor:pointer;font:inherit}
+#sidedrawer .sdrep:hover{background:#2c3127;border-color:var(--brass)}
+#sidedrawer .sdrep.pos{border-left-color:#7fae6a}#sidedrawer .sdrep.neg{border-left-color:#E5705A}
+#sidedrawer .sdrep .rt{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#sidedrawer .sdrep b{font:400 1.05rem "Pirata One",Georgia,serif;letter-spacing:.02em}
+#sidedrawer .sdrep .rv{font:400 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:#CFC4A0}
+#sidedrawer .sdrep.pos .rv{color:#9fd18a}#sidedrawer .sdrep.neg .rv{color:#E5705A}
+#sidedrawer .sdrep small{display:block;margin-top:2px;font:400 .85rem/1.25 Alegreya,Georgia,serif;color:#CFC4A0}
+
+#sidedrawer .sdtitle{flex:1;padding:10px 12px;font:400 1.15rem "Pirata One",Georgia,serif;color:#EFE5C6}
+#sidedrawer .sdsec{margin:6px 0 6px;padding:0 0 3px;border-bottom:1px solid #3b4237;font:400 .7rem var(--mono)!important;letter-spacing:.16em;text-transform:uppercase;color:#D9BC6E}
+#sidedrawer .sdsec+.sdcrew{margin-top:0}
+#sidedrawer .sdsec:not(:first-child){margin-top:14px}
 </style>
 
 <script id="hq-shell">
 (()=>{
 const q=s=>document.querySelector(s);
 const W={b:null,t:{dispatch:'contracts',personnel:'crew',workshop:'upgrades',records:'ledger'}};
-const DEF={dispatch:'contracts',personnel:'crew',workshop:'upgrades',guild:'guild',relations:'relations',records:'ledger'};
+const DEF={dispatch:'contracts',personnel:'crew',workshop:'upgrades',guild:'guild',records:'ledger'};
 const B=[
   ['dispatch','01','Dispatch office','Expeditions & deployment'],
   ['personnel','02','Personnel quarters','Crew & recruitment'],
@@ -4196,19 +4245,18 @@ const B=[
   ['records','05','Records archive','Reports & company history']
 ];
 const MENU={
-  dispatch:[['contracts','Contracts'],['crew','Crew assignment'],['records','Departure records']],
+  dispatch:[['contracts','Dispatch'],['records','Departure records']],
   personnel:[['crew','Crew'],['recruit','Recruitment'],['recovery','Recovery']],
   workshop:[['upgrades','Upgrades'],['projects','Projects'],['favours','Staff favours']],
   guild:[['guild','Standing & perks']],
-  relations:[['relations','Relations']],
   records:[['ledger','Company ledger'],['charter','Permanent Charter']]
 };
 const MAXC=()=>8+((S.projects&&S.projects.hq)?1:0);
 const clr=()=>{S.inspect=null;S.deptWin=null;S.favourShop=false;S.recruitShop=false};
 const syncDockH=()=>{const d=q('#dock');if(d)document.documentElement.style.setProperty('--dockH',(d.offsetHeight||44)+'px')};
 
+{const _go=window.go;window.go=function(){const r=_go.apply(this,arguments);if(S&&S.trip&&S.trip.party)S.lastParty=[...S.trip.party];return r}}
 window.hqGo=b=>{if(!S||S.trip)return;clr();W.b=b;W.t[b]=DEF[b];S.screen=b==='records'?'journal':'base';sfx('panelOpen');render()};
-window.sideTab=t=>{W.side=t;sfx('paperClick');render()};
 window.hqClose=()=>{clr();W.b=null;S.screen='base';sfx('panelClose');render()};
 window.hqTab=t=>{
   clr();W.t[W.b]=t;
@@ -4339,27 +4387,133 @@ function grp(){
   });
   return g;
 }
-function contracts(){
-  const av=avail(),c=av.find(x=>x.id===S.selectedContract)||av[0];
-  if(!c)return '<p class="tag">No contracts are on the board.</p>';
-  const crew=S.sel.map(id=>S.crew.find(w=>w.id==id)).filter(Boolean);
-  const rp=Object.entries(c.reputation||{}).map(([k,v])=>`${REPN[k]||k} ${v>0?'+':''}${v}`).join(' · ');
-  const rows=crew.map(w=>`<div class="cr"><span>✓</span><b>${esc(w.name)}</b><em>${esc(w.role)}</em><span class="mono">${w.hp<w.max*.5?'Hurt':w.st>=7?'Strained':'Ready'} · HP ${Math.max(0,w.hp)}/${w.max}</span></div>`).join('')||'<p class="note">No crew assigned yet.</p>';
-  return `<div class="cx"><div class="cll"><div class="tag">Available contracts</div>${av.map(x=>`<button class="cl${x.id===c.id?' on':''}" onclick="S.selectedContract='${x.id}';sfx('paperClick');render()"><b>${esc(x.name)}</b><small>${x.quota} crate${x.quota>1?'s':''} · ${x.rewardMult>1?'+'+Math.round((x.rewardMult-1)*100)+'% valuation':'standard terms'}</small></button>`).join('')}</div><div class="cdt"><div class="tag">Selected contract</div><h3>${esc(c.name)}</h3><p class="lead">${esc(c.desc)}</p><div class="kv"><div><label>Quota</label><strong>${c.quota} crate${c.quota>1?'s':''}</strong></div><div><label>Valuation</label><strong>${c.rewardMult>1?'+'+Math.round((c.rewardMult-1)*100)+'%':'—'}</strong></div><div><label>Admin. fee</label><strong>${c.bonusGold?'+'+c.bonusGold+'g':'—'}</strong></div><div><label>Added risk</label><strong>${c.riskMod?'+'+Math.round(c.riskMod*100)+'%':'—'}</strong></div></div><div class="asg"><h4>Assigned crew</h4><span class="mono">${crew.length} / 3 selected</span></div>${rows}<div class="ctr"><button class="b" onclick="hqTab('crew')">Change crew</button></div>${rp?`<p class="mono" style="margin:8px 0 0">On completion: ${rp}</p>`:''}</div></div>`;
+/* ---------- Dispatch: contract + party in one view ---------- */
+const HEALERS=['medic','physician','alchemist'],FIGHTERS=['brawler','headsman','huntsman','occultist'],TALKERS=['negotiator','lawyer','accountant','bureaucrat','auditor','clerk','union'];
+const FOCUS={recovery:{heal:1.3,cap:1.2},rival_comm:{talk:1.6},high_stakes:{heal:1.5,cap:1.2,scout:1.3},property:{talk:1.2,cap:1.2},investigation:{talk:1.2,sneak:1.4},creature_debt:{fight:1.6,heal:1.3},gov_sponsored:{cap:1.2,heal:1.3,scout:1.3},salvage:{cap:1.3}};
+const pc=x=>{const n=Math.round(x*100);return(n>0?'+':n<0?'−':'')+Math.abs(n)+'%'};
+const crewOf=()=>S.sel.map(id=>S.crew.find(w=>w.id==id)).filter(Boolean);
+const readyCrew=()=>S.crew.filter(w=>w.st<10);
+const carry=w=>(ROLES[w.role].cap||0)+(S.sacks||0)+(hasSpec(w,'pack_mule')?2:0);
+const capOf=ws=>ws.reduce((a,w)=>a+carry(w),0)+((S.retired||[]).filter(r=>r.role==='hauler').length*2)+((S.projects&&S.projects.depot)?1:0)+(S.charter?charterPerk('chief_of_section')+(prestigeHas('p_rail')?1:0):0);
+/* the contract exactly as go() will build it, so the preview matches the trip */
+const ctFor=c=>{
+  if(!S.charter)return c;
+  ensureCharter();const m=ensureCharterMod(),tr=S.charterTier||0;
+  return Object.assign({},c,{rewardMult:(c.rewardMult||1)*m.rewardMult*(1+.2*tr),riskMod:(c.riskMod||0)+m.riskMod+.03*tr+(prestigeHas('p_rail')?-.03:0),bonusGold:(c.bonusGold||0)+m.bonusGold+8*tr,oilMod:(c.oilMod||0)+m.oilMod+(tr>=2?-.5:0)+(tr>=3?-.5:0)+(prestigeHas('p_bureau')?1:0)});
+};
+const startOilOf=c=>oil1(Math.max(2,S.oil-(S.contract==='Fuel Rationing'?1:0)+(c.oilMod||0)+((S.projects&&S.projects.depot)?1:0)));
+const burnOf=ws=>Math.max(.25,1-(ws.some(w=>w.role==='lamplighter')?.5:0)-Math.min(.5,ws.filter(w=>w.k==='frugal').length*.25));
+const partyDanger=ws=>-.05*ws.filter(w=>w.k==='lucky').length-(ws.some(w=>w.role==='scout')?.08:0)-(ws.some(w=>hasSpec(w,'keen_eye')||hasSpec(w,'deep_acumen'))?.06:0);
+const coverage=ws=>{
+  const by=f=>ws.filter(f).map(w=>w.name);
+  const broom=S.items.some(x=>x.n==="Janitor's good broom");
+  return{
+    talk:by(w=>TALKERS.includes(w.role)||w.k==='silver'),
+    fight:by(w=>FIGHTERS.includes(w.role)),
+    sneak:broom&&!ws.some(w=>w.k==='nimble')?['Janitor\u2019s good broom']:by(w=>w.k==='nimble'),
+    heal:by(w=>HEALERS.includes(w.role))
+  };
+};
+const specLabels=w=>(w.specs||[]).map(id=>{
+  const all=(ROLE_SPECIALITIES[w.role]||[]).concat(DEFAULT_SPECS,ADV_SPECS),f=all.find(x=>x.id===id);return f?f.name:id;
+});
+function scoreParty(ws,ct){
+  const f=FOCUS[ct.id]||{},cov=coverage(ws),q=ct.quota||1,cap=capOf(ws);
+  let s=cap>=q?10+Math.min(cap-q,4)*2*(f.cap||1):-40+cap*2;
+  if(cov.heal.length)s+=5*(f.heal||1);
+  if(cov.sneak.length)s+=4*(f.sneak||1);
+  if(cov.fight.length)s+=3*(f.fight||1);
+  if(cov.talk.length)s+=3*(f.talk||1);
+  s+=-partyDanger(ws)*60*(f.scout||1)+(1-burnOf(ws))*8+ws.length*2;
+  ws.forEach(w=>{s-=Math.max(0,w.st-3)*1.2+(w.st>=7?5:0);s+=w.hp/w.max<.5?-6:2*w.hp/w.max});
+  return s;
 }
+function suggestIds(ct){
+  const pool=readyCrew();let best=null,bs=-1e9;
+  const tryIt=ws=>{const s=scoreParty(ws,ct);if(s>bs){bs=s;best=ws}};
+  pool.forEach((a,i)=>{tryIt([a]);pool.forEach((b,j)=>{if(j<=i)return;tryIt([a,b]);pool.forEach((c,k)=>{if(k<=j)return;tryIt([a,b,c])})})});
+  return best?best.map(w=>w.id):[];
+}
+function quickIds(k,ct){
+  const pool=readyCrew(),hp=w=>w.hp/w.max;
+  if(k==='last')return(S.lastParty||[]).filter(id=>pool.some(w=>w.id===id)).slice(0,3);
+  if(k==='haul')return pool.slice().sort((a,b)=>carry(b)-carry(a)||a.st-b.st||hp(b)-hp(a)).slice(0,3).map(w=>w.id);
+  if(k==='safe')return pool.slice().sort((a,b)=>a.st-b.st||hp(b)-hp(a)||(a.inj||0)-(b.inj||0)).slice(0,3).map(w=>w.id);
+  if(k==='fit')return suggestIds(ct);
+  return[];
+}
+window.qfill=k=>{
+  const av=avail(),c=ctFor(av.find(x=>x.id===S.selectedContract)||av[0]||EXP_CONTRACTS[0]);
+  if(k==='clear')S.sel=[];
+  else{const ids=quickIds(k,c);if(!ids.length){sfx('paperClick');return}S.sel=ids}
+  sfx('select');render();
+};
+const sameSel=ids=>ids.length===S.sel.length&&ids.every(id=>S.sel.includes(id));
+function pickCard(w){
+  const on=S.sel.includes(w.id),off=w.st>=10,lvl=w.level||levelFromXp(w.xp||0),tr=TRAITS[w.k],sp=specLabels(w),r=ROLES[w.role];
+  const flags=[];
+  if(off)flags.push(['bad','Refuses to deploy (stress 10)']);
+  else if(w.st>=7)flags.push(['bad','Strained · stress '+w.st]);
+  if(w.hp<w.max*.5)flags.push(['bad','Hurt']);
+  if(w.inj)flags.push(['warn','Injured']);
+  const chips=[`<span class="chip cap" title="Crates this person adds to the party's carrying capacity">Carries ${carry(w)}</span>`];
+  if(tr)chips.push(`<span class="chip" title="${esc(tr.d)}">${esc(tr.n)}</span>`);
+  sp.forEach(n=>chips.push(`<span class="chip spec">${esc(n)}</span>`));
+  if(w.trips)chips.push(`<span class="chip dim">${w.trips} trip${w.trips===1?'':'s'}</span>`);
+  return `<button class="dpk${on?' on':''}${off?' off':''}" onclick="tog(${w.id})" aria-pressed="${on}"><span class="ck">${on?'✓':''}</span><span class="pf">${fig(w)}</span><span class="dnm"><b>${esc(w.name)}</b><em>${esc(w.role)} · Lv ${lvl}</em></span><span class="dds" title="${esc(r.d)}">${esc(r.d)}</span><span class="dst">HP ${Math.max(0,w.hp)}/${w.max} · stress ${w.st}/10</span>${flags.length?`<span class="flags">${flags.map(f=>`<span class="flag ${f[0]}">${esc(f[1])}</span>`).join('')}</span>`:''}<span class="chips">${chips.join('')}</span></button>`;
+}
+function partySummary(c){
+  const ws=crewOf(),cap=capOf(ws),q=c.quota||1,cov=coverage(ws);
+  const oil=startOilOf(c),burn=burnOf(ws),pd=partyDanger(ws),cd=c.riskMod||0,net=cd+pd;
+  const capCls=!ws.length?'':cap<q?'bad':'good';
+  const tag=(label,names,tip)=>`<span class="tg${names.length?' on':''}" title="${esc(names.length?tip+': '+names.join(', '):'Nobody assigned covers '+tip.toLowerCase())}">${label}${names.length?' ✓':''}</span>`;
+  const warn=[];
+  if(ws.length){
+    if(cap<q)warn.push(`Carrying capacity (${cap}) is below the ${q}-crate quota.`);
+    const st=ws.filter(w=>w.st>=7);if(st.length)warn.push(`${st.map(w=>esc(w.name)).join(', ')} ${st.length>1?'are':'is'} strained. Stress 7+ makes talks nervier and can spread panic.`);
+    const hu=ws.filter(w=>w.hp<w.max*.5);if(hu.length)warn.push(`${hu.map(w=>esc(w.name)).join(', ')} ${hu.length>1?'are':'is'} under half health.`);
+    if(!cov.heal.length)warn.push('No healer in the party.');
+    if(!cov.sneak.length)warn.push('Nobody can sneak. Sneak options will be locked (needs a Light-footed crew member or the Janitor\u2019s good broom).');
+  }
+  return `<div class="psum"><div class="psg">
+    <div class="ps"><label>Crew</label><strong>${ws.length} / 3</strong><em>${ws.length?ws.map(w=>esc(w.name)).join(', '):'nobody assigned'}</em></div>
+    <div class="ps"><label>Carrying capacity</label><strong class="${capCls}">${ws.length?cap:'–'} crates</strong><em>quota ${q} · valued ${c.rewardMult>1?'+'+Math.round((c.rewardMult-1)*100)+'%':'at par'}${c.bonusGold?' · +'+c.bonusGold+'g fee':''}</em></div>
+    <div class="ps"><label>Starting oil</label><strong>${oil1(oil)}</strong><em>${ws.length?'burns '+(+burn.toFixed(2))+' per level':'burns 1 per level'}</em></div>
+    <div class="ps"><label>Danger vs. standard</label><strong class="${net>0?'bad':net<0?'good':''}">${pc(net)}</strong><em>contract ${pc(cd)} · party ${pc(pd)}</em></div>
+  </div>
+  <div class="tgs">${tag('Talk',cov.talk,'Talk')}${tag('Fight',cov.fight,'Fight')}${tag('Sneak',cov.sneak,'Sneak')}${tag('Heal',cov.heal,'Heal')}<span class="tgn">Role and trait coverage. Hover a tag to see who provides it.</span></div>
+  ${warn.length?`<ul class="warns">${warn.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>`;
+}
+function quickFill(c){
+  const btn=(k,label,tip,ids)=>`<button class="qb${ids&&ids.length&&sameSel(ids)?' on':''}" onclick="qfill('${k}')" title="${esc(tip)}" ${k!=='clear'&&!(ids&&ids.length)?'disabled':''}>${label}</button>`;
+  const last=quickIds('last',c);
+  return `<div class="qf"><span class="qlabel">Quick fill</span>${btn('last','Last party','The crew you sent last time (those still fit to go)',last)}${btn('haul','Best haul','The three biggest carriers, healthiest first',quickIds('haul',c))}${btn('safe','Safest','Lowest stress and best health',quickIds('safe',c))}${btn('fit','Suggested for this contract','Best mix of capacity, healer, sneak, talk/fight cover and low danger for this contract',quickIds('fit',c))}${btn('clear','Clear','',[])}</div><p class="qnote">You can still pick by hand below. Suggested weighs the ${c.quota}-crate quota, a healer, someone who can sneak${(FOCUS[c.id]||{}).talk?', talkers':''}${(FOCUS[c.id]||{}).fight?', fighters':''} and danger reduction, and avoids strained or hurt crew.</p>`;
+}
+function contracts(){
+  const av=avail(),base=av.find(x=>x.id===S.selectedContract)||av[0];
+  if(!base)return '<p class="tag">No contracts are on the board.</p>';
+  const c=ctFor(base),rp=Object.entries(base.reputation||{}).map(([k,v])=>`${REPN[k]||k} ${v>0?'+':''}${v}`).join(' · ');
+  return `<div class="dsp"><div class="cll"><div class="tag">Available contracts</div>${av.map(x=>`<button class="cl${x.id===base.id?' on':''}" onclick="S.selectedContract='${x.id}';sfx('paperClick');render()"><b>${esc(x.name)}</b><small>${x.quota} crate${x.quota>1?'s':''} · ${x.rewardMult>1?'+'+Math.round((x.rewardMult-1)*100)+'% valuation':'standard terms'}</small></button>`).join('')}</div>
+  <div class="dsr"><div class="tag">Selected contract</div><h3>${esc(c.name||base.name)}</h3><p class="lead">${esc(base.desc)}</p>
+  <div class="kv"><div><label>Quota</label><strong>${c.quota} crate${c.quota>1?'s':''}</strong></div><div><label>Valuation</label><strong>${c.rewardMult>1?'+'+Math.round((c.rewardMult-1)*100)+'%':'—'}</strong></div><div><label>Admin. fee</label><strong>${c.bonusGold?'+'+c.bonusGold+'g':'—'}</strong></div><div><label>Added risk</label><strong>${c.riskMod?pc(c.riskMod):'—'}</strong></div></div>
+  ${rp?`<p class="mono" style="margin:6px 0 0">On completion: ${rp}</p>`:''}
+  <h4 class="dh">Assign crew <span class="mono">pick up to 3 · ${S.sel.length}/3</span></h4>
+  ${partySummary(c)}${quickFill(c)}
+  <div class="dpicks">${S.crew.map(pickCard).join('')}</div></div></div>`;
+}
+const dispatchFoot=()=>{
+  const av=avail(),b=av.find(x=>x.id===S.selectedContract)||av[0];if(!b)return'Assign 1–3 crew to depart';
+  const ws=crewOf(),cap=capOf(ws);
+  return ws.length?`${ws.length}/3 assigned · carries ${cap} · quota ${b.quota}${cap<b.quota?' · below quota':''}`:'Assign 1–3 crew to depart';
+};
 function wsBody(b,t){
   const g=grp(),N=[],take=k=>(g[k]||[]).forEach(n=>N.push(n));
   let h='';
   if(b==='dispatch'){
-    if(t==='contracts'){
+    if(t==='contracts'||t==='crew'){
       h=contracts();
       (g['spend wisely']||[]).filter(n=>n.tagName!=='H2').forEach(n=>N.push(n));
       (g['the business']||[]).slice(2).forEach(n=>N.push(n));
-    }else if(t==='crew'){
-      h=`<p class="tag">Pick up to 3 to send · ${S.sel.length}/3 assigned</p><div class="picks">${S.crew.map(w=>{
-        const on=S.sel.includes(w.id);
-        return `<button class="pick${on?' on':''}" onclick="tog(${w.id})"><span class="ck">${on?'✓':''}</span><span class="pf">${fig(w)}</span><b>${esc(w.name)}</b><em>${esc(w.role)} · Lv ${w.level||1}</em><span class="mono">${w.hp<w.max*.5?'Hurt':w.st>=7?'Strained':'Ready'} · HP ${Math.max(0,w.hp)}/${w.max} · stress ${w.st}/10</span></button>`;
-      }).join('')}</div>`;
     }else{
       take('dispatch');
       if(!N.length)h='<p class="tag">No dispatches have been filed.</p>';
@@ -4392,11 +4546,13 @@ function wsMount(){
   if(!W.b){el.className='';el.replaceChildren();return}
   const b=W.b,m=B.find(x=>x[0]===b),t=W.t[b]||DEF[b],body=wsBody(b,t);
   const foot=b==='dispatch'
-    ?`<span>${S.sel.length?'Crew assigned · ready to depart':'Assign 1–3 crew to depart'}</span><button class="go" onclick="go()" ${S.sel.length?'':'disabled'}>Deploy crew →</button>`
+    ?`<span>${dispatchFoot()}</span><button class="go" onclick="go()" ${S.sel.length?'':'disabled'}>Deploy crew →</button>`
     :'';
+  const key=b+':'+t,prev=el.querySelector('.wsb'),keep=prev&&W.key===key?prev.scrollTop:0;W.key=key;
   el.className='on';
   el.innerHTML=`<div class="wsh"><div><h2>${m[2]}</h2><small>${esc(m[3])}</small></div><button class="wsx" aria-label="Close" onclick="hqClose()">×</button></div>${MENU[b].length>1?`<div class="wst">${MENU[b].map(x=>`<button class="${x[0]===t?'on':''}" onclick="hqTab('${x[0]}')">${x[1]}</button>`).join('')}</div>`:''}<div class="wsb">${body.h}</div>${foot?`<div class="wsf">${foot}</div>`:''}`;
   const wb=el.querySelector('.wsb');
+  if(keep)wb.scrollTop=keep;
   body.N.forEach(n=>wb.appendChild(n));
   // Strip redundant Back button inside journal/records view
   wb.querySelectorAll('button').forEach(btn=>{if(/Back to company/i.test(btn.textContent))btn.remove()});
@@ -4417,7 +4573,7 @@ function skin(){
   let top=q('#hqtop'),hq=q('#hq'),st=q('#stash');
   if(!hq){
     hq=document.createElement('div');hq.id='hq';
-    hq.innerHTML='<div id="stage"><aside id="ledger" class="paper"></aside><div id="scene"></div><section id="ws"></section></div><nav id="hqnav"></nav>';
+    hq.innerHTML='<div id="stage"><div id="scene"></div><aside id="ledger" class="paper"></aside><section id="ws"></section></div><nav id="hqnav"></nav>';
     Bd.prepend(hq);
     top=document.createElement('header');top.id='hqtop';Bd.prepend(top);
     st=document.createElement('div');st.id='stash';Bd.appendChild(st);
@@ -4460,21 +4616,24 @@ function skin(){
     if(W.b)Bd.classList.remove('navopen');
     let st2=q('#sidetab'),sd=q('#sidedrawer');
     if(!st2){
-      st2=document.createElement('button');st2.id='sidetab';st2.type='button';st2.setAttribute('aria-label','Crew and ticker');
+      st2=document.createElement('button');st2.id='sidetab';st2.type='button';st2.setAttribute('aria-label','Crew and relations');
       st2.onclick=()=>{document.body.classList.remove('navopen');document.body.classList.toggle('sideopen');sfx('paperClick')};
       Bd.appendChild(st2);
       sd=document.createElement('aside');sd.id='sidedrawer';Bd.appendChild(sd);
     }
-    st2.innerHTML='<span>Crew</span>'+(hotN?`<em class="nbadge">${hotN}</em>`:'');
-    const tab=W.side||'crew';
-    const logs=(S.mlog||[]).slice().reverse().map(e=>`<p class="lg ${e.k==='T'?'foe':'crew'}"><b>${e.k==='T'?'Trip':'HQ'} · Day ${e.d}</b> ${e.t}</p>`).join('')||'<p class="note">No notices yet.</p>';
-    const crewH=`<div class="opsgrid expedition-opsgrid sdcrew">${S.crew.map(opsCard).join('')}</div>`+(hotN?`<p class="note">${hotN} of ${S.crew.length} need attention. See Personnel quarters, Recovery.</p>`:'<p class="note">Everyone is fit for duty.</p>');
-    sd.innerHTML=`<div class="sdhead"><button class="${tab==='crew'?'on':''}" onclick="sideTab('crew')">Crew</button><button class="${tab==='log'?'on':''}" onclick="sideTab('log')">Ticker</button><button class="sdx" aria-label="Close" onclick="document.body.classList.remove('sideopen')">×</button></div><div class="sdbody">${tab==='log'?logs:crewH}</div>`;
+    st2.innerHTML='<span>Crew &amp; Relations</span>'+(hotN?`<em class="nbadge">${hotN}</em>`:'');
+        const crewH=`<div class="opsgrid expedition-opsgrid sdcrew">${S.crew.map(opsCard).join('')}</div>`+(hotN?`<p class="note">${hotN} of ${S.crew.length} need attention. See Personnel quarters, Recovery.</p>`:'<p class="note">Everyone is fit for duty.</p>');
+    ensureRep();
+    const relH=`<p class="note">Where the company stands with the people who matter. Tap one to open its ledger.</p>`+REP_META.map(m=>{
+      const v=S.rep[m.k]||0,cls=v>0?'pos':v<0?'neg':'neu',sgn=v>0?'+'+v:String(v);
+      return `<button class="sdrep ${cls}" onclick="document.body.classList.remove('sideopen');openRep('${m.k}')" aria-label="Open ${esc(m.n)} ledger"><span class="rt"><b>${esc(m.n)}</b><span class="rv">${sgn} · ${esc(repLabel(v))}</span></span><small>${esc(m.d)}</small></button>`;
+    }).join('')+((S.docs||[]).length?`<p class="note">Papers held: ${S.docs.map(d=>esc(d)).join(', ')}.</p>`:'');
+    sd.innerHTML=`<div class="sdhead"><div class="sdtitle">Crew &amp; Relations</div><button class="sdx" aria-label="Close" onclick="document.body.classList.remove('sideopen')">×</button></div><div class="sdbody"><h4 class="sdsec">Crew</h4>${crewH}<h4 class="sdsec">Relations</h4>${relH}</div>`;
     wsMount();
   }
   document.querySelectorAll('#ws,#app,.department-overlay').forEach(clean);
   document.querySelectorAll('#settings-panel .settings-row').forEach(r=>{if(/Display/.test(r.textContent))r.remove()});
-  const v=q('.settings-version');if(v)v.textContent='The Reliables · Direction C headquarters build';
+  const v=q('.settings-version');if(v)v.textContent='The Reliables · v7 · Direction C headquarters build';
 }
 
 addEventListener('keydown',e=>{
@@ -4502,47 +4661,3 @@ new MutationObserver(f).observe(document.body,{childList:true,subtree:true});})(
 </script>
 </body>
 </html>
-
-<!-- v6.12 relations placeholder patch -->
-<script>window.relations=window.relations||function(){return '<div class=paper style="padding:16px"><h2>Relations</h2><p class=sub>Standing with factions, rivals and contacts.</p></div>';};</script>
-
-<script>
-window.companyIntel=function(){
-return `<div class="paper" style="padding:12px">
-<h3>Company Intel</h3>
-<div id="intelTabs"><button class="b">Crew</button><button class="b">Relations</button></div>
-<div class="intelbox"><b>Crew Alerts</b><br>Promotion opportunities, stress warnings and injuries appear here.</div>
-<div class="intelbox"><b>Relations Snapshot</b><br>Bank, Guild, Underground and Rival standings.</div>
-<div class="intelbox"><b>Current Threats</b><br>Debt pressure, rival activity and unrest warnings.</div>
-</div>`;
-}
-</script>
-
-
-<!-- v6.14 HQ RESTRUCTURE PATCH -->
-<script>
-window.companyIntel=function(){
- return `
- <div class="paper" style="padding:14px">
-   <h3>Company Intel</h3>
-   <div id="intelTabs"><button class="b">Crew</button><button class="b">Relations</button></div>
-   <div class="intelbox"><b>Crew Alerts</b><br>Injured workers, high stress workers, promotion candidates, unavailable staff.</div>
-   <div class="intelbox"><b>Relations Snapshot</b><br>Bank · Guild · Underground · Rivals</div>
-   <div class="intelbox"><b>Current Threats</b><br>Debt pressure · Rival activity · Unrest risk</div>
-   <div class="intelbox"><b>Rumours</b><br>Recent intelligence and opportunities.</div>
- </div>`;
-};
-window.relations=function(){
- return `
- <div class="paper" style="padding:18px">
- <h2>Relations Department</h2>
- <p class="sub">Standing with factions, contacts and rivals.</p>
- <div class="intelbox"><b>Bank</b> Reputation & favours</div>
- <div class="intelbox"><b>Guild</b> Contracts & influence</div>
- <div class="intelbox"><b>Underground</b> Local standing</div>
- <div class="intelbox"><b>Rivals</b> Competition status</div>
- <div class="intelbox"><b>Contacts</b> Trusted associates and informants</div>
- <div class="intelbox"><b>Rumours</b> Leads and opportunities</div>
- </div>`;
-};
-</script>
