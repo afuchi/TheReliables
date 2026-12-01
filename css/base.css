@@ -504,3 +504,4 @@ button.b>small,.row .b>small{font-size:.74rem;line-height:1.16;color:inherit;opa
 .item-inline.favour-glyph{width:20px;height:20px;vertical-align:-5px;margin-right:4px}
 .shop-option .item-picture.favour-glyph{width:28px;height:28px;margin:0 auto 2px}
 .shop-option .item-picture.favour-glyph svg{width:23px;height:23px}
+@media(min-width:1450px){#dock{width:min(860px,calc(100vw - 420px))}}
