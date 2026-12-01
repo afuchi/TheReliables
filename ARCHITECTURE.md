@@ -8,6 +8,17 @@ The scripts are classic browser scripts, loaded in order at the end of `index.ht
 
 They share the same page-level JavaScript environment. This is deliberate for the first refactor pass: the existing game uses shared top-level state and inline HTML event handlers such as `onclick="..."`. Converting files independently to ES modules would change scope and break those handlers unless the event system and shared dependencies were migrated at the same time.
 
+## Stylesheets
+
+The CSS files are linked in this order in `index.html`. Keep the order intact because later files intentionally override earlier rules.
+
+| File | Responsibility |
+|---|---|
+| `base.css` | Original base styles and shared components |
+| `refinements.css` | Follow-up layout and component refinements |
+| `headquarters.css` | Main headquarters visual direction and workspace styling |
+| `fixes.css` | Final responsive and interaction fixes |
+
 ## Game scripts
 
 | File | Responsibility |
