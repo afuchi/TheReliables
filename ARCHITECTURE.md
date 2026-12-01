@@ -63,3 +63,8 @@ The CSS files are linked in this order in `index.html`. Keep the order intact be
 3. Keep this branch behavior-preserving until browser smoke tests pass.
 4. Migrate inline handlers to explicit event listeners before converting the game to ES modules.
 5. Make feature changes separately from structural changes so regressions are easier to locate.
+
+
+## Crew personality system
+
+`world.js` creates a persistent personality profile for every new hire. `company.js` backfills profiles for existing saves without replacing profiles already stored. `personnel-dept.js` defines temperaments, preferred and disliked expedition approaches, and preferred headquarters duties. `journey.js` applies morale and stress reactions to successful and failed choices, and uses shared preferences and temperament when building relationships. `crew.js` adjusts stress-slip likelihood by temperament. The existing role, role trait, quirk, speciality and XP systems remain separate. Personality data is stored on each crew member in the normal campaign save.
