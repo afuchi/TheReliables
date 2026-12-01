@@ -10,7 +10,7 @@ function pdBondAdjust(a,b,delta,reason){
  if(after!==before){
   const ev={day:S.day,a:a.id,b:b.id,delta:after-before,reason};
   S.bondEvents.push(ev);if(S.bondEvents.length>40)S.bondEvents.shift();
-  pushBio(a,reason);pushBio(b,reason);
+  if(after<before||[1,3,5].includes(after)){pushBio(a,reason);pushBio(b,reason);}
  }
  return after;
 }
