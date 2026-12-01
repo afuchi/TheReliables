@@ -13,7 +13,7 @@ const B=[
 const MENU={
   dispatch:[['contracts','Dispatch'],['records','Departure records']],
   personnel:[['staff','Staff'],['work','Work'],['welfare','Welfare'],['records','People & history']],
-  workshop:[['upgrades','Upgrades'],['projects','Projects'],['favours','Staff favours']],
+  workshop:[['upgrades','Upgrades'],['projects','Projects'],['favours','"Staff favours"']],
   guild:[['guild','Standing & perks']],
   records:[['ledger','Company ledger'],['charter','Permanent Charter']],
   clinic:[['clinic','Village Clinic']]
@@ -134,6 +134,7 @@ document.addEventListener('click',e=>{
     case 'steady-crew': steady();break;
     case 'safe-extract': home(1);break;
     case 'fight': clash(el.dataset.value);break;
+    case 'stranger-choice': strangerChoice(el.dataset.value);break;
     case 'guild-dues': guildAdvance('gold');break;
     case 'guild-command': {
       const value=el.dataset.value;
@@ -183,10 +184,11 @@ function house(id,x,y,w,d,h,r,rf){
   const Wn=(a,b,z0,z1,face)=>face
     ?P([[a,f,z0],[b,f,z0],[b,f,z1],[a,f,z1]],'#E0A93C','#3a2616',1.2)
     :P([[e,a,z0],[e,b,z0],[e,b,z1],[e,a,z1]],'#E0A93C','#3a2616',1.2);
+  const frontWall=id==='workshop'?'#454943':'#E6DAB6',sideWall=id==='workshop'?'#555b53':'#CDBE97';
   let s=`<g class="bd" data-b="${id}" data-action="hq-go" data-value="${id}" role="button" tabindex="0">`;
   s+=P([[x,y,h],[e,y,h],[e,m,h+r],[x,m,h+r]],'#6f3f2e');
-  s+=P([[e,y,0],[e,f,0],[e,f,h],[e,m,h+r],[e,y,h]],'#CDBE97');
-  s+=P([[x,f,0],[e,f,0],[e,f,h],[x,f,h]],'#E6DAB6');
+  s+=P([[e,y,0],[e,f,0],[e,f,h],[e,m,h+r],[e,y,h]],sideWall);
+  s+=P([[x,f,0],[e,f,0],[e,f,h],[x,f,h]],frontWall);
   for(const k of[0,.5,1])s+=L([x+w*k,f,0],[x+w*k,f,h]);
   s+=L([x,f,h*.55],[e,f,h*.55],'#5a3f2b',1.6)+L([e,y,h*.55],[e,f,h*.55],'#5a3f2b',1.6)+L([e,y+d*.5,h],[e,y+d*.5,h+r],'#5a3f2b',1.6);
   s+=Wn(x+w*.07,x+w*.3,h*.58,h*.9,1)+Wn(x+w*.6,x+w*.83,h*.58,h*.9,1)+Wn(y+d*.18,y+d*.42,h*.5,h*.85,0)+Wn(y+d*.58,y+d*.82,h*.5,h*.85,0);
@@ -210,8 +212,8 @@ const barrel=(x,y)=>{const[a,b]=pt(x,y,0).map(Math.round);return `<g><rect x="${
 const bush=(x,y)=>{const[a,b]=pt(x,y,0).map(Math.round);return `<g><ellipse cx="${a}" cy="${b-5}" rx="13" ry="7" fill="#34472d" stroke="#263421"/><circle cx="${a-7}" cy="${b-10}" r="6" fill="#526b3d"/><circle cx="${a+1}" cy="${b-13}" r="7" fill="#607847"/><circle cx="${a+8}" cy="${b-8}" r="6" fill="#435c35"/><circle cx="${a-2}" cy="${b-14}" r="1.7" fill="#d7b66b"/><circle cx="${a+8}" cy="${b-11}" r="1.5" fill="#a65d4b"/></g>`};
 const lamp=(x,y)=>{const[a,b]=pt(x,y,0).map(Math.round);return `<g><path d="M${a} ${b} V${b-37}" stroke="#392b20" stroke-width="3"/><path d="M${a-7} ${b-37} h14 l-2 13 h-10z" fill="#4a3928" stroke="#211b15"/><path d="M${a-4} ${b-34} h8 l-1 7 h-6z" fill="#e9bd69" opacity=".9"/><path d="M${a-10} ${b-38} h20" stroke="#392b20" stroke-width="2"/><ellipse cx="${a}" cy="${b-1}" rx="5" ry="2" fill="#263421" opacity=".45"/></g>`};
 const HS=[
-  ['guild',3,3.5,4,3,2.4,1.7,'#96563D'],
-  ['personnel',1,8.5,4,3,2.3,1.6,'#96563D'],
+  ['guild',3,3.5,4,3,2.4,1.7,'#E2B83F'],
+  ['personnel',1,8.5,4,3,2.3,1.6,'#5279A8'],
   ['workshop',8,2.5,4,3,2.2,1.6,'#96563D'],
   ['records',4,12,4,3,2,1.2,'#5E6E55'],
   ['dispatch',10.5,9.5,4,3,2.2,1.7,'#96563D'],
