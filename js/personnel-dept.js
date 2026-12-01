@@ -59,8 +59,8 @@ function pdEventTick(){
  pdEnsure();const box=S.pdEvents;if(S.trip||box.pending.length||S.day-(S.pdEventLastDay||0)<2||S.crew.length<1||Math.random()>.62)return;
  const crew=S.crew,candidates=[];
  crew.forEach(w=>{if(S.day-(w.pdEventDay||-99)<5)return;const level=w.level||levelFromXp(w.xp||0),duty=w.personality?.duty;
-  if(duty&&w.assignment!==duty&&(w.assignment||!crew.some(x=>x.assignment===duty))&&w.morale<68)candidates.push({type:"transfer",w});
-  if(level>=3&&w.morale>=65&&!w.promoted&&S.gold>=12)candidates.push({type:"promotion",w});
+  if(duty&&w.assignment!==duty&&!crew.some(x=>x.assignment===duty)&&w.morale<68)candidates.push({type:"transfer",w});
+  if(level>=3&&w.morale>=65&&!w.promoted&&S.day-(w.promotionDay||-99)>=10&&S.gold>=12)candidates.push({type:"promotion",w});
   if((w.trips||0)>=4&&w.morale>=75&&!w.loyalty)candidates.push({type:"loyalty",w});
  });
  for(let i=0;i<crew.length;i++)for(let j=i+1;j<crew.length;j++){const a=crew[i],b=crew[j],key=pdEventPairKey(a.id,b.id),bond=pdBond(a.id,b.id);if(bond<=-1&&!S.pdSeparations.includes(key)&&S.day-(S.pdPairEventDay?.[key]||-99)>=8)candidates.push({type:"conflict",a,b,key});if(bond>=2&&bond<5&&S.day-(S.pdPairEventDay?.[key]||-99)>=8)candidates.push({type:"friendship",a,b,key})}
