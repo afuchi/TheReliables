@@ -78,7 +78,6 @@ document.addEventListener('click',e=>{
     case 'dept-overlay-close': if(e.target===el)runDepartmentClose(el.dataset.closeAction);break;
     case 'dept-close': runDepartmentClose(el.dataset.closeAction);break;
     case 'crew-toggle': tog(Number(el.dataset.id)); break;
-    case 'quick-fill': qfill(el.dataset.value); break;
     case 'select-contract': S.selectedContract=el.dataset.value;sfx('paperClick');render();break;
     case 'inspect-crew': document.body.classList.remove('sideopen');inspect(Number(el.dataset.id));break;
     case 'deploy': go();break;
@@ -301,10 +300,8 @@ function grp(){
 }
 /* ---------- Dispatch: contract + party in one view ---------- */
 const HEALERS=['medic','physician','alchemist'],FIGHTERS=['brawler','headsman','huntsman','occultist'],TALKERS=['negotiator','lawyer','accountant','bureaucrat','auditor','clerk','union'];
-const FOCUS={recovery:{heal:1.3,cap:1.2},rival_comm:{talk:1.6},high_stakes:{heal:1.5,cap:1.2,scout:1.3},property:{talk:1.2,cap:1.2},investigation:{talk:1.2,sneak:1.4},creature_debt:{fight:1.6,heal:1.3},gov_sponsored:{cap:1.2,heal:1.3,scout:1.3},salvage:{cap:1.3}};
 const pc=x=>{const n=Math.round(x*100);return(n>0?'+':n<0?'−':'')+Math.abs(n)+'%'};
 const crewOf=()=>S.sel.map(id=>S.crew.find(w=>w.id==id)).filter(Boolean);
-const readyCrew=()=>S.crew.filter(w=>w.st<10&&!w.assignment&&!clinicHas(w.id));
 const carry=w=>(ROLES[w.role].cap||0)+(S.sacks||0)+(hasSpec(w,'pack_mule')?2:0);
 const capOf=ws=>ws.reduce((a,w)=>a+carry(w),0)+((S.retired||[]).filter(r=>r.role==='hauler').length*2)+((S.projects&&S.projects.depot)?1:0)+(S.charter?charterPerk('chief_of_section')+(prestigeHas('p_rail')?1:0):0);
 /* the contract exactly as go() will build it, so the preview matches the trip */
@@ -329,38 +326,6 @@ const coverage=ws=>{
 const specLabels=w=>(w.specs||[]).map(id=>{
   const all=(ROLE_SPECIALITIES[w.role]||[]).concat(DEFAULT_SPECS,ADV_SPECS),f=all.find(x=>x.id===id);return f?f.name:id;
 });
-function scoreParty(ws,ct){
-  const f=FOCUS[ct.id]||{},cov=coverage(ws),q=ct.quota||1,cap=capOf(ws);
-  let s=cap>=q?10+Math.min(cap-q,4)*2*(f.cap||1):-40+cap*2;
-  if(cov.heal.length)s+=5*(f.heal||1);
-  if(cov.sneak.length)s+=4*(f.sneak||1);
-  if(cov.fight.length)s+=3*(f.fight||1);
-  if(cov.talk.length)s+=3*(f.talk||1);
-  s+=-partyDanger(ws)*60*(f.scout||1)+(1-burnOf(ws))*8+ws.length*2;
-  ws.forEach(w=>{s-=Math.max(0,w.st-3)*1.2+(w.st>=7?5:0);s+=w.hp/w.max<.5?-6:2*w.hp/w.max});
-  return s;
-}
-function suggestIds(ct){
-  const pool=readyCrew();let best=null,bs=-1e9;
-  const tryIt=ws=>{const s=scoreParty(ws,ct);if(s>bs){bs=s;best=ws}};
-  pool.forEach((a,i)=>{tryIt([a]);pool.forEach((b,j)=>{if(j<=i)return;tryIt([a,b]);pool.forEach((c,k)=>{if(k<=j)return;tryIt([a,b,c])})})});
-  return best?best.map(w=>w.id):[];
-}
-function quickIds(k,ct){
-  const pool=readyCrew(),hp=w=>w.hp/w.max;
-  if(k==='last')return(S.lastParty||[]).filter(id=>pool.some(w=>w.id===id)).slice(0,3);
-  if(k==='haul')return pool.slice().sort((a,b)=>carry(b)-carry(a)||a.st-b.st||hp(b)-hp(a)).slice(0,3).map(w=>w.id);
-  if(k==='safe')return pool.slice().sort((a,b)=>a.st-b.st||hp(b)-hp(a)||(a.inj||0)-(b.inj||0)).slice(0,3).map(w=>w.id);
-  if(k==='fit')return suggestIds(ct);
-  return[];
-}
-window.qfill=k=>{
-  const av=avail(),c=ctFor(av.find(x=>x.id===S.selectedContract)||av[0]||EXP_CONTRACTS[0]);
-  if(k==='clear')S.sel=[];
-  else{const ids=quickIds(k,c);if(!ids.length){sfx('paperClick');return}S.sel=ids}
-  sfx('select');render();
-};
-const sameSel=ids=>ids.length===S.sel.length&&ids.every(id=>S.sel.includes(id));
 function pickCard(w){
   const on=S.sel.includes(w.id),off=w.st>=10||clinicHas(w.id),lvl=w.level||levelFromXp(w.xp||0),tr=TRAITS[w.k],sp=specLabels(w),r=ROLES[w.role];
   const flags=[];
@@ -411,7 +376,7 @@ function contracts(){
   <div class="kv"><div><label>Quota</label><strong>${c.quota} crate${c.quota>1?'s':''}</strong></div><div><label>Valuation</label><strong>${c.rewardMult>1?'+'+Math.round((c.rewardMult-1)*100)+'%':'—'}</strong></div><div><label>Admin. fee</label><strong>${c.bonusGold?'+'+c.bonusGold+'g':'—'}</strong></div><div><label>Added risk</label><strong>${c.riskMod?pc(c.riskMod):'—'}</strong></div></div>
   ${rp?`<p class="mono" style="margin:6px 0 0">On completion: ${rp}</p>`:''}
   <h4 class="dh">Assign crew <span class="mono">pick up to 3 · ${S.sel.length}/3</span></h4>
-  ${partySummary(c)}${quickFill(c)}
+  ${partySummary(c)}
   <div class="dpicks">${S.crew.map(pickCard).join('')}</div></div></div>`;
 }
 const dispatchFoot=()=>{
