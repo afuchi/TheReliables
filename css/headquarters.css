@@ -663,3 +663,11 @@ body.hq #ws .crew-record-link{cursor:pointer;transition:border-color .12s,backgr
 body.hq #ws .crew-record-link:hover,
 body.hq #ws .crew-record-link:focus-visible{border-color:var(--gold);outline:2px solid color-mix(in srgb,var(--gold) 55%,transparent);outline-offset:1px}
 body.hq #sidedrawer .crew-record-link{cursor:pointer}
+
+/* Personnel access is now contextual, not a permanent obstruction over the yard. */
+body[data-mode=yard] #sidetab{display:none!important}
+body.hq #ws .pd-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+body.hq #ws .pd-toolbar .b{padding:6px 10px;font-size:.86rem}
+body.hq #ws .pd-confirm{margin-top:8px;padding:8px;border:1px solid #8C7F5B;background:#d7c9a5}
+body.hq #ws .pd-confirm>small{display:block;margin:3px 0 6px}
+body.hq #ws .pd-post .pd-actions{margin-top:8px}
