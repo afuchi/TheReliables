@@ -18,7 +18,7 @@ function go(){
  }
  const depotOil=(S.projects&&S.projects.depot)?1:0;
  const startOil=oil1(Math.max(2,S.oil-(S.contract==="Fuel Rationing"?1:0)+(ct.oilMod||0)+depotOil));
- S.trip={depth:1,crates:0,oil:startOil,hit:[],party:[...S.sel],departed:S.sel.length,insured:!!S.insured,bounty:S.bounty||null,gv:Object.assign({},S.gearV||{}),deadStart:(S.dead||[]).length,injuryStart:S.sel.reduce((o,id)=>{const w=S.crew.find(x=>x.id===id);if(w)o[id]=w.inj||0;return o},{}),ev:null,dlg:null,res:"",lockedModes:{},lockedAbility:{},slipRisk:0,contained:0,contract:ct};
+ S.trip={depth:1,crates:0,oil:startOil,rescueLead:S.sel.find(id=>S.crew.find(w=>w.id===id)?.rescueLead)||null,hit:[],party:[...S.sel],departed:S.sel.length,insured:!!S.insured,bounty:S.bounty||null,gv:Object.assign({},S.gearV||{}),deadStart:(S.dead||[]).length,injuryStart:S.sel.reduce((o,id)=>{const w=S.crew.find(x=>x.id===id);if(w)o[id]=w.inj||0;return o},{}),ev:null,dlg:null,res:"",lockedModes:{},lockedAbility:{},slipRisk:0,contained:0,contract:ct};
  S.insured=0;S.bounty=null;S.gearV=null;S.screen="trip";S.msg="";ev();
  const initSlip=checkStressSlips("go");
  if(initSlip)S.trip.res=initSlip.trim();
@@ -69,6 +69,8 @@ function deeper(){
   else if(T.depth===8){zn="The Flooded Galleries: danger +6%. Heavy crates slow you down, so ambush chance now climbs with every crate carried.";}
   else if(T.depth===12){party().forEach(w=>stUp(w));zn="The Listening Dark: danger +10%. Something learns your names (+1 stress for everyone).";}
   if(T.depth===8||T.depth===12)party().filter(w=>w.hardened).forEach(w=>{w.st=Math.max(0,w.st-1)});
+  if(T.rescueLead&&T.depth===8){const lead=S.crew.find(w=>w.id===T.rescueLead);if(lead&&party().some(w=>w.id!==lead.id)){party().filter(w=>w.id!==lead.id).forEach(w=>{w.st=Math.max(0,w.st-1)});T.rescueUsed=1;T.rescueLead=null;S.crew.find(w=>w.id===lead.id).rescueLead=0;T.rescueNote=lead.name+" kept the crew steady in the Flooded Galleries."}}
+
   if(zq.deepStress&&T.depth>4){party().forEach(w=>stUp(w,zq.deepStress));zn+=(zn?" ":"")+"Contract clause: +1 stress for everyone."}
   if((S.rep.bankStanding||0)<=-2&&T.depth>=4&&!T.bailiff&&Math.random()<.3){T.bailiff=1;zn+=(zn?" ":"")+"A Bank bailiff has fallen in behind the party. He will take 15% of the haul when you reach the surface."}
   if((S.rep.guildStanding||0)<=-1&&T.depth===6){const paper=party().some(w=>["accountant","bureaucrat","clerk","lawyer","auditor"].includes(w.role));
