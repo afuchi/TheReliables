@@ -11,7 +11,7 @@ const B=[
 ];
 const MENU={
   dispatch:[['contracts','Dispatch'],['records','Departure records']],
-  personnel:[['crew','Crew'],['recruit','Recruitment'],['recovery','Recovery']],
+  personnel:[['crew','Roster'],['assign','Assignments'],['recovery','Recovery'],['training','Training'],['relations','Relations'],['history','Work history'],['recruit','Recruitment']],
   workshop:[['upgrades','Upgrades'],['projects','Projects'],['favours','Staff favours']],
   guild:[['guild','Standing & perks']],
   records:[['ledger','Company ledger'],['charter','Permanent Charter']]
@@ -87,6 +87,10 @@ document.addEventListener('click',e=>{
     case 'journal-jump': S.screen='journal';S.jFilter=el.dataset.value;sfx('paperClick');render();break;
     case 'journal-tab': jTab(el.dataset.value);break;
     case 'claim-retired-favour': claimRetiredFavour(Number(el.dataset.index));break;
+    case 'personnel-assign': pdAssign(Number(el.dataset.id),el.dataset.value);break;
+    case 'personnel-recover': pdRecover(Number(el.dataset.id),el.dataset.value);break;
+    case 'personnel-train': pdTrain(Number(el.dataset.id));break;
+    case 'personnel-mentor': pdMentor(Number(el.dataset.index),Number(el.dataset.id));break;
     case 'grant-charter': grantCharter();break;
     case 'build-prestige': buildPrestige(el.dataset.value);break;
     case 'set-charter-tier': setCharterTier(Number(el.dataset.value));break;
