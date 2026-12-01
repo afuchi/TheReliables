@@ -6,6 +6,28 @@ function startClash(i,tierBoost){
 }
 function fightEvent(){startClash(-1)}
 
+/* Crew chatter: occasional remarks, never a constant ticker. */
+const EXPEDITION_BARKS=[
+ "You act so hard you should thank the Academy.",
+ "If that thing gets any closer, I'm filing a boundary dispute.",
+ "I was promised a staircase. This is just more cave.",
+ "Keep walking. If we stop, someone will call it a meeting.",
+ "I don't mind the dark. It's the things with opinions I dislike.",
+ "That noise was either a monster or my pension plan collapsing.",
+ "Anyone else smell wet paperwork?",
+ "I'm starting to think the hole is poorly managed.",
+ "I could do this all day. I would rather not, though.",
+ "If we survive, I'm requesting an indoor posting.",
+ "Nobody mention the smell in the incident report.",
+ "Next time, let's explore somewhere with windows."
+];
+function expeditionBark(T,P){
+ if(!P.length||Math.random()>.2)return "";
+ const pool=P.filter(w=>w.id!==T.lastBarkId),w=pick(pool.length?pool:P);
+ T.lastBarkId=w.id;
+ return w.name+": “"+pick(EXPEDITION_BARKS)+"”";
+}
+
 /* Retreat: preserves the crew, costs oil and cargo */
 function retreatCost(T){
  const keep=party().some(w=>hasSpec(w,"quick_escape"));
@@ -236,6 +258,7 @@ function clash(a){
  if(B.skip>0){B.skip--;B.tele=0;L.push("It does nothing. Procedure has prevailed over instinct, briefly.")}
  else if(party().length){if(enemyTurn(T,B,L)==="fled")return}
  B.noInj=0;
+ const bark=expeditionBark(T,party());if(bark)L.push(bark);
  B.log.push(...L);
  if(!party().length){A("wipe");S.msg="No personnel returned. No cargo was recovered. The company has classified the expedition as “completed without deliverables”. The form has been signed by nobody, on behalf of everybody. "+pick(EPI);T.cb=null;end(0);return}
  render();
