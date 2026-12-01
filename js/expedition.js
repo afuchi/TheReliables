@@ -104,8 +104,15 @@ function takeDeal(){
  T.ev=null;T.res=out;sfx("paperwork");render();
 }
 const choiceBtn=(c,i)=>{const T=S.trip,lk=T.lockedModes&&T.lockedModes[c.y],sneakLocked=false,ico=c.dlg?"🗣️":c.y==="f"?"🗡️":c.y==="s"?"👣":c.y==="t"?"🗨️":"⚠️",risk=c.p==null?"":`<span class="risk-mark">🗡️</span> ${Math.round(riskOf(c)*100)}%`;return `<button class="b ch" data-action="encounter-choice" data-index="${i}" ${(c.cost&&S.gold<c.cost)||lk||sneakLocked?"disabled":""}><span>${ico} ${esc(c.t)} ${risk}</span><small>(${sneakLocked?"":lk?"ruined by stressed crew":c.dlg?`negotiate · ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses: ${dlgTactics(c.dlg)}`:TAGN[c.y]||"gamble"}${c.cost?`; ${coinMark(c.cost)}`:""}${c.y=="f"&&!c.dlg?", costs "+OIL+" ½":""}${itm(c).length?"; using "+itm(c).map(x=>x.n).join(", "):""})</small><small>${c.dlg?`Opens a negotiation: you pick one of ${NEGOTIATIONS[c.dlg]?NEGOTIATIONS[c.dlg].options.length:3} responses.`:stk(c)}</small></button>`};
+function strangerEncounterPanel(T){
+ const w=T.ev.stranger,choices=[["share","Offer a fair cut · 8g"],["truth","Tell them what the Bank is really like"],["protection","Promise them a place and protection"]];
+ let h='<div class="box stranger-encounter"><h2>'+esc(T.ev.n)+'</h2><p class="tag">A lone worker, separated from their crew and short on supplies, is sheltering beside a collapsed passage. Their company has already moved on. They are wary, exhausted, and not especially impressed by the sight of another employer.</p><div class="stranger-card"><b>'+esc(w.name)+'</b><small>'+esc(w.role)+' · Level '+(w.level||levelFromXp(w.xp||0))+'</small><small>They could join the company if the crew earns their trust.</small></div><div class="row expedition-actions">';
+ h+=choices.map(([id,label])=>'<button class="b" data-action="stranger-choice" data-value="'+id+'" '+(id==="share"&&S.gold<8?'disabled':'')+'><span>'+label+'</span><small>Estimated chance: '+Math.round(strangerChance(id,T)*100)+'%</small></button>').join('');
+ h+='<button class="b" data-action="stranger-choice" data-value="leave"><span>Leave them behind</span><small>No risk. No new employee.</small></button></div></div>';return h;
+}
 function encounterPanel(T,P){
- const ev=T.ev,arch=archetypeOf(ev.n),A=ARCH[arch];
+ const ev=T.ev;if(ev.special==="stranger")return strangerEncounterPanel(T);
+ const arch=archetypeOf(ev.n),A=ARCH[arch];
  const fi=ev.c.findIndex(c=>c.y==="f"),di=ev.c.findIndex(c=>c.dlg);
  const lock=m=>T.lockedModes&&T.lockedModes[m];
  const tt=Math.min(5,1+(T.depth/3|0)),danger=["Low","Moderate","Moderate","High","Severe"][tt-1];
