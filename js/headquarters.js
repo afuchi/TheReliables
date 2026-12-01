@@ -126,6 +126,7 @@ function render0(){
  let body;
  if(T.cb){body=""}
  else if(T.dlg){body=renderDialogueBox(T,P)}
+ else if(T.ev&&T.ev.special==="stranger"){body=encounterPanel(T,P)}
  else if(T.ev&&EN.test(T.ev.n)){body=encounterPanel(T,P)}
  else if(T.ev){body=`<div class="box"><h2>${esc(T.ev.n)}</h2>${T.ev.c.map((c,i)=>choiceBtn(c,i)).join("")}</div>`}
  else {body=`<div class="row expedition-actions"><button class="b" data-action="go-deeper" ${!P.length||T.oil<=0||T.depth>=maxD()||T.stopWorkDepth===T.depth?"disabled":""}><span>⬇️ ${T.stopWorkDepth===T.depth?"Stop-Work Order active":T.depth>=maxD()?"Depth limit reached":"Push deeper"}</span><small>Costs ${OIL}. Harder encounters.</small></button><button class="b" data-action="extract"><span>🗡️ Walk out</span><small><span class="risk-mark">🗡️</span> ${Math.round(amb(T)*100)}% ambush chance. Keep haul; ambush risks fight or retreat.</small></button><button class="b" data-action="steady-crew" ${(T.steady&&T.steady[T.depth])||T.oil<.5||!P.some(w=>w.st>=4)?"disabled":""}><span>🔏 Steady the crew · 0.5 ${OIL}</span><small>−2 stress (−3 with a medic or steady hand) for anyone at 4+. Once per depth.</small></button><button class="b" data-action="safe-extract" ${S.gold<xc(T)?"disabled":""}><span>Safe extraction · ${coinMark(xc(T))}</span><small>No ambush. Paid now.</small></button></div>`}
@@ -155,7 +156,7 @@ function tog(id){
   if(i<0&&w&&w.st>=10){S.msg=`<span class="stamp">MAX STRESS</span> ${esc(w.name)} is at 10/10 stress and refuses to go into the hole. Send them to the tavern or give them a day of leave.`;sfx("paperClick");render();return}
  if(i>=0)S.sel.splice(i,1);else if(S.sel.length<3)S.sel.push(id);sfx("select");render()}
 function toggleFavours(){S.deptWin=null;S.favourShop=!S.favourShop;if(S.favourShop)S.recruitShop=false;sfx(S.favourShop?"panelOpen":"panelClose");render()}
-function requestFavor(id){const d=ITEMS.find(x=>x.id===id);if(!d||S.trip||S.items.length>=6||(S.pres||0)<d.rank)return;if(S.items.some(x=>{const q=itd(x.n);return q&&(q.y===d.y||(q.y[0]==="*"&&d.y[0]==="*"))}))return;S.items.push({n:d.n,u:d.u});S.favourShop=false;S.msg=`${esc(d.approval)} <b>${esc(d.n)}</b> issued: ${esc(d.d)}`;sfx("paperwork");render()}
+function requestFavor(id){const d=ITEMS.find(x=>x.id===id);if(!d||S.trip||S.items.length>=6||(S.pres||0)<d.rank||S.items.some(x=>ITEMS.some(f=>f.n===x.n)))return;if(S.items.some(x=>{const q=itd(x.n);return q&&(q.y===d.y||(q.y[0]==="*"&&d.y[0]==="*"))}))return;S.items.push({n:d.n,u:d.u});S.favourShop=false;S.msg=`${esc(d.approval)} <b>${esc(d.n)}</b> issued: ${esc(d.d)}`;sfx("paperwork");render()}
 
 const UP={
  sack:{max:5,cost:[50,70,95,125,165],nm:["Stitched sacks","Waxed canvas sacks","Frame packs","Hauler's harnesses","Company pack-mule rigs"]},
