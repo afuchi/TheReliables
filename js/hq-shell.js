@@ -430,7 +430,7 @@ function wsBody(b,t){
   }else if(b==='workshop'){
     if(t==='upgrades'){
       h='<p class="sub">Practical improvements for the company and its crew. Buy equipment and services here to make daily operations safer, smoother, and more efficient.</p>';
-      take('gear and staff');
+      take('equipment');
       take('supply station');
       take('the business');
       take('field support');
