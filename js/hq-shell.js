@@ -280,7 +280,7 @@ function topHTML(){
   if(T)h+=stat('Crates',`${T.crates} / ${cap()}`,'','','Crates',`${T.crates}/${cap()}`)+stat('Lamp oil',`${oil1(T.oil)} / ${8+2*S.lamp}`,LN[light(T)],'','Oil',`${oil1(T.oil)}/${8+2*S.lamp}`)+stat('Depth',`${T.depth} / ${maxD()}`,'','','Depth',`${T.depth}/${maxD()}`);
   else h+=stat('Guild standing',gl,'','nom')+stat('Lamp oil',`${oil1(S.oil)} / ${8+2*S.lamp}`,'','','Oil',`${oil1(S.oil)}/${8+2*S.lamp}`);
   return h+stat('Day '+S.day,esc(ZONES[S.round-1]),'Rank '+st.rank+' · '+esc(st.title),'','Day',S.day)
-    +`</div><button class="cog" aria-label="Settings" title="Company settings" data-action="settings-toggle"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="currentColor"><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(0 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(45 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(90 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(135 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(180 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(225 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(270 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(315 12 12)"/></g><circle cx="12" cy="12" r="6.2" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></button>`;
+    +`</div>${!T?`<button class="end-day" data-action="rest-day"><b>Day of leave</b><small>Advance day · recover · ${dailyMaintenanceCost()}g upkeep</small></button>`:""}<button class="cog" aria-label="Settings" title="Company settings" data-action="settings-toggle"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="currentColor"><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(0 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(45 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(90 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(135 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(180 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(225 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(270 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(315 12 12)"/></g><circle cx="12" cy="12" r="6.2" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></button>`;
 }
 
 /* ---------- Workspace Panels ---------- */
@@ -415,6 +415,16 @@ const dispatchFoot=()=>{
   const ws=crewOf(),cap=capOf(ws);
   return ws.length?`${ws.length}/3 assigned · carries ${cap} · quota ${b.quota}${cap<b.quota?' · below quota':''}`:'Assign 1–3 crew to depart';
 };
+function staffQuarterCard(w){
+ const lvl=w.level||levelFromXp(w.xp||0),av=isAvail(w),post=w.assignment&&PD_DUTIES[w.assignment]?PD_DUTIES[w.assignment][0]:"Available for duty";
+ const hp=Math.max(0,Math.min(100,w.hp/w.max*100)),stress=Math.max(0,Math.min(100,w.st*10));
+ const marks=`${w.inj?'<i class="staff-mark injury">INJURY</i>':""}${w.pendingSpecs&&w.pendingSpecs.length?'<i class="staff-mark spec">PROMOTION</i>':""}${w.st>=7?'<i class="staff-mark strain">STRAINED</i>':""}`;
+ return `<article class="staff-file ${av?"ready":"assigned"}" data-action="inspect-crew" data-id="${w.id}" role="button" tabindex="0" aria-label="Open personnel file for ${esc(w.name)}">
+  <div class="staff-file-main"><div class="staff-file-face">${fig(w)}</div><div class="staff-file-identity"><b>${esc(w.name)}</b><span>${esc(w.role)} · Level ${lvl}</span><small>${esc(post)}</small></div><span class="staff-file-arrow">↗</span></div>
+  <div class="staff-file-status">${marks}<span class="staff-state">${esc(statusTag(w,false))}</span></div>
+  <div class="staff-file-vitals"><div><label>Condition <b>${w.hp}/${w.max}</b></label><i><em style="width:${hp}%"></em></i></div><div><label>Stress <b>${w.st}/10</b></label><i><em style="width:${stress}%"></em></i></div></div>
+ </article>`;
+}
 function wsBody(b,t){
   const g=grp(),N=[],take=k=>(g[k]||[]).forEach(n=>N.push(n));
   let h='';
@@ -430,7 +440,7 @@ function wsBody(b,t){
     }
   }else if(b==='personnel'){
     if(t==='staff'){
-      h=`<div class="tag">Staff roster · ${S.crew.length}/${MAXC()} · select an employee to open their personnel file</div><div class="pd-toolbar"><button class="b" data-action="hq-tab" data-value="recruit">Hire staff</button></div><div class="roster">${S.crew.map(w=>`<div class="pcard">${opsCard(w)}<button class="b" data-action="inspect-crew" data-id="${w.id}">Personnel file →</button></div>`).join('')}</div>`;
+      h=`<div class="staff-roster-head"><div><b>Employees · ${S.crew.length}/${MAXC()}</b><small>Select a file to inspect skills, condition and history.</small></div><button class="b staff-hire" data-action="hq-tab" data-value="recruit" ${S.crew.length>=MAXC()?"disabled":""}>Hire staff <span>＋</span></button></div><div class="roster staff-roster">${S.crew.map(staffQuarterCard).join('')}</div>`;
       take('staff-issued equipment');
     }else if(t==='recruit'){h=recruitmentShop();}
     else{h=personnelDepartmentPanel(t);}
