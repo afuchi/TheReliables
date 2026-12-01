@@ -113,7 +113,7 @@ function render0(){
   const availContracts=EXP_CONTRACTS.filter(c=>(!c.charter||S.charter)&&st.rank>=c.minStanding&&(S.rep.guildStanding||0)>=c.reqGuild&&!offLock(c));
   const pickedContract=availContracts.find(c=>c.id===S.selectedContract)||availContracts[0];
   if(pickedContract)S.selectedContract=pickedContract.id;
-  const oilWarning=S.oil<3?`<div class="field-warning oil-warning dispatch-oil-warning"><b>LOW LANTERN OIL</b><span>Only ${oil1(S.oil)} remaining. Buy more in Supplies below before deploying. The crew should not be sent into the cellars with an almost-empty lantern.</span></div>`:"";
+  const oilWarning=S.oil<3?`<section class="dispatch-oil-alert" role="alert" aria-live="assertive"><div class="dispatch-oil-alert-icon" aria-hidden="true">⚠</div><div class="dispatch-oil-alert-copy"><strong>DO NOT DEPLOY</strong><b>LANTERN OIL CRITICALLY LOW</b><span>Only <em>${oil1(S.oil)}</em> left. The crew may be plunged into darkness before they can get back. Refill the lantern before sending anyone down.</span><a href="#dispatch-supplies">REFILL LANTERN OIL ↓</a></div></section>`:"";
   a.innerHTML=tabs()+oilWarning+`<div class="ros"><h2>Your crew (pick up to 3 to send)</h2><div id="crew">${S.crew.map(w=>card(w,S.sel.includes(w.id)?"sel":"",`tog(${w.id})`,true)).join("")}</div><div class="contract-bar"><b>Expedition contract &amp; operation type</b><div class="contract-grid">${availContracts.map(c=>`<button class="b contract-opt ${S.selectedContract===c.id?"picked":""}" data-action="select-contract" data-value="${c.id}"><span>${esc(c.name)}</span><small>${esc(c.desc)}</small></button>`).join("")}</div></div></div><div class="ops"><h2>Spend wisely, or at all</h2>${S.contract?`<p class="tag">Continuing contract: ${esc(S.contract)}.</p>`:""}<h3 class="s">Crew condition</h3><div class="opsgrid">${S.crew.slice().sort((a,b)=>(isAvail(b)-isAvail(a))).map(opsCard).join("")}</div>${sat()}${dispatchPanel()}<h3 class="s">Company offices</h3><div class="row store-shortcuts"><button class="b shop-trigger" data-action="open-department" data-value="projects"><b>Major company projects</b><small>${MAJOR_PROJECTS.filter(p=>S.projects&&S.projects[p.id]).length}/${MAJOR_PROJECTS.length} built</small></button><button class="b shop-trigger" data-action="toggle-favours" ${S.items.length>=6?"disabled":""}><b>Staff favours</b><small>Request departmental equipment</small></button><button class="b shop-trigger guild-shortcut" data-action="open-department" data-value="guild"><b>Guild Hall</b><small>Dues, insurance, standing perks</small></button><button class="b shop-trigger" data-action="toggle-recruitment" ${n>=maxCrew?"disabled":""}><b>Recruitment office</b><small>Review applicants and hire (${n}/${maxCrew})</small></button></div>${shopHtml(n,maxCrew)}${oblHtml()}</div>
   </div>`;
   return;
@@ -203,7 +203,7 @@ function shopHtml(n,maxCrew){
   stBtn("b-doc","Clinic","+3 HP each. Cost: "+cDoc()+"g"+(dp?" (−"+dp+"%)":"")+"."+(done("doc")?" Done today.":""),S.gold<cDoc()||!cDoc()||done("doc"),"buy('doc')")+
   stBtn("b-sur","Surgery","Cure one injury. Cost: "+cSur()+"g.",S.gold<cSur()||!S.crew.some(w=>w.inj),"buy('sur')")+
 `</div>`;
- const gear=`<h3 class="s">Gear and staff</h3><div class="row">`+
+ const gear=`<h3 class="s" id="dispatch-supplies">Gear and staff · Supplies</h3><div class="row">`+
   upBtn("sack","+1 carry per worker.")+
   upBtn("lamp","−4% danger, +2 max oil.")+
   stBtn("","Lamp oil","Now "+oil1(S.oil)+"/"+oilCap+". Refill cost: "+oilCost+"g.",S.oil>=oilCap||S.gold<oilCost,"buy('oil')")+`</div>`;
