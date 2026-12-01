@@ -92,6 +92,19 @@ document.addEventListener('click',e=>{
     case 'set-charter-tier': setCharterTier(Number(el.dataset.value));break;
     case 'request-favor': requestFavor(el.dataset.value);break;
     case 'hire-candidate': hireCandidate(Number(el.dataset.id));break;
+    case 'encounter-choice': choose(Number(el.dataset.index));break;
+    case 'take-deal': takeDeal();break;
+    case 'fight-event': fightEvent();break;
+    case 'retreat-event': retreatEvent();break;
+    case 'company-tab':
+      if(el.dataset.value==='journal')S.screen='journal';
+      else{S.tab=el.dataset.value;S.inspect=null;S.screen='base'}
+      sfx('paperClick');render();break;
+    case 'close-report': closeReport();break;
+    case 'toggle-log': toggleLog();break;
+    case 'buy-perk': buyPk(el.dataset.value);break;
+    case 'choose-speciality': chooseSpeciality(Number(el.dataset.id),Number(el.dataset.slot),el.dataset.value);break;
+    case 'retire-crew': retireCrewMember(Number(el.dataset.id));break;
     case 'build-project': buildProject(el.dataset.value);break;
     case 'resolve-dialogue': resolveDialogue(Number(el.dataset.index));break;
     case 'new-company': init();break;
