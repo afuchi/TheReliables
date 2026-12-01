@@ -84,7 +84,7 @@ function strangerChoice(kind){
  else{const v=pick(party());if(v)v.st=Math.min(10,v.st+1);T.res=kind==="share"?"The stranger takes the money, but refuses to trust the company. The crew loses time negotiating.":kind==="truth"?"The stranger has heard enough about the Bank to know better. They disappear into a side passage.":"The stranger does not believe the promise. Someone mutters that this is why nobody trusts management.";sfx("paperClick")}
  T.ev=null;render();
 }
-function deeper(){
+function deeperStep(){
  const T=S.trip;if(T.depth>=maxD()||T.stopWorkDepth===T.depth)return;
  T.depth++;S.deep=Math.max(S.deep,T.depth);
  if(T.depth>=10)A("d10");if(T.depth>=10&&T.oil<=1)A("noturn");if(T.depth>=20)A("d20");
@@ -117,6 +117,16 @@ function deeper(){
  render();
 }
 
+function deeper(){
+ try{return deeperStep()}
+ catch(error){
+  console.error("The Reliables descent error:",error);
+  const T=S&&S.trip;
+  if(T)T.res="DESCENT ERROR: "+(error&&error.message?error.message:String(error))+". The descent was interrupted. Please report this message.";
+  if(S)S.msg="";
+  try{render()}catch(renderError){console.error("Descent error display failed:",renderError)}
+ }
+}
 function steady(){
  const T=S.trip;if(!T||T.cb||T.ev||T.dlg)return;
  T.steady=T.steady||{};
