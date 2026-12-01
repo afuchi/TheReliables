@@ -146,10 +146,10 @@ function render0(){
     <g class="cave-water" fill="#9baf9a" opacity=".28"><path d="M220 306q35-9 71 0-36 8-71 0zM540 280q28-7 55 0-27 7-55 0zM895 312q24-6 48 0-24 6-48 0z"/></g>
     <rect width="1000" height="340" fill="url(#caveGrain)"/><rect width="1000" height="340" fill="url(#caveLight)"/><rect width="1000" height="340" fill="url(#caveVignette)"/>
    </svg>
-   <div class="expedition-parallax expedition-parallax-back"></div><div class="expedition-haze"></div>
+   <div class="expedition-parallax expedition-parallax-back"></div><div class="expedition-haze"></div><div class="expedition-light-pool" style="--lamp-power:${lf}"></div>
    <div class="expedition-walkers">${walkers}</div>
    <div class="expedition-lantern ${on?"lit":"unlit"}" style="--lamp-power:${lf}"><span></span></div>
-   ${en?`<svg class="expedition-foe" viewBox="0 0 600 100" aria-hidden="true">${en}</svg>`:""}
+   ${en?`<svg class="expedition-foe" viewBox="0 0 600 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${en}</svg>`:""}
    <div class="expedition-grain"></div>
   </div>
   <div class="expedition-scene-footer"><span>DEPTH ${T.depth}</span><div class="expedition-depth-track"><i style="width:${Math.max(3,Math.min(100,T.depth/maxD()*100))}%"></i></div><span>${Math.round(T.depth/maxD()*100)}% OF KNOWN DESCENT</span></div>
