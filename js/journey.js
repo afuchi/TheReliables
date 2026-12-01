@@ -288,7 +288,7 @@ function home(pay){
  }
  if(ct.reputation)for(const [rk,rv] of Object.entries(ct.reputation))modRep(rk,rv);
  const P=party();
- P.forEach(w=>{w.morale=Math.min(100,(w.morale==null?70:w.morale)+2)});
+ P.forEach(w=>{w.morale=Math.min(100,(w.morale==null?70:w.morale)+2);w.st=Math.max(0,w.st-(S.provisions||0))});
  for(let i=0;i<P.length;i++)for(let k=i+1;k<P.length;k++)pdBondAdjust(P[i],P[k],pdReturnBondDelta(P[i],P[k]),"Returned together from "+ct.name+" at depth "+T.depth+".");
  const dep=T.departed||P.length,alive=P.length,xpMult=alive>=dep?1:(alive===dep-1?.65:.35),xpRows=[];
  const infHeal=(S.projects&&S.projects.infirmary)?1:0;
