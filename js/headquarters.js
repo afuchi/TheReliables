@@ -232,7 +232,7 @@ function shopHtml(n,maxCrew){
   stBtn("b-tav","Stress relief","−4 stress each. Cost: "+cTav()+"g"+(dp?" (dormitory discount −"+dp+"%)":"")+"."+(done("tav")?" Done today.":""),S.gold<cTav()||!cTav()||done("tav"),"buy('tav')")+
   stBtn("b-doc","Clinic","+3 HP each. Cost: "+cDoc()+"g"+(dp?" (−"+dp+"%)":"")+"."+(done("doc")?" Done today.":""),S.gold<cDoc()||!cDoc()||done("doc"),"buy('doc')")+
   stBtn("b-sur","Surgery","Cure one injury. Cost: "+cSur()+"g.",S.gold<cSur()||!S.crew.some(w=>w.inj),"buy('sur')")+
-  stBtn("","Day of leave","Everyone +"+(2+dormRestHP())+" HP, −"+(3+dormRestSt())+" stress. Uses up a day, "+maint+"g upkeep.",false,"rest()")+`</div>`;
+`</div>`;
  const gear=`<h3 class="s">Gear and staff</h3><div class="row">`+
   upBtn("sack","+1 carry per worker.")+
   upBtn("lamp","−4% danger, +2 max oil.")+
