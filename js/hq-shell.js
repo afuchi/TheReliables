@@ -80,7 +80,7 @@ document.addEventListener('click',e=>{
     case 'crew-toggle': tog(Number(el.dataset.id)); break;
     case 'quick-fill': qfill(el.dataset.value); break;
     case 'select-contract': S.selectedContract=el.dataset.value;sfx('paperClick');render();break;
-    case 'inspect-crew': inspect(Number(el.dataset.id));break;
+    case 'inspect-crew': document.body.classList.remove('sideopen');inspect(Number(el.dataset.id));break;
     case 'deploy': go();break;
     case 'nav-go': document.body.classList.remove('navopen');window.hqGo(el.dataset.value);break;
     case 'open-rep': document.body.classList.remove('sideopen');openRep(el.dataset.value);break;
