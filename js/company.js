@@ -82,7 +82,7 @@ function rest(){
  render();
 }
 
-const tabs=()=>`<div class="row">${[["roster","Roster"],["ops","Operations"],["journal","Records Office"]].map(t=>`<button class="b tab${(t[0]==="journal"?S.screen==="journal":(S.screen==="base")&&(S.tab||"roster")==t[0])?" on":""}" onclick="${t[0]==="journal"?"S.screen='journal'":`S.tab='${t[0]}';S.inspect=null;S.screen='base'`};sfx('paperClick');render()">${t[1]}</button>`).join("")}</div>`;
+const tabs=()=>`<div class="row">${[["roster","Roster"],["ops","Operations"],["journal","Records Office"]].map(t=>`<button class="b tab${(t[0]==="journal"?S.screen==="journal":(S.screen==="base")&&(S.tab||"roster")==t[0])?" on":""}" data-action="company-tab" data-value="${t[0]}">${t[1]}</button>`).join("")}</div>`;
 
 function closeReport(){S.extractReport=null;sfx("panelClose");render()}
 function reportMarkup(){
@@ -102,7 +102,7 @@ function reportMarkup(){
  m+=h("XP &amp; progression");
  if(R.wipe||!R.xp.length)m+=p("No extraction XP: nobody came back.");
  else m+=(R.mult<1?p(`Survival ${R.alive}/${R.dep}: extraction XP ×${R.mult}`):"")+R.xp.map(x=>p(`<b>${esc(x.n)}</b> (${esc(x.r)}) +${x.xp} XP → Lv.${x.lv} (${x.tot} XP)${x.up?' <span class="stamp">LEVEL UP</span>':""}${x.spec?' <span class="stamp" style="color:var(--gold);border-color:var(--gold)">SPEC READY</span>':""}`)).join("");
- return `<div class="department-overlay" id="extract-overlay"><section class="department-window" role="dialog" aria-label="Expedition report"><header style="justify-content:center;position:relative"><h2 style="text-align:center">${R.wipe?"Expedition lost":"Expedition report"}</h2></header><div class="department-scroll rpt">${m}${stamp}<div style="text-align:center;margin-top:8px"><button class="b" onclick="closeReport()" style="margin-left:auto;margin-right:auto;width:fit-content">Continue</button></div></div></section></div>`;
+ return `<div class="department-overlay" id="extract-overlay"><section class="department-window" role="dialog" aria-label="Expedition report"><header style="justify-content:center;position:relative"><h2 style="text-align:center">${R.wipe?"Expedition lost":"Expedition report"}</h2></header><div class="department-scroll rpt">${m}${stamp}<div style="text-align:center;margin-top:8px"><button class="b" data-action="close-report" style="margin-left:auto;margin-right:auto;width:fit-content">Continue</button></div></div></section></div>`;
 }
 function logMsg(cur,trip){
  if(!S)return;
@@ -131,8 +131,8 @@ function dock(){
  const lastLog=(S.mlog||[]).slice(-1)[0];
  const resultKind=T&&T.resKind;
  const resultLabel=resultKind?`<span class="dlg-result-label ${resultKind}">${resultKind==="success"?"AGREED":resultKind==="partial"?"PARTIAL":resultKind==="damage"?"CREW HURT":resultKind==="fight"?"FIGHT": "FAILED"}</span>`:"";
- const notice=`<button class="dock-message" title="${logOpen?"Close":"Open"} ticker history" aria-expanded="${logOpen}" onclick="toggleLog()"><b class="logtag">Ticker</b><span class="dock-last">${resultLabel}${lastLog?`${esc(lastLog.t.replace(/<[^>]*>/g,""))}`:"No notices yet. The company is enjoying a brief administrative silence."}</span></button>`;
- const deploy=(!S.trip&&S.screen==="base")?`<button class="b dock-deploy" onclick="go()" ${S.sel.length?"":"disabled"}>↧ DEPLOY · ${S.sel.length}</button>`:"";
+ const notice=`<button class="dock-message" title="${logOpen?"Close":"Open"} ticker history" aria-expanded="${logOpen}" data-action="toggle-log"><b class="logtag">Ticker</b><span class="dock-last">${resultLabel}${lastLog?`${esc(lastLog.t.replace(/<[^>]*>/g,""))}`:"No notices yet. The company is enjoying a brief administrative silence."}</span></button>`;
+ const deploy=(!S.trip&&S.screen==="base")?`<button class="b dock-deploy" data-action="deploy" ${S.sel.length?"":"disabled"}>↧ DEPLOY · ${S.sel.length}</button>`:"";
  const st=computeStanding(),maint=dailyMaintenanceCost();
  const status=`<div class="dock-company-status"><span><b>Standing</b> · Rank ${st.rank} — ${esc(st.title)} <i>(${esc(st.pressure)})</i></span><span><b>Forms R-19</b> · ${S.r19Forms||0}</span><span><b>Daily maintenance</b> · <strong class="d">${maint}g</strong></span></div>`;
  return `<div class="dock-topline">${notice}${deploy}</div>`+hdr()+status;
@@ -163,7 +163,7 @@ function inj(v,d,mult){
 
 const RN={physician:1,huntsman:1,smith:2,negotiator:2,alchemist:2,bureaucrat:3,auditor:3,headsman:3,occultist:3,clerk:1,union:1,cutpurse:2,lamplighter:2,lawyer:3},svL=()=>{try{localStorage.setItem("rel_ach",JSON.stringify(LIFE))}catch(e){}};
 const PK=[["seed","Seed money: start with +30g",3],["rank","Fast-tracked: start at Contractor rank",5],["kit","Starter kit: start with a random item",4]],POST_CONTRACTS=[{n:"Fuel Rationing",d:"Expeditions begin with 1 less oil."},{n:"Hazard Pay",d:"Recovered crates sell for 20% more."},{n:"Compliance Inspection",d:"Choices are 5% more dangerous."},{n:"Overtime Clause",d:"Successful finds at depth 5+ gain an extra crate."}];
-function perks(){LIFE.pk=LIFE.pk||{};return `<p>Prestige points: <b class="g">${LIFE.pp||0}</b>. Perks apply to every future company.</p><div class="row">${PK.map(p=>`<button class="b" onclick="buyPk('${p[0]}')" ${LIFE.pk[p[0]]||(LIFE.pp||0)<p[2]?"disabled":""}><b>${esc(p[1])}${LIFE.pk[p[0]]?" \u2713":""}</b><small>${p[2]} prestige pts${LIFE.pk[p[0]]?" · owned":""}</small></button>`).join("")}</div>`}
+function perks(){LIFE.pk=LIFE.pk||{};return `<p>Prestige points: <b class="g">${LIFE.pp||0}</b>. Perks apply to every future company.</p><div class="row">${PK.map(p=>`<button class="b" data-action="buy-perk" data-value="${p[0]}" ${LIFE.pk[p[0]]||(LIFE.pp||0)<p[2]?"disabled":""}><b>${esc(p[1])}${LIFE.pk[p[0]]?" \u2713":""}</b><small>${p[2]} prestige pts${LIFE.pk[p[0]]?" · owned":""}</small></button>`).join("")}</div>`}
 function buyPk(k){const p=PK.find(x=>x[0]==k);LIFE.pk=LIFE.pk||{};if(LIFE.pk[k]||(LIFE.pp||0)<p[2])return;LIFE.pp-=p[2];LIFE.pk[k]=1;svL();sfx("upgrade");render()}
 const RANKS=["Probationary","Contractor","Associate","Senior Associate","Partner","Managing Partner"];
 function init(){
