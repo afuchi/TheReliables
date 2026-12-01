@@ -905,3 +905,17 @@ body.hq .expedition-window header span.oil-low{color:#e9ae69;font-weight:700}
 body.hq #ws .staff-file-face{width:76px;height:94px;flex:0 0 76px;align-items:center;overflow:visible}
 body.hq #ws .staff-file-face svg{width:70px;height:90px;max-width:none;max-height:none;object-fit:contain}
 body.hq #ws .staff-file-main{gap:12px;min-height:96px}
+
+
+/* Dispatch warning: unmistakable stop sign for dangerously low lantern oil */
+body.hq #app .dispatch-oil-alert{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:14px;margin:12px 0 18px;padding:15px 18px;background:linear-gradient(115deg,#541f1b 0%,#792c20 58%,#51221d 100%);border:2px solid #e0a34d;box-shadow:0 0 0 3px #311b16,0 5px 16px #21150f66,inset 0 0 0 1px #f4c77b55;color:#fff0d3;position:relative;overflow:hidden}
+body.hq #app .dispatch-oil-alert:before{content:"";position:absolute;inset:0 auto 0 0;width:7px;background:repeating-linear-gradient(135deg,#f0bd58 0 6px,#34251d 6px 12px)}
+body.hq #app .dispatch-oil-alert-icon{display:grid;place-items:center;width:52px;height:52px;border:2px solid #f0bd58;border-radius:50%;font:900 2.15rem/1 Georgia,serif;color:#ffd47d;text-shadow:0 2px 6px #160d09;box-shadow:0 0 0 5px #f0bd5822}
+body.hq #app .dispatch-oil-alert-copy{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+body.hq #app .dispatch-oil-alert-copy>strong{font:900 .72rem/1 var(--mono);letter-spacing:.18em;color:#ffd47d}
+body.hq #app .dispatch-oil-alert-copy>b{font:400 clamp(1.35rem,3vw,2rem)/1.05 "Pirata One",Georgia,serif;letter-spacing:.035em;color:#fff0d3}
+body.hq #app .dispatch-oil-alert-copy>span{font:400 .98rem/1.35 Alegreya,Georgia,serif;color:#f5dfc3}
+body.hq #app .dispatch-oil-alert-copy>span em{font-style:normal;font-weight:800;color:#ffd47d;white-space:nowrap}
+body.hq #app .dispatch-oil-alert-copy>a{display:inline-flex;align-items:center;margin-top:5px;padding:7px 12px;background:#f0bd58;border:1px solid #ffe2a0;color:#321b14;text-decoration:none;font:900 .75rem/1 var(--mono);letter-spacing:.06em;box-shadow:0 2px 0 #2a1712}
+body.hq #app .dispatch-oil-alert-copy>a:hover{background:#ffe0a0}
+@media(max-width:520px){body.hq #app .dispatch-oil-alert{grid-template-columns:42px minmax(0,1fr);gap:10px;padding:12px 12px 12px 15px}body.hq #app .dispatch-oil-alert-icon{width:40px;height:40px;font-size:1.7rem}body.hq #app .dispatch-oil-alert-copy>b{font-size:1.3rem}}
