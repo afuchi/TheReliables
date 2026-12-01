@@ -24,6 +24,12 @@ const applyYard=()=>{
   document.querySelectorAll('#yard .lbl').forEach(l=>l.classList.toggle('hov',l.dataset.b===hovId));
   document.querySelectorAll('#yard .bd').forEach(g=>g.classList.toggle('sel',g.dataset.b===W.b));
 };
+function runDepartmentClose(action){
+  if(action==='personnel-close'){S.inspect=null;sfx('panelClose');render()}
+  else if(action==='dept-close')closeDeptWin();
+  else if(action==='recruitment-close')toggleRecruitment();
+  else if(action==='favours-close')toggleFavours();
+}
 const setHov=id=>{if(id===hovId)return;hovId=id;applyYard()};
 const swipeClose=(el,cls,dir)=>{
   let x0=0,y0=0,on=false;
@@ -58,6 +64,16 @@ document.addEventListener('click',e=>{
     case 'settings-toggle':
       settingsOpen=!settingsOpen;resetConfirm=false;
       sfx(settingsOpen?'panelOpen':'panelClose');render();break;
+    case 'records-toggle': S.screen=S.screen==='rec'?'base':'rec';sfx('paperClick');render();break;
+    case 'settings-overlay-close': if(e.target===el){settingsOpen=false;resetConfirm=false;sfx('panelClose');render()}break;
+    case 'settings-close': settingsOpen=false;resetConfirm=false;sfx('panelClose');render();break;
+    case 'mute-toggle': toggleMute();break;
+    case 'theme-toggle': toggleTheme();break;
+    case 'new-company-confirm': settingsOpen=false;resetConfirm=false;init();break;
+    case 'reset-cancel': resetConfirm=false;sfx('paperClick');render();break;
+    case 'reset-start': resetConfirm=true;sfx('paperClick');render();break;
+    case 'dept-overlay-close': if(e.target===el)runDepartmentClose(el.dataset.closeAction);break;
+    case 'dept-close': runDepartmentClose(el.dataset.closeAction);break;
     case 'crew-toggle': tog(Number(el.dataset.id)); break;
     case 'quick-fill': qfill(el.dataset.value); break;
     case 'select-contract': S.selectedContract=el.dataset.value;sfx('paperClick');render();break;
