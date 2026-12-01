@@ -169,11 +169,11 @@ const UP={
  provisions:{max:3,cost:[85,130,185],nm:["Field rations","Preserved provisions","Hot meal tins"]},
  maps:{max:3,cost:[90,140,200],nm:["Rough survey charts","Marked service routes","Company atlas"]}
 };
-const upCost=k=>UP[k].cost[Math.min(S[k==="sack"?"sacks":k],UP[k].max-1)];
+const upCost=k=>UP[k].cost[Math.min(S[k==="sack"?"sacks":k]||0,UP[k].max-1)];
 const mktB=()=>[0,4,8,12,15,18][Math.min(S.mkt,5)];
 const dormRestHP=()=>Math.floor(S.dorm/2),dormRestSt=()=>(S.dorm>=3?1:0)+(S.dorm>=5?1:0);
 function upBtn(k,desc){
- const key=k==="sack"?"sacks":k,lv=S[key],U=UP[k],m=lv>=U.max,c=m?0:upCost(k),used=S.upDay===S.day;
+ const key=k==="sack"?"sacks":k,lv=S[key]||0,U=UP[k],m=lv>=U.max,c=m?0:upCost(k),used=S.upDay===S.day;
  return `<button class="b up${m?" maxed":""}" data-action="buy" data-value="${k}" ${m||used||S.gold<c?"disabled":""}><b>${m?U.nm[U.max-1]:U.nm[lv]} <span class="lv">(${lv}/${U.max})</span></b><small>${buttonResources(desc)}${m?" Fully upgraded.":" Cost: "+c+"g."+(used?" One gear upgrade per day, resets tomorrow.":"")}</small></button>`;
 }
 function stBtn(id,title,desc,dis,fn){let action;if(fn==="rest()")action='data-action="rest-day"';else if(fn.startsWith("buy("))action=`data-action="buy" data-value="${fn.slice(5,-2)}"`;else{const m=fn.match(/^([A-Za-z_]\w*)\('([^']*)'\)$/);action=m?`data-action="guild-command" data-command="${m[1]}" data-value="${m[2]}"`:'data-action="invalid-command" disabled'}return `<button class="b up" ${id?`id="${id}"`:""} ${action} ${dis?"disabled":""}><b>${title}</b><small>${buttonResources(desc)}</small></button>`}
@@ -215,8 +215,8 @@ function shopHtml(n,maxCrew){
   upBtn("mkt","Crates sell for +"+(UP.mkt.max>S.mkt?[4,4,4,3,3][S.mkt]:0)+"g more (now +"+mktB()+"g each).")+
   upBtn("dorm","+1 max HP for all. Leave: +"+(S.dorm<UP.dorm.max?Math.floor((S.dorm+1)/2):dormRestHP())+" HP, −"+(S.dorm<UP.dorm.max?3+((S.dorm+1)>=3?1:0)+((S.dorm+1)>=5?1:0):3+dormRestSt())+" stress. Recovery services 10% cheaper (now −"+dp+"%).")+`</div>`;
  const field=`<h3 class="s">Field support</h3><div class="row">`+
-  upBtn("provisions","Reduce returning expedition crew stress by "+(S.provisions||0)+" (current tier).")+
-  upBtn("maps","Reduce expedition ambush chance by "+((S.maps||0)*2.5)+" percentage points per tier.")+`</div>`;
+  upBtn("provisions","Reduce returning crew stress by 1 per level (current tier: "+(S.provisions||0)+").")+
+  upBtn("maps","Reduce expedition ambush chance by 2.5 percentage points per level (current tier: "+(S.maps||0)+").")+`</div>`;
  return rec+gear+supply+biz+field; return rec+gear+biz;
 }
 function buy(k){
