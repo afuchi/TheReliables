@@ -87,3 +87,8 @@ Personnel decisions are remembered by individual employees. Refused transfers, p
 ## Expedition scars and memories
 
 `pdExpeditionDebrief` runs once when an expedition ends. It records successful and failed returns, lasting injuries, close calls, deep milestones and crew losses in each surviving employee's personal memory. Repeated close calls can make an employee Hardened, reducing stress at the major depth thresholds. Three successful returns from depth six or deeper make a Deep Veteran, granting +1 XP on later successful expeditions. Shared losses affect survivor morale and stress and strengthen bonds between surviving crewmates. Each employee's personnel file displays the latest twelve memories and a career summary.
+
+
+## Personnel Office navigation
+
+The Personnel Office uses four sections: Staff, Assignments, Welfare, and Records. Hiring is opened from Staff. Assignments combines the five unique Headquarters posts with paid training and veteran mentoring. Appointments use a review/confirm step; moving an employee to another post releases only that employee's previous post and does not alter other assignments. Welfare combines individual treatment and crew bonds. Records combines pending personnel events with employment history. The Crew & Relations drawer is opened contextually from the Staff page rather than occupying a permanent edge tab over the village.
