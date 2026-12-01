@@ -1,0 +1,41 @@
+# The Reliables: code layout
+
+The game is split into small files, but intentionally remains framework-free vanilla JavaScript.
+
+## Load order
+
+The scripts are classic browser scripts, loaded in order at the end of `index.html`. Keep that order intact.
+
+They share the same page-level JavaScript environment. This is deliberate for the first refactor pass: the existing game uses shared top-level state and inline HTML event handlers such as `onclick="..."`. Converting files independently to ES modules would change scope and break those handlers unless the event system and shared dependencies were migrated at the same time.
+
+## Game scripts
+
+| File | Responsibility |
+|---|---|
+| `core.js` | DOM helpers, audio and shared primitives |
+| `data.js` | Roles, specialities, upgrades and shared game data |
+| `charter.js` | Permanent Charter, legacy and endgame systems |
+| `crew.js` | Stress, incidents and breakdowns |
+| `world.js` | Events, zones, traits, items and enemy presentation |
+| `relations.js` | Faction reputation and standing |
+| `negotiation-data.js` | Negotiation definitions and options |
+| `dialogue.js` | Negotiation tactics and modifiers |
+| `dialogue-flow.js` | Speaker selection and dialogue setup |
+| `dialogue-resolution.js` | Resolving dialogue choices |
+| `records.js` | Records, reports and dispatch panels |
+| `expedition.js` | Encounters, retreat, combat and rewards |
+| `company.js` | Save/load, boot, economy and company state |
+| `personnel.js` | Crew portraits, cards and personnel files |
+| `guild.js` | Guild services and department windows |
+| `headquarters.js` | Headquarters screens, upgrades and rendering |
+| `journey.js` | Expedition flow and resolution |
+| `hq-shell.js` | Headquarters drawer and navigation shell |
+| `fight-log.js` | Fight-log auto-scroll behavior |
+
+## Refactor rules
+
+1. Preserve script order unless dependencies are deliberately changed.
+2. Keep game state in one shared source; do not create duplicate crew, faction or economy state.
+3. Keep this branch behavior-preserving until browser smoke tests pass.
+4. Migrate inline handlers to explicit event listeners before converting the game to ES modules.
+5. Make feature changes separately from structural changes so regressions are easier to locate.
