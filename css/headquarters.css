@@ -882,3 +882,13 @@ body.hq .bank-advance button{width:100%;margin-top:5px}
 .stranger-card{display:flex;flex-direction:column;gap:3px;margin:12px auto;padding:12px 16px;max-width:440px;background:#d9cba7;border:1px solid #8c7f5b;border-left:4px solid #8c713e;color:#29291f;text-align:left}
 .stranger-card>b{font:400 1.35rem "Pirata One",Georgia,serif}
 .stranger-card>small{font:400 .9rem Alegreya,Georgia,serif}
+
+
+/* Desktop: ticker and history share a left-hand rail and matching log panels. */
+@media(min-width:1450px){
+ #dock .dock-topline{left:18px;right:auto;width:min(360px,calc(50vw - 450px));bottom:18px;}
+ #dock .dock-message{min-height:54px;max-height:92px;overflow:auto;text-align:left;padding:10px 13px;background:#D7C9A5!important;color:#2a2a20!important;border:1px solid var(--brass)!important;border-left:4px solid var(--gold)!important;font:400 .9rem/1.35 var(--serif)!important;letter-spacing:0;}
+ #dock .dock-message .logtag{display:block;color:#7C5F1E!important;font:400 .68rem var(--mono)!important;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;}
+ .msglog-sheet{left:18px;right:auto;bottom:122px;width:min(360px,calc(50vw - 450px));max-height:42vh;}
+ #msglog-list{max-height:calc(42vh - 45px)}
+}
