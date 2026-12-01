@@ -399,9 +399,7 @@ function wsBody(b,t){
       h=`<div class="tag">Crew roster · ${S.crew.length}/${MAXC()} · open a file for history, skills and retirement</div><div class="roster">${S.crew.map(w=>`<div class="pcard">${opsCard(w)}<button class="b" data-action="inspect-crew" data-id="${w.id}">Personnel file →</button></div>`).join('')}</div>`;
       take('staff-issued equipment');
     }else if(t==='recruit')h=recruitmentShop();
-    else{
-      h=`<div class="tag">Crew status · ${S.crew.length}/${MAXC()}</div><div class="recov-crew">${S.crew.map(w=>opsCard(w)).join('')}</div>`;
-      take('recovery');
+    }else h=personnelDepartmentPanel(t);
     }
   }else if(b==='workshop'){
     if(t==='upgrades'){
