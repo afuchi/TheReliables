@@ -12,7 +12,7 @@ const B=[
 ];
 const MENU={
   dispatch:[['contracts','Dispatch'],['records','Departure records']],
-  personnel:[['staff','Staff'],['assign','Assignments'],['welfare','Welfare'],['records','Records']],
+  personnel:[['staff','Staff'],['work','Work'],['welfare','Welfare'],['records','People & history']],
   workshop:[['upgrades','Upgrades'],['projects','Projects'],['favours','Staff favours']],
   guild:[['guild','Standing & perks']],
   records:[['ledger','Company ledger'],['charter','Permanent Charter']],
@@ -428,7 +428,7 @@ function wsBody(b,t){
     }
   }else if(b==='personnel'){
     if(t==='staff'){
-      h=`<div class="tag">Staff roster · ${S.crew.length}/${MAXC()} · select an employee to open their personnel file</div><div class="pd-toolbar"><button class="b" data-action="hq-tab" data-value="recruit">Hire staff</button><button class="b" data-action="crew-relations-open">Crew &amp; Relations</button></div><div class="roster">${S.crew.map(w=>`<div class="pcard">${opsCard(w)}<button class="b" data-action="inspect-crew" data-id="${w.id}">Personnel file →</button></div>`).join('')}</div>`;
+      h=`<div class="tag">Staff roster · ${S.crew.length}/${MAXC()} · select an employee to open their personnel file</div><div class="pd-toolbar"><button class="b" data-action="hq-tab" data-value="recruit">Hire staff</button></div><div class="roster">${S.crew.map(w=>`<div class="pcard">${opsCard(w)}<button class="b" data-action="inspect-crew" data-id="${w.id}">Personnel file →</button></div>`).join('')}</div>`;
       take('staff-issued equipment');
     }else if(t==='recruit'){h=recruitmentShop();}
     else{h=personnelDepartmentPanel(t);}
@@ -455,7 +455,7 @@ function wsMount(){
   const foot=b==='dispatch'
     ?`<span>${dispatchFoot()}</span><button class="go" data-action="deploy" ${S.sel.length?'':'disabled'}>Deploy crew →</button>`
     :'';
-  if(b==='personnel'){const aliases={crew:'staff',recovery:'welfare',relations:'welfare',training:'assign',events:'records',history:'records'};if(aliases[t])W.t.personnel=t=aliases[t]}
+  if(b==='personnel'){const aliases={crew:'staff',recovery:'welfare',relations:'welfare',training:'work',assign:'work',events:'records',history:'records'};if(aliases[t])W.t.personnel=t=aliases[t]}
   const key=b+':'+t,prev=el.querySelector('.wsb'),keep=prev&&W.key===key?prev.scrollTop:0;W.key=key;
   el.className='on';
   el.innerHTML=`<div class="wsh"><div><h2>${m[2]}</h2><small>${esc(m[3])}</small></div><button class="wsx" aria-label="Close" data-action="hq-close">×</button></div>${MENU[b].length>1?`<div class="wst">${MENU[b].map(x=>`<button class="${x[0]===t?'on':''}" data-action="hq-tab" data-value="${x[0]}" >${x[1]}${x[0]==='events'&&S.pdEvents?.pending?.length?' · '+S.pdEvents.pending.length:''}</button>`).join('')}</div>`:''}<div class="wsb">${body.h}</div>${foot?`<div class="wsf">${foot}</div>`:''}`;
