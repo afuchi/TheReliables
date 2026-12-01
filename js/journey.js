@@ -46,6 +46,11 @@ EV.push(
 
 function ev(){
  const T=S.trip;S.rec=S.rec||[];S.story=S.story||{};S.storySeen=S.storySeen||[];T.lockedModes={};
+ if(T.depth>=3&&!T.strangerSeen&&S.crew.length<MAXC()&&Math.random()<.12){
+  let offers=S.recruitOffers&&S.recruitDay===S.day&&S.recruitOffers.length?S.recruitOffers:null;
+  if(!offers){refreshRecruitment();offers=S.recruitOffers||[]}
+  if(offers.length){const stranger=offers.splice(rnd(offers.length),1)[0];T.strangerSeen=1;T.ev={n:"A worker from "+pick(RIVAL_OUTFITS),special:"stranger",stranger};S.rec.push(T.ev.n);return}
+ }
  const eligible=e=>e.min<=T.depth&&(!e.zone||e.zone===S.round)&&(!e.zoneMin||S.round>=e.zoneMin)&&(!e.requires||!!S.story[e.requires])&&(!e.once||!S.storySeen.includes(e.n));
  let p=EV.filter(e=>eligible(e)&&!S.rec.includes(e.n));
  if(!p.length)p=EV.filter(e=>eligible(e));
@@ -55,6 +60,27 @@ function ev(){
  T.ev=e;S.rec.push(e.n);if(S.rec.length>18)S.rec.shift();
 }
 
+function strangerChance(kind,T){
+ const P=party(),talk=P.some(w=>["negotiator","lawyer","union","accountant","bureaucrat","auditor","clerk"].includes(w.role));
+ const morale=P.length?P.reduce((n,w)=>n+(w.morale==null?70:w.morale),0)/P.length:60;
+ let chance=kind==="share"?.62:kind==="truth"?.42:.55;
+ if(talk)chance+=kind==="truth"?.2:.12;
+ if(morale>=75)chance+=.07;if(morale<40)chance-=.08;
+ if(kind==="protection"&&P.some(w=>["medic","physician","brawler"].includes(w.role)))chance+=.12;
+ if(kind==="truth"&&(S.rep.bankStanding||0)>=1)chance+=.08;
+ return Math.max(.15,Math.min(.92,chance));
+}
+function strangerChoice(kind){
+ const T=S.trip,e=T&&T.ev;if(!e||e.special!=="stranger"||!e.stranger)return;
+ if(kind==="leave"){T.ev=null;T.res="The stranger watches the crew disappear into the dark, then turns back towards the rival company territory.";render();return}
+ if(!["share","truth","protection"].includes(kind))return;
+ const cost=kind==="share"?8:0;if(S.gold<cost)return;
+ if(cost){S.gold-=cost;S.sp=(S.sp||0)+cost;S.spent=1}
+ const chance=strangerChance(kind,T),w=e.stranger;
+ if(Math.random()<chance){w.cand=0;w.max+=(S.dorm||0);w.hp+=S.dorm||0;w.morale=70;w.st=Math.min(4,w.st||0);pushBio(w,"Found alone underground after becoming separated from a rival company expedition. Joined The Reliables after a successful negotiation.");S.crew.push(w);T.res=w.name+" accepts the offer and joins The Reliables. The rival company will notice the vacancy.";sfx("hire")}
+ else{const v=pick(party());if(v)v.st=Math.min(10,v.st+1);T.res=kind==="share"?"The stranger takes the money, but refuses to trust the company. The crew loses time negotiating.":kind==="truth"?"The stranger has heard enough about the Bank to know better. They disappear into a side passage.":"The stranger does not believe the promise. Someone mutters that this is why nobody trusts management.";sfx("paperClick")}
+ T.ev=null;render();
+}
 function deeper(){
  const T=S.trip;if(T.depth>=maxD()||T.stopWorkDepth===T.depth)return;
  T.depth++;S.deep=Math.max(S.deep,T.depth);
