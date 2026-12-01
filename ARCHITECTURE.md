@@ -18,7 +18,7 @@ They share the same page-level JavaScript environment. This is deliberate for th
 
 Keep these declarations in `core.js` so feature files do not silently become competing owners of global state. `world.js` owns world content and crew creation helpers, not the lifetime of the shared state variables.
 
-All 19 JavaScript files now use delegated `data-action` controls rather than inline HTML event handlers. The single listener in `hq-shell.js` handles company setup and navigation, banking, contracts, expedition choices, combat, crew management, personnel specialities, Guild services, settings, records, recruitment, charter projects and retirement. The isometric yard buildings also support Enter/Space activation. Keep new UI actions in the shared dispatcher rather than adding inline handlers.
+All 20 JavaScript files now use delegated `data-action` controls rather than inline HTML event handlers. The single listener in `hq-shell.js` handles company setup and navigation, banking, contracts, expedition choices, combat, crew management, personnel specialities, Guild services, settings, records, recruitment, charter projects and retirement. The isometric yard buildings also support Enter/Space activation. Keep new UI actions in the shared dispatcher rather than adding inline handlers.
 
 ## Stylesheets
 
@@ -49,6 +49,7 @@ The CSS files are linked in this order in `index.html`. Keep the order intact be
 | `expedition.js` | Encounters, retreat, combat and rewards |
 | `company.js` | Save/load, boot, economy and company state |
 | `personnel.js` | Crew portraits, cards and personnel files |
+| `personnel-dept.js` | Headquarters assignments, individual recovery, training, mentoring, morale and crew bonds |
 | `guild.js` | Guild services and department windows |
 | `headquarters.js` | Headquarters screens, upgrades and rendering |
 | `journey.js` | Expedition flow and resolution |
