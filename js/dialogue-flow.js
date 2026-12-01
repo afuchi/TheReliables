@@ -89,7 +89,7 @@ function evalDlgOption(opt,P,sp){
  const oCost=opt.costOil||0;
  if(gCost>0)tags.push({t:`Costs 🪙 ${gCost}g`,cls:"gold"});
  if(oCost>0)tags.push({t:`Costs ${oCost} oil`,cls:"gold"});
- risk=Math.max(.05,Math.min(.92,risk));
+ risk=Math.max(.15,Math.min(.92,risk+.10));
  const affordable=(!gCost||S.gold>=gCost)&&(!oCost||S.trip.oil>=oCost);
  return{risk,tags,gCost,oCost,affordable,matchedRoles,insightful};
 }
