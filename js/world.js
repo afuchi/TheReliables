@@ -29,7 +29,7 @@ const mk=(r,cand)=>{
  const name=NAMES.length?NAMES.splice(rnd(NAMES.length),1)[0]:"Intern "+uid;
  return{
   id:uid++,cand:cand?1:0,name,role:r,hp:m,max:m,st:0,q:QUIRKS[i],k:pick(KEY),
-  xp:0,level:1,specs:[],pendingSpecs:[],
+  xp:0,level:1,specs:[],pendingSpecs:[],personality:pdNewProfile(),
   bio:[`Hired as a ${r} (${QUIRKS[i].toLowerCase()}).`]
  };
 };
