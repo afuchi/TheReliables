@@ -6,7 +6,7 @@ The game is split into small files, but intentionally remains framework-free van
 
 The scripts are classic browser scripts, loaded in order at the end of `index.html`. Keep that order intact.
 
-They share the same page-level JavaScript environment. This is deliberate for the first refactor pass: the existing game uses shared top-level state and inline HTML event handlers such as `onclick="..."`. Converting files independently to ES modules would change scope and break those handlers unless the event system and shared dependencies were migrated at the same time.
+They share the same page-level JavaScript environment. This is deliberate for the first refactor pass: the existing game uses shared top-level state and HTML-generated controls. Converting files independently to ES modules would change scope and break shared function access unless the event system and dependencies were migrated at the same time.
 
 ## Shared runtime contract
 
@@ -18,7 +18,7 @@ They share the same page-level JavaScript environment. This is deliberate for th
 
 Keep these declarations in `core.js` so feature files do not silently become competing owners of global state. `world.js` owns world content and crew creation helpers, not the lifetime of the shared state variables.
 
-The remaining game interface still relies on inline handlers. They call shared functions such as `render()`, `sfx()`, `tog()`, and `clash()`, and some handlers directly mutate `S`. The headquarters shell (`hq-shell.js`) is the first migrated area: its generated controls use `data-action` attributes handled by one delegated document listener. The isometric yard buildings also support Enter/Space activation. Continue this migration by feature area; do not convert the scripts to ES modules until the remaining inline handlers and global dependencies are addressed.
+The headquarters shell (`hq-shell.js`) and headquarters screens (`headquarters.js`) now use `data-action` attributes handled by one delegated document listener. This covers project commissioning, dialogue choices, company setup, banking, contracts, expedition controls, combat, upgrades, recovery, obligations and department shortcuts. The isometric yard buildings also support Enter/Space activation. Other feature files still contain inline handlers; migrate them by feature area before considering ES modules.
 
 ## Stylesheets
 
