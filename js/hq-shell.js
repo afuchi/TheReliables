@@ -134,6 +134,18 @@ document.addEventListener('click',e=>{
     case 'steady-crew': steady();break;
     case 'safe-extract': home(1);break;
     case 'fight': clash(el.dataset.value);break;
+    case 'guild-command': {
+      const value=el.dataset.value;
+      switch(el.dataset.command){
+        case 'guildAdvance': guildAdvance(value);break;
+        case 'setBounty': setBounty(value);break;
+        case 'buyGear': buyGear(value);break;
+        case 'guildReferral': guildReferral();break;
+        case 'guildReinstate': guildReinstate(value);break;
+        case 'toggleInsurance': toggleInsurance();break;
+      }
+      break;
+    }
     case 'buy': buy(el.dataset.value);break;
     case 'rest-day': rest();break;
     case 'contest-rival': contestRival();break;
