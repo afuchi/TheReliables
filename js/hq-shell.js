@@ -326,9 +326,10 @@ window.qfill=k=>{
 };
 const sameSel=ids=>ids.length===S.sel.length&&ids.every(id=>S.sel.includes(id));
 function pickCard(w){
-  const on=S.sel.includes(w.id),off=w.st>=10,lvl=w.level||levelFromXp(w.xp||0),tr=TRAITS[w.k],sp=specLabels(w),r=ROLES[w.role];
+  const on=S.sel.includes(w.id),off=w.st>=10||clinicHas(w.id),lvl=w.level||levelFromXp(w.xp||0),tr=TRAITS[w.k],sp=specLabels(w),r=ROLES[w.role];
   const flags=[];
-  if(off)flags.push(['bad','Refuses to deploy (stress 10)']);
+  if(clinicHas(w.id))flags.push(['warn','Recovering at clinic']);
+  else if(off)flags.push(['bad','Refuses to deploy (stress 10)']);
   else if(w.st>=7)flags.push(['bad','Strained · stress '+w.st]);
   if(w.hp<w.max*.5)flags.push(['bad','Hurt']);
   if(w.inj)flags.push(['warn','Injured']);
