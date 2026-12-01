@@ -8,6 +8,18 @@ The scripts are classic browser scripts, loaded in order at the end of `index.ht
 
 They share the same page-level JavaScript environment. This is deliberate for the first refactor pass: the existing game uses shared top-level state and inline HTML event handlers such as `onclick="..."`. Converting files independently to ES modules would change scope and break those handlers unless the event system and shared dependencies were migrated at the same time.
 
+## Shared runtime contract
+
+`core.js` owns the shared campaign state declarations:
+
+- `S`: current company/campaign state, loaded and saved by `company.js`.
+- `uid`: shared crew/candidate ID counter.
+- `LIFE`: persistent achievement records, stored separately in `localStorage` under `rel_ach`.
+
+Keep these declarations in `core.js` so feature files do not silently become competing owners of global state. `world.js` owns world content and crew creation helpers, not the lifetime of the shared state variables.
+
+The current interface still relies on inline handlers. They call shared functions such as `render()`, `sfx()`, `tog()`, and `clash()`, and some handlers directly mutate `S`. Until those handlers are replaced with delegated event actions, these scripts must remain classic scripts in the documented order.
+
 ## Stylesheets
 
 The CSS files are linked in this order in `index.html`. Keep the order intact because later files intentionally override earlier rules.
