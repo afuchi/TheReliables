@@ -300,6 +300,7 @@ function grp(){
 }
 /* ---------- Dispatch: contract + party in one view ---------- */
 const HEALERS=['medic','physician','alchemist'],FIGHTERS=['brawler','headsman','huntsman','occultist'],TALKERS=['negotiator','lawyer','accountant','bureaucrat','auditor','clerk','union'];
+const FOCUS={recovery:{heal:1.3,cap:1.2},rival_comm:{talk:1.6},high_stakes:{heal:1.5,cap:1.2,scout:1.3},property:{talk:1.2,cap:1.2},investigation:{talk:1.2,sneak:1.4},creature_debt:{fight:1.6,heal:1.3},gov_sponsored:{cap:1.2,heal:1.3,scout:1.3},salvage:{cap:1.3}};
 const pc=x=>{const n=Math.round(x*100);return(n>0?'+':n<0?'−':'')+Math.abs(n)+'%'};
 const crewOf=()=>S.sel.map(id=>S.crew.find(w=>w.id==id)).filter(Boolean);
 const carry=w=>(ROLES[w.role].cap||0)+(S.sacks||0)+(hasSpec(w,'pack_mule')?2:0);
