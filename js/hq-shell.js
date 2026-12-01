@@ -66,6 +66,23 @@ document.addEventListener('click',e=>{
     case 'nav-go': document.body.classList.remove('navopen');window.hqGo(el.dataset.value);break;
     case 'open-rep': document.body.classList.remove('sideopen');openRep(el.dataset.value);break;
     case 'close-side': document.body.classList.remove('sideopen');break;
+    case 'build-project': buildProject(el.dataset.value);break;
+    case 'resolve-dialogue': resolveDialogue(Number(el.dataset.index));break;
+    case 'new-company': init();break;
+    case 'continue-collections': continueCollections();break;
+    case 'bank': bank(el.dataset.value);break;
+    case 'return-company': S.screen='base';sfx('paperClick');render();break;
+    case 'toggle-favours': toggleFavours();break;
+    case 'toggle-recruitment': toggleRecruitment();break;
+    case 'go-deeper': deeper();break;
+    case 'extract': home();break;
+    case 'steady-crew': steady();break;
+    case 'safe-extract': home(1);break;
+    case 'fight': clash(el.dataset.value);break;
+    case 'buy': buy(el.dataset.value);break;
+    case 'rest-day': rest();break;
+    case 'contest-rival': contestRival();break;
+    case 'take-obligation': takeObl(Number(el.dataset.index));break;
   }
 });
 
