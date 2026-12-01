@@ -810,3 +810,18 @@ body.hq .expedition-scene-footer{padding:4px 10px;gap:8px;font-size:.64rem}
  body.hq .expedition-lantern{left:17%;bottom:13%;transform:scale(.68);transform-origin:bottom center}
  body.hq .expedition-scene-footer{padding:3px 7px;gap:5px;font-size:.57rem}
 }
+
+
+/* Expedition staging: boots on the path, foes at full scale, oil lights the cavern */
+body.hq .expedition-walkers{bottom:20%;height:64%;align-items:flex-end}
+body.hq .expedition-walker{height:100%;justify-content:flex-end}
+body.hq .expedition-walker-figure{height:82%;align-items:flex-end}
+body.hq .expedition-lantern{bottom:20%}
+body.hq .expedition-light-pool{position:absolute;z-index:1;inset:0;pointer-events:none;opacity:calc(.12 + var(--lamp-power)*.88);background:radial-gradient(ellipse 42% 72% at 25% 72%,#ffc65a calc(var(--lamp-power)*7%),#e9a94a55 22%,transparent 72%),radial-gradient(ellipse 58% 65% at 43% 83%,#e8ae5140,transparent 76%);mix-blend-mode:screen;transition:opacity .35s ease}
+body.hq .expedition-foe{width:62%;height:98%;right:1%;bottom:0;z-index:3;transform-origin:bottom center}
+body.hq .expedition-scene[data-depth-band=deep] .expedition-light-pool{filter:hue-rotate(-8deg)}
+@media(max-width:600px){
+ body.hq .expedition-walkers{bottom:20%;height:63%;left:3%;right:22%;gap:3px}
+ body.hq .expedition-lantern{bottom:19%}
+ body.hq .expedition-foe{width:66%;height:96%;right:-2%}
+}
