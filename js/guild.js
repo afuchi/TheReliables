@@ -5,8 +5,12 @@ const gTier=n=>n>=4?"Board Fellow":n>=3?"Accredited":n>=2?"In Good Standing":n>=
 const gMed=()=>gS()>=2?.85:1,cSur=()=>Math.round(45*gMed()),duesCost=()=>20+10*Math.max(0,Math.min(5,gS()));
 function guildAdvance(how){
  ensureRep();if(S.guildDay===S.day||gS()>=5)return;
- if(how==="gold"){const c=duesCost();if(!Number.isFinite(c)||c<20||c>70||!Number.isFinite(Number(S.gold))||Number(S.gold)<c)return;S.gold=Number(S.gold)-c;S.sp=(Number(S.sp)||0)+c}
- else{if((S.r19Forms||0)<2)return;S.r19Forms-=2}
+ if(how==="gold"){
+  const standing=Number.isFinite(Number(S.rep.guildStanding))?Math.max(-5,Math.min(5,Number(S.rep.guildStanding))):0;
+  const balance=Number(S.gold),cost=20+10*Math.max(0,standing),remaining=balance-cost;
+  if(!Number.isSafeInteger(balance)||!Number.isSafeInteger(cost)||cost<20||cost>70||!Number.isSafeInteger(remaining)||remaining<0)return;
+  S.gold=remaining;S.sp=(Number.isFinite(Number(S.sp))?Number(S.sp):0)+cost;
+ }else{if(!Number.isFinite(Number(S.r19Forms))||Number(S.r19Forms)<2)return;S.r19Forms=Number(S.r19Forms)-2}
  S.guildDay=S.day;modRep("guildStanding",1);sfx("stamp");
  S.msg='<span class="stamp">GUILD</span> '+(how==="gold"?"Dues paid":"Two copies of Form R-19 filed")+'. Standing is now '+(gS()>0?"+":"")+gS()+' ('+gTier(gS())+').';render();
 }
