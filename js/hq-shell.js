@@ -98,6 +98,7 @@ document.addEventListener('click',e=>{
     case 'personnel-recover': pdRecover(Number(el.dataset.id),el.dataset.value);break;
     case 'personnel-recover-confirm': pdRecoverConfirm();break;
     case 'personnel-recover-cancel': pdRecoverCancel();break;
+    case 'personnel-rest': pdRestWorker(Number(el.dataset.id));break;
     case 'personnel-train': pdTrain(Number(el.dataset.id));break;
     case 'personnel-mentor': pdMentor(Number(el.dataset.index),Number(el.dataset.id));break;
     case 'personnel-event': pdEventResolve(Number(el.dataset.id),el.dataset.value);break;
