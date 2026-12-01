@@ -136,7 +136,8 @@ function render0(){
  const zinfo=`<p class="tag" style="margin:4px 0">Depth ${T.depth}${hz?" · hazard +"+Math.round(hz*100)+"% danger":""}${T.depth>=8?" · cargo draws ambushes":""}${qk?" · "+esc(qk.txt):""}</p>`;
  const nt=T.dlg?NPC_TEMPER[T.dlg.id]:null,reader=nt&&P.find(w=>w.role==="scout"||w.role==="auditor"||w.k==="sharp");
  const fieldRead=reader?`<p class="tag" style="margin:3px 0 7px"><b>Field note · ${esc(reader.name)}:</b> ${esc(nt.read)}</p>`:"";
- a.innerHTML=`<section class="fight-window expedition-window"><header><h2>The Cellars</h2><span>Depth ${T.depth} · ${oil1(T.oil)} oil</span></header><div class="fight-scroll">${sceneHtml}${zinfo}${fieldRead}${unease?`<div class="field-warning"><b>Crew unease</b><br>${unease}</div>`:""}${body}</div></section>`;
+ const oilWarning=T.oil<3?`<div class="field-warning oil-warning"><b>LOW LANTERN OIL</b><span>${oil1(T.oil)} oil remaining. The lantern is running low. Every descent consumes more, and darkness will leave the crew exposed.</span></div>`:"";
+ a.innerHTML=`<section class="fight-window expedition-window"><header><h2>The Cellars</h2><span class="${T.oil<3?"oil-low":""}">Depth ${T.depth} · ${oil1(T.oil)} oil</span></header><div class="fight-scroll">${sceneHtml}${oilWarning}${zinfo}${fieldRead}${unease?`<div class="field-warning"><b>Crew unease</b><br>${unease}</div>`:""}${body}</div></section>`;
 
  if(T.cb){
   const B=T.cb;
