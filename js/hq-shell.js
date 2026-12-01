@@ -222,7 +222,7 @@ function scene(){
   for(const [x,y] of [[6.2,10.8],[9.8,7.2],[6.3,5.8],[11,12.2]]){const[a,b]=pt(x,y,.05).map(Math.round);s+=`<ellipse cx="${a}" cy="${b}" rx="2.8" ry="1.5" fill="#c1b18a" opacity=".8"/>`}
   const it=HS.map(h=>[h[1]+h[3]/2+h[2]+h[4]/2,house(...h)]);
   {const h=HS.find(x=>x[0]==='clinic'),p=pt(h[1]+h[3]*.5,h[2]+h[4],h[5]*.72);it.push([h[1]+h[2]+h[3]+h[4]+.1,`<g><rect x="${Math.round(p[0]-5)}" y="${Math.round(p[1]-17)}" width="10" height="24" fill="#9b3a32" stroke="#2a1d14"/><rect x="${Math.round(p[0]-12)}" y="${Math.round(p[1]-10)}" width="24" height="10" fill="#9b3a32" stroke="#2a1d14"/></g>`])}
-  it.push([19,tree(1.5,2.5)],[20,tree(14.5,6.5)],[27,tree(14.5,15)],[16,bush(2.4,6.2)],[22,bush(13.5,10.5)],[18,bush(5.1,14.4)],[16,lamp(5.4,8.2)],[23,lamp(11.9,12.8)],[16,barrel(9.4,7.6)],[19,barrel(4.9,11.3)],[16,fg(7,8,'#3f5a7a')],[17,fg(8.8,9.8,'#7a4a3a')]);
+  it.push([4,tree(1.5,2.5)],[20,tree(14.5,6.5)],[27,tree(14.5,15)],[16,bush(2.4,6.2)],[22,bush(13.5,10.5)],[18,bush(5.1,14.4)],[16,lamp(5.4,8.2)],[23,lamp(11.9,12.8)],[16,barrel(9.4,7.6)],[19,barrel(4.9,11.3)],[16,fg(7,8,'#3f5a7a')],[17,fg(8.8,9.8,'#7a4a3a')]);
   const[wa,wb]=pt(7.6,9,0).map(Math.round);
   it.push([17.5,`<g><rect x="${wa-16}" y="${wb-14}" width="32" height="14" fill="#9a9684" stroke="#3a3a2c"/><ellipse cx="${wa}" cy="${wb-14}" rx="16" ry="8" fill="#8b887a" stroke="#3a3a2c"/><ellipse cx="${wa}" cy="${wb-14}" rx="10" ry="5" fill="#2f3a3a"/></g>`]);
   it.sort((a,b)=>a[0]-b[0]);
