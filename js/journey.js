@@ -109,7 +109,8 @@ const ABD={
 
 function riskOf(c){
  const T=S.trip,P=party(),ct=T.contract||EXP_CONTRACTS[0];
- let r=c.p+.04+.05*(T.depth-1)+.04*(S.round-1)+(S.round===6?.06:0)+(S.contract==="Compliance Inspection"?.05:0)+(ct.riskMod||0)-.04*S.lamp-.05*P.filter(w=>w.k=="lucky").length-(P.some(w=>w.role=="scout")?.08:0)-.07*P.filter(w=>w.k=="silver"&&c.y=="t").length-.07*P.filter(w=>w.k=="nimble"&&c.y=="s").length;
+ const morale=P.length?P.reduce((n,w)=>n+(w.morale==null?70:w.morale),0)/P.length:70;
+  let r=c.p+(morale>=80?-.03:morale<35?.04:0)+(P.some(w=>(w.morale==null?70:w.morale)<15)?.025:0)+.04+.05*(T.depth-1)+.04*(S.round-1)+(S.round===6?.06:0)+(S.contract==="Compliance Inspection"?.05:0)+(ct.riskMod||0)-.04*S.lamp-.05*P.filter(w=>w.k=="lucky").length-(P.some(w=>w.role=="scout")?.08:0)-.07*P.filter(w=>w.k=="silver"&&c.y=="t").length-.07*P.filter(w=>w.k=="nimble"&&c.y=="s").length;
  if(P.some(w=>hasSpec(w,"keen_eye")||hasSpec(w,"deep_acumen")))r-=.06;
  if((S.retired||[]).some(r2=>r2.role==="scout"))r-=.06;
  if(T.intel)r-=.1;
@@ -157,6 +158,7 @@ function choose(i,win){
   const got=Math.min(g,cap()-T.crates);
   T.crates+=got;
   P.forEach(w=>{w.clutch=(w.clutch||0)+1;pushBio(w,`Succeeded at “${T.ev.n}” (${c.t}).`)});
+   const bondMoment=pdBondSupport(P,T);if(bondMoment)out=bondMoment+" "+(out||"");
   out=`${esc(c.ok)} +${got} crate${got==1?"":"s"}${got<g?" (the rest will not fit)":""}.`;
   if(c.oil){const add=Math.min(c.oil,8+2*S.lamp-T.oil);T.oil+=Math.max(0,add);if(add>0){out+=` Machinery salvage: +${add} oil.`;sfx("oilRefill")}}
   if(S.round===4&&T.depth%3===0&&!T.worksSalvaged){const add=Math.min(1,8+2*S.lamp-T.oil);T.oil+=Math.max(0,add);T.worksSalvaged=1;if(add>0){out+=" The old works cough up a usable flask. +1 oil.";sfx("oilRefill")}}
@@ -175,9 +177,11 @@ function choose(i,win){
    w.st=Math.max(0,Math.min(10,w.st+delta));
   });
   T.hit=[v.id];v.hurt=d;T.bad=1;sfx("hurt");
+   const support=P.filter(w=>w.id!==v.id).map(w=>({w,v:pdBond(w.id,v.id)})).sort((a,b)=>b.v-a.v)[0];
+   if(support&&support.v>=4&&d>1){d--;v.hp++;support.w.st=Math.min(10,support.w.st+1);pushBio(support.w,"Covered "+v.name+" during a setback.");outSupport=" "+support.w.name+" pulls "+v.name+" clear of the worst of it (1 damage prevented, helper +1 stress).";}else outSupport="";
   if(EN.test(T.ev.n))flash();
   pushBio(v,`Hit by setback during “${T.ev.n}” (−${d} HP).`);
-  out=`${grudge?"It had been waiting for the cautious option and takes offence at being predictable. ":""}${esc(c.no)} ${esc(v.name)} loses ${d} HP.`+inj(v,d);
+  out=`${grudge?"It had been waiting for the cautious option and takes offence at being predictable. ":""}${esc(c.no)} ${esc(v.name)} loses ${d} HP.`+inj(v,d)+(outSupport||"");
   if(v.hp<=0)out+=" "+kill(v);
  }
  if(/ \+\d+ crate/.test(out)&&Math.random()<.1+.05*(S.pres||0)&&S.items.length<6){const d=pick(ITEMS.filter(q=>q.rank<=(S.pres||0)));if(S.items.some(x=>{const q=itd(x.n);return x.n==d.n||(q&&(q.y==d.y||(q.y[0]==="*"&&d.y[0]==="*")))})){S.gold+=8;out+=" You find a spare departmental issue, already have one, and sell it to Stores for scrap. +8g."}else{S.items.push({n:d.n,u:d.u});A("found");out+=" You also find a mislaid departmental issue: "+esc(d.n)+". Its return date was last Tuesday."}}
