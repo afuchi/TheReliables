@@ -899,3 +899,9 @@ body.hq .bank-advance button{width:100%;margin-top:5px}
 body.hq .oil-warning{display:flex;flex-direction:column;gap:3px;margin:6px 0 9px;padding:8px 12px;background:#4b3027;border:1px solid #a65b3f;border-left:4px solid #d18b4d;color:#f0d7b4;font:400 .9rem/1.35 var(--serif);text-align:left}
 body.hq .oil-warning b{font:400 .72rem var(--mono);letter-spacing:.13em;color:#e9ae69}
 body.hq .expedition-window header span.oil-low{color:#e9ae69;font-weight:700}
+
+
+/* Staff portraits: give the full character artwork room inside each file card */
+body.hq #ws .staff-file-face{width:76px;height:94px;flex:0 0 76px;align-items:center;overflow:visible}
+body.hq #ws .staff-file-face svg{width:70px;height:90px;max-width:none;max-height:none;object-fit:contain}
+body.hq #ws .staff-file-main{gap:12px;min-height:96px}
