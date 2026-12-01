@@ -87,6 +87,11 @@ document.addEventListener('click',e=>{
     case 'journal-jump': S.screen='journal';S.jFilter=el.dataset.value;sfx('paperClick');render();break;
     case 'journal-tab': jTab(el.dataset.value);break;
     case 'claim-retired-favour': claimRetiredFavour(Number(el.dataset.index));break;
+    case 'grant-charter': grantCharter();break;
+    case 'build-prestige': buildPrestige(el.dataset.value);break;
+    case 'set-charter-tier': setCharterTier(Number(el.dataset.value));break;
+    case 'request-favor': requestFavor(el.dataset.value);break;
+    case 'hire-candidate': hireCandidate(Number(el.dataset.id));break;
     case 'build-project': buildProject(el.dataset.value);break;
     case 'resolve-dialogue': resolveDialogue(Number(el.dataset.index));break;
     case 'new-company': init();break;
