@@ -104,7 +104,7 @@ const faceOf=w=>fig(w).replace('viewBox="0 0 40 56"','viewBox="9 1 22 23"');
 function opsCard(w){
  const sel=S.sel.includes(w.id),av=isAvail(w),lvl=w.level||levelFromXp(w.xp||0),rc=ROLES[w.role].c;
  const ico=`${w.pendingSpecs&&w.pendingSpecs.length?'<span title="Speciality ready" style="color:var(--gold)">★</span>':""}${w.inj?'<span title="Permanent injury" style="color:var(--blood)">✚</span>':""}${w.st>=7?'<span title="Slip risk" style="color:var(--blood)">⚠</span>':""}`;
- return `<div class="opc ${sel?"sel":""} ${av?"":"off"}" style="--rc:${rc}">
+ return `<div class="opc crew-record-link ${sel?"sel":""} ${av?"":"off"}" style="--rc:${rc}" data-action="inspect-crew" data-id="${w.id}" role="button" tabindex="0" aria-label="Open personnel file for ${esc(w.name)}">
   <div class="opc-top"><div class="opc-face">${faceOf(w)}</div><div class="opc-id"><b>${esc(w.name)} <span class="opc-i">${ico}</span></b><small>${esc(w.role)} · Lv.${lvl}</small><div class="opc-t">${esc(statusTag(w,sel))}</div></div></div>
   <div class="opc-meters">
    <div class="opc-meter"><span><b>${w.hp}/${w.max}</b><small>Condition</small></span><div class="bar"><i style="width:${Math.max(0,w.hp)/w.max*100}%;background:var(--blood)"></i></div></div>
