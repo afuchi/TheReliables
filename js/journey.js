@@ -121,6 +121,7 @@ function riskOf(c){
  if(S.charter)r-=.04*charterPerk("charter_authority")+0;
  r+=[-.06,0,.06,.12][light(T)];
  r-=itm(c).reduce((a,x)=>a+itd(x.n).r,0);
+ if(c.y==="s"&&!itm(c).some(x=>itd(x.n).r>0))r+=.30;
  r+=depthHazard(T.depth)+quirkRisk(ct,c);
  return Math.max(.05,Math.min(.9,r));
 }
@@ -134,7 +135,6 @@ const stk=c=>{
 function choose(i,win){
  const T=S.trip,c=T.ev.c[i];if(!c)return;
  if(T.lockedModes&&T.lockedModes[c.y])return;
- if(c.y==="s"&&!sneakQualified()){T.res="The crew cannot attempt a proper sneak without someone Light-footed or the Janitor’s good broom. The company declines to classify blind stumbling as stealth.";render();return;}
  if(c.dlg){startDialogue(c.dlg);return}
  if(!win&&c.y=="f"&&EN.test(T.ev.n)){startClash(i);return}
  if(c.cost&&!win){if(S.gold<c.cost)return;S.gold-=c.cost;S.sp=(S.sp||0)+c.cost;S.spent=1}
