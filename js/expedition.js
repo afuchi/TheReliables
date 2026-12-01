@@ -266,6 +266,7 @@ function clash(a){
  else if(party().length){if(enemyTurn(T,B,L)==="fled")return}
  B.noInj=0;
  const bark=expeditionBark(T,party());if(bark)L.push(bark);
+ B.lastAction=L.slice(-4);
  B.log.push(...L);
  if(!party().length){A("wipe");S.msg="No personnel returned. No cargo was recovered. The company has classified the expedition as “completed without deliverables”. The form has been signed by nobody, on behalf of everybody. "+pick(EPI);T.cb=null;end(0);return}
  render();
