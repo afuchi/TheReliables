@@ -82,6 +82,11 @@ document.addEventListener('click',e=>{
     case 'nav-go': document.body.classList.remove('navopen');window.hqGo(el.dataset.value);break;
     case 'open-rep': document.body.classList.remove('sideopen');openRep(el.dataset.value);break;
     case 'close-side': document.body.classList.remove('sideopen');break;
+    case 'journal-filter': jSet(el.dataset.section,el.dataset.value);break;
+    case 'journal-page': jGo(el.dataset.section,Number(el.dataset.page));break;
+    case 'journal-jump': S.screen='journal';S.jFilter=el.dataset.value;sfx('paperClick');render();break;
+    case 'journal-tab': jTab(el.dataset.value);break;
+    case 'claim-retired-favour': claimRetiredFavour(Number(el.dataset.index));break;
     case 'build-project': buildProject(el.dataset.value);break;
     case 'resolve-dialogue': resolveDialogue(Number(el.dataset.index));break;
     case 'new-company': init();break;
