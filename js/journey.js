@@ -49,7 +49,7 @@ function ev(){
  if(T.depth>=3&&!T.strangerSeen&&S.crew.length<MAXC()&&Math.random()<.12){
   let offers=S.recruitOffers&&S.recruitDay===S.day&&S.recruitOffers.length?S.recruitOffers:null;
   if(!offers){refreshRecruitment();offers=S.recruitOffers||[]}
-  if(offers.length){const stranger=offers.splice(rnd(offers.length),1)[0];T.strangerSeen=1;T.ev={n:"A worker from "+pick(RIVAL_OUTFITS),special:"stranger",stranger};S.rec.push(T.ev.n);return}
+  if(offers.length){const stranger=offers.splice(rnd(offers.length),1)[0];T.strangerSeen=1;T.ev={n:"A worker from "+pick(RIVAL_OUTFITS),special:"stranger",stranger};S.rec.push(T.ev.n);if(S.rec.length>18)S.rec.shift();return}
  }
  const eligible=e=>e.min<=T.depth&&(!e.zone||e.zone===S.round)&&(!e.zoneMin||S.round>=e.zoneMin)&&(!e.requires||!!S.story[e.requires])&&(!e.once||!S.storySeen.includes(e.n));
  let p=EV.filter(e=>eligible(e)&&!S.rec.includes(e.n));
