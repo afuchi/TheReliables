@@ -126,4 +126,4 @@ function resolveDialogue(idx){
  render();
 }
 
-const charterOffice=()=>`<div class="box"><h3 class="s">Office of the Permanent Charter</h3><p class="tag">The Records Office holds the Bank's final institutional paperwork.</p><div class="row store-shortcuts"><button class="b shop-trigger" onclick="openDeptWin('charter')"><b>The Permanent Charter</b><small>${S.charter?"Granted · "+esc(legacyTitle()):"Final institutional milestone"}</small></button></div></div>`;
+const charterOffice=()=>`<div class="box"><h3 class="s">Office of the Permanent Charter</h3><p class="tag">The Records Office holds the Bank's final institutional paperwork.</p><div class="row store-shortcuts"><button class="b shop-trigger" data-action="open-department" data-value="charter"><b>The Permanent Charter</b><small>${S.charter?"Granted · "+esc(legacyTitle()):"Final institutional milestone"}</small></button></div></div>`;
