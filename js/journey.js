@@ -22,7 +22,7 @@ function go(){
  if(startOil<3&&S.oilDepartureAck!==`${S.day}:${S.oil}:${startOil}`){S.oilDepartureAmount=startOil;S.oilDeparturePrompt=true;render();return}
  S.oilDeparturePrompt=false;
  S.trip={depth:1,crates:0,oil:startOil,rescueLead:S.sel.find(id=>S.crew.find(w=>w.id===id)?.rescueLead)||null,hit:[],party:[...S.sel],departed:S.sel.length,insured:!!S.insured,bounty:S.bounty||null,gv:Object.assign({},S.gearV||{}),deadStart:(S.dead||[]).length,injuryStart:S.sel.reduce((o,id)=>{const w=S.crew.find(x=>x.id===id);if(w)o[id]=w.inj||0;return o},{}),ev:null,dlg:null,res:"",lockedModes:{},lockedAbility:{},slipRisk:0,contained:0,contract:ct};
- S.insured=0;S.bounty=null;S.gearV=null;S.screen="trip";S.msg="";ev();
+ S.insured=0;S.bounty=null;S.gearV=null;S.screen="trip";S.msg="";ev();ensureEncounter();
  const initSlip=checkStressSlips("go");
  if(initSlip)S.trip.res=initSlip.trim();
  sfx("descend");
@@ -47,6 +47,16 @@ EV.push(
  ]}
 );
 
+function ensureEncounter(){
+ const T=S.trip;
+ if(!T||T.cb||T.dlg)return;
+ if(T.ev&&Array.isArray(T.ev.c)&&T.ev.c.length)return;
+ T.ev={n:"A passage choked with rubble",c:[
+  {t:"Clear a narrow route",y:"f",p:.25,g:1,h:1,s:1,ok:"The crew shifts the fallen stone and opens a workable passage.",no:"A loose slab shifts underfoot and the crew scrambles clear."},
+  {t:"Search for a service gap",y:"s",p:.35,g:1,h:1,s:1,ok:"A forgotten maintenance gap leads around the blockage.",no:"The gap narrows to nothing. The crew loses time finding its way back."},
+  {t:"Read the old work markings",y:"t",p:.3,g:1,h:1,s:1,ok:"The faded markings reveal a safe route through the old works.",no:"The markings are too worn to trust. The crew takes a wrong turn."}
+ ]};
+}
 function ev(){
  const T=S.trip;S.rec=S.rec||[];S.story=S.story||{};S.storySeen=S.storySeen||[];T.lockedModes={};
  if(T.depth>=3&&!T.strangerSeen&&S.crew.length<MAXC()&&Math.random()<.12){
@@ -122,6 +132,7 @@ function deeperStep(){
  if(T.oil<=0){T.dark=true;party().forEach(w=>stUp(w));T.res="The lantern gutters. Something in the dark has noticed you. +1 stress for everyone.";sfx("oilOut")}
  if(S.round===6&&T.depth%3===0){party().forEach(w=>w.st=Math.min(10,w.st+1));T.auditNotice="The Bank's audit catches up with you. +1 stress for everyone."}
  ev();
+ ensureEncounter();
  const slipMsg=checkStressSlips("deeper");
  if(slipMsg)T.res=(T.res?T.res+" ":"")+slipMsg.trim();
  render();
