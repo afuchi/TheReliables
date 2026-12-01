@@ -412,6 +412,7 @@ function wsBody(b,t){
   
   }else if(b==='workshop'){
     if(t==='upgrades'){
+      h='<p class="sub">Practical improvements for the company and its crew. Buy equipment and services here to make daily operations safer, smoother, and more efficient.</p>';
       take('gear and staff');
       (g['the business']||[]).slice(0,2).forEach(n=>N.push(n));
     }else if(t==='projects')h=projectsPanel();
