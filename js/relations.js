@@ -2,6 +2,7 @@ function ensureRep(){
  if(!S)return;
  S.rep=Object.assign({ratFavour:0,bankStanding:0,underRep:0,rivalRel:0,guildStanding:0,settlements:0},S.rep||{});
   const guildStanding=Number(S.rep.guildStanding);S.rep.guildStanding=Number.isFinite(guildStanding)?Math.max(-5,Math.min(5,guildStanding)):0;
+  const companyGold=Number(S.gold);if(!Number.isFinite(companyGold)||companyGold<0)S.gold=0;else S.gold=companyGold;
  S.npcMem=S.npcMem||{};
  S.docs=S.docs||[];
  S.dialogueLog=S.dialogueLog||[];
