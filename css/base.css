@@ -277,6 +277,8 @@ button.b small{font-family:Alegreya,Georgia,serif;font-weight:400}
 .w>b,.w b:first-of-type,.personnel-portrait>b,.recruit-grid b,.recruit-card b,.fight-overlay .w b,.person .w b{font-family:"Pirata One",Georgia,serif;font-weight:400}
 small,p,td,th,li{font-family:Alegreya,Georgia,serif}
 .tag,.note,.dlgquote,.intro .introlead,.intro .introcopy,.recruit-intro{font-family:Alegreya,Georgia,serif!important;font-size:1.08rem}
+/* Keep the opening splash screen in its intended display typeface. */
+.intro,.intro *{font-family:"Pirata One",Georgia,serif!important;font-weight:400}
 .tag{font-size:1.05rem;letter-spacing:0}
 
 #settings-panel{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.58);display:flex;align-items:flex-start;justify-content:center;padding:clamp(12px,5vh,48px) 14px;overflow:auto}
