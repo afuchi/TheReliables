@@ -82,7 +82,7 @@ document.addEventListener('click',e=>{
     case 'inspect-crew': document.body.classList.remove('sideopen');inspect(Number(el.dataset.id));break;
     case 'deploy': go();break;
     case 'oil-depart-confirm': S.oilDeparturePrompt=false;S.oilDepartureAck=`${S.day}:${S.oil}:${S.oilDepartureAmount}`;go();break;
-    case 'oil-depart-cancel': S.oilDeparturePrompt=false;sfx('paperClick');render();document.querySelector('#dispatch-supplies')?.scrollIntoView({behavior:'smooth',block:'center'});break;
+    case 'oil-depart-cancel': S.oilDeparturePrompt=false;W.b='workshop';W.t.workshop='upgrades';S.screen='base';sfx('paperClick');render();document.querySelector('#ws #supply-station')?.scrollIntoView({behavior:'smooth',block:'center'});break;
     case 'nav-go': document.body.classList.remove('navopen');window.hqGo(el.dataset.value);break;
     case 'open-rep': document.body.classList.remove('sideopen');openRep(el.dataset.value);break;
     case 'close-side': document.body.classList.remove('sideopen');break;
@@ -431,7 +431,9 @@ function wsBody(b,t){
     if(t==='upgrades'){
       h='<p class="sub">Practical improvements for the company and its crew. Buy equipment and services here to make daily operations safer, smoother, and more efficient.</p>';
       take('gear and staff');
-      (g['the business']||[]).slice(0,2).forEach(n=>N.push(n));
+      take('supply station');
+      take('the business');
+      take('field support');
     }else if(t==='projects')h=projectsPanel();
     else h=favourShop();
   }else if(b==='clinic'){
