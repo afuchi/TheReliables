@@ -27,6 +27,12 @@ function boot(){
 function continueCollections(){if(!S||!S.over||S.over.t!=="Debt paid")return;S.over=null;S.post=1;S.round=6;S.pres=5;S.debt=Math.round(S.debt*1.6/10)*10;S.due+=8;S.ext=0;S.contract=pick(POST_CONTRACTS).n;S.rec=[];S.storySeen=S.storySeen||[];S.msg=`<span class="stamp">CONTINUING OPERATIONS</span> Collections contract renewed. Current clause: <b>${esc(S.contract)}</b>. ${esc(POST_CONTRACTS.find(x=>x.n===S.contract).d)}`;S.screen="base";sfx("promotion");render()}
 
 const DEBT_MULT=[1.6,1.55,1.5,1.45,1.45];
+function requestBankAdvance(){
+ if(!S||S.trip||S.over||S.advanceUsed||S.gold>=35||S.crew.length>=8+((S.projects&&S.projects.hq)?1:0)||S.crew.some(w=>w.st<10&&!w.assignment&&!clinicHas(w.id)))return;
+ S.gold+=50;S.debt+=65;S.advanceUsed=1;modRep("bankStanding",-1);computeStanding();
+ S.msg='<span class="stamp">EMERGENCY ADVANCE</span> The Bank has released 50g against the company account. A 15g arrangement fee has been added to the debt. Your standing has been reduced by one point. This facility may be used once per debt period.';
+ sfx("paperwork");render();
+}
 function bank(k){
  S._bankK=k;
  const D=S.debt;ensureRep();
@@ -34,10 +40,10 @@ function bank(k){
   if(S.gold<D)return;S.gold-=D;S.debtPaidOnce=1;modRep("bankStanding",1);sfx("promotion");
   if(S.charter&&S.round>=6){S.debt=Math.round(D*1.15/10)*10;S.due+=8;S.ext=0;S.gold+=60;S.total+=60;S.crew.forEach(w=>{w.hp=w.max;w.st=0});addLegacy(1,"Annual Charter Levy of "+D+"g settled. The Bank sent a thank-you card it then billed for.");S.msg=`<span class="stamp">LEVY SETTLED</span> The Bank accepts ${D}g and renews the Charter levy at a new, larger figure. Charter bonus: +60g and a fully rested crew.`}
   else if(S.round>=6){S.over={t:"Debt paid",m:`You settle the sixth account: ${D}g. The Bank acknowledges receipt, then asks whether you would like to continue handling its other accounts. ${S.crew.length} crew members survived to see it.`}}
-  else{S.round++;S.pres=Math.min(5,(S.pres||0)+1);S.gold+=50*S.pres;S.crew.forEach(w=>{w.hp=w.max;w.st=0});A("paid");if(S.round===6)A("final");S.debt=Math.round(D*DEBT_MULT[Math.max(0,Math.min(DEBT_MULT.length-1,S.round-2))]/10)*10;S.due+=8;S.ext=0;S.msg=`<span class="stamp">PAID</span> Debt paid! You are promoted to ${RANKS[Math.min(S.pres,5)]}. Promotion bonus: +${50*S.pres}g, and the crew is rested and fully patched up. The bank lends you more. Welcome to ${ZONES[S.round-1]}. ${MEMO[S.round-1]}`}
+  else{S.round++;S.pres=Math.min(5,(S.pres||0)+1);S.gold+=50*S.pres;S.crew.forEach(w=>{w.hp=w.max;w.st=0});A("paid");if(S.round===6)A("final");S.debt=Math.round(D*DEBT_MULT[Math.max(0,Math.min(DEBT_MULT.length-1,S.round-2))]/10)*10;S.due+=8;S.ext=0;S.advanceUsed=0;S.msg=`<span class="stamp">PAID</span> Debt paid! You are promoted to ${RANKS[Math.min(S.pres,5)]}. Promotion bonus: +${50*S.pres}g, and the crew is rested and fully patched up. The bank lends you more. Welcome to ${ZONES[S.round-1]}. ${MEMO[S.round-1]}`}
  }
  if(k=="ext"&&!S.ext){const f=Math.ceil(D*((S.pres||0)>=5?.05:(S.pres||0)>=2?.1:.2));if(S.gold<f)return;S.gold-=f;S.ext=1;S.due+=4;S.debt=Math.round(D*1.1);A("ext");sfx("paperwork");S.msg="<span class=\"stamp\">EXTENDED</span> Extension granted. Fee "+f+"g, and the balance grows 10%. The bank is understanding in a very specific way."}
- if(k=="def"){S.defs=(S.defs||0)+1;S.pres=Math.max(0,(S.pres||0)-1);modRep("bankStanding",-2);A("def");sfx("default");if(S.defs>2&&!S.charter)S.over={t:"Repossessed",m:`Third default. You owed ${D}g and had ${S.gold}g. The bank takes the crew, the sacks, and the tavern. The lamp, it leaves, out of pity.`};else{const z=Math.floor(S.gold*.6);S.gold-=z;S.debt=Math.round(D*1.25);S.due+=6;S.ext=0;S.msg=`<span class="stamp">DEFAULTED</span> ${S.charter?"The Charter prevents repossession; the Bank files a strongly worded sigh. ":""}Default recorded. The bank seizes ${z}g and restructures the debt to ${S.debt}g. You have 6 more days.`}}
+ if(k=="def"){S.defs=(S.defs||0)+1;S.pres=Math.max(0,(S.pres||0)-1);modRep("bankStanding",-2);A("def");sfx("default");if(S.defs>2&&!S.charter)S.over={t:"Repossessed",m:`Third default. You owed ${D}g and had ${S.gold}g. The bank takes the crew, the sacks, and the tavern. The lamp, it leaves, out of pity.`};else{const z=Math.floor(S.gold*.6);S.gold-=z;S.debt=Math.round(D*1.25);S.due+=6;S.ext=0;S.advanceUsed=0;S.msg=`<span class="stamp">DEFAULTED</span> ${S.charter?"The Charter prevents repossession; the Bank files a strongly worded sigh. ":""}Default recorded. The bank seizes ${z}g and restructures the debt to ${S.debt}g. You have 6 more days.`}}
  computeStanding();
  S.screen="base";render();
 }
