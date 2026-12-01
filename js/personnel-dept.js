@@ -84,7 +84,7 @@ function pdEventTick(){
   if(level>=3&&level<10&&w.morale>=65&&!w.promoted&&S.day-(w.promotionDay||-99)>=10)candidates.push({type:"promotion",w});
   if((w.trips||0)>=4&&w.morale>=75&&!w.loyalty&&S.day-(w.loyaltyAskedDay||-99)>=20)candidates.push({type:"loyalty",w});
  });
- for(let i=0;i<crew.length;i++)for(let j=i+1;j<crew.length;j++){const a=crew[i],b=crew[j],key=pdEventPairKey(a.id,b.id),bond=pdBond(a.id,b.id);
+ for(let i=0;i<crew.length;i++)for(let j=i+1;j<crew.length;j++){const a=crew[i],b=crew[j];if(clinicHas(a.id)||clinicHas(b.id))continue;const key=pdEventPairKey(a.id,b.id),bond=pdBond(a.id,b.id);
   const sharedLoss=(pdExpeditionMemory(a).memories||[]).some(x=>x.kind==="loss"&&(pdExpeditionMemory(b).memories||[]).some(y=>y.kind==="loss"&&y.text===x.text));
   if(sharedLoss&&!S.pdSeparations.includes(key)&&S.day-(S.pdPairEventDay?.[key]||-99)>=8)candidates.push({type:"trauma",a,b,key});
 if(bond<=-1&&!S.pdSeparations.includes(key)&&S.day-(S.pdPairEventDay?.[key]||-99)>=8)candidates.push({type:"conflict",a,b,key});if(bond>=2&&bond<5&&S.day-(S.pdPairEventDay?.[key]||-99)>=8)candidates.push({type:"friendship",a,b,key})}
