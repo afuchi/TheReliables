@@ -979,3 +979,15 @@ body.hq .fight-beat.foe>span{background:#a94f40;color:#fff0d9}
 body.hq .fight-beat.heal>span{background:#66804d;color:#fff0d9}
 body.hq .fight-beat.guard>span{background:#9c8756;color:#fff0d9}
 @media(max-width:600px){body.hq .dlg-odds-key{font-size:.66rem}body.hq .encounter-feedback{padding:11px;gap:10px}body.hq .feedback-mark{flex-basis:32px;width:32px;height:32px}body.hq .fight-round-result{padding:9px}}
+
+/* Expedition results use the same compact parchment Log treatment as the HQ dock. */
+body.hq .expedition-log-card{display:block;max-width:760px;margin:10px auto;padding:10px 13px;background:#D7C9A5!important;color:#2a2a20!important;border:1px solid var(--brass)!important;border-left:4px solid var(--gold)!important;box-shadow:0 2px 8px #0003;text-align:left;font:400 .9rem/1.35 var(--serif)!important;letter-spacing:0}
+body.hq .expedition-log-card .logtag{display:block;color:#7C5F1E!important;font:400 .68rem var(--mono)!important;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+body.hq .expedition-log-line{display:flex;align-items:flex-start;gap:7px;flex-wrap:wrap}
+body.hq .expedition-log-line>span:last-child{flex:1 1 220px;min-width:0}
+body.hq .expedition-log-card:has(.dlg-result-label.success){border-left-color:#66804d!important}
+body.hq .expedition-log-card:has(.dlg-result-label.partial){border-left-color:#b48a36!important}
+body.hq .expedition-log-card:has(.dlg-result-label.failure){border-left-color:#a64d3e!important}
+body.hq .expedition-log-effects{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+body.hq .expedition-log-effects span{padding:2px 6px;background:#c8b98f;border:1px solid #aa9b75;font:400 .7rem var(--mono);color:#403a2b}
+@media(max-width:600px){body.hq .expedition-log-card{margin:8px 0;padding:9px 10px}}
