@@ -78,3 +78,8 @@ The CSS files are linked in this order in `index.html`. Keep the order intact be
 ## Management memory
 
 Personnel decisions are remembered by individual employees. Refused transfers, promotions and recognition can create temporary resentment that lowers morale during subsequent leave. Approved requests, mediation and supported friendships build temporary confidence in management. Formal recognition of a long-serving employee makes them a permanent company backbone, while their existing loyalty continues to support morale. The current standing and decision history are visible in each employee's personnel file.
+
+ 
+## Expedition scars and memories
+
+`pdExpeditionDebrief` runs once when an expedition ends. It records successful and failed returns, lasting injuries, close calls, deep milestones and crew losses in each surviving employee's personal memory. Repeated close calls can make an employee Hardened, reducing stress at the major depth thresholds. Three successful returns from depth six or deeper make a Deep Veteran, granting +1 XP on later successful expeditions. Shared losses affect survivor morale and stress and strengthen bonds between surviving crewmates. Each employee's personnel file displays the latest twelve memories and a career summary.
