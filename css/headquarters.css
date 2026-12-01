@@ -650,7 +650,8 @@ body.hq #ws .pd-bond i{display:block;height:100%;background:#7d8757}
 
 /* v7.2: staff favours, upgrades and projects share one workshop card language. */
 body.hq #ws .box:has(.proj-card){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important;gap:8px!important;align-items:stretch}
-body.hq #ws .box:has(.shop-option){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important;gap:8px!important;align-items:stretch}
+body.hq #ws .box:has(.shop-option){display:block!important}
+body.hq #ws .box:has(.shop-option)>.row{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important;gap:8px!important;align-items:stretch}
 body.hq #ws .box:has(.shop-option)>.note,
 body.hq #ws .box:has(.proj-card)>.note{grid-column:1/-1}
 body.hq #ws .proj-card{display:flex!important;flex-direction:column!important;justify-content:space-between!important;min-width:0!important;min-height:0!important;padding:10px 12px!important;margin:0!important;background:#E2D6B4!important;color:#2a2a20!important;border:1px solid #8C7F5B!important;border-left:4px solid var(--gold)!important}
