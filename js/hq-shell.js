@@ -424,7 +424,7 @@ function wsMount(){
     :'';
   const key=b+':'+t,prev=el.querySelector('.wsb'),keep=prev&&W.key===key?prev.scrollTop:0;W.key=key;
   el.className='on';
-  el.innerHTML=`<div class="wsh"><div><h2>${m[2]}</h2><small>${esc(m[3])}</small></div><button class="wsx" aria-label="Close" data-action="hq-close">×</button></div>${MENU[b].length>1?`<div class="wst">${MENU[b].map(x=>`<button class="${x[0]===t?'on':''}" data-action="hq-tab" data-value="${x[0]}">${x[1]}</button>`).join('')}</div>`:''}<div class="wsb">${body.h}</div>${foot?`<div class="wsf">${foot}</div>`:''}`;
+  el.innerHTML=`<div class="wsh"><div><h2>${m[2]}</h2><small>${esc(m[3])}</small></div><button class="wsx" aria-label="Close" data-action="hq-close">×</button></div>${MENU[b].length>1?`<div class="wst">${MENU[b].map(x=>`<button class="${x[0]===t?'on':''}" data-action="hq-tab" data-value="${x[0]}" >${x[1]}${x[0]==='events'&&S.pdEvents?.pending?.length?' · '+S.pdEvents.pending.length:''}</button>`).join('')}</div>`:''}<div class="wsb">${body.h}</div>${foot?`<div class="wsf">${foot}</div>`:''}`;
   const wb=el.querySelector('.wsb');
   if(keep)wb.scrollTop=keep;
   body.N.forEach(n=>wb.appendChild(n));
