@@ -870,7 +870,8 @@ body.hq .bank-advance button{width:100%;margin-top:5px}
 
 /* Desktop ticker and log live in the unused right rail. */
 @media(min-width:1450px){
- #dock .dock-topline{position:fixed;right:18px;bottom:18px;width:min(340px,calc(50vw - 450px));z-index:24;display:flex;flex-direction:column;gap:7px}
+ #dock{overflow:visible;max-height:none;width:min(860px,calc(100vw - 420px))}
+ #dock .dock-topline{position:absolute;left:calc(100% + 18px);right:auto;bottom:18px;width:min(340px,calc(50vw - 450px));z-index:24;display:flex;flex-direction:column;gap:7px}
  #dock .dock-message{width:100%;max-width:none;min-height:42px;max-height:70px;white-space:normal}
  #dock .dock-last{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
  #dock .dock-deploy{width:100%;max-width:none;min-height:42px}
