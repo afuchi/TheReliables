@@ -1,6 +1,6 @@
 (()=>{
 const q=s=>document.querySelector(s);
-const W={b:null,t:{dispatch:'contracts',personnel:'crew',workshop:'upgrades',records:'ledger'}};
+const W={b:null,t:{dispatch:'contracts',personnel:'staff',workshop:'upgrades',records:'ledger'}};
 const DEF={dispatch:'contracts',personnel:'staff',workshop:'upgrades',guild:'guild',records:'ledger',clinic:'clinic'};
 const B=[
   ['dispatch','01','Dispatch office','Expeditions & deployment'],
