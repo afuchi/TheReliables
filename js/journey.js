@@ -1,6 +1,6 @@
 function go(){
  ensureRep();computeStanding();
- S.sel=S.sel.filter(id=>S.crew.some(w=>w.id==id));
+ S.sel=S.sel.filter(id=>S.crew.some(w=>w.id==id&&!clinicHas(id)));
  {const mx=S.sel.map(id=>S.crew.find(w=>w.id==id)).filter(w=>w&&w.st>=10);
   if(mx.length){S.sel=S.sel.filter(id=>!mx.some(w=>w.id==id));S.msg=`<span class="stamp">MAX STRESS</span> ${mx.map(w=>esc(w.name)).join(", ")} refuse${mx.length==1?"s":""} to deploy at 10/10 stress.`}}
  if(!S.sel.length){render();return}
