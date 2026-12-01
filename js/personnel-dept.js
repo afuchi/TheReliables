@@ -99,6 +99,66 @@ function pdEventResolve(id,choice){
  else if(ev.type==="friendship"){if(a&&b&&choice==="support"&&S.gold>=4){S.gold-=4;S.sp=(S.sp||0)+4;pdBondAdjust(a,b,1,"Management supported their growing friendship.");a.morale=Math.min(100,a.morale+4);b.morale=Math.min(100,b.morale+4);pdManagementDecision(a,"confidence","Management supported their friendship with approved time off.",4);pdManagementDecision(b,"confidence","Management supported their friendship with approved time off.",4);result=a.name+" and "+b.name+" enjoyed approved time off. Their bond strengthened."}else if(a&&b){result="The request was declined. They will find their own time."}}
  box.pending.splice(ix,1);pdEventRecord(ev,result);S.msg=esc(result);sfx("paperClick");render();
 }
+
+function pdExpeditionMemory(w){
+ if(!w.expeditionMemory)w.expeditionMemory={returns:0,failed:0,deepReturns:0,closeCalls:0,injuries:0,losses:0,memories:[]};
+ const m=w.expeditionMemory;m.memories=m.memories||[];
+ return m;
+}
+function pdMemoryAdd(w,kind,text,depth){
+ const m=pdExpeditionMemory(w),entry={day:S.day,depth:depth||1,kind,text};
+ m.memories.push(entry);if(m.memories.length>12)m.memories.shift();
+ pushBio(w,text);
+}
+function pdExpeditionDebrief(T,returned){
+ if(!T||T.memoryDebriefed)return;T.memoryDebriefed=1;
+ const P=(T.party||[]).map(id=>S.crew.find(w=>w.id===id)).filter(Boolean);
+ if(!P.length)return;
+ const deaths=(S.dead||[]).slice(T.deadStart==null?S.dead.length:T.deadStart);
+ P.forEach(w=>{
+  const m=pdExpeditionMemory(w);
+  if(returned){
+   m.returns++;
+   if(T.depth>=6){m.deepReturns++;if(m.deepReturns===1)pdMemoryAdd(w,"milestone","Made their first return from the deep galleries.",T.depth)}
+   if(T.depth>=12&&!w.listeningDark){w.listeningDark=1;pdMemoryAdd(w,"milestone","Reached the Listening Dark and returned to tell the tale.",T.depth)}
+  }else{
+   m.failed++;
+   pdMemoryAdd(w,"setback","Survived an expedition that ended without a successful return.",T.depth);
+   w.morale=Math.max(0,(w.morale==null?70:w.morale)-3);
+  }
+  const startingInj=(T.injuryStart||{})[w.id]||0;
+  if((w.inj||0)>startingInj){
+   m.injuries+=(w.inj||0)-startingInj;
+   pdMemoryAdd(w,"injury","Returned with a new lasting injury from the descent.",T.depth);
+   w.morale=Math.max(0,(w.morale==null?70:w.morale)-2);
+  }
+  const closeCall=w.hp<=Math.max(1,w.max*.35)||w.st>=9;
+  if(closeCall){
+   m.closeCalls++;
+   pdMemoryAdd(w,"close-call","Came back from depth "+T.depth+" in a close call. The experience has not left them.",T.depth);
+   w.st=Math.min(10,w.st+1);
+   w.morale=Math.max(0,(w.morale==null?70:w.morale)-3);
+   if(m.closeCalls>=2&&!w.hardened){
+    w.hardened=1;
+    pdMemoryAdd(w,"trait","Hardened by repeated close calls. Deep descents no longer shake them as easily.",T.depth);
+   }
+  }
+  if(returned&&T.depth>=6&&m.deepReturns>=3&&!w.deepVeteran){
+   w.deepVeteran=1;
+   pdMemoryAdd(w,"trait","Became a Deep Veteran after three successful returns from depth six or deeper.",T.depth);
+  }
+ });
+ if(deaths.length){
+  const names=deaths.map(d=>d.n).join(", ");
+  P.forEach(w=>{
+   const m=pdExpeditionMemory(w);m.losses+=deaths.length;
+   pdMemoryAdd(w,"loss","Lost "+names+" during the same expedition. The crew remembers.",T.depth);
+   w.st=Math.min(10,w.st+1);w.morale=Math.max(0,(w.morale==null?70:w.morale)-6);
+  });
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)
+   pdBondAdjust(P[i],P[j],1,"Shared the loss of "+names+" at depth "+T.depth+".");
+ }
+}
 function personnelDailyTick(){pdEnsure();const moraleOfficer=S.crew.some(w=>w.assignment==="morale");S.crew.forEach(w=>{const p=pdProfile(w),mm=pdManagement(w),d=(mm.resentment&&S.day<=(mm.resentmentUntil||0)?-Math.min(2,mm.resentment):0)+(mm.confidence&&S.day<=(mm.confidenceUntil||0)?1:0)+(w.st<=3&&w.hp>=w.max*.75?3:(w.st>=7||w.hp<w.max*.5?-3:0))+(moraleOfficer?2:0)+(w.assignment&&w.personality?.duty===w.assignment?2:0)-(w.assignment&&w.personality?.duty!==w.assignment?1:0)+(w.loyalty?1:0);w.morale=Math.max(0,Math.min(100,(w.morale==null?70:w.morale)+d));if(p.id==="steady")w.st=Math.max(0,w.st-1);if(mm.backbone)w.st=Math.max(0,w.st-1)});const tr=S.crew.find(w=>w.assignment==="trainer");if(tr){const w=S.crew.filter(x=>!x.assignment&&(x.level||levelFromXp(x.xp||0))<10).sort((a,b)=>(a.level||levelFromXp(a.xp||0))-(b.level||levelFromXp(b.xp||0)))[0];if(w)grantXp(w,2,"Headquarters training")}const ar=S.crew.find(w=>w.assignment==="archivist");if(ar&&S.day%3===0)S.r19Forms=(S.r19Forms||0)+1}
 function pdEventsPanel(){const pending=S.pdEvents.pending,history=S.pdEvents.history;
  let h='<p class="pd-intro">Requests and incidents from the people who keep this company running. Decisions are recorded in personnel history.</p>';
