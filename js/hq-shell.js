@@ -1,7 +1,7 @@
 (()=>{
 const q=s=>document.querySelector(s);
 const W={b:null,t:{dispatch:'contracts',personnel:'crew',workshop:'upgrades',records:'ledger'}};
-const DEF={dispatch:'contracts',personnel:'crew',workshop:'upgrades',guild:'guild',records:'ledger',clinic:'clinic'};
+const DEF={dispatch:'contracts',personnel:'staff',workshop:'upgrades',guild:'guild',records:'ledger',clinic:'clinic'};
 const B=[
   ['dispatch','01','Dispatch office','Expeditions & deployment'],
   ['personnel','02','Personnel quarters','Crew & recruitment'],
@@ -12,7 +12,7 @@ const B=[
 ];
 const MENU={
   dispatch:[['contracts','Dispatch'],['records','Departure records']],
-  personnel:[['crew','Roster'],['assign','Posts'],['recovery','Care'],['training','Training'],['relations','Bonds'],['events','Events'],['history','History'],['recruit','Hire']],
+  personnel:[['staff','Staff'],['assign','Assignments'],['welfare','Welfare'],['records','Records']],
   workshop:[['upgrades','Upgrades'],['projects','Projects'],['favours','Staff favours']],
   guild:[['guild','Standing & perks']],
   records:[['ledger','Company ledger'],['charter','Permanent Charter']],
@@ -91,6 +91,9 @@ document.addEventListener('click',e=>{
     case 'journal-tab': jTab(el.dataset.value);break;
     case 'claim-retired-favour': claimRetiredFavour(Number(el.dataset.index));break;
     case 'personnel-assign': pdAssign(Number(el.dataset.id),el.dataset.value);break;
+    case 'personnel-assign-confirm': pdAssignConfirm();break;
+    case 'personnel-assign-cancel': pdAssignCancel();break;
+    case 'crew-relations-open': document.body.classList.add('sideopen');sfx('panelOpen');break;
     case 'personnel-recover': pdRecover(Number(el.dataset.id),el.dataset.value);break;
     case 'personnel-train': pdTrain(Number(el.dataset.id));break;
     case 'personnel-mentor': pdMentor(Number(el.dataset.index),Number(el.dataset.id));break;
@@ -424,8 +427,8 @@ function wsBody(b,t){
       h+='<div class="ctr"><button class="b" data-action="hq-go" data-value="records">Open the records archive</button></div>';
     }
   }else if(b==='personnel'){
-    if(t==='crew'){
-      h=`<div class="tag">Crew roster · ${S.crew.length}/${MAXC()} · open a file for history, skills and retirement</div><div class="roster">${S.crew.map(w=>`<div class="pcard">${opsCard(w)}<button class="b" data-action="inspect-crew" data-id="${w.id}">Personnel file →</button></div>`).join('')}</div>`;
+    if(t==='staff'){
+      h=`<div class="tag">Staff roster · ${S.crew.length}/${MAXC()} · select an employee to open their personnel file</div><div class="pd-toolbar"><button class="b" data-action="hq-tab" data-value="recruit">Hire staff</button><button class="b" data-action="crew-relations-open">Crew &amp; Relations</button></div><div class="roster">${S.crew.map(w=>`<div class="pcard">${opsCard(w)}<button class="b" data-action="inspect-crew" data-id="${w.id}">Personnel file →</button></div>`).join('')}</div>`;
       take('staff-issued equipment');
     }else if(t==='recruit'){h=recruitmentShop();}
     else{h=personnelDepartmentPanel(t);}
@@ -452,6 +455,7 @@ function wsMount(){
   const foot=b==='dispatch'
     ?`<span>${dispatchFoot()}</span><button class="go" data-action="deploy" ${S.sel.length?'':'disabled'}>Deploy crew →</button>`
     :'';
+  if(b==='personnel'){const aliases={crew:'staff',recovery:'welfare',relations:'welfare',training:'assign',events:'records',history:'records'};if(aliases[t])W.t.personnel=t=aliases[t]}
   const key=b+':'+t,prev=el.querySelector('.wsb'),keep=prev&&W.key===key?prev.scrollTop:0;W.key=key;
   el.className='on';
   el.innerHTML=`<div class="wsh"><div><h2>${m[2]}</h2><small>${esc(m[3])}</small></div><button class="wsx" aria-label="Close" data-action="hq-close">×</button></div>${MENU[b].length>1?`<div class="wst">${MENU[b].map(x=>`<button class="${x[0]===t?'on':''}" data-action="hq-tab" data-value="${x[0]}" >${x[1]}${x[0]==='events'&&S.pdEvents?.pending?.length?' · '+S.pdEvents.pending.length:''}</button>`).join('')}</div>`:''}<div class="wsb">${body.h}</div>${foot?`<div class="wsf">${foot}</div>`:''}`;
