@@ -11,7 +11,7 @@ const B=[
 ];
 const MENU={
   dispatch:[['contracts','Dispatch'],['records','Departure records']],
-  personnel:[['crew','Roster'],['assign','Assignments'],['recovery','Recovery'],['training','Training'],['relations','Relations'],['history','Work history'],['recruit','Recruitment']],
+  personnel:[['crew','Roster'],['assign','Posts'],['recovery','Care'],['training','Training'],['relations','Bonds'],['history','History'],['recruit','Hire']],
   workshop:[['upgrades','Upgrades'],['projects','Projects'],['favours','Staff favours']],
   guild:[['guild','Standing & perks']],
   records:[['ledger','Company ledger'],['charter','Permanent Charter']]
