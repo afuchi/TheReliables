@@ -77,7 +77,7 @@ function strangerChoice(kind){
  const cost=kind==="share"?8:0;if(S.gold<cost)return;
  if(cost){S.gold-=cost;S.sp=(S.sp||0)+cost;S.spent=1}
  const chance=strangerChance(kind,T),w=e.stranger;
- if(Math.random()<chance){w.cand=0;w.max+=(S.dorm||0);w.hp+=S.dorm||0;w.morale=70;w.st=Math.min(4,w.st||0);pushBio(w,"Found alone underground after becoming separated from a rival company expedition. Joined The Reliables after a successful negotiation.");S.crew.push(w);T.res=w.name+" accepts the offer and joins The Reliables. The rival company will notice the vacancy.";sfx("hire")}
+ if(Math.random()<chance){w.cand=0;w.max+=(S.dorm||0);w.hp+=(S.dorm||0);w.morale=70;w.st=Math.min(4,w.st||0);pushBio(w,"Found alone underground after becoming separated from a rival company expedition. Joined The Reliables after a successful negotiation.");S.crew.push(w);T.res=w.name+" accepts the offer and joins The Reliables. The rival company will notice the vacancy.";sfx("stamp")}
  else{const v=pick(party());if(v)v.st=Math.min(10,v.st+1);T.res=kind==="share"?"The stranger takes the money, but refuses to trust the company. The crew loses time negotiating.":kind==="truth"?"The stranger has heard enough about the Bank to know better. They disappear into a side passage.":"The stranger does not believe the promise. Someone mutters that this is why nobody trusts management.";sfx("paperClick")}
  T.ev=null;render();
 }
