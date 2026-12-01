@@ -98,6 +98,7 @@ function resolveDialogue(idx){
 
  const tierLabel=tier==="ok"?"Success":tier==="part"?"Partial Success":"Failure";
  const resultKind=tier==="ok"?"success":tier==="part"?"partial":(pack.hp?"damage":(pack.clash?"fight":"failed"));
+ T.feedback={kind:tier==="ok"?"success":tier==="part"?"partial":"failure",title:tier==="ok"?"Agreement reached":tier==="part"?"Partial agreement":"Negotiation failed",text:pack.text,effects:notes.slice()};
  T.resKind=resultKind;
  const resultLabel=tier==="ok"?"NEGOTIATION SUCCEEDED":tier==="part"?"PARTIAL AGREEMENT":pack.hp?"NEGOTIATION FAILED · CREW HURT":pack.clash?"NEGOTIATION FAILED · FIGHT": "NEGOTIATION FAILED";
  const summary=`[${resultLabel}] ${pack.text}${notes.length?" ("+notes.join(", ")+")":""}`;
