@@ -505,3 +505,9 @@ button.b>small,.row .b>small{font-size:.74rem;line-height:1.16;color:inherit;opa
 .shop-option .item-picture.favour-glyph{width:28px;height:28px;margin:0 auto 2px}
 .shop-option .item-picture.favour-glyph svg{width:23px;height:23px}
 @media(min-width:1450px){#dock{width:min(860px,calc(100vw - 420px))}}
+
+
+/* The Log dock shows the complete latest entry, wrapping instead of scrolling text past. */
+#dock{max-height:none}
+.dock-message{height:auto;max-height:none;min-height:32px;overflow:visible;align-items:flex-start;white-space:normal}
+.dock-last{display:block;min-width:0;overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
