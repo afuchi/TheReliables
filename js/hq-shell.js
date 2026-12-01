@@ -134,6 +134,7 @@ document.addEventListener('click',e=>{
     case 'steady-crew': steady();break;
     case 'safe-extract': home(1);break;
     case 'fight': clash(el.dataset.value);break;
+    case 'guild-dues': guildAdvance('gold');break;
     case 'guild-command': {
       const value=el.dataset.value;
       switch(el.dataset.command){
