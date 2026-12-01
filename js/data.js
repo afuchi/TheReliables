@@ -62,7 +62,10 @@ const MAJOR_PROJECTS=[
  {id:"depot",name:"Supply Depot",goldCost:125,minStanding:1,minTrips:2,reqClues:0,reqHeals:0,reqRetired:0,desc:"Expeditions start with +1 oil and +1 crate capacity."},
  {id:"memorial",name:"Memorial Hall",goldCost:110,minStanding:1,minTrips:2,reqClues:0,reqHeals:0,reqRetired:0,desc:"Honours fallen crew and grants +2 Prestige points plus civic/underground standing."},
  {id:"legal",name:"Legal Department",goldCost:155,minStanding:3,minTrips:5,reqClues:1,reqHeals:0,reqRetired:0,desc:"Requires 1+ record. Reduces daily maintenance by 25% and eases penalties."},
- {id:"pension",name:"Pension Office",goldCost:145,minStanding:4,minTrips:6,reqClues:1,reqHeals:0,reqRetired:1,desc:"Requires 1+ retired veteran. Boosts retired staff bonuses (+2g/retired upkeep)."}
+ {id:"pension",name:"Pension Office",goldCost:145,minStanding:4,minTrips:6,reqClues:1,reqHeals:0,reqRetired:1,desc:"Requires 1+ retired veteran. Boosts retired staff bonuses (+2g/retired upkeep)."},
+ {id:"clinic2",name:"Village Clinic: Second Bed",goldCost:55,minStanding:1,minTrips:1,reqClues:0,reqHeals:0,reqRetired:0,reqClinicLevel:1,desc:"Adds a second recovery bed to the Village Clinic."},
+ {id:"clinic3",name:"Village Clinic: Treatment Room",goldCost:90,minStanding:1,minTrips:2,reqClues:0,reqHeals:0,reqRetired:0,reqClinicLevel:2,desc:"Adds a third bed and improves daily patient recovery by 1 HP."},
+ {id:"clinic4",name:"Village Clinic: Expanded Ward",goldCost:140,minStanding:1,minTrips:3,reqClues:0,reqHeals:0,reqRetired:0,reqClinicLevel:3,desc:"Adds a fourth bed and improves daily patient recovery by another 1 HP."}
 ];
 
 /* ===== THE PERMANENT CHARTER (endgame) ===== */
@@ -331,7 +334,7 @@ function dailyMaintenanceCost(){
  if(S.charter){base+=charterOverhead();if(prestigeHas("p_atrium"))base-=3;if(prestigeHas("p_dept"))base=Math.round(base*.85)}
  return Math.max(2,base);
 }
-const BUILD_DAYS={infirmary:1,training:1,depot:1,memorial:1,hq:2,archive:2,pension:2,legal:3};
+const BUILD_DAYS={infirmary:1,training:1,depot:1,memorial:1,clinic2:1,clinic3:1,clinic4:2,hq:2,archive:2,pension:2,legal:3};
 MAJOR_PROJECTS.forEach(p=>p.buildDays=BUILD_DAYS[p.id]||1);
 const dayWord=n=>n+" day"+(n===1?"":"s");
 function completeProject(id){
