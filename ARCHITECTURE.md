@@ -18,7 +18,7 @@ They share the same page-level JavaScript environment. This is deliberate for th
 
 Keep these declarations in `core.js` so feature files do not silently become competing owners of global state. `world.js` owns world content and crew creation helpers, not the lifetime of the shared state variables.
 
-The headquarters shell (`hq-shell.js`) and headquarters screens (`headquarters.js`) now use `data-action` attributes handled by one delegated document listener. This covers project commissioning, dialogue choices, company setup, banking, contracts, expedition controls, combat, upgrades, recovery, obligations and department shortcuts. The isometric yard buildings also support Enter/Space activation. Other feature files still contain inline handlers; migrate them by feature area before considering ES modules.
+The headquarters shell (`hq-shell.js`), headquarters screens (`headquarters.js`), Guild/settings windows (`guild.js`) and records archive (`records.js`) use `data-action` attributes handled by one delegated document listener. This covers project commissioning, dialogue choices, company setup, banking, contracts, expedition controls, combat, upgrades, recovery, obligations, department shortcuts, Guild services, settings and records navigation. The isometric yard buildings also support Enter/Space activation. Remaining inline handlers are confined to smaller feature files; migrate them by feature area before considering ES modules.
 
 ## Stylesheets
 
