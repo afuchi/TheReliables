@@ -60,17 +60,17 @@ function pdEventTick(){
  const crew=S.crew,candidates=[];
  crew.forEach(w=>{if(S.day-(w.pdEventDay||-99)<5)return;const level=w.level||levelFromXp(w.xp||0),duty=w.personality?.duty;
   if(duty&&w.assignment!==duty&&!crew.some(x=>x.assignment===duty)&&w.morale<68)candidates.push({type:"transfer",w});
-  if(level>=3&&w.morale>=65&&!w.promoted&&S.day-(w.promotionDay||-99)>=10)candidates.push({type:"promotion",w});
-  if((w.trips||0)>=4&&w.morale>=75&&!w.loyalty)candidates.push({type:"loyalty",w});
+  if(level>=3&&level<10&&w.morale>=65&&!w.promoted&&S.day-(w.promotionDay||-99)>=10)candidates.push({type:"promotion",w});
+  if((w.trips||0)>=4&&w.morale>=75&&!w.loyalty&&S.day-(w.loyaltyAskedDay||-99)>=20)candidates.push({type:"loyalty",w});
  });
  for(let i=0;i<crew.length;i++)for(let j=i+1;j<crew.length;j++){const a=crew[i],b=crew[j],key=pdEventPairKey(a.id,b.id),bond=pdBond(a.id,b.id);if(bond<=-1&&!S.pdSeparations.includes(key)&&S.day-(S.pdPairEventDay?.[key]||-99)>=8)candidates.push({type:"conflict",a,b,key});if(bond>=2&&bond<5&&S.day-(S.pdPairEventDay?.[key]||-99)>=8)candidates.push({type:"friendship",a,b,key})}
- if(!candidates.length)return;const e=pick(candidates),ev={id:++S.pdEventSeq|| (S.pdEventSeq=1),day:S.day,type:e.type,ids:e.w?[e.w.id]:[e.a.id,e.b.id],key:e.key};
+ if(!candidates.length)return;const e=pick(candidates);S.pdEventSeq=(S.pdEventSeq||0)+1;const ev={id:S.pdEventSeq,day:S.day,type:e.type,ids:e.w?[e.w.id]:[e.a.id,e.b.id],key:e.key};
  if(e.type==="transfer"){const w=e.w,duty=w.personality.duty;ev.title="A request for reassignment";ev.body=w.name+" has asked to move to "+PD_DUTIES[duty][0]+". They feel the current arrangement is a poor fit.";ev.target=duty;ev.choices=[{id:"approve",label:"Approve transfer"},{id:"deny",label:"Decline request"}]}
  else if(e.type==="promotion"){const w=e.w;ev.title="A promotion request";ev.body=w.name+" believes their service record justifies a senior appointment. They are Level "+(w.level||levelFromXp(w.xp||0))+" with "+(w.trips||0)+" expeditions behind them.";ev.choices=[{id:"approve",label:"Approve · 12g"},{id:"deny",label:"Not yet"}]}
  else if(e.type==="loyalty"){const w=e.w;ev.title="A sign of commitment";ev.body=w.name+" has become attached to the company and asks for formal recognition of their service.";ev.choices=[{id:"approve",label:"Recognise service · 10g"},{id:"deny",label:"Keep things informal"}]}
  else if(e.type==="conflict"){ev.title="Refusal to work together";ev.body=e.a.name+" refuses to share another expedition with "+e.b.name+". Their unresolved dispute is affecting the crew.";ev.choices=[{id:"mediate",label:"Arrange mediation · 8g"},{id:"separate",label:"Keep them on separate crews"}]}
  else{ev.title="A friendship taking root";ev.body=e.a.name+" and "+e.b.name+" have grown close and ask for time together away from work.";ev.choices=[{id:"support",label:"Approve time off · 4g"},{id:"decline",label:"Leave them to it"}]}
- box.pending.push(ev);S.pdEventLastDay=S.day;if(e.w)e.w.pdEventDay=S.day;if(e.key){S.pdPairEventDay=S.pdPairEventDay||{};S.pdPairEventDay[e.key]=S.day}
+ box.pending.push(ev);S.pdEventLastDay=S.day;if(e.w){e.w.pdEventDay=S.day;if(e.type==="loyalty")e.w.loyaltyAskedDay=S.day}if(e.key){S.pdPairEventDay=S.pdPairEventDay||{};S.pdPairEventDay[e.key]=S.day}
 }
 function pdEventResolve(id,choice){
  const box=S.pdEvents||{pending:[],history:[]},ix=box.pending.findIndex(e=>e.id===id),ev=box.pending[ix];if(!ev||S.trip)return;const a=S.crew.find(w=>w.id===ev.ids[0]),b=S.crew.find(w=>w.id===ev.ids[1]);let result="";const costs={promotion:12,loyalty:10,conflict:8,friendship:4},needed=costs[ev.type]||0;if(["approve","mediate","support"].includes(choice)&&S.gold<needed){S.msg="Not enough gold. The request remains open.";render();return}
