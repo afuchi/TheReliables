@@ -30,7 +30,7 @@ function resolveDialogue(idx){
  {S.dlgLast=S.dlgLast||{};
   const risks=def.options.map(o=>evalDlgOption(o,P,sp).risk),minR=Math.min(...risks),safest=evInfo.risk<=minR+1e-9&&def.options.length>1;
   const repeat=S.dlgLast[def.id]===opt.key,mem=def.npc&&S.npcMem[def.npc]&&S.npcMem[def.npc].lastOption===opt.key;
-  const chance=safest?Math.min(.4,.12+(repeat||mem?.18:0)+(T.depth>=4?.04:0)):0;
+  const chance=safest?Math.min(.55,.22+(repeat||mem?.18:0)+(T.depth>=4?.08:0)):0;
   S.dlgLast[def.id]=opt.key;
   if(tier!=="fail"&&Math.random()<chance){
    tier="fail";pack=Object.assign({},opt.fail);
