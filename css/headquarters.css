@@ -769,6 +769,7 @@ body.hq #hqtop .end-day>b{font-size:1.05rem;font-weight:400;line-height:1.1}
 body.hq #hqtop .end-day>small{font:400 .68rem/1.1 Alegreya,Georgia,serif;color:#51452d;white-space:nowrap}
 body.hq #hqtop .end-day:hover{background:#e2d2a9}
 body.hq #hqtop .cog{grid-column:4;grid-row:1}
+body.hq #hqtop{grid-template-columns:auto minmax(0,1fr) auto auto}
 body.hq #hqtop .end-day{grid-column:3;grid-row:1}
 @media(max-width:900px){
  body.hq #hqtop .end-day{grid-column:1/-1;grid-row:auto;justify-self:stretch;min-height:32px;flex-direction:row;gap:7px}
