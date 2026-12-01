@@ -41,6 +41,28 @@ const syncDrawers=()=>{
 };
 const syncDockH=()=>{const d=q('#dock');if(d)document.documentElement.style.setProperty('--dockH',(d.offsetHeight||44)+'px')};
 
+/* HQ controls use delegated actions so freshly rendered panels need no inline JS. */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-action]');
+  if(!el)return;
+  switch(el.dataset.action){
+    case 'hq-go': window.hqGo(el.dataset.value); break;
+    case 'hq-close': window.hqClose(); break;
+    case 'hq-tab': window.hqTab(el.dataset.value); break;
+    case 'settings-toggle':
+      settingsOpen=!settingsOpen;resetConfirm=false;
+      sfx(settingsOpen?'panelOpen':'panelClose');render();break;
+    case 'crew-toggle': tog(Number(el.dataset.id)); break;
+    case 'quick-fill': qfill(el.dataset.value); break;
+    case 'select-contract': S.selectedContract=el.dataset.value;sfx('paperClick');render();break;
+    case 'inspect-crew': inspect(Number(el.dataset.id));break;
+    case 'deploy': go();break;
+    case 'nav-go': document.body.classList.remove('navopen');window.hqGo(el.dataset.value);break;
+    case 'open-rep': document.body.classList.remove('sideopen');openRep(el.dataset.value);break;
+    case 'close-side': document.body.classList.remove('sideopen');break;
+  }
+});
+
 {const _go=window.go;window.go=function(){const r=_go.apply(this,arguments);if(S&&S.trip&&S.trip.party)S.lastParty=[...S.trip.party];return r}}
 window.hqGo=b=>{if(!S||S.trip)return;clr();W.b=b;W.t[b]=DEF[b];S.screen=b==='records'?'journal':'base';sfx('panelOpen');render()};
 window.hqClose=()=>{clr();W.b=null;S.screen='base';sfx('panelClose');render()};
@@ -70,7 +92,7 @@ function house(id,x,y,w,d,h,r,rf){
   const Wn=(a,b,z0,z1,face)=>face
     ?P([[a,f,z0],[b,f,z0],[b,f,z1],[a,f,z1]],'#E0A93C','#3a2616',1.2)
     :P([[e,a,z0],[e,b,z0],[e,b,z1],[e,a,z1]],'#E0A93C','#3a2616',1.2);
-  let s=`<g class="bd" data-b="${id}" onclick="hqGo('${id}')">`;
+  let s=`<g class="bd" data-b="${id}" data-action="hq-go" data-value="${id}" role="button" tabindex="0">`;
   s+=P([[x,y,h],[e,y,h],[e,m,h+r],[x,m,h+r]],'#6f3f2e');
   s+=P([[e,y,0],[e,f,0],[e,f,h],[e,m,h+r],[e,y,h]],'#CDBE97');
   s+=P([[x,f,0],[e,f,0],[e,f,h],[x,f,h]],'#E6DAB6');
@@ -131,7 +153,7 @@ function yard(){
   const I=info();
   return `<div id="yard">${scene()}${B.map(b=>{
     const a=ANCH[b[0]];
-    return `<button class="lbl" data-b="${b[0]}" aria-label="${b[2]}: ${I[b[0]]}" style="left:${((a[0]-30)/7.4).toFixed(1)}%;top:${((a[1]-120)/4.8).toFixed(1)}%" onclick="hqGo('${b[0]}')"><b>${b[2]}</b><small>${I[b[0]]}</small></button>`;
+    return `<button class="lbl" data-b="${b[0]}" aria-label="${b[2]}: ${I[b[0]]}" style="left:${((a[0]-30)/7.4).toFixed(1)}%;top:${((a[1]-120)/4.8).toFixed(1)}%" data-action="hq-go" data-value="${b[0]}"><b>${b[2]}</b><small>${I[b[0]]}</small></button>`;
   }).join('')}</div>`;
 }
 function desk(){
@@ -143,7 +165,7 @@ function desk(){
     [hot?`${hot} hand${hot>1?'s':''} in poor shape`:'The crew is in good order',hot?'Stress, injuries or low spirits on the roll.':'Nobody is asking for leave. Yet.','Personnel quarters','personnel'],
     [ap?'The work continues':'Nothing on the bench',ap?`${esc(ap.name)} · ${dayWord(S.activeProject.daysLeft)} left.`:'No project underway.','Workshop','workshop']
   ];
-  return `<div class="tag">The company ledger · Day ${S.day}</div><h3>On your desk</h3><p class="sub">A little work before the road.</p>${it.map((x,i)=>`<button class="dk" title="Open ${x[2]}" onclick="hqGo('${x[3]}')"><i>${x[2]}</i><b>${x[0]}</b><p>${x[1]}</p></button>`).join('')}<div class="ledfoot"><span>${need?'Debt outstanding':'All accounts in order'}</span><em>${need?need+'g short of the Bank.':'For the time being.'}</em></div>`;
+  return `<div class="tag">The company ledger · Day ${S.day}</div><h3>On your desk</h3><p class="sub">A little work before the road.</p>${it.map((x,i)=>`<button class="dk" title="Open ${x[2]}" data-action="hq-go" data-value="${x[3]}"><i>${x[2]}</i><b>${x[0]}</b><p>${x[1]}</p></button>`).join('')}<div class="ledfoot"><span>${need?'Debt outstanding':'All accounts in order'}</span><em>${need?need+'g short of the Bank.':'For the time being.'}</em></div>`;
 }
 
 /* ---------- Top Ledger Strip ---------- */
@@ -158,7 +180,7 @@ function topHTML(){
   if(T)h+=stat('Crates',`${T.crates} / ${cap()}`,'','','Crates',`${T.crates}/${cap()}`)+stat('Lamp oil',`${oil1(T.oil)} / ${8+2*S.lamp}`,LN[light(T)],'','Oil',`${oil1(T.oil)}/${8+2*S.lamp}`)+stat('Depth',`${T.depth} / ${maxD()}`,'','','Depth',`${T.depth}/${maxD()}`);
   else h+=stat('Guild standing',gl,'','nom')+stat('Lamp oil',`${oil1(S.oil)} / ${8+2*S.lamp}`,'','','Oil',`${oil1(S.oil)}/${8+2*S.lamp}`);
   return h+stat('Day '+S.day,esc(ZONES[S.round-1]),'Rank '+st.rank+' · '+esc(st.title),'','Day',S.day)
-    +`</div><button class="cog" aria-label="Settings" title="Company settings" onclick="settingsOpen=!settingsOpen;resetConfirm=false;sfx(settingsOpen?'panelOpen':'panelClose');render()"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="currentColor"><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(0 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(45 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(90 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(135 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(180 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(225 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(270 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(315 12 12)"/></g><circle cx="12" cy="12" r="6.2" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></button>`;
+    +`</div><button class="cog" aria-label="Settings" title="Company settings" data-action="settings-toggle"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="currentColor"><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(0 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(45 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(90 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(135 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(180 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(225 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(270 12 12)"/><rect x="10.2" y="1.5" width="3.6" height="5" transform="rotate(315 12 12)"/></g><circle cx="12" cy="12" r="6.2" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></button>`;
 }
 
 /* ---------- Workspace Panels ---------- */
@@ -246,7 +268,7 @@ function pickCard(w){
   if(tr)chips.push(`<span class="chip" title="${esc(tr.d)}">${esc(tr.n)}</span>`);
   sp.forEach(n=>chips.push(`<span class="chip spec">${esc(n)}</span>`));
   if(w.trips)chips.push(`<span class="chip dim">${w.trips} trip${w.trips===1?'':'s'}</span>`);
-  return `<button class="dpk${on?' on':''}${off?' off':''}" onclick="tog(${w.id})" aria-pressed="${on}"><span class="ck">${on?'✓':''}</span><span class="pf">${fig(w)}</span><span class="dnm"><b>${esc(w.name)}</b><em>${esc(w.role)} · Lv ${lvl}</em></span><span class="dds" title="${esc(r.d)}">${esc(r.d)}</span><span class="dst">HP ${Math.max(0,w.hp)}/${w.max} · stress ${w.st}/10</span>${flags.length?`<span class="flags">${flags.map(f=>`<span class="flag ${f[0]}">${esc(f[1])}</span>`).join('')}</span>`:''}<span class="chips">${chips.join('')}</span></button>`;
+  return `<button class="dpk${on?' on':''}${off?' off':''}" data-action="crew-toggle" data-id="${w.id}" aria-pressed="${on}"><span class="ck">${on?'✓':''}</span><span class="pf">${fig(w)}</span><span class="dnm"><b>${esc(w.name)}</b><em>${esc(w.role)} · Lv ${lvl}</em></span><span class="dds" title="${esc(r.d)}">${esc(r.d)}</span><span class="dst">HP ${Math.max(0,w.hp)}/${w.max} · stress ${w.st}/10</span>${flags.length?`<span class="flags">${flags.map(f=>`<span class="flag ${f[0]}">${esc(f[1])}</span>`).join('')}</span>`:''}<span class="chips">${chips.join('')}</span></button>`;
 }
 function partySummary(c){
   const ws=crewOf(),cap=capOf(ws),q=c.quota||1,cov=coverage(ws);
@@ -271,7 +293,7 @@ function partySummary(c){
   ${warn.length?`<ul class="warns">${warn.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>`;
 }
 function quickFill(c){
-  const btn=(k,label,tip,ids)=>`<button class="qb${ids&&ids.length&&sameSel(ids)?' on':''}" onclick="qfill('${k}')" title="${esc(tip)}" ${k!=='clear'&&!(ids&&ids.length)?'disabled':''}>${label}</button>`;
+  const btn=(k,label,tip,ids)=>`<button class="qb${ids&&ids.length&&sameSel(ids)?' on':''}" data-action="quick-fill" data-value="${k}" title="${esc(tip)}" ${k!=='clear'&&!(ids&&ids.length)?'disabled':''}>${label}</button>`;
   const last=quickIds('last',c);
   return `<div class="qf"><span class="qlabel">Quick fill</span>${btn('last','Last party','The crew you sent last time (those still fit to go)',last)}${btn('haul','Best haul','The three biggest carriers, healthiest first',quickIds('haul',c))}${btn('safe','Safest','Lowest stress and best health',quickIds('safe',c))}${btn('fit','Suggested for this contract','Best mix of capacity, healer, sneak, talk/fight cover and low danger for this contract',quickIds('fit',c))}${btn('clear','Clear','',[])}</div><p class="qnote">You can still pick by hand below. Suggested weighs the ${c.quota}-crate quota, a healer, someone who can sneak${(FOCUS[c.id]||{}).talk?', talkers':''}${(FOCUS[c.id]||{}).fight?', fighters':''} and danger reduction, and avoids strained or hurt crew.</p>`;
 }
@@ -279,7 +301,7 @@ function contracts(){
   const av=avail(),base=av.find(x=>x.id===S.selectedContract)||av[0];
   if(!base)return '<p class="tag">No contracts are on the board.</p>';
   const c=ctFor(base),rp=Object.entries(base.reputation||{}).map(([k,v])=>`${REPN[k]||k} ${v>0?'+':''}${v}`).join(' · ');
-  return `<div class="dsp"><div class="cll"><div class="tag">Available contracts</div>${av.map(x=>`<button class="cl${x.id===base.id?' on':''}" onclick="S.selectedContract='${x.id}';sfx('paperClick');render()"><b>${esc(x.name)}</b><small>${x.quota} crate${x.quota>1?'s':''} · ${x.rewardMult>1?'+'+Math.round((x.rewardMult-1)*100)+'% valuation':'standard terms'}</small></button>`).join('')}</div>
+  return `<div class="dsp"><div class="cll"><div class="tag">Available contracts</div>${av.map(x=>`<button class="cl${x.id===base.id?' on':''}" data-action="select-contract" data-value="${x.id}"><b>${esc(x.name)}</b><small>${x.quota} crate${x.quota>1?'s':''} · ${x.rewardMult>1?'+'+Math.round((x.rewardMult-1)*100)+'% valuation':'standard terms'}</small></button>`).join('')}</div>
   <div class="dsr"><div class="tag">Selected contract</div><h3>${esc(c.name||base.name)}</h3><p class="lead">${esc(base.desc)}</p>
   <div class="kv"><div><label>Quota</label><strong>${c.quota} crate${c.quota>1?'s':''}</strong></div><div><label>Valuation</label><strong>${c.rewardMult>1?'+'+Math.round((c.rewardMult-1)*100)+'%':'—'}</strong></div><div><label>Admin. fee</label><strong>${c.bonusGold?'+'+c.bonusGold+'g':'—'}</strong></div><div><label>Added risk</label><strong>${c.riskMod?pc(c.riskMod):'—'}</strong></div></div>
   ${rp?`<p class="mono" style="margin:6px 0 0">On completion: ${rp}</p>`:''}
@@ -303,11 +325,11 @@ function wsBody(b,t){
     }else{
       take('dispatch');
       if(!N.length)h='<p class="tag">No dispatches have been filed.</p>';
-      h+='<div class="ctr"><button class="b" onclick="hqGo(\'records\')">Open the records archive</button></div>';
+      h+='<div class="ctr"><button class="b" data-action="hq-go" data-value="records">Open the records archive</button></div>';
     }
   }else if(b==='personnel'){
     if(t==='crew'){
-      h=`<div class="tag">Crew roster · ${S.crew.length}/${MAXC()} · open a file for history, skills and retirement</div><div class="roster">${S.crew.map(w=>`<div class="pcard">${opsCard(w)}<button class="b" onclick="inspect(${w.id})">Personnel file →</button></div>`).join('')}</div>`;
+      h=`<div class="tag">Crew roster · ${S.crew.length}/${MAXC()} · open a file for history, skills and retirement</div><div class="roster">${S.crew.map(w=>`<div class="pcard">${opsCard(w)}<button class="b" data-action="inspect-crew" data-id="${w.id}">Personnel file →</button></div>`).join('')}</div>`;
       take('staff-issued equipment');
     }else if(t==='recruit')h=recruitmentShop();
     else{
@@ -332,11 +354,11 @@ function wsMount(){
   if(!W.b){el.className='';el.replaceChildren();return}
   const b=W.b,m=B.find(x=>x[0]===b),t=W.t[b]||DEF[b],body=wsBody(b,t);
   const foot=b==='dispatch'
-    ?`<span>${dispatchFoot()}</span><button class="go" onclick="go()" ${S.sel.length?'':'disabled'}>Deploy crew →</button>`
+    ?`<span>${dispatchFoot()}</span><button class="go" data-action="deploy" ${S.sel.length?'':'disabled'}>Deploy crew →</button>`
     :'';
   const key=b+':'+t,prev=el.querySelector('.wsb'),keep=prev&&W.key===key?prev.scrollTop:0;W.key=key;
   el.className='on';
-  el.innerHTML=`<div class="wsh"><div><h2>${m[2]}</h2><small>${esc(m[3])}</small></div><button class="wsx" aria-label="Close" onclick="hqClose()">×</button></div>${MENU[b].length>1?`<div class="wst">${MENU[b].map(x=>`<button class="${x[0]===t?'on':''}" onclick="hqTab('${x[0]}')">${x[1]}</button>`).join('')}</div>`:''}<div class="wsb">${body.h}</div>${foot?`<div class="wsf">${foot}</div>`:''}`;
+  el.innerHTML=`<div class="wsh"><div><h2>${m[2]}</h2><small>${esc(m[3])}</small></div><button class="wsx" aria-label="Close" data-action="hq-close">×</button></div>${MENU[b].length>1?`<div class="wst">${MENU[b].map(x=>`<button class="${x[0]===t?'on':''}" data-action="hq-tab" data-value="${x[0]}">${x[1]}</button>`).join('')}</div>`:''}<div class="wsb">${body.h}</div>${foot?`<div class="wsf">${foot}</div>`:''}`;
   const wb=el.querySelector('.wsb');
   if(keep)wb.scrollTop=keep;
   body.N.forEach(n=>wb.appendChild(n));
@@ -397,7 +419,7 @@ function skin(){
     applyYard();
     q('#ledger').innerHTML=desk();
     const NI=info(),hotN=S.crew.filter(w=>w.st>=7||w.inj||w.hp<w.max*.5).length;
-    q('#hqnav').innerHTML='<div class="navhead">Departments</div>'+B.map(b=>`<button class="${W.b===b[0]?'on':''}" onclick="document.body.classList.remove('navopen');hqGo('${b[0]}')"><b>${b[2]}${b[0]==='personnel'&&hotN?`<em class="nbadge">${hotN}</em>`:''}</b><small>${NI[b[0]]}</small></button>`).join('');
+    q('#hqnav').innerHTML='<div class="navhead">Departments</div>'+B.map(b=>`<button class="${W.b===b[0]?'on':''}" data-action="nav-go" data-value="${b[0]}"><b>${b[2]}${b[0]==='personnel'&&hotN?`<em class="nbadge">${hotN}</em>`:''}</b><small>${NI[b[0]]}</small></button>`).join('');
     let nt=q('#navtab');
     if(!nt){
       nt=document.createElement('button');nt.id='navtab';nt.type='button';nt.setAttribute('aria-label','Departments');
@@ -421,10 +443,10 @@ function skin(){
     ensureRep();
     const relH=`<p class="note">Where the company stands with the people who matter. Tap one to open its ledger.</p>`+REP_META.map(m=>{
       const v=S.rep[m.k]||0,cls=v>0?'pos':v<0?'neg':'neu',sgn=v>0?'+'+v:String(v);
-      return `<button class="sdrep ${cls}" onclick="document.body.classList.remove('sideopen');openRep('${m.k}')" aria-label="Open ${esc(m.n)} ledger"><span class="rt"><b>${esc(m.n)}</b><span class="rv">${sgn} · ${esc(repLabel(v))}</span></span><small>${esc(m.d)}</small></button>`;
+      return `<button class="sdrep ${cls}" data-action="open-rep" data-value="${m.k}" aria-label="Open ${esc(m.n)} ledger"><span class="rt"><b>${esc(m.n)}</b><span class="rv">${sgn} · ${esc(repLabel(v))}</span></span><small>${esc(m.d)}</small></button>`;
     }).join('')+((S.docs||[]).length?`<p class="note">Papers held: ${S.docs.map(d=>esc(d)).join(', ')}.</p>`:'');
     const sdScroll=(sd.querySelector('.sdbody')||{}).scrollTop||0;
-    sd.innerHTML=`<div class="sdhead"><div class="sdtitle">Crew &amp; Relations</div><button class="sdx" aria-label="Close" onclick="document.body.classList.remove('sideopen')">×</button></div><div class="sdbody"><h4 class="sdsec">Crew</h4>${crewH}<h4 class="sdsec">Relations</h4>${relH}</div>`;
+    sd.innerHTML=`<div class="sdhead"><div class="sdtitle">Crew &amp; Relations</div><button class="sdx" aria-label="Close" data-action="close-side">×</button></div><div class="sdbody"><h4 class="sdsec">Crew</h4>${crewH}<h4 class="sdsec">Relations</h4>${relH}</div>`;
     {const nb=sd.querySelector('.sdbody');if(nb)nb.scrollTop=sdScroll}
     wsMount();
   }
