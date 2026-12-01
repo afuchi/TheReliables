@@ -1,20 +1,22 @@
 (()=>{
 const q=s=>document.querySelector(s);
 const W={b:null,t:{dispatch:'contracts',personnel:'crew',workshop:'upgrades',records:'ledger'}};
-const DEF={dispatch:'contracts',personnel:'crew',workshop:'upgrades',guild:'guild',records:'ledger'};
+const DEF={dispatch:'contracts',personnel:'crew',workshop:'upgrades',guild:'guild',records:'ledger',clinic:'clinic'};
 const B=[
   ['dispatch','01','Dispatch office','Expeditions & deployment'],
   ['personnel','02','Personnel quarters','Crew & recruitment'],
   ['workshop','03','Workshop','Projects & upgrades'],
   ['guild','04','Guild office','Standing, dues & perks'],
-  ['records','05','Records archive','Reports & company history']
+  ['records','05','Records archive','Reports & company history'],
+  ['clinic','06','Village clinic','Beds & recovery']
 ];
 const MENU={
   dispatch:[['contracts','Dispatch'],['records','Departure records']],
   personnel:[['crew','Roster'],['assign','Posts'],['recovery','Care'],['training','Training'],['relations','Bonds'],['events','Events'],['history','History'],['recruit','Hire']],
   workshop:[['upgrades','Upgrades'],['projects','Projects'],['favours','Staff favours']],
   guild:[['guild','Standing & perks']],
-  records:[['ledger','Company ledger'],['charter','Permanent Charter']]
+  records:[['ledger','Company ledger'],['charter','Permanent Charter']],
+  clinic:[['clinic','Village Clinic']]
 };
 const MAXC=()=>8+((S.projects&&S.projects.hq)?1:0);
 const clr=()=>{S.inspect=null;S.deptWin=null;S.favourShop=false;S.recruitShop=false};
@@ -92,6 +94,9 @@ document.addEventListener('click',e=>{
     case 'personnel-train': pdTrain(Number(el.dataset.id));break;
     case 'personnel-mentor': pdMentor(Number(el.dataset.index),Number(el.dataset.id));break;
     case 'personnel-event': pdEventResolve(Number(el.dataset.id),el.dataset.value);break;
+    case 'clinic-admit': clinicAdmit(Number(el.dataset.id));break;
+    case 'clinic-release': clinicRelease(Number(el.dataset.id));break;
+    case 'clinic-upgrade': clinicUpgrade();break;
     case 'grant-charter': grantCharter();break;
     case 'build-prestige': buildPrestige(el.dataset.value);break;
     case 'set-charter-tier': setCharterTier(Number(el.dataset.value));break;
@@ -180,16 +185,18 @@ const HS=[
   ['personnel',1,8.5,4,3,2.3,1.6,'#96563D'],
   ['workshop',8,2.5,4,3,2.2,1.6,'#96563D'],
   ['records',4,12,4,3,2,1.2,'#5E6E55'],
-  ['dispatch',10.5,9.5,4,3,2.2,1.7,'#96563D']
+  ['dispatch',10.5,9.5,4,3,2.2,1.7,'#96563D'],
+  ['clinic',11.5,4.7,3,2.5,1.8,1.3,'#5E6E55']
 ];
 const ANCH={};HS.forEach(h=>{ANCH[h[0]]=pt(h[1]+h[3]/2,h[2]+h[4]/2,h[5]+h[6]*.6)});
 let SCENE='';
 function scene(){
   if(SCENE)return SCENE;
-  let s='<svg viewBox="30 120 740 480" role="img" aria-label="Company headquarters: five buildings around a yard">';
+  let s='<svg viewBox="30 120 740 480" role="img" aria-label="Company village: six buildings around a yard">';
   s+=P([[0,16,0],[16,16,0],[16,16,-.5],[0,16,-.5]],'#3d4630','#1a1d17',1.5)+P([[16,0,0],[16,16,0],[16,16,-.5],[16,0,-.5]],'#323a27','#1a1d17',1.5)+P([[0,0,0],[16,0,0],[16,16,0],[0,16,0]],'#5E6A45','#1a1d17',2)+P([[5.5,6.8,0],[10,6.8,0],[10,11.5,0],[5.5,11.5,0]],'#8d8a72','#5b5a48',1);
   for(const v of[7.9,9,10.1])s+=L([5.5,v,0],[10,v,0],'rgba(60,58,44,.45)',1);
   const it=HS.map(h=>[h[1]+h[3]/2+h[2]+h[4]/2,house(...h)]);
+  {const h=HS.find(x=>x[0]==='clinic'),p=pt(h[1]+h[3]*.5,h[2]+h[4],h[5]*.72);it.push([h[1]+h[2]+h[3]+h[4]+.1,`<g><rect x="${Math.round(p[0]-5)}" y="${Math.round(p[1]-17)}" width="10" height="24" fill="#9b3a32" stroke="#2a1d14"/><rect x="${Math.round(p[0]-12)}" y="${Math.round(p[1]-10)}" width="24" height="10" fill="#9b3a32" stroke="#2a1d14"/></g>`])}
   it.push([19,tree(1.5,2.5)],[20,tree(14.5,6.5)],[27,tree(14.5,15)],[16,barrel(9.4,7.6)],[19,barrel(4.9,11.3)],[16,fg(7,8,'#3f5a7a')],[17,fg(8.8,9.8,'#7a4a3a')]);
   const[wa,wb]=pt(7.6,9,0).map(Math.round);
   it.push([17.5,`<g><rect x="${wa-16}" y="${wb-14}" width="32" height="14" fill="#9a9684" stroke="#3a3a2c"/><ellipse cx="${wa}" cy="${wb-14}" rx="16" ry="8" fill="#8b887a" stroke="#3a3a2c"/><ellipse cx="${wa}" cy="${wb-14}" rx="10" ry="5" fill="#2f3a3a"/></g>`]);
@@ -207,7 +214,8 @@ function info(){
     personnel:hot?`${hot} near breaking`:'All fit for duty',
     workshop:ap?`${dayWord(S.activeProject.daysLeft)} left on a project`:`${built}/${MAJOR_PROJECTS.length} projects built`,
     guild:`Dues ${duesCost()}g`,
-    records:`${(S.clues||[]).length} records filed`
+    records:`${(S.clues||[]).length} records filed`,
+    clinic:clinicInfo()
   };
 }
 const flavour=()=>{
@@ -409,6 +417,8 @@ function wsBody(b,t){
       (g['the business']||[]).slice(0,2).forEach(n=>N.push(n));
     }else if(t==='projects')h=projectsPanel();
     else h=favourShop();
+  }else if(b==='clinic'){
+    h=clinicPanel();
   }else if(b==='guild'){
     h=guildPanel();
   }else{
