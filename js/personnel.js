@@ -99,7 +99,7 @@ function statusTag(w,sel){
  if(sel)return "Cleared for descent";
  return "Adequately employed";
 }
-const isAvail=w=>w.st<10&&!w.assignment;
+const isAvail=w=>w.st<10&&!w.assignment&&w.restDay!==S.day;
 const faceOf=w=>fig(w).replace('viewBox="0 0 40 56"','viewBox="9 1 22 23"');
 function opsCard(w){
  const sel=S.sel.includes(w.id),av=isAvail(w),lvl=w.level||levelFromXp(w.xp||0),rc=ROLES[w.role].c;
