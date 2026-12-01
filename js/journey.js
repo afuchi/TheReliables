@@ -158,6 +158,7 @@ function choose(i,win){
   const got=Math.min(g,cap()-T.crates);
   T.crates+=got;
   P.forEach(w=>{w.clutch=(w.clutch||0)+1;pushBio(w,`Succeeded at “${T.ev.n}” (${c.t}).`)});
+  pdChoiceReaction(P,c,true);
   out=`${esc(c.ok)} +${got} crate${got==1?"":"s"}${got<g?" (the rest will not fit)":""}.`;
    const bondMoment=pdBondSupport(P,T);if(bondMoment)out+=" "+bondMoment;
   if(c.oil){const add=Math.min(c.oil,8+2*S.lamp-T.oil);T.oil+=Math.max(0,add);if(add>0){out+=` Machinery salvage: +${add} oil.`;sfx("oilRefill")}}
@@ -170,6 +171,7 @@ function choose(i,win){
   if(P.some(w=>w.role=="brawler"&&w!==v))d=Math.max(1,d-1);
   if(v.k=="tough"||hasSpec(v,"thick_skull"))d=Math.max(1,d-1);
   v.hp-=d;
+  pdChoiceReaction(P,c,false);
   P.forEach(w=>{
    const backRelief=(hasSpec(w,"iron_back")&&T.crates>=5)?1:0;
    const trapRelief=(c.y=="s"&&hasSpec(w,"trap_sense"))?1:0;
@@ -254,7 +256,7 @@ function home(pay){
  if(ct.reputation)for(const [rk,rv] of Object.entries(ct.reputation))modRep(rk,rv);
  const P=party();
  P.forEach(w=>{w.morale=Math.min(100,(w.morale==null?70:w.morale)+2)});
- for(let i=0;i<P.length;i++)for(let k=i+1;k<P.length;k++)pdBondAdjust(P[i],P[k],1,"Returned together from "+ct.name+" at depth "+T.depth+".");
+ for(let i=0;i<P.length;i++)for(let k=i+1;k<P.length;k++)pdBondAdjust(P[i],P[k],pdReturnBondDelta(P[i],P[k]),"Returned together from "+ct.name+" at depth "+T.depth+".");
  const dep=T.departed||P.length,alive=P.length,xpMult=alive>=dep?1:(alive===dep-1?.65:.35),xpRows=[];
  const infHeal=(S.projects&&S.projects.infirmary)?1:0;
  const retHeal=(S.retired||[]).some(r=>r.role==="medic")?1:0;
