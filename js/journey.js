@@ -158,8 +158,8 @@ function choose(i,win){
   const got=Math.min(g,cap()-T.crates);
   T.crates+=got;
   P.forEach(w=>{w.clutch=(w.clutch||0)+1;pushBio(w,`Succeeded at “${T.ev.n}” (${c.t}).`)});
-   const bondMoment=pdBondSupport(P,T);if(bondMoment)out=bondMoment+" "+(out||"");
   out=`${esc(c.ok)} +${got} crate${got==1?"":"s"}${got<g?" (the rest will not fit)":""}.`;
+   const bondMoment=pdBondSupport(P,T);if(bondMoment)out+=" "+bondMoment;
   if(c.oil){const add=Math.min(c.oil,8+2*S.lamp-T.oil);T.oil+=Math.max(0,add);if(add>0){out+=` Machinery salvage: +${add} oil.`;sfx("oilRefill")}}
   if(S.round===4&&T.depth%3===0&&!T.worksSalvaged){const add=Math.min(1,8+2*S.lamp-T.oil);T.oil+=Math.max(0,add);T.worksSalvaged=1;if(add>0){out+=" The old works cough up a usable flask. +1 oil.";sfx("oilRefill")}}
   if(S.round===5&&c.y=="t"){T.cityFavors=(T.cityFavors||0)+1;if(T.cityFavors%2===0&&T.crates<cap()){T.crates++;out+=" A city contact settles a small account in your favour. +1 crate."}}
@@ -176,6 +176,7 @@ function choose(i,win){
    const delta=Math.max(0,c.s+(w.k=="panic"?1:0)-(w.k=="steady"?1:0)+(lv>=2?1:0)+(T.depth/5|0)-backRelief-trapRelief);
    w.st=Math.max(0,Math.min(10,w.st+delta));
   });
+   let outSupport="";
   T.hit=[v.id];v.hurt=d;T.bad=1;sfx("hurt");
    const support=P.filter(w=>w.id!==v.id).map(w=>({w,v:pdBond(w.id,v.id)})).sort((a,b)=>b.v-a.v)[0];
    if(support&&support.v>=4&&d>1){d--;v.hp++;support.w.st=Math.min(10,support.w.st+1);pushBio(support.w,"Covered "+v.name+" during a setback.");outSupport=" "+support.w.name+" pulls "+v.name+" clear of the worst of it (1 damage prevented, helper +1 stress).";}else outSupport="";
