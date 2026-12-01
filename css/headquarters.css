@@ -787,3 +787,26 @@ body.hq #hqtop .end-day{grid-column:3;grid-row:1}
  body.hq #ws .staff-roster-head{padding:6px;gap:6px}
  body.hq #ws .staff-hire{padding:4px 8px;font-size:.92rem}
 }
+
+
+/* Slim expedition theatre: keep the atmosphere, give the expedition UI its space back */
+body.hq .expedition-scene{margin:6px auto 9px}
+body.hq .expedition-scene-heading{height:25px;padding:0 10px;font-size:.68rem}
+body.hq .expedition-art{height:clamp(132px,17vw,184px)}
+body.hq .expedition-walkers{bottom:6%;height:72%;gap:clamp(8px,2.5vw,28px)}
+body.hq .expedition-walker-figure{height:76%}
+body.hq .expedition-walker-figure svg{max-width:clamp(27px,3.8vw,43px)}
+body.hq .expedition-walker>span{font-size:.65rem;margin-top:1px;padding:0 4px}
+body.hq .expedition-lantern{transform:scale(.82);transform-origin:bottom center;bottom:15%}
+body.hq .expedition-foe{height:70%;bottom:6%}
+body.hq .expedition-scene-footer{padding:4px 10px;gap:8px;font-size:.64rem}
+@media(max-width:600px){
+ body.hq .expedition-art{height:128px}
+ body.hq .expedition-scene-heading{height:23px;padding:0 7px;font-size:.62rem}
+ body.hq .expedition-walkers{left:3%;right:22%;gap:3px}
+ body.hq .expedition-walker-figure{height:72%}
+ body.hq .expedition-walker-figure svg{max-width:30px}
+ body.hq .expedition-walker>span{font-size:.58rem;max-width:56px}
+ body.hq .expedition-lantern{left:17%;bottom:13%;transform:scale(.68);transform-origin:bottom center}
+ body.hq .expedition-scene-footer{padding:3px 7px;gap:5px;font-size:.57rem}
+}
