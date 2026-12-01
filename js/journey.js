@@ -218,7 +218,7 @@ function choose(i,win){
   P.forEach(w=>{
    const backRelief=(hasSpec(w,"iron_back")&&T.crates>=5)?1:0;
    const trapRelief=(c.y=="s"&&hasSpec(w,"trap_sense"))?1:0;
-   const delta=Math.max(0,c.s+(w.k=="panic"?1:0)-(w.k=="steady"?1:0)+(lv>=2?1:0)+(T.depth/5|0)-backRelief-trapRelief);
+   const delta=Math.max(0,c.s-1+(w.k=="panic"?1:0)-(w.k=="steady"?1:0)+(T.depth/5|0)-backRelief-trapRelief);
    w.st=Math.max(0,Math.min(10,w.st+delta));
   });
    let outSupport="";
