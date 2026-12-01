@@ -248,6 +248,8 @@ function home(pay){
  }
  if(ct.reputation)for(const [rk,rv] of Object.entries(ct.reputation))modRep(rk,rv);
  const P=party();
+ P.forEach(w=>{w.morale=Math.min(100,(w.morale==null?70:w.morale)+2)});
+ for(let i=0;i<P.length;i++)for(let k=i+1;k<P.length;k++){const key=[P[i].id,P[k].id].sort((a,b)=>a-b).join('_');S.bonds=S.bonds||{};S.bonds[key]=Math.min(5,(S.bonds[key]||0)+1)}
  const dep=T.departed||P.length,alive=P.length,xpMult=alive>=dep?1:(alive===dep-1?.65:.35),xpRows=[];
  const infHeal=(S.projects&&S.projects.infirmary)?1:0;
  const retHeal=(S.retired||[]).some(r=>r.role==="medic")?1:0;
