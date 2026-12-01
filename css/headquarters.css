@@ -935,3 +935,12 @@ body.hq .oil-depart-actions .b{min-height:44px;padding:9px 14px;background:#3537
 body.hq .oil-depart-actions .oil-depart-okay{background:#762d22;border-color:#a34e35;color:#fff0d3}
 body.hq .oil-depart-actions .b:hover{filter:brightness(1.18)}
 @media(max-width:520px){body.hq .oil-depart-modal{padding:20px 16px 18px}body.hq .oil-depart-actions{flex-direction:column}body.hq .oil-depart-actions .b{width:100%}}
+
+
+/* Staff favour selection in expedition preparation */
+.staff-favour-prep{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 0;padding:12px 15px;border:1px solid rgba(112,83,48,.42);background:rgba(224,207,170,.28);border-radius:8px}
+.staff-favour-prep>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.staff-favour-prep b{font-family:var(--display-font,inherit);letter-spacing:.04em}
+.staff-favour-prep small{opacity:.82;line-height:1.4}
+.staff-favour-prep .b{flex:0 0 auto;white-space:nowrap}
+@media(max-width:620px){.staff-favour-prep{align-items:stretch;flex-direction:column}.staff-favour-prep .b{width:100%}}
