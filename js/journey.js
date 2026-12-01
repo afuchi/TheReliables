@@ -1,6 +1,5 @@
 function go(){
  ensureRep();computeStanding();
- if(S.oil<3&&!window.confirm('LOW OIL WARNING\n\nThe crew has only '+S.oil+' oil available. Expeditions consume oil as you descend, and running out makes the cellar considerably more dangerous. Deploy anyway?'))return;
  S.sel=S.sel.filter(id=>S.crew.some(w=>w.id==id&&!clinicHas(id)));
  {const mx=S.sel.map(id=>S.crew.find(w=>w.id==id)).filter(w=>w&&w.st>=10);
   if(mx.length){S.sel=S.sel.filter(id=>!mx.some(w=>w.id==id));S.msg=`<span class="stamp">MAX STRESS</span> ${mx.map(w=>esc(w.name)).join(", ")} refuse${mx.length==1?"s":""} to deploy at 10/10 stress.`}}
