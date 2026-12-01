@@ -101,7 +101,6 @@ document.addEventListener('click',e=>{
     case 'personnel-event': pdEventResolve(Number(el.dataset.id),el.dataset.value);break;
     case 'clinic-admit': clinicAdmit(Number(el.dataset.id));break;
     case 'clinic-release': clinicRelease(Number(el.dataset.id));break;
-    case 'clinic-upgrade': clinicUpgrade();break;
     case 'grant-charter': grantCharter();break;
     case 'build-prestige': buildPrestige(el.dataset.value);break;
     case 'set-charter-tier': setCharterTier(Number(el.dataset.value));break;
