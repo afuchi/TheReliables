@@ -22,6 +22,7 @@ function cleanButtonTitles(){
 }
 function render(){
  render0();
+ syncExpeditionAmbience(!!(S&&S.trip));
  if(settingsOpen&&S){
   $("#app").insertAdjacentHTML("beforeend",settingsMarkup());
   const sheet=$("#settings-panel .settings-sheet");
