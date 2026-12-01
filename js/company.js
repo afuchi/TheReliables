@@ -15,6 +15,7 @@ function boot(){
    w.pendingSpecs=w.pendingSpecs||[];
    w.bio=w.bio||[`Active as a ${w.role}.`];
   });
+  pdEnsure();
   computeStanding();
   const used=S.crew.map(w=>w.name).concat(S.dead.map(x=>x.n),S.recruitOffers.map(x=>x.name),(S.retired||[]).map(x=>x.name));
   NAMES.splice(0,NAMES.length,...["Gary","Brenda","Mortimer","Dolores","Ned","Philippa","Stan","Ottoline","Cuthbert","Wilma"].filter(n=>!used.includes(n)));
