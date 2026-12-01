@@ -143,7 +143,8 @@ function render0(){
 const stUp=(w,n=1)=>{w.st=Math.max(0,Math.min(10,(w.st||0)+n))};
 function tog(id){
  const w=S.crew.find(x=>x.id===id),i=S.sel.indexOf(id);
- if(i<0&&w&&w.st>=10){S.msg=`<span class="stamp">MAX STRESS</span> ${esc(w.name)} is at 10/10 stress and refuses to go into the hole. Send them to the tavern or give them a day of leave.`;sfx("paperClick");render();return}
+ if(i<0&&w&&w.assignment){S.msg=`${esc(w.name)} is assigned to Headquarters and cannot be deployed. Release them in Personnel first.`;render();return}
+  if(i<0&&w&&w.st>=10){S.msg=`<span class="stamp">MAX STRESS</span> ${esc(w.name)} is at 10/10 stress and refuses to go into the hole. Send them to the tavern or give them a day of leave.`;sfx("paperClick");render();return}
  if(i>=0)S.sel.splice(i,1);else if(S.sel.length<3)S.sel.push(id);sfx("select");render()}
 function toggleFavours(){S.deptWin=null;S.favourShop=!S.favourShop;if(S.favourShop)S.recruitShop=false;sfx(S.favourShop?"panelOpen":"panelClose");render()}
 function requestFavor(id){const d=ITEMS.find(x=>x.id===id);if(!d||S.trip||S.items.length>=6||(S.pres||0)<d.rank)return;if(S.items.some(x=>{const q=itd(x.n);return q&&(q.y===d.y||(q.y[0]==="*"&&d.y[0]==="*"))}))return;S.items.push({n:d.n,u:d.u});S.favourShop=false;S.msg=`${esc(d.approval)} <b>${esc(d.n)}</b> issued: ${esc(d.d)}`;sfx("paperwork");render()}
