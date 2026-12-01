@@ -125,3 +125,6 @@ function sfx(name){
   case"default":tone(160,0.22,"sawtooth",0.07,0,98,600);tone(110,0.32,"triangle",0.08,0.12,68);break;
  }
 }
+/* Shared runtime state. Keep declarations here, before feature scripts load. */
+let S,uid=0;
+let LIFE={};try{LIFE=JSON.parse(localStorage.getItem("rel_ach")||"{}")}catch(e){}
