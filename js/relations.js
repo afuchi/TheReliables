@@ -106,7 +106,7 @@ function repWindowMarkup(){
   h+=docs.map(d=>`<p style="margin:3px 0"><span class="pill gold">${esc(d)}</span> held</p>`).join("");
   h+=npcs.map(n=>{const o=S.npcMem[n];const st=typeof o==="object"?Object.entries(o).filter(([a,b])=>typeof b!=="object").map(([a,b])=>a+": "+b).join(", "):String(o);return `<p style="margin:3px 0"><b>${esc(n)}</b>: ${esc(st)}</p>`}).join("")+"</div>"}
  if(k==="rivalRel"&&(S.rivalReports||[]).length)h+='<h3 class="s">Recent rival reports</h3><div class="box" style="text-align:left">'+S.rivalReports.slice(0,5).map(r=>`<p style="margin:3px 0"><small>Day ${r.day}</small> ${esc(r.text)}</p>`).join("")+"</div>";
- return deptShell(m.n+" ledger",h,"closeRep()","Close ledger");
+ return deptShell(m.n+" ledger",h,"rep-close","Close ledger");
 }
 function repBlock(){
  ensureRep();
