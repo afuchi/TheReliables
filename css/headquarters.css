@@ -854,3 +854,16 @@ body.hq .expedition-window .fight-crew>div{background:#e0d1ad;border:1px solid #
 body.hq .expedition-window .expedition-opsgrid{margin:6px 0}
 body.hq .expedition-window .expedition-actions{margin-top:8px}
 @media(max-width:600px){body.hq .expedition-window{margin:8px 0 12px;width:100%}body.hq .expedition-window>header{min-height:42px;padding:6px 9px}body.hq .expedition-window .fight-scroll{padding:7px}}
+
+
+/* Bank correspondence and emergency advance */
+body.hq .bank-warning,
+body.hq .bank-advance{margin:10px 0;padding:10px 12px;border:1px solid var(--line);background:var(--paper2,#eee4cf);color:var(--ink);font-size:12px;line-height:1.45}
+body.hq .bank-warning{border-left:3px solid var(--red,#9d493d)}
+body.hq .bank-advance{border-left:3px solid var(--gold,#a47a35)}
+body.hq .bank-warning b,
+body.hq .bank-advance b{display:block;font-family:var(--display,"Pirata One",serif);font-size:15px;letter-spacing:.03em}
+body.hq .bank-warning p,
+body.hq .bank-advance p{margin:5px 0}
+body.hq .bank-warning small{display:block;margin-top:6px;opacity:.72;font-size:10px}
+body.hq .bank-advance button{width:100%;margin-top:5px}
