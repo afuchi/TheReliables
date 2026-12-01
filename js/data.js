@@ -325,7 +325,7 @@ function dailyMaintenanceCost(){
  const accRetired=(S.retired||[]).filter(r=>r.role==="accountant").length;
  const expAccBonus=(S.crew||[]).reduce((a,w)=>a+(hasSpec(w,"expense_manipulation")?(w.trips||0)*2:0),0);
  let base=4+(S.crew||[]).length+(st.rank-1)*2+((S.projects&&S.projects.hq)?2:0)+((S.projects&&S.projects.pension)?(S.retired||[]).length*2:0);
- base-=accRetired*3+expAccBonus;
+ base-=accRetired*3+expAccBonus+((S.crew||[]).some(w=>w.assignment==="quartermaster")?1:0);
  if(S.projects&&S.projects.legal)base=Math.round(base*.75);
  if((S.rep&&S.rep.bankStanding||0)<=-2)base+=3;
  if(S.charter){base+=charterOverhead();if(prestigeHas("p_atrium"))base-=3;if(prestigeHas("p_dept"))base=Math.round(base*.85)}
