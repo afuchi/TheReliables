@@ -6,8 +6,8 @@ function projectsPanel(){
  return `<div class="box">${banner}${MAJOR_PROJECTS.map(p=>{
    const done=!!(S.projects&&S.projects[p.id]);
    const act=S.activeProject,building=!!act&&act.id===p.id,busy=!!act&&!building;
-   const ok=!busy&&!building&&S.gold>=p.goldCost&&st.rank>=p.minStanding&&totalTrips>=p.minTrips&&(S.clues||[]).length>=p.reqClues&&(S.healsCount||0)>=p.reqHeals&&(S.retired||[]).length>=p.reqRetired;
-   const reqs=[`Rank ${p.minStanding}+`,`${p.minTrips} trips`,...(p.reqClues?[`${p.reqClues} records`]:[]),...(p.reqHeals?[`${p.reqHeals} medical acts`]:[]),...(p.reqRetired?[`${p.reqRetired} retired staff`]:[])].join(" · ");
+   const ok=!busy&&!building&&S.gold>=p.goldCost&&st.rank>=p.minStanding&&totalTrips>=p.minTrips&&(S.clues||[]).length>=p.reqClues&&(S.healsCount||0)>=p.reqHeals&&(S.retired||[]).length>=p.reqRetired&&(!p.reqClinicLevel||(S.clinic?.level||1)===p.reqClinicLevel);
+   const reqs=[`Rank ${p.minStanding}+`,`${p.minTrips} trips`,...(p.reqClues?[`${p.reqClues} records`]:[]),...(p.reqHeals?[`${p.reqHeals} medical acts`]:[]),...(p.reqRetired?[`${p.reqRetired} retired staff`]:[]),...(p.reqClinicLevel?[`Clinic Level ${p.reqClinicLevel}`]:[])].join(" · ");
    return `<div class="proj-card"><div class="proj-head"><div class="proj-body"><b>${esc(p.name)}</b><small>${esc(p.desc)}</small><small class="meta">${p.goldCost}g · ${esc(reqs)} · ${dayWord(p.buildDays)} to build</small></div><button class="b filebtn" data-action="build-project" data-value="${p.id}" ${done||!ok?"disabled":""}>${done?"Built":building?"Building · "+dayWord(act.daysLeft)+" left":busy?"Slot busy":"Commission"}</button></div></div>`;
   }).join("")}`;
 }
