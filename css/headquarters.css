@@ -885,10 +885,11 @@ body.hq .bank-advance button{width:100%;margin-top:5px}
 
 
 /* Desktop: ticker and history share a left-hand rail and matching log panels. */
-@media(min-width:1450px){
- #dock .dock-topline{left:18px;right:auto;width:min(360px,calc(50vw - 450px));bottom:18px;}
+@media(min-width:1100px){
+ #dock{left:0;right:0;width:100vw;max-width:none;transform:none;}
+ #dock .dock-topline{left:18px;right:auto;width:min(360px,28vw);bottom:18px;}
  #dock .dock-message{min-height:54px;max-height:92px;overflow:auto;text-align:left;padding:10px 13px;background:#D7C9A5!important;color:#2a2a20!important;border:1px solid var(--brass)!important;border-left:4px solid var(--gold)!important;font:400 .9rem/1.35 var(--serif)!important;letter-spacing:0;}
  #dock .dock-message .logtag{display:block;color:#7C5F1E!important;font:400 .68rem var(--mono)!important;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;}
- .msglog-sheet{left:18px;right:auto;bottom:122px;width:min(360px,calc(50vw - 450px));max-height:42vh;}
+  .msglog-sheet{left:18px;right:auto;bottom:122px;width:min(360px,28vw);max-height:42vh;}
  #msglog-list{max-height:calc(42vh - 45px)}
 }
