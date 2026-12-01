@@ -126,6 +126,7 @@ document.addEventListener('click',e=>{
     case 'new-company': init();break;
     case 'continue-collections': continueCollections();break;
     case 'bank': bank(el.dataset.value);break;
+    case 'bank-advance': requestBankAdvance();break;
     case 'return-company': S.screen='base';sfx('paperClick');render();break;
     case 'open-department': window.openDeptWin(el.dataset.value);break;
     case 'toggle-favours': toggleFavours();break;
@@ -265,7 +266,10 @@ function desk(){
     [hot?`${hot} hand${hot>1?'s':''} in poor shape`:'The crew is in good order',hot?'Stress, injuries or low spirits on the roll.':'Nobody is asking for leave. Yet.','Personnel quarters','personnel'],
     [ap?'The work continues':'Nothing on the bench',ap?`${esc(ap.name)} · ${dayWord(S.activeProject.daysLeft)} left.`:'No project underway.','Workshop','workshop']
   ];
-  return `<div class="tag">The company ledger · Day ${S.day}</div><h3>On your desk</h3><p class="sub">A little work before the road.</p>${it.map((x,i)=>`<button class="dk" title="Open ${x[2]}" data-action="hq-go" data-value="${x[3]}"><i>${x[2]}</i><b>${x[0]}</b><p>${x[1]}</p></button>`).join('')}<div class="ledfoot"><span>${need?'Debt outstanding':'All accounts in order'}</span><em>${need?need+'g short of the Bank.':'For the time being.'}</em></div>`;
+  const noReady=!readyCrew().length,room=S.crew.length<MAXC(),advance=noReady&&S.gold<35&&room&&!S.advanceUsed&&!S.trip;
+  const warning=l===2?`<div class="note bank-warning"><b>NOTICE FROM THE BANK OF MILD THREATS</b><p>Two days remain before payment falls due. Our field agents have departed for your district. Please ensure the full balance is available. They have been instructed to avoid unnecessary conversation.</p><small>Collections Department · Personal attendance may be required.</small></div>`:'';
+  const rescue=advance?`<div class="note bank-advance"><b>Emergency personnel advance</b><p>No employee is currently fit for deployment, and the recruitment office has applicants from 35g. The Bank will release 50g now. The debt increases by 65g, and Bank standing falls by 1. Once per debt period.</p><button class="b" data-action="bank-advance">Request 50g advance · debt +65g</button></div>`:'';
+  return `<div class="tag">The company ledger · Day ${S.day}</div><h3>On your desk</h3><p class="sub">A little work before the road.</p>${warning}${rescue}${it.map((x,i)=>`<button class="dk" title="Open ${x[2]}" data-action="hq-go" data-value="${x[3]}"><i>${x[2]}</i><b>${x[0]}</b><p>${x[1]}</p></button>`).join('')}<div class="ledfoot"><span>${need?'Debt outstanding':'All accounts in order'}</span><em>${need?need+'g short of the Bank.':'For the time being.'}</em></div>`;
 }
 
 /* ---------- Top Ledger Strip ---------- */
