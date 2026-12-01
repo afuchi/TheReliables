@@ -165,7 +165,9 @@ const UP={
  sack:{max:5,cost:[50,70,95,125,165],nm:["Stitched sacks","Waxed canvas sacks","Frame packs","Hauler's harnesses","Company pack-mule rigs"]},
  lamp:{max:5,cost:[60,80,105,140,180],nm:["Trimmed wick","Brass reflector","Hooded lantern","Double-wall oil tank","Surveyor's beacon"]},
  mkt:{max:5,cost:[70,95,125,165,215],nm:["Price tags","Scales and a ledger","Trade contacts","Auction-house standing","Exclusive buyers"]},
- dorm:{max:5,cost:[80,105,135,170,215],nm:["Proper bunks","Quiet hours","Mess hall","Common room","Residential wing"]}
+ dorm:{max:5,cost:[80,105,135,170,215],nm:["Proper bunks","Quiet hours","Mess hall","Common room","Residential wing"]},
+ provisions:{max:3,cost:[85,130,185],nm:["Field rations","Preserved provisions","Hot meal tins"]},
+ maps:{max:3,cost:[90,140,200],nm:["Rough survey charts","Marked service routes","Company atlas"]}
 };
 const upCost=k=>UP[k].cost[Math.min(S[k==="sack"?"sacks":k],UP[k].max-1)];
 const mktB=()=>[0,4,8,12,15,18][Math.min(S.mkt,5)];
@@ -204,23 +206,27 @@ function shopHtml(n,maxCrew){
   stBtn("b-doc","Clinic","+3 HP each. Cost: "+cDoc()+"g"+(dp?" (−"+dp+"%)":"")+"."+(done("doc")?" Done today.":""),S.gold<cDoc()||!cDoc()||done("doc"),"buy('doc')")+
   stBtn("b-sur","Surgery","Cure one injury. Cost: "+cSur()+"g.",S.gold<cSur()||!S.crew.some(w=>w.inj),"buy('sur')")+
 `</div>`;
- const gear=`<h3 class="s" id="dispatch-supplies">Gear and staff · Supplies</h3><div class="row">`+
+ const gear=`<h3 class="s">Equipment</h3><div class="row">`+
   upBtn("sack","+1 carry per worker.")+
-  upBtn("lamp","−4% danger, +2 max oil.")+
-  stBtn("","Lamp oil","Now "+oil1(S.oil)+"/"+oilCap+". Refill cost: "+oilCost+"g.",S.oil>=oilCap||S.gold<oilCost,"buy('oil')")+`</div>`;
+  upBtn("lamp","−4% danger, +2 max oil.")+`</div>`;
+ const supply=`<h3 class="s" id="supply-station">Supply station</h3><div class="row">`+
+  stBtn("","Lamp oil · Refill","Reserve: "+oil1(S.oil)+"/"+oilCap+". Refill cost: "+oilCost+"g.",S.oil>=oilCap||S.gold<oilCost,"buy('oil')")+`</div>`;
  const biz=`<h3 class="s">The business</h3><div class="row">`+
   upBtn("mkt","Crates sell for +"+(UP.mkt.max>S.mkt?[4,4,4,3,3][S.mkt]:0)+"g more (now +"+mktB()+"g each).")+
   upBtn("dorm","+1 max HP for all. Leave: +"+(S.dorm<UP.dorm.max?Math.floor((S.dorm+1)/2):dormRestHP())+" HP, −"+(S.dorm<UP.dorm.max?3+((S.dorm+1)>=3?1:0)+((S.dorm+1)>=5?1:0):3+dormRestSt())+" stress. Recovery services 10% cheaper (now −"+dp+"%).")+`</div>`;
- return rec+gear+biz;
+ const field=`<h3 class="s">Field support</h3><div class="row">`+
+  upBtn("provisions","Reduce returning expedition crew stress by "+(S.provisions||0)+" (current tier).")+
+  upBtn("maps","Reduce expedition ambush chance by "+((S.maps||0)*2.5)+" percentage points per tier.")+`</div>`;
+ return rec+gear+supply+biz+field; return rec+gear+biz;
 }
 function buy(k){
  ensureRep();
  if((k=="tav"||k=="doc")&&S.svc&&S.svc[k]==S.day)return;
- if((k=="sack"||k=="lamp"||k=="mkt"||k=="dorm")&&S.upDay===S.day)return;
- if((k=="sack"&&S.sacks>=UP.sack.max)||(k=="lamp"&&S.lamp>=UP.lamp.max)||(k=="mkt"&&S.mkt>=UP.mkt.max)||(k=="dorm"&&S.dorm>=UP.dorm.max))return;
- const c={tav:cTav(),doc:cDoc(),sur:cSur(),sack:UP.sack.cost[S.sacks]||0,lamp:UP.lamp.cost[S.lamp]||0,mkt:UP.mkt.cost[S.mkt]||0,dorm:UP.dorm.cost[S.dorm]||0,oil:Math.ceil(8+2*S.lamp-S.oil)*2}[k];
+ if((k=="sack"||k=="lamp"||k=="mkt"||k=="dorm"||k=="provisions"||k=="maps")&&S.upDay===S.day)return;
+ if((k=="sack"&&S.sacks>=UP.sack.max)||(k=="lamp"&&S.lamp>=UP.lamp.max)||(k=="mkt"&&S.mkt>=UP.mkt.max)||(k=="dorm"&&S.dorm>=UP.dorm.max)||(k=="provisions"&&(S.provisions||0)>=UP.provisions.max)||(k=="maps"&&(S.maps||0)>=UP.maps.max))return;
+ const c={tav:cTav(),doc:cDoc(),sur:cSur(),sack:UP.sack.cost[S.sacks]||0,lamp:UP.lamp.cost[S.lamp]||0,mkt:UP.mkt.cost[S.mkt]||0,dorm:UP.dorm.cost[S.dorm]||0,provisions:UP.provisions.cost[S.provisions||0]||0,maps:UP.maps.cost[S.maps||0]||0,oil:Math.ceil(8+2*S.lamp-S.oil)*2}[k];
  if(S.gold<c)return;
- S.gold-=c;S.spent=1;S.sp=(S.sp||0)+c;if(k=="sack"||k=="lamp"||k=="mkt"||k=="dorm")S.upDay=S.day;if(k=="oil"&&S.gold==0)A("liquid");
+ S.gold-=c;S.spent=1;S.sp=(S.sp||0)+c;if(k=="sack"||k=="lamp"||k=="mkt"||k=="dorm"||k=="provisions"||k=="maps")S.upDay=S.day;if(k=="oil"&&S.gold==0)A("liquid");
  const infBonus=(S.projects&&S.projects.infirmary)?1:0;
  const retMedBonus=(S.retired||[]).some(r=>r.role==="medic")?1:0;
  if(k=="tav"||k=="doc"){
@@ -239,6 +245,8 @@ function buy(k){
  if(k=="mkt"){S.mkt++;sfx("upgrade")}
  if(k=="dorm"){S.dorm++;S.crew.forEach(w=>{w.max++;w.hp++});sfx("upgrade")}
  if(k=="lamp"){S.lamp++;sfx("upgrade")}
+ if(k=="provisions"){S.provisions=(S.provisions||0)+1;sfx("upgrade")}
+ if(k=="maps"){S.maps=(S.maps||0)+1;sfx("upgrade")}
  if(S.sacks>=3&&S.lamp>=3&&S.mkt>=3&&S.dorm>=3)A("upgr");
  computeStanding();
  S.msg=(k=="tav"||k=="doc"||k=="oil"||k=="sur")?S.msg:"";
