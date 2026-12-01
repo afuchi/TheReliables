@@ -365,8 +365,8 @@ function buildProject(id){
  const totalTrips=(S.crew||[]).reduce((a,w)=>a+(w.trips||0),0)+(S.retired||[]).reduce((a,r)=>a+(r.trips||0),0);
  const heals=S.healsCount||0;
  const clues=(S.clues||[]).length;
- const retCount=(S.retired||[]).length;
- if(S.gold<p.goldCost||st.rank<p.minStanding||totalTrips<p.minTrips||clues<p.reqClues||heals<p.reqHeals||retCount<p.reqRetired)return;
+ const retCount=(S.retired||[]).length,clinicLevel=S.clinic?.level||1;
+ if(S.gold<p.goldCost||st.rank<p.minStanding||totalTrips<p.minTrips||clues<p.reqClues||heals<p.reqHeals||retCount<p.reqRetired||(p.reqClinicLevel&&clinicLevel!==p.reqClinicLevel))return;
  S.gold-=p.goldCost;
  S.spent=1;
  S.sp=(S.sp||0)+p.goldCost;
