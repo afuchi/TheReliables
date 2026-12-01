@@ -22,7 +22,16 @@ function cleanButtonTitles(){
 }
 function render(){
  render0();
- if(settingsOpen&&S)$("#app").insertAdjacentHTML("beforeend",settingsMarkup());
+ if(settingsOpen&&S){
+  $("#app").insertAdjacentHTML("beforeend",settingsMarkup());
+  const sheet=$("#settings-panel .settings-sheet");
+  if(sheet&&!sheet.querySelector("#audio-volume")){
+   const row=document.createElement("div");row.className="settings-row audio-volume-row";
+   row.innerHTML='<div><b>Sound volume</b><p>Effects and interface sounds</p></div><input id="audio-volume" type="range" min="0" max="100" step="1" value="'+Math.round(audioVolume*100)+'" aria-label="Sound volume" style="width:min(46%,190px)">';
+   const version=sheet.querySelector(".settings-version");sheet.insertBefore(row,version||null);
+   row.querySelector("input").addEventListener("input",e=>setAudioVolume(Number(e.target.value)/100));
+  }
+ }
  if(S)$("#app").insertAdjacentHTML("beforeend",personnelWindowMarkup());
  if(S)$("#app").insertAdjacentHTML("beforeend",departmentWindowMarkup());
  if(S)$("#app").insertAdjacentHTML("beforeend",repWindowMarkup());
