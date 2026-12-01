@@ -108,32 +108,10 @@ function render0(){
   return;
  }
 
- const T=S.trip,P=party(),lf=Math.max(0,Math.min(1,T.oil/(8+2*S.lamp))),on=T.oil>0;
- const depthBand=T.depth>=10?"deep":T.depth>=5?"lower":"upper";
- const en=T.ev&&EN.test(T.ev.n)?(/rat|cultist|mannequin|choir|representatives/i.test(T.ev.n)?[520,560]:[540]).map(x=>foe(T.ev.n,x)).join(""):"";
- const partyArt=P.map((w,i)=>`<g transform="translate(${16+i*64},77) scale(1.3)"><g class="pidle${w.st>=6?" pj":""}" style="animation-delay:-${i*.45}s"><g>${(()=>{const s=fig(w);return s.slice(s.indexOf(">")+1,s.lastIndexOf("</svg>"))})()}</g></g></g>`).join("");
- const sceneHtml=`<section class="expedition-scene" data-depth-band="${depthBand}" aria-label="The crew exploring the underground cellars">
-  <div class="expedition-scene-heading"><span>THE CELLARS</span><b>DESCENT · ${String(T.depth).padStart(2,"0")}</b><span class="expedition-oil">LANTERN <i>${oil1(T.oil)}</i></span></div>
-  <div class="expedition-art">
-   <svg class="stage expedition-stage" viewBox="0 0 600 170" role="img" aria-label="Crew exploring a cave">
-    <defs>
-     <linearGradient id="expCave" x2="0" y2="1"><stop stop-color="#17201d"/><stop offset=".68" stop-color="#354035"/><stop offset="1" stop-color="#66553b"/></linearGradient>
-     <linearGradient id="expFloor" x2="0" y2="1"><stop stop-color="#756044"/><stop offset="1" stop-color="#292b23"/></linearGradient>
-     <radialGradient id="expLamp"><stop stop-color="#f8c56b" stop-opacity="${(.12+lf*.42).toFixed(2)}"/><stop offset="1" stop-color="#f8c56b" stop-opacity="0"/></radialGradient>
-    </defs>
-    <rect width="600" height="170" fill="url(#expCave)"/>
-    <path d="M0 0H600V27L574 18 550 34 525 21 500 37 472 17 450 31 422 14 398 36 370 17 344 31 318 13 292 34 264 16 238 33 210 14 185 30 157 12 130 34 104 17 80 31 54 13 28 30 0 18Z" fill="#101815" opacity=".92"/>
-    <path d="M0 112Q80 98 150 112T300 109T450 111T600 105V170H0Z" fill="url(#expFloor)"/>
-    <path d="M0 146H600" stroke="#9b8356" stroke-opacity=".55" stroke-width="2"/>
-    <path d="M70 111L88 49 103 111M455 109L474 43 493 108" fill="none" stroke="#111a16" stroke-width="13" opacity=".75"/>
-    <ellipse cx="145" cy="104" rx="190" ry="115" fill="url(#expLamp)"/>
-    <g class="expedition-party">${partyArt}</g>
-    <path d="M0 160Q140 151 270 162T600 157" fill="none" stroke="#171e19" stroke-width="7" opacity=".8"/>
-   </svg>
-   <div class="expedition-lantern ${on?"lit":"unlit"}" style="--lamp-power:${lf}"><span></span></div>
-  </div>
-  <div class="expedition-scene-footer"><span>DEPTH ${T.depth}</span><div class="expedition-depth-track"><i style="width:${Math.max(3,Math.min(100,T.depth/maxD()*100))}%"></i></div><span>${Math.round(T.depth/maxD()*100)}% OF KNOWN DESCENT</span></div>
- </section>`;
+ const T=S.trip,P=party();
+ const crewHp=P.length?Math.round(P.reduce((n,w)=>n+Math.max(0,w.hp)/w.max,0)/P.length*100):0;
+ const sceneHtml=`<div class="enemy-status expedition-status"><div class="enemy-status-top"><span>CREW CONDITION</span><strong>${crewHp}% · ${P.length} ON THE DESCENT</strong></div><div class="enemy-hp"><i style="width:${crewHp}%"></i></div></div>${stage({})}<div class="fight-crew">${P.map(w=>`<div class="${w.hp<=0?"down":""}"><b>${esc(w.name)}</b><div class="bar" title="HP"><i style="width:${Math.max(0,w.hp)/w.max*100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100,w.st*10)}%;background:#8a6ab8"></i></div><small>${Math.max(0,w.hp)}/${w.max} · stress ${w.st}/10</small></div>`).join("")}</div>`;
+
 
  let body;
  if(T.cb){body=""}
@@ -147,7 +125,7 @@ function render0(){
  const zinfo=`<p class="tag" style="margin:4px 0">Depth ${T.depth}${hz?" · hazard +"+Math.round(hz*100)+"% danger":""}${T.depth>=8?" · cargo draws ambushes":""}${qk?" · "+esc(qk.txt):""}</p>`;
  const nt=T.dlg?NPC_TEMPER[T.dlg.id]:null,reader=nt&&P.find(w=>w.role==="scout"||w.role==="auditor"||w.k==="sharp");
  const fieldRead=reader?`<p class="tag" style="margin:3px 0 7px"><b>Field note · ${esc(reader.name)}:</b> ${esc(nt.read)}</p>`:"";
- a.innerHTML=`<div class="opsgrid expedition-opsgrid">${P.map(opsCard).join("")}</div>`+zinfo+fieldRead+(unease?`<div class="field-warning"><b>Crew unease</b><br>${unease}</div>`:"")+sceneHtml+body;
+ a.innerHTML=`<section class="fight-window expedition-window"><header><h2>The Cellars</h2><span>Depth ${T.depth} · ${oil1(T.oil)} oil</span></header><div class="fight-scroll">${sceneHtml}<div class="opsgrid expedition-opsgrid">${P.map(opsCard).join("")}</div>${zinfo}${fieldRead}${unease?`<div class="field-warning"><b>Crew unease</b><br>${unease}</div>`:""}${body}</div></section>`;
 
  if(T.cb){
   const B=T.cb;
