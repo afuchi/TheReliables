@@ -75,7 +75,7 @@ function rest(){
  const infBonus=(S.projects&&S.projects.infirmary)?1:0;
  const retMedBonus=(S.retired||[]).some(r=>r.role==="medic")?1:0;
  const clinic=S.crew.some(w=>w.assignment==="clinic")?2:0,welfare=S.crew.some(w=>w.assignment==="morale")?1:0;
- S.crew.forEach(w=>{w.hp=Math.min(w.max,w.hp+2+infBonus+retMedBonus+clinic+dormRestHP());w.st=Math.max(0,w.st-3-dormRestSt()-welfare)});
+ S.crew.forEach(w=>{w.hp=Math.min(w.max,w.hp+2+infBonus+retMedBonus+clinic+dormRestHP());w.st=Math.max(0,w.st-4-dormRestSt()-welfare)});
  personnelDailyTick();
  S.healsCount=(S.healsCount||0)+1;
  const maint=dailyMaintenanceCost();
