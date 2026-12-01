@@ -111,7 +111,7 @@ function render0(){
  const T=S.trip,P=party(),lf=Math.max(0,Math.min(1,T.oil/(8+2*S.lamp))),on=T.oil>0;
  const depthBand=T.depth>=10?"deep":T.depth>=5?"lower":"upper";
  const en=T.ev&&EN.test(T.ev.n)?(/rat|cultist|mannequin|choir|representatives/i.test(T.ev.n)?[520,560]:[540]).map(x=>foe(T.ev.n,x)).join(""):"";
- const partyArt=P.map((w,i)=>`<g transform="translate(${16+i*64},77) scale(1.3)"><g class="pidle${w.st>=6?" pj":""}" style="animation-delay:-${i*.45}s"><g>${fig(w).replace(/<svg[^>]*>|<\\/svg>/g,"")}</g></g></g>`).join("");
+ const partyArt=P.map((w,i)=>`<g transform="translate(${16+i*64},77) scale(1.3)"><g class="pidle${w.st>=6?" pj":""}" style="animation-delay:-${i*.45}s"><g>${fig(w).replace(/<svg[^>]*>/g,"").replace("</svg>","")</g></g></g>`).join("");
  const sceneHtml=`<section class="expedition-scene" data-depth-band="${depthBand}" aria-label="The crew exploring the underground cellars">
   <div class="expedition-scene-heading"><span>THE CELLARS</span><b>DESCENT · ${String(T.depth).padStart(2,"0")}</b><span class="expedition-oil">LANTERN <i>${oil1(T.oil)}</i></span></div>
   <div class="expedition-art">
