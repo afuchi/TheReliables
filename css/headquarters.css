@@ -829,3 +829,12 @@ body.hq .expedition-scene[data-depth-band=deep] .expedition-light-pool{filter:hu
 /* Enemy SVG contains tiny silhouettes near x=520; crop to the actual artwork */
 body.hq .expedition-foe{width:48%;height:100%;right:0;bottom:0;overflow:visible}
 @media(max-width:600px){body.hq .expedition-foe{width:52%;height:100%;right:-1%}}
+
+
+/* Exploration uses the same clean side-on stage framing as combat */
+body.hq .expedition-scene{width:min(100%,760px);margin:10px auto 14px}
+body.hq .expedition-art{height:auto;aspect-ratio:600/170;max-height:none;background:#1a2420}
+body.hq .expedition-stage{width:100%;height:100%;display:block;margin:0;border:0;border-radius:0;background:transparent}
+body.hq .expedition-party .pidle{transform-box:fill-box;transform-origin:50% 100%}
+body.hq .expedition-scene-footer{padding:5px 10px}
+@media(max-width:600px){body.hq .expedition-art{height:auto;aspect-ratio:600/170}body.hq .expedition-scene{margin:8px 0 12px}}
