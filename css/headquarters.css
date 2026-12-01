@@ -646,3 +646,19 @@ body.hq #ws .pd-bond i{display:block;height:100%;background:#7d8757}
 #yard .lbl{z-index:3}
 #yard .lbl:active{transform:translate(-50%,-50%) scale(.97)}
 @media(max-width:600px){#yard .lbl{padding:3px 6px}#yard .lbl b{font-size:.88rem!important}}
+
+
+/* v7.2: staff favours, upgrades and projects share one workshop card language. */
+body.hq #ws .box:has(.proj-card){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important;gap:8px!important;align-items:stretch}
+body.hq #ws .box:has(.shop-option){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important;gap:8px!important;align-items:stretch}
+body.hq #ws .box:has(.shop-option)>.note,
+body.hq #ws .box:has(.proj-card)>.note{grid-column:1/-1}
+body.hq #ws .proj-card{display:flex!important;flex-direction:column!important;justify-content:space-between!important;min-width:0!important;min-height:0!important;padding:10px 12px!important;margin:0!important;background:#E2D6B4!important;color:#2a2a20!important;border:1px solid #8C7F5B!important;border-left:4px solid var(--gold)!important}
+body.hq #ws .proj-head{height:100%;justify-content:space-between;gap:8px}
+body.hq #ws .proj-head .b{width:100%;min-height:34px}
+body.hq #ws .shop-option.b{min-height:0!important;padding:10px 12px!important}
+body.hq #ws .shop-option>small:last-of-type{margin-top:3px}
+body.hq #ws .crew-record-link{cursor:pointer;transition:border-color .12s,background .12s}
+body.hq #ws .crew-record-link:hover,
+body.hq #ws .crew-record-link:focus-visible{border-color:var(--gold);outline:2px solid color-mix(in srgb,var(--gold) 55%,transparent);outline-offset:1px}
+body.hq #sidedrawer .crew-record-link{cursor:pointer}
