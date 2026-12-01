@@ -317,6 +317,7 @@ function end(ok){
  S.sp=(S.sp||0)+maint;
  if(S.extractReport&&!S.extractReport.done)Object.assign(S.extractReport,{maint,gold:S.gold,debt:S.debt,done:1});
  S.day++;S.spent=0;
+ clinicDailyTick();
  tickProjectConstruction();
  if(gS()>=2&&S.day%3===0)S.r19Forms=(S.r19Forms||0)+1;
  if(S.charter){
