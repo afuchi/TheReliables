@@ -92,7 +92,7 @@ function deeperStep(){
  T.oil-=Math.max(.25,1-(P.some(w=>w.role=="lamplighter")?.5:0)-saving);
  const wk=S.items.find(x=>x.n=="Maintenance emergency wick");
  if(wk){T.oil+=.5;S.items=S.items.filter(i=>i!==wk);T.pre=(T.pre||"")+" "+esc(wk.n)+" has burned out. "+esc(itd(wk.n).reprimand)}
- T.oil=oil1(T.oil);T.hit=[];T.res="";T.resKind=null;T.dlg=null;
+ T.oil=oil1(T.oil);T.hit=[];T.res="";T.resKind=null;T.feedback=null;T.dlg=null;
  {const zq=QUIRK[(T.contract||{}).id]||{};let zn="";
   if(T.depth===5){T.oil=oil1(T.oil-.25);zn="The Narrows: the ceiling drops and the lantern burns hard (−0.25 oil). Danger +3% from here down.";}
   else if(T.depth===8){zn="The Flooded Galleries: danger +6%. Heavy crates slow you down, so ambush chance now climbs with every crate carried.";}
@@ -172,7 +172,7 @@ const stk=c=>{
 };
 
 function choose(i,win){
- const T=S.trip,c=T.ev.c[i];if(!c)return;
+ const T=S.trip,c=T.ev.c[i];if(!c)return;T.feedback=null;
  if(T.lockedModes&&T.lockedModes[c.y])return;
  if(c.dlg){startDialogue(c.dlg);return}
  if(!win&&c.y=="f"&&EN.test(T.ev.n)){startClash(i);return}
