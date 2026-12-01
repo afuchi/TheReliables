@@ -112,6 +112,6 @@ function repBlock(){
  ensureRep();
  return `<section class="rep-section"><h2>Relations Department</h2><p class="tag">Company standing &amp; relations. All correspondence is considered binding unless the Bank says otherwise.</p><div class="repgrid">${REP_META.map(m=>{
   const v=S.rep[m.k]||0,cls=v>0?"reppos":v<0?"repneg":"repneu",sgn=v>0?"+"+v:String(v);
-  return `<button class="repcard" onclick="openRep('${m.k}')" aria-label="Inspect ${esc(m.n)} ledger"><b>${esc(m.n)}</b><span class="repval ${cls}">${sgn} (${repLabel(v)})</span><br><small style="opacity:.8">${esc(m.d)}</small><small class="repgo">Inspect ledger ›</small></button>`;
+  return `<button class="repcard" data-action="open-rep" data-value="${m.k}" aria-label="Inspect ${esc(m.n)} ledger"><b>${esc(m.n)}</b><span class="repval ${cls}">${sgn} (${repLabel(v)})</span><br><small style="opacity:.8">${esc(m.d)}</small><small class="repgo">Inspect ledger ›</small></button>`;
  }).join("")}</div>${S.docs.length?`<div class="note" style="text-align:left"><b>Active Company Papers &amp; Contracts:</b> ${S.docs.map(d=>`<span class="pill gold">${esc(d)}</span>`).join(" ")}</div>`:""}</section>`;
 }
