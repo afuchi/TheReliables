@@ -15,7 +15,8 @@ function checkStressSlips(phase){
  if(!P.length)return"";
  const notes=[];
  for(const w of P){
-  if(Math.random()>=0.28)continue;
+  const temperament=pdProfile(w).id,slipChance=temperament==="steady"?.18:temperament==="proud"?.34:temperament==="adaptable"?.22:.28;
+  if(Math.random()>=slipChance)continue;
   let txt="";
   if((w.role==="lamplighter"||w.role==="occultist")&&T.oil>0.5){
    T.oil=Math.max(0,T.oil-0.5);
