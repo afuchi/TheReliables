@@ -11,20 +11,22 @@ const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").rep
 
 /* ===== v3.1 Audio Engine ===== */
 let mute=false,ac,masterBus,compNode,noiseBuf,activeVoices=0,settingsOpen=false,resetConfirm=false,logOpen=false;
-const MAX_VOICES=10;
+let audioVolume=0.72;
+try{mute=localStorage.getItem("rel_mute")==="1";const saved=Number(localStorage.getItem("rel_volume"));if(localStorage.getItem("rel_volume")!==null&&Number.isFinite(saved))audioVolume=Math.max(0,Math.min(1,saved))}catch(e){}
+const MAX_VOICES=18;
 function ensureAudio(){
  try{
   ac=ac||new (window.AudioContext||window.webkitAudioContext)();
-  if(ac.state==="suspended")ac.resume();
+  if(ac.state==="suspended")ac.resume().catch(()=>{});
   if(!masterBus){
    compNode=ac.createDynamicsCompressor();
    compNode.threshold.value=-14;compNode.knee.value=12;compNode.ratio.value=6;
    compNode.attack.value=0.003;compNode.release.value=0.15;
    masterBus=ac.createGain();
-   masterBus.gain.value=mute?0:0.85;
+   masterBus.gain.value=mute?0:audioVolume;
    masterBus.connect(compNode);compNode.connect(ac.destination);
   }else{
-   masterBus.gain.setTargetAtTime(mute?0:0.85,ac.currentTime,0.03);
+   masterBus.gain.setTargetAtTime(mute?0:audioVolume,ac.currentTime,0.03);
   }
   return ac;
  }catch(e){return null}
@@ -32,7 +34,7 @@ function ensureAudio(){
 ["pointerdown","keydown"].forEach(ev=>window.addEventListener(ev,()=>{
  if(mute)return;
  if(!ac)ensureAudio();
- else if(ac.state==="suspended")ac.resume();
+ else if(ac.state==="suspended")ac.resume().catch(()=>{});
 },{passive:true}));
 function getNoise(){
  if(!ac)return null;
@@ -78,9 +80,15 @@ function burst(dur,vol=0.06,hp=400,lp=3200,delay=0){
  src.start(t0,Math.random());src.stop(t0+d+0.02);
 }
 function snd(f,d){tone(f,d||0.15,"triangle",0.06)}
+function setAudioVolume(value){
+ audioVolume=Math.max(0,Math.min(1,Number(value)||0));
+ try{localStorage.setItem("rel_volume",String(audioVolume))}catch(e){}
+ if(ac&&masterBus&&!mute)masterBus.gain.setTargetAtTime(audioVolume,ac.currentTime,0.025);
+}
 function toggleMute(){
  mute=!mute;
- if(ac&&masterBus)masterBus.gain.setTargetAtTime(mute?0:0.85,ac.currentTime,0.03);
+ try{localStorage.setItem("rel_mute",mute?"1":"0")}catch(e){}
+ if(ac&&masterBus)masterBus.gain.setTargetAtTime(mute?0:audioVolume,ac.currentTime,0.03);
  render();
 }
 function sfx(name){
