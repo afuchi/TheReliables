@@ -179,7 +179,7 @@ function choose(i,win){
    let outSupport="";
   T.hit=[v.id];v.hurt=d;T.bad=1;sfx("hurt");
    const support=P.filter(w=>w.id!==v.id).map(w=>({w,v:pdBond(w.id,v.id)})).sort((a,b)=>b.v-a.v)[0];
-   if(support&&support.v>=4&&d>1){d--;v.hp++;support.w.st=Math.min(10,support.w.st+1);pushBio(support.w,"Covered "+v.name+" during a setback.");outSupport=" "+support.w.name+" pulls "+v.name+" clear of the worst of it (1 damage prevented, helper +1 stress).";}else outSupport="";
+   if(support&&support.v>=4&&d>1){d--;v.hp++;v.hurt=d;support.w.st=Math.min(10,support.w.st+1);pushBio(support.w,"Covered "+v.name+" during a setback.");outSupport=" "+support.w.name+" pulls "+v.name+" clear of the worst of it (1 damage prevented, helper +1 stress).";}else outSupport="";
   if(EN.test(T.ev.n))flash();
   pushBio(v,`Hit by setback during “${T.ev.n}” (−${d} HP).`);
   out=`${grudge?"It had been waiting for the cautious option and takes offence at being predictable. ":""}${esc(c.no)} ${esc(v.name)} loses ${d} HP.`+inj(v,d)+(outSupport||"");
