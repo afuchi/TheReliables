@@ -91,7 +91,7 @@ function triggerBreakdown(w){
    return`smashes the reserve flask, spilling ${spill.toFixed(1)} oil.`;
   }},
   {w:3,fn:()=>{
-   party().filter(x=>x.id!==w.id).forEach(x=>x.st=Math.min(10,x.st+2));
+    const peers=party().filter(x=>x.id!==w.id);peers.forEach(x=>{x.st=Math.min(10,x.st+2);pdGrudge(x,w,"Blamed "+w.name+" for a panic that spread through the crew.");});
    return`screams into the dark until the echoes answer (+2 stress to teammates).`;
   }},
   {w:2,fn:()=>{
@@ -107,6 +107,7 @@ function triggerBreakdown(w){
    const target=peers.length?pick(peers):w;
    const dmg=2+rnd(2);
    target.hp-=dmg;target.hurt=dmg;T.hit=[target.id];
+    pdGrudge(target,w,"Was struck by "+w.name+" during a stress breakdown.");
    let extra=target.hp<=0?" "+kill(target):"";
    return`swings wildly in the dark, hitting ${target.name} for ${dmg} HP.${extra}`;
   }},
