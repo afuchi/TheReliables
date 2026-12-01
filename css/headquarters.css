@@ -841,11 +841,11 @@ body.hq .expedition-scene-footer{padding:5px 10px}
 
 
 /* Exploration shares the combat window, parchment surface, and side-on stage. */
-body.hq .expedition-window{position:relative;width:min(100%,800px);max-width:800px;margin:10px auto 16px;border:2px solid #8e543d;background:#d8c8a4;color:#29251d;box-shadow:0 6px 18px #090e0c88}
+body.hq .expedition-window{position:relative;width:min(100%,800px);max-width:800px;max-height:none;overflow:visible;margin:10px auto 16px;border:2px solid #8e543d;background:#d8c8a4;color:#29251d;box-shadow:0 6px 18px #090e0c88}
 body.hq .expedition-window>header{height:auto;min-height:48px;padding:8px 12px;background:#98563e;color:#f5e8ca;border-bottom:1px solid #6f3c2d}
 body.hq .expedition-window>header h2{margin:0;font:1.55rem "Pirata One",Georgia,serif}
 body.hq .expedition-window>header span{font:1rem "Pirata One",Georgia,serif}
-body.hq .expedition-window .fight-scroll{max-height:none;overflow:visible;padding:10px;background:#d8c8a4}
+body.hq .expedition-window .fight-scroll{display:block;flex:none;max-height:none;min-height:0;overflow:visible;padding:10px;background:#d8c8a4}
 body.hq .expedition-window .stage{display:block;width:100%;height:auto;aspect-ratio:600/170;margin:6px 0 10px;border:2px solid #8d805e;border-radius:4px;background:#c9b991}
 body.hq .expedition-window .enemy-status{margin:0 0 8px;padding:8px;background:#d8c8a4;border:1px solid #a58c68}
 body.hq .expedition-window .enemy-status-top{color:#28241d}
