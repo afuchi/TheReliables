@@ -4,6 +4,7 @@ function go(){
  {const mx=S.sel.map(id=>S.crew.find(w=>w.id==id)).filter(w=>w&&w.st>=10);
   if(mx.length){S.sel=S.sel.filter(id=>!mx.some(w=>w.id==id));S.msg=`<span class="stamp">MAX STRESS</span> ${mx.map(w=>esc(w.name)).join(", ")} refuse${mx.length==1?"s":""} to deploy at 10/10 stress.`}}
  if(!S.sel.length){render();return}
+ {const picked=S.sel.map(id=>S.crew.find(w=>w.id===id)).filter(Boolean);for(let i=0;i<picked.length;i++)for(let j=i+1;j<picked.length;j++){const key=pdEventPairKey(picked[i].id,picked[j].id);if(S.pdSeparations?.includes(key)){S.msg='<span class="stamp">CREW SEPARATION</span> '+esc(picked[i].name)+' and '+esc(picked[j].name)+' have been kept on separate crews. Choose one of them for this expedition.';render();return}}}
  let ct=EXP_CONTRACTS.find(x=>x.id===S.selectedContract&&(!x.charter||S.charter)&&!offLock(x))||EXP_CONTRACTS[0];
  if(S.charter){
   ensureCharter();const m=ensureCharterMod(),tr=S.charterTier||0;
