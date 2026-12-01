@@ -919,3 +919,19 @@ body.hq #app .dispatch-oil-alert-copy>span em{font-style:normal;font-weight:800;
 body.hq #app .dispatch-oil-alert-copy>a{display:inline-flex;align-items:center;margin-top:5px;padding:7px 12px;background:#f0bd58;border:1px solid #ffe2a0;color:#321b14;text-decoration:none;font:900 .75rem/1 var(--mono);letter-spacing:.06em;box-shadow:0 2px 0 #2a1712}
 body.hq #app .dispatch-oil-alert-copy>a:hover{background:#ffe0a0}
 @media(max-width:520px){body.hq #app .dispatch-oil-alert{grid-template-columns:42px minmax(0,1fr);gap:10px;padding:12px 12px 12px 15px}body.hq #app .dispatch-oil-alert-icon{width:40px;height:40px;font-size:1.7rem}body.hq #app .dispatch-oil-alert-copy>b{font-size:1.3rem}}
+
+
+/* Low-oil departure confirmation: a deliberate modal decision, not a passive notice */
+body.hq .oil-depart-overlay{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:18px;background:#100e0bdc;backdrop-filter:blur(3px)}
+body.hq .oil-depart-modal{width:min(540px,100%);padding:24px 26px 22px;background:linear-gradient(145deg,#e9ddbd,#cbb98d);border:3px double #6f281e;box-shadow:0 0 0 5px #d5a24b,0 16px 55px #000b;text-align:center;color:#29251d}
+body.hq .oil-depart-symbol{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 10px;border:2px solid #8a3023;border-radius:50%;font:900 2.4rem/1 Georgia,serif;color:#8a3023}
+body.hq .oil-depart-kicker{margin:0 0 8px;font:900 .7rem var(--mono);letter-spacing:.16em;color:#843225}
+body.hq .oil-depart-modal h2{margin:0 0 12px;font:400 clamp(1.7rem,5vw,2.4rem)/1.05 "Pirata One",Georgia,serif;color:#30251d}
+body.hq .oil-depart-modal>p:not(.oil-depart-kicker){max-width:430px;margin:8px auto;font:400 1.05rem/1.45 Alegreya,Georgia,serif;color:#44382b}
+body.hq .oil-depart-modal>p b{color:#8a3023;font-weight:800}
+body.hq .oil-depart-modal .oil-depart-question{font-weight:700}
+body.hq .oil-depart-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+body.hq .oil-depart-actions .b{min-height:44px;padding:9px 14px;background:#35372e;color:#f1e4c4;border:1px solid #77603a;font:400 1rem "Pirata One",Georgia,serif}
+body.hq .oil-depart-actions .oil-depart-okay{background:#762d22;border-color:#a34e35;color:#fff0d3}
+body.hq .oil-depart-actions .b:hover{filter:brightness(1.18)}
+@media(max-width:520px){body.hq .oil-depart-modal{padding:20px 16px 18px}body.hq .oil-depart-actions{flex-direction:column}body.hq .oil-depart-actions .b{width:100%}}
