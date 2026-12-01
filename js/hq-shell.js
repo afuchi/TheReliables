@@ -175,11 +175,22 @@ function house(id,x,y,w,d,h,r,rf){
   s+=P([[x+w*.33,f,0],[x+w*.5,f,0],[x+w*.5,f,h*.52],[x+w*.33,f,h*.52]],'#6b4a31','#3a2616',1.2);
   s+=P([[x,f,h],[e,f,h],[e,m,h+r],[x,m,h+r]],rf);
   for(const t of[.35,.7])s+=L([x,f-d/2*t,h+r*t],[e,f-d/2*t,h+r*t],'rgba(30,15,8,.4)',1.2);
-  return s+L([x,m,h+r],[e,m,h+r],'#2a1d14',2)+'</g>';
+  s+=L([x,f,h*.08],[e,f,h*.08],'#5a3f2b',1.5)+L([e,y,h*.08],[e,f,h*.08],'#5a3f2b',1.5);
+  s+=L([x+w*.07,f,h*.74],[x+w*.3,f,h*.74],'#6b4a31',.8)+L([x+w*.185,f,h*.58],[x+w*.185,f,h*.9],'#6b4a31',.8);
+  s+=L([x+w*.6,f,h*.74],[x+w*.83,f,h*.74],'#6b4a31',.8)+L([x+w*.715,f,h*.58],[x+w*.715,f,h*.9],'#6b4a31',.8);
+  s+=L([e,y+d*.18,h*.68],[e,y+d*.42,h*.68],'#6b4a31',.8)+L([e,y+d*.3,h*.5],[e,y+d*.3,h*.85],'#6b4a31',.8);
+  s+=L([x,y,h+r],[e,y,h+r],'#d2a35d',1.4)+L([x,m,h+r],[e,m,h+r],'#2a1d14',2);
+  const cx=x+w*.76,cy=y+d*.22;
+  s+=P([[cx,cy,h+r*.35],[cx+.32,cy,h+r*.35],[cx+.32,cy,h+r*.35+.9],[cx,cy,h+r*.35+.9]],'#8b7960','#3a2616',.8);
+  s+=P([[cx-.08,cy,h+r*.35+.9],[cx+.4,cy,h+r*.35+.9],[cx+.4,cy,h+r*.35+1.05],[cx-.08,cy,h+r*.35+1.05]],'#5a4938','#3a2616',.7);
+  const knob=pt(x+w*.415,f,h*.25).map(Math.round);s+=`<circle cx="${knob[0]}" cy="${knob[1]}" r="1.8" fill="#d6b66e"/>`;
+  return s+'</g>';
 }
 const tree=(x,y)=>{const[a,b]=pt(x,y,0).map(Math.round),c='stroke="#2a331f" stroke-width="1.5"';return `<g><rect x="${a-3}" y="${b-34}" width="6" height="34" fill="#4a3524"/><circle cx="${a}" cy="${b-48}" r="22" fill="#4A5A38" ${c}/><circle cx="${a-12}" cy="${b-38}" r="14" fill="#566944" ${c}/><circle cx="${a+12}" cy="${b-40}" r="13" fill="#566944" ${c}/></g>`};
 const fg=(x,y,c)=>{const[a,b]=pt(x,y,0).map(Math.round);return `<g><ellipse cx="${a}" cy="${b-9}" rx="5" ry="9" fill="${c}" stroke="#1a1d17"/><circle cx="${a}" cy="${b-21}" r="4" fill="#d6b98f" stroke="#1a1d17"/></g>`};
 const barrel=(x,y)=>{const[a,b]=pt(x,y,0).map(Math.round);return `<g><rect x="${a-7}" y="${b-16}" width="14" height="16" fill="#8a5a33" stroke="#2a1d14"/><ellipse cx="${a}" cy="${b-16}" rx="7" ry="3" fill="#a87442" stroke="#2a1d14"/></g>`};
+const bush=(x,y)=>{const[a,b]=pt(x,y,0).map(Math.round);return `<g><ellipse cx="${a}" cy="${b-5}" rx="13" ry="7" fill="#34472d" stroke="#263421"/><circle cx="${a-7}" cy="${b-10}" r="6" fill="#526b3d"/><circle cx="${a+1}" cy="${b-13}" r="7" fill="#607847"/><circle cx="${a+8}" cy="${b-8}" r="6" fill="#435c35"/><circle cx="${a-2}" cy="${b-14}" r="1.7" fill="#d7b66b"/><circle cx="${a+8}" cy="${b-11}" r="1.5" fill="#a65d4b"/></g>`};
+const lamp=(x,y)=>{const[a,b]=pt(x,y,0).map(Math.round);return `<g><path d="M${a} ${b} V${b-37}" stroke="#392b20" stroke-width="3"/><path d="M${a-7} ${b-37} h14 l-2 13 h-10z" fill="#4a3928" stroke="#211b15"/><path d="M${a-4} ${b-34} h8 l-1 7 h-6z" fill="#e9bd69" opacity=".9"/><path d="M${a-10} ${b-38} h20" stroke="#392b20" stroke-width="2"/><ellipse cx="${a}" cy="${b-1}" rx="5" ry="2" fill="#263421" opacity=".45"/></g>`};
 const HS=[
   ['guild',3,3.5,4,3,2.4,1.7,'#96563D'],
   ['personnel',1,8.5,4,3,2.3,1.6,'#96563D'],
@@ -193,11 +204,18 @@ let SCENE='';
 function scene(){
   if(SCENE)return SCENE;
   let s='<svg viewBox="30 120 740 480" role="img" aria-label="Company village: six buildings around a yard">';
-  s+=P([[0,16,0],[16,16,0],[16,16,-.5],[0,16,-.5]],'#3d4630','#1a1d17',1.5)+P([[16,0,0],[16,16,0],[16,16,-.5],[16,0,-.5]],'#323a27','#1a1d17',1.5)+P([[0,0,0],[16,0,0],[16,16,0],[0,16,0]],'#5E6A45','#1a1d17',2)+P([[5.5,6.8,0],[10,6.8,0],[10,11.5,0],[5.5,11.5,0]],'#8d8a72','#5b5a48',1);
-  for(const v of[7.9,9,10.1])s+=L([5.5,v,0],[10,v,0],'rgba(60,58,44,.45)',1);
+  s+='<defs><linearGradient id="village-ground" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#718052"/><stop offset="1" stop-color="#465638"/></linearGradient></defs>';
+  s+=P([[0,16,0],[16,16,0],[16,16,-.5],[0,16,-.5]],'#3d4630','#1a1d17',1.5)+P([[16,0,0],[16,16,0],[16,16,-.5],[16,0,-.5]],'#323a27','#1a1d17',1.5)+P([[0,0,0],[16,0,0],[16,16,0],[0,16,0]],'url(#village-ground)','#1a1d17',2)+P([[5.5,6.8,0],[10,6.8,0],[10,11.5,0],[5.5,11.5,0]],'#8d8a72','#5b5a48',1);
+  s+=P([[7.2,16,.025],[8.8,16,.025],[8.55,12,.025],[8.25,10,.025],[7.75,10,.025],[7.45,12,.025]],'#a99570','#76694e',.7);
+  s+=P([[7.75,10,.03],[8.25,10,.03],[8.25,4,.03],[7.75,4,.03]],'#a99570','#76694e',.7);
+  s+=P([[5.4,8.8,.03],[7.9,8.8,.03],[7.9,9.3,.03],[5.4,9.3,.03]],'#a99570','#76694e',.7);
+  s+=P([[8.1,9.1,.03],[10.8,9.1,.03],[10.8,9.6,.03],[8.1,9.6,.03]],'#a99570','#76694e',.7);
+  for(const v of[7.9,9,10.1])s+=L([5.5,v,.04],[10,v,.04],'rgba(60,58,44,.45)',1);
+  {const[a,b]=pt(8.9,8.1,0).map(Math.round);s+=`<g><ellipse cx="${a}" cy="${b-4}" rx="15" ry="7" fill="#6e7060" stroke="#34382d"/><ellipse cx="${a}" cy="${b-7}" rx="11" ry="4.5" fill="#3e514d" stroke="#9b947b"/><path d="M${a-14} ${b-5} v8 q14 7 28 0 v-8" fill="#777766" stroke="#34382d"/><path d="M${a-9} ${b-15} v-15 M${a+9} ${b-15} v-15 M${a-10} ${b-30} h20" stroke="#493827" stroke-width="2"/></g>`}
+  for(const [x,y] of [[6.2,10.8],[9.8,7.2],[6.3,5.8],[11,12.2]]){const[a,b]=pt(x,y,.05).map(Math.round);s+=`<ellipse cx="${a}" cy="${b}" rx="2.8" ry="1.5" fill="#c1b18a" opacity=".8"/>`}
   const it=HS.map(h=>[h[1]+h[3]/2+h[2]+h[4]/2,house(...h)]);
   {const h=HS.find(x=>x[0]==='clinic'),p=pt(h[1]+h[3]*.5,h[2]+h[4],h[5]*.72);it.push([h[1]+h[2]+h[3]+h[4]+.1,`<g><rect x="${Math.round(p[0]-5)}" y="${Math.round(p[1]-17)}" width="10" height="24" fill="#9b3a32" stroke="#2a1d14"/><rect x="${Math.round(p[0]-12)}" y="${Math.round(p[1]-10)}" width="24" height="10" fill="#9b3a32" stroke="#2a1d14"/></g>`])}
-  it.push([19,tree(1.5,2.5)],[20,tree(14.5,6.5)],[27,tree(14.5,15)],[16,barrel(9.4,7.6)],[19,barrel(4.9,11.3)],[16,fg(7,8,'#3f5a7a')],[17,fg(8.8,9.8,'#7a4a3a')]);
+  it.push([19,tree(1.5,2.5)],[20,tree(14.5,6.5)],[27,tree(14.5,15)],[16,bush(2.4,6.2)],[22,bush(13.5,10.5)],[18,bush(5.1,14.4)],[16,lamp(5.4,8.2)],[23,lamp(11.9,12.8)],[16,barrel(9.4,7.6)],[19,barrel(4.9,11.3)],[16,fg(7,8,'#3f5a7a')],[17,fg(8.8,9.8,'#7a4a3a')]);
   const[wa,wb]=pt(7.6,9,0).map(Math.round);
   it.push([17.5,`<g><rect x="${wa-16}" y="${wb-14}" width="32" height="14" fill="#9a9684" stroke="#3a3a2c"/><ellipse cx="${wa}" cy="${wb-14}" rx="16" ry="8" fill="#8b887a" stroke="#3a3a2c"/><ellipse cx="${wa}" cy="${wb-14}" rx="10" ry="5" fill="#2f3a3a"/></g>`]);
   it.sort((a,b)=>a[0]-b[0]);
