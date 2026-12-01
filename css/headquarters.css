@@ -825,3 +825,7 @@ body.hq .expedition-scene[data-depth-band=deep] .expedition-light-pool{filter:hu
  body.hq .expedition-lantern{bottom:19%}
  body.hq .expedition-foe{width:66%;height:96%;right:-2%}
 }
+
+/* Enemy SVG contains tiny silhouettes near x=520; crop to the actual artwork */
+body.hq .expedition-foe{width:48%;height:100%;right:0;bottom:0;overflow:visible}
+@media(max-width:600px){body.hq .expedition-foe{width:52%;height:100%;right:-1%}}
