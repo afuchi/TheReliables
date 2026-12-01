@@ -729,3 +729,60 @@ body.hq .expedition-scene.has-encounter .expedition-foe{animation:foe-emerge 1.4
  body.hq .expedition-cavern .cave-far,body.hq .expedition-cavern .cave-mid,body.hq .expedition-cavern .cave-stalactites,body.hq .expedition-parallax-back,body.hq .expedition-haze,body.hq .expedition-walker,body.hq .expedition-lantern,body.hq .expedition-foe{animation:none!important}
  body.hq .expedition-depth-track i{transition:none}
 }
+
+
+/* Personnel quarters: useful compact employee files, not oversized blank tiles */
+body.hq #ws .staff-roster-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 9px;padding:8px 10px;background:#c9b98f;border:1px solid #8c7f5b}
+body.hq #ws .staff-roster-head>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+body.hq #ws .staff-roster-head>div>b{font:400 1.15rem "Pirata One",Georgia,serif;color:#29291f}
+body.hq #ws .staff-roster-head>div>small{font:400 .82rem Alegreya,Georgia,serif;color:#514a36}
+body.hq #ws .staff-hire{display:inline-flex;flex-direction:row;align-items:center;gap:8px;flex:0 0 auto;min-height:34px;padding:5px 12px;background:#20241f;color:#e2d6b4;border:1px solid #7c5f1e;font:400 1rem "Pirata One",Georgia,serif}
+body.hq #ws .staff-hire span{font-size:1.2rem;color:#e6c77e}
+body.hq #ws .staff-hire:disabled{opacity:.45}
+body.hq #ws .roster.staff-roster{grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr))!important;gap:7px!important;margin:0!important;align-items:stretch}
+body.hq #ws .staff-file{min-width:0;padding:8px 9px 7px;background:linear-gradient(145deg,#e5d9b8,#cdbd95);border:1px solid #8c7f5b;border-left:4px solid #8c713e;box-shadow:inset 0 0 0 1px #f4e9cb;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:background .15s,border-color .15s}
+body.hq #ws .staff-file:hover,body.hq #ws .staff-file:focus-visible{background:#eee2c1;border-color:#5f512e;outline:1px solid #8c713e}
+body.hq #ws .staff-file.assigned{border-left-color:#66745a}
+body.hq #ws .staff-file-main{display:flex;align-items:center;gap:9px;min-width:0}
+body.hq #ws .staff-file-face{width:43px;height:49px;flex:0 0 43px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:linear-gradient(#b8a77e,#d9cba7);border:1px solid #9a8b66}
+body.hq #ws .staff-file-face svg{width:43px;height:58px;display:block}
+body.hq #ws .staff-file-identity{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+body.hq #ws .staff-file-identity>b{font:400 1.08rem/1.05 "Pirata One",Georgia,serif;color:#25251d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.hq #ws .staff-file-identity>span{font:400 .78rem Alegreya,Georgia,serif;color:#514a36}
+body.hq #ws .staff-file-identity>small{font:400 .76rem Alegreya,Georgia,serif;color:#5e633f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.hq #ws .staff-file-arrow{align-self:flex-start;color:#78633c;font-size:.95rem}
+body.hq #ws .staff-file-status{display:flex;align-items:center;gap:4px;min-height:16px;flex-wrap:wrap}
+body.hq #ws .staff-state{font:400 .72rem "Pirata One",Georgia,serif;color:#514a36;letter-spacing:.03em}
+body.hq #ws .staff-mark{font:normal 400 .62rem "Pirata One",Georgia,serif;padding:1px 4px;border:1px solid currentColor}
+body.hq #ws .staff-mark.injury{color:#8a3524}
+body.hq #ws .staff-mark.spec{color:#80601f}
+body.hq #ws .staff-mark.strain{color:#76518b}
+body.hq #ws .staff-file-vitals{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+body.hq #ws .staff-file-vitals>div{min-width:0}
+body.hq #ws .staff-file-vitals label{display:flex;justify-content:space-between;gap:4px;margin-bottom:3px;font:400 .68rem Alegreya,Georgia,serif;color:#514a36}
+body.hq #ws .staff-file-vitals label b{font:400 .72rem "Pirata One",Georgia,serif;color:#29291f}
+body.hq #ws .staff-file-vitals i{display:block;height:5px;background:#a89a76;border:1px solid #827656;overflow:hidden}
+body.hq #ws .staff-file-vitals i em{display:block;height:100%;background:#687b4d}
+body.hq #ws .staff-file-vitals>div:last-child i em{background:#9272a1}
+body.hq #hqtop .end-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:124px;padding:5px 10px;background:#cdbb8e;color:#29251b;border:3px double #806329;box-shadow:0 0 0 1px #20241f;font-family:"Pirata One",Georgia,serif;cursor:pointer}
+body.hq #hqtop .end-day>b{font-size:1.05rem;font-weight:400;line-height:1.1}
+body.hq #hqtop .end-day>small{font:400 .68rem/1.1 Alegreya,Georgia,serif;color:#51452d;white-space:nowrap}
+body.hq #hqtop .end-day:hover{background:#e2d2a9}
+body.hq #hqtop .cog{grid-column:4;grid-row:1}
+body.hq #hqtop .end-day{grid-column:3;grid-row:1}
+@media(max-width:900px){
+ body.hq #hqtop .end-day{grid-column:1/-1;grid-row:auto;justify-self:stretch;min-height:32px;flex-direction:row;gap:7px}
+ body.hq #hqtop .end-day>small{font-size:.72rem}
+ body.hq #hqtop .cog{grid-column:2;grid-row:1}
+}
+@media(max-width:600px){
+ body.hq #ws .roster.staff-roster{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+ body.hq #ws .staff-file{padding:6px;gap:5px}
+ body.hq #ws .staff-file-face{width:36px;height:42px;flex-basis:36px}
+ body.hq #ws .staff-file-face svg{width:36px;height:50px}
+ body.hq #ws .staff-file-identity>b{font-size:.98rem}
+ body.hq #ws .staff-file-vitals{gap:6px}
+ body.hq #ws .staff-file-vitals label{font-size:.63rem}
+ body.hq #ws .staff-roster-head{padding:6px;gap:6px}
+ body.hq #ws .staff-hire{padding:4px 8px;font-size:.92rem}
+}
