@@ -29,8 +29,9 @@ const applyYard=()=>{
 function runDepartmentClose(action){
   if(action==='personnel-close'){S.inspect=null;sfx('panelClose');render()}
   else if(action==='dept-close')closeDeptWin();
-  else if(action==='recruitment-close')toggleRecruitment();
-  else if(action==='favours-close')toggleFavours();
+  else if(action==='rep-close')closeRep();
+  else if(action==='recruitment-close'){S.recruitShop=false;W.b=null;sfx('panelClose');render()}
+  else if(action==='favours-close'){S.favourShop=false;W.b=null;sfx('panelClose');render()}
 }
 const setHov=id=>{if(id===hovId)return;hovId=id;applyYard()};
 const swipeClose=(el,cls,dir)=>{
