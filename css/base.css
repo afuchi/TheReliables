@@ -259,7 +259,7 @@ main{padding-bottom:30vh}
 
 .dust{animation:dr 7s ease-in-out infinite alternate}
 @keyframes dr{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
-.stage{width:100%;height:auto;display:block;background:var(--card);border:2px solid var(--line);border-radius:3px;margin:8px 0}
+.stage{width:100%;height:auto;display:block;background:#101713;border:2px solid #62563f;border-radius:3px;margin:8px 0}
 .lr{animation:lr .5s}@keyframes lr{40%{transform:translateX(70px)}}
 .ll{animation:ll .5s}@keyframes ll{40%{transform:translateX(-90px)}}
 .spark{transform-box:fill-box;transform-origin:center;animation:sp .6s forwards}
