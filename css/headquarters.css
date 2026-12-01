@@ -605,3 +605,28 @@ body:not([data-mode=yard]) #sidetab,body:not([data-mode=yard]) #sidedrawer{displ
 #sidedrawer .sdsec{margin:6px 0 6px;padding:0 0 3px;border-bottom:1px solid #3b4237;font:400 .7rem var(--mono)!important;letter-spacing:.16em;text-transform:uppercase;color:#D9BC6E}
 #sidedrawer .sdsec+.sdcrew{margin-top:0}
 #sidedrawer .sdsec:not(:first-child){margin-top:14px}
+/* Personnel department */
+body.hq #ws .pd-intro{margin:4px 0 10px;padding:8px 10px;border-left:3px solid var(--gold);background:rgba(185,154,89,.09);font-size:.92rem}
+body.hq #ws .pd-intro p{margin:3px 0 0}
+body.hq #ws .pd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:7px;margin:8px 0}
+body.hq #ws .pd-card{min-width:0;padding:8px;background:#E2D6B4;color:#29291f;border:1px solid #8C7F5B;border-left:3px solid var(--gold)}
+body.hq #ws .pd-worker{display:flex;align-items:center;gap:9px;min-width:0}
+body.hq #ws .pd-face{width:38px;height:48px;flex:0 0 38px;overflow:hidden}
+body.hq #ws .pd-face svg{width:38px;height:48px}
+body.hq #ws .pd-main{display:flex;flex-direction:column;min-width:0;gap:1px}
+body.hq #ws .pd-main>b,body.hq #ws .pd-card>b{font:400 1.15rem/1.1 "Pirata One",Georgia,serif}
+body.hq #ws .pd-main small,body.hq #ws .pd-card small{display:block;font-size:.78rem}
+body.hq #ws .pd-mood{color:#665b40;font-size:.72rem!important}
+body.hq #ws .pd-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+body.hq #ws .pd-action{flex:1 1 125px;min-width:0;padding:5px 7px;font-size:.82rem}
+body.hq #ws .pd-action small{display:block;font-size:.72rem}
+body.hq #ws .pd-duty{margin:5px 0}
+body.hq #ws .pd-duty-notes{margin-top:10px;padding:8px;border-top:1px solid var(--line);font-size:.82rem}
+body.hq #ws .pd-duty-notes p{margin:3px 0}
+body.hq #ws .pd-stats,body.hq #ws .pd-history{display:block;margin:5px 0;font-size:.78rem;color:#514b3c}
+body.hq #ws .pd-history{padding-left:7px;border-left:2px solid #a68b50}
+body.hq #ws .pd-pair{display:grid;grid-template-columns:1fr auto;gap:4px}
+body.hq #ws .pd-pair small{grid-column:1}
+body.hq #ws .pd-bond{grid-column:1/-1;height:5px;background:#c5b895}
+body.hq #ws .pd-bond i{display:block;height:100%;background:#7d8757}
+@media(max-width:600px){body.hq #ws .pd-list{grid-template-columns:1fr}body.hq #ws .pd-actions{display:grid;grid-template-columns:1fr 1fr}}
