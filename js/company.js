@@ -127,7 +127,7 @@ function logMsg(cur,trip){
 }
 function logMarkup(){
  const L=(S&&S.mlog)||[];
- return `<section class="msglog-sheet" role="region" aria-label="Company ticker history"><div id="msglog-list">${L.length?L.map(e=>`<p class="lg ${e.k==="T"?"trp":"crew"}"><b>${e.k==="T"?"Trip":"HQ"} · Day ${e.d}</b> ${e.t}</p>`).join(""):'<p class="tag">No notices have been received. This should not be interpreted as evidence that nothing happened.</p>'}</div></section>`;
+ return `<section class="msglog-sheet" role="region" aria-label="Company log"><div id="msglog-list">${L.length?L.map(e=>`<p class="lg ${e.k==="T"?"trp":"crew"}"><b>${e.k==="T"?"Trip":"HQ"} · Day ${e.d}</b> ${e.t}</p>`).join(""):'<p class="tag">No notices have been received. This should not be interpreted as evidence that nothing happened.</p>'}</div></section>`;
 }
 function toggleLog(){
  logOpen=!logOpen;
@@ -142,7 +142,7 @@ function dock(){
  const lastLog=(S.mlog||[]).slice(-1)[0];
  const resultKind=T&&T.resKind;
  const resultLabel=resultKind?`<span class="dlg-result-label ${resultKind}">${resultKind==="success"?"AGREED":resultKind==="partial"?"PARTIAL":resultKind==="damage"?"CREW HURT":resultKind==="fight"?"FIGHT": "FAILED"}</span>`:"";
- const notice=`<button class="dock-message" title="${logOpen?"Close":"Open"} ticker history" aria-expanded="${logOpen}" data-action="toggle-log"><b class="logtag">Ticker</b><span class="dock-last">${resultLabel}${lastLog?`${esc(lastLog.t.replace(/<[^>]*>/g,""))}`:"No notices yet. The company is enjoying a brief administrative silence."}</span></button>`;
+ const notice=`<button class="dock-message" title="${logOpen?"Close":"Open"} log" aria-expanded="${logOpen}" data-action="toggle-log"><b class="logtag">Log</b><span class="dock-last">${resultLabel}${lastLog?`${esc(lastLog.t.replace(/<[^>]*>/g,""))}`:"No notices yet. The company is enjoying a brief administrative silence."}</span></button>`;
  const deploy=(!S.trip&&S.screen==="base")?`<button class="b dock-deploy" data-action="deploy" ${S.sel.length?"":"disabled"}>↧ DEPLOY · ${S.sel.length}</button>`:"";
  const st=computeStanding(),maint=dailyMaintenanceCost();
  const status=`<div class="dock-company-status"><span><b>Standing</b> · Rank ${st.rank} — ${esc(st.title)} <i>(${esc(st.pressure)})</i></span><span><b>Forms R-19</b> · ${S.r19Forms||0}</span><span><b>Daily maintenance</b> · <strong class="d">${maint}g</strong></span></div>`;
