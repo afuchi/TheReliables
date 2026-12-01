@@ -86,7 +86,7 @@ function dossier(w){
  const cap=(ROLES[w.role].cap||0)+(S.sacks||0)+(hasSpec(w,"pack_mule")?2:0);
  const sp=specNames(w);
  const note=performance(w)[0];
- return `<small class="dos"><b>Personality:</b> ${esc(pdProfileText(w))}</small><small class="dos"><b>Morale:</b> ${pdMood(w)} · ${w.morale==null?70:w.morale}/100</small><small class="dos"><b>State:</b> ${panicState(w)} (stress ${w.st}/10)</small><small class="dos"><b>Loadout:</b> carries ${cap} crate${cap===1?"":"s"}${sp.length?" · "+esc(sp.join(", ")):" · no specialities yet"}</small><small class="dos"><b>Record:</b> ${w.trips||0} trip${(w.trips||0)===1?"":"s"} · ${w.earn||0}g earned · deepest ${w.best||0}</small><small class="dos"><i>Clerk's note: ${esc(note)}</i></small>`;
+ return `<small class="dos"><b>Personality:</b> ${esc(pdProfileText(w))}</small><small class="dos"><b>Morale:</b> ${pdMood(w)} · ${w.morale==null?70:w.morale}/100</small>${w.promoted?'<small class="dos"><b>Appointment:</b> Senior staff</small>':""}<small class="dos"><b>State:</b> ${panicState(w)} (stress ${w.st}/10)</small><small class="dos"><b>Loadout:</b> carries ${cap} crate${cap===1?"":"s"}${sp.length?" · "+esc(sp.join(", ")):" · no specialities yet"}</small><small class="dos"><b>Record:</b> ${w.trips||0} trip${(w.trips||0)===1?"":"s"} · ${w.earn||0}g earned · deepest ${w.best||0}</small><small class="dos"><i>Clerk's note: ${esc(note)}</i></small>`;
 }
 function statusTag(w,sel){
  if(w.st>=10)return "Refuses stairs";
