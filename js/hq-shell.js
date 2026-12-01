@@ -42,6 +42,12 @@ const syncDrawers=()=>{
 const syncDockH=()=>{const d=q('#dock');if(d)document.documentElement.style.setProperty('--dockH',(d.offsetHeight||44)+'px')};
 
 /* HQ controls use delegated actions so freshly rendered panels need no inline JS. */
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const el=e.target.closest('[data-action][role="button"]');
+  if(!el)return;
+  e.preventDefault();el.click();
+});
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-action]');
   if(!el)return;
