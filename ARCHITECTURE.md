@@ -18,7 +18,7 @@ They share the same page-level JavaScript environment. This is deliberate for th
 
 Keep these declarations in `core.js` so feature files do not silently become competing owners of global state. `world.js` owns world content and crew creation helpers, not the lifetime of the shared state variables.
 
-The current interface still relies on inline handlers. They call shared functions such as `render()`, `sfx()`, `tog()`, and `clash()`, and some handlers directly mutate `S`. Until those handlers are replaced with delegated event actions, these scripts must remain classic scripts in the documented order.
+The remaining game interface still relies on inline handlers. They call shared functions such as `render()`, `sfx()`, `tog()`, and `clash()`, and some handlers directly mutate `S`. The headquarters shell (`hq-shell.js`) is the first migrated area: its generated controls use `data-action` attributes handled by one delegated document listener. The isometric yard buildings also support Enter/Space activation. Continue this migration by feature area; do not convert the scripts to ES modules until the remaining inline handlers and global dependencies are addressed.
 
 ## Stylesheets
 
