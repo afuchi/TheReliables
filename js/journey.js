@@ -5,8 +5,7 @@ function go(){
   if(mx.length){S.sel=S.sel.filter(id=>!mx.some(w=>w.id==id));S.msg=`<span class="stamp">MAX STRESS</span> ${mx.map(w=>esc(w.name)).join(", ")} refuse${mx.length==1?"s":""} to deploy at 10/10 stress.`}}
  if(!S.sel.length){render();return}
  {const picked=S.sel.map(id=>S.crew.find(w=>w.id===id)).filter(Boolean);for(let i=0;i<picked.length;i++)for(let j=i+1;j<picked.length;j++){const key=pdEventPairKey(picked[i].id,picked[j].id);if(S.pdSeparations?.includes(key)){S.msg='<span class="stamp">CREW SEPARATION</span> '+esc(picked[i].name)+' and '+esc(picked[j].name)+' have been kept on separate crews. Choose one of them for this expedition.';render();return}}}
- if(S.oil<3&&S.oilDepartureAck!==`${S.day}:${S.oil}`){S.oilDeparturePrompt=true;render();return}
- S.oilDeparturePrompt=false;
+
  let ct=EXP_CONTRACTS.find(x=>x.id===S.selectedContract&&(!x.charter||S.charter)&&!offLock(x))||EXP_CONTRACTS[0];
  if(S.charter){
   ensureCharter();const m=ensureCharterMod(),tr=S.charterTier||0;
@@ -20,6 +19,8 @@ function go(){
  }
  const depotOil=(S.projects&&S.projects.depot)?1:0;
  const startOil=oil1(Math.max(2,S.oil-(S.contract==="Fuel Rationing"?1:0)+(ct.oilMod||0)+depotOil));
+ if(startOil<3&&S.oilDepartureAck!==`${S.day}:${S.oil}:${startOil}`){S.oilDepartureAmount=startOil;S.oilDeparturePrompt=true;render();return}
+ S.oilDeparturePrompt=false;
  S.trip={depth:1,crates:0,oil:startOil,rescueLead:S.sel.find(id=>S.crew.find(w=>w.id===id)?.rescueLead)||null,hit:[],party:[...S.sel],departed:S.sel.length,insured:!!S.insured,bounty:S.bounty||null,gv:Object.assign({},S.gearV||{}),deadStart:(S.dead||[]).length,injuryStart:S.sel.reduce((o,id)=>{const w=S.crew.find(x=>x.id===id);if(w)o[id]=w.inj||0;return o},{}),ev:null,dlg:null,res:"",lockedModes:{},lockedAbility:{},slipRisk:0,contained:0,contract:ct};
  S.insured=0;S.bounty=null;S.gearV=null;S.screen="trip";S.msg="";ev();
  const initSlip=checkStressSlips("go");
