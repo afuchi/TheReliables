@@ -944,3 +944,38 @@ body.hq .oil-depart-actions .b:hover{filter:brightness(1.18)}
 .staff-favour-prep small{opacity:.82;line-height:1.4}
 .staff-favour-prep .b{flex:0 0 auto;white-space:nowrap}
 @media(max-width:620px){.staff-favour-prep{align-items:stretch;flex-direction:column}.staff-favour-prep .b{width:100%}}
+
+/* Immediate encounter feedback: odds, negotiation outcomes and combat turn summaries */
+body.hq .dlg-odds{width:100%;margin:7px 0 2px}
+body.hq .dlg-odds-bar{display:flex;width:100%;height:9px;overflow:hidden;background:#5a5140;border:1px solid #786b4c}
+body.hq .dlg-odds-bar i{display:block;height:100%}
+body.hq .dlg-odds-success{background:#66804d}
+body.hq .dlg-odds-partial{background:#c19a48}
+body.hq .dlg-odds-fail{background:#a64d3e}
+body.hq .dlg-odds-key{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;margin-top:5px;font:400 .72rem var(--mono);color:#4a4733}
+body.hq .dlg-odds-key span{display:inline-flex;align-items:center;gap:4px}
+body.hq .dlg-odds-key i{display:inline-block;width:7px;height:7px;border-radius:50%}
+body.hq .success-dot{background:#66804d}
+body.hq .partial-dot{background:#c19a48}
+body.hq .fail-dot{background:#a64d3e}
+body.hq .encounter-feedback{display:flex;gap:14px;align-items:flex-start;margin:12px auto;padding:14px 16px;max-width:760px;background:#d9cba5;border:1px solid #8c7f5b;border-left:5px solid #66804d;text-align:left;box-shadow:0 3px 0 #8c7f5b55}
+body.hq .encounter-feedback.partial{border-left-color:#b48a36}
+body.hq .encounter-feedback.failure{border-left-color:#a64d3e}
+body.hq .feedback-mark{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border:2px solid currentColor;border-radius:50%;font:700 1.5rem var(--mono);color:#55703f}
+body.hq .encounter-feedback.partial .feedback-mark{color:#987022}
+body.hq .encounter-feedback.failure .feedback-mark{color:#95402f}
+body.hq .feedback-copy{min-width:0;flex:1}
+body.hq .feedback-copy>b{display:block;font:700 1.3rem var(--serif)}
+body.hq .feedback-copy p{margin:3px 0 0;line-height:1.35}
+body.hq .feedback-effects{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+body.hq .feedback-effects span{padding:3px 8px;background:#c4b58e;border:1px solid #a89a72;font:400 .76rem var(--mono)}
+body.hq .fight-round-result{margin:12px 0;padding:10px 12px;background:#d4c49b;border:1px solid #8c7f5b;border-top:3px solid #78643c;text-align:left}
+body.hq .fight-round-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px;font:400 .68rem var(--mono);letter-spacing:.08em;color:#65583a}
+body.hq .fight-round-heading b{color:#332d20}
+body.hq .fight-beat{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #b5a77f}
+body.hq .fight-beat>span{flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;background:#b9aa82;color:#29271e;font:700 1.05rem var(--mono)}
+body.hq .fight-beat p{margin:0;font:400 .98rem var(--serif);line-height:1.25}
+body.hq .fight-beat.foe>span{background:#a94f40;color:#fff0d9}
+body.hq .fight-beat.heal>span{background:#66804d;color:#fff0d9}
+body.hq .fight-beat.guard>span{background:#9c8756;color:#fff0d9}
+@media(max-width:600px){body.hq .dlg-odds-key{font-size:.66rem}body.hq .encounter-feedback{padding:11px;gap:10px}body.hq .feedback-mark{flex-basis:32px;width:32px;height:32px}body.hq .fight-round-result{padding:9px}}
