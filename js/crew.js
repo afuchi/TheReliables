@@ -23,7 +23,7 @@ function checkStressSlips(phase){
   }else if(w.role==="accountant"||w.role==="bureaucrat"){
    T.slipRisk=(T.slipRisk||0)+0.08;
    const other=P.find(x=>x.id!==w.id)||party().find(x=>x.id!==w.id);
-   if(other)other.st=Math.min(10,other.st+1);
+   if(other){other.st=Math.min(10,other.st+1);pdGrudge(other,w,"Resented "+w.name+" stopping to audit the crates during a dangerous moment.");}
    txt=`pauses mid-tunnel to audit the crates (+8% next danger${other?", +1 stress to "+other.name:""}).`;
   }else if(w.role==="scout"||w.role==="cutpurse"){
    if(phase==="deeper"){
