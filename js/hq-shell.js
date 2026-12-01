@@ -429,9 +429,9 @@ function skin(){
     let nt=q('#navtab');
     if(!nt){
       nt=document.createElement('button');nt.id='navtab';nt.type='button';nt.setAttribute('aria-label','Departments');
-      nt.onclick=()=>{document.body.classList.remove('sideopen');document.body.classList.toggle('navopen');sfx('paperClick')};
+      nt.addEventListener('click',()=>{document.body.classList.remove('sideopen');document.body.classList.toggle('navopen');sfx('paperClick')});
       Bd.appendChild(nt);
-      const sc=document.createElement('div');sc.id='navscrim';sc.onclick=()=>document.body.classList.remove('navopen','sideopen');Bd.appendChild(sc);
+      const sc=document.createElement('div');sc.id='navscrim';sc.addEventListener('click',()=>document.body.classList.remove('navopen','sideopen'));Bd.appendChild(sc);
     }
     nt.innerHTML='<span>Offices</span>';
     Bd.classList.toggle('dept-open',!!W.b);
@@ -439,7 +439,7 @@ function skin(){
     let st2=q('#sidetab'),sd=q('#sidedrawer');
     if(!st2){
       st2=document.createElement('button');st2.id='sidetab';st2.type='button';st2.setAttribute('aria-label','Crew and relations');
-      st2.onclick=()=>{document.body.classList.remove('navopen');document.body.classList.toggle('sideopen');sfx('paperClick')};
+      st2.addEventListener('click',()=>{document.body.classList.remove('navopen');document.body.classList.toggle('sideopen');sfx('paperClick')});
       Bd.appendChild(st2);
       sd=document.createElement('aside');sd.id='sidedrawer';Bd.appendChild(sd);
       swipeClose(sd,'sideopen',1);
