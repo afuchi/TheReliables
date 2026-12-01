@@ -57,6 +57,16 @@ function ev(){
  const eligible=e=>e.min<=T.depth&&(!e.zone||e.zone===S.round)&&(!e.zoneMin||S.round>=e.zoneMin)&&(!e.requires||!!S.story[e.requires])&&(!e.once||!S.storySeen.includes(e.n));
  let p=EV.filter(e=>eligible(e)&&!S.rec.includes(e.n));
  if(!p.length)p=EV.filter(e=>eligible(e));
+ // Story and zone restrictions can eventually exhaust the event pool. Always
+ // give the player a real encounter instead of silently leaving the cellar empty.
+ if(!p.length){
+  T.ev={n:"A passage choked with rubble",c:[
+   {t:"Clear a narrow route",y:"f",p:.25,g:1,h:1,s:1,ok:"The crew shifts the fallen stone and opens a workable passage.",no:"A loose slab shifts underfoot and the crew scrambles clear."},
+   {t:"Search for a service gap",y:"s",p:.35,g:1,h:1,s:1,ok:"A forgotten maintenance gap leads around the blockage.",no:"The gap narrows to nothing. The crew loses time finding its way back."},
+   {t:"Read the old work markings",y:"t",p:.3,g:1,h:1,s:1,ok:"The faded markings reveal a safe route through the old works.",no:"The markings are too worn to trust. The crew takes a wrong turn."}
+  ]};
+  return;
+ }
  const total=p.reduce((a,e)=>a+(e.weight||1),0);
  let r=Math.random()*total,e=p[p.length-1];
  for(const q of p){r-=q.weight||1;if(r<=0){e=q;break}}
