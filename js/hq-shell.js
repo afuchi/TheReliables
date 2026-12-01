@@ -12,11 +12,11 @@ const B=[
 ];
 const MENU={
   dispatch:[['contracts','Dispatch'],['records','Departure records']],
-  personnel:[['staff','Staff'],['work','Work'],['welfare','Welfare'],['records','People & history']],
+  personnel:[['staff','Staff'],['work','Work'],['records','People & history']],
   workshop:[['upgrades','Upgrades'],['projects','Projects'],['favours','"Staff favours"']],
   guild:[['guild','Standing & perks']],
   records:[['ledger','Company ledger'],['charter','Permanent Charter']],
-  clinic:[['clinic','Village Clinic']]
+  clinic:[['clinic','Welfare']]
 };
 const MAXC=()=>8+((S.projects&&S.projects.hq)?1:0);
 const clr=()=>{S.inspect=null;S.deptWin=null;S.favourShop=false;S.recruitShop=false};
@@ -184,7 +184,7 @@ function house(id,x,y,w,d,h,r,rf){
   const Wn=(a,b,z0,z1,face)=>face
     ?P([[a,f,z0],[b,f,z0],[b,f,z1],[a,f,z1]],'#E0A93C','#3a2616',1.2)
     :P([[e,a,z0],[e,b,z0],[e,b,z1],[e,a,z1]],'#E0A93C','#3a2616',1.2);
-  const frontWall=id==='workshop'?'#454943':'#E6DAB6',sideWall=id==='workshop'?'#555b53':'#CDBE97';
+  const frontWall=id==='workshop'?'#282e2a':'#E6DAB6',sideWall=id==='workshop'?'#353c36':'#CDBE97';
   let s=`<g class="bd" data-b="${id}" data-action="hq-go" data-value="${id}" role="button" tabindex="0">`;
   s+=P([[x,y,h],[e,y,h],[e,m,h+r],[x,m,h+r]],'#6f3f2e');
   s+=P([[e,y,0],[e,f,0],[e,f,h],[e,m,h+r],[e,y,h]],sideWall);
@@ -217,7 +217,7 @@ const HS=[
   ['workshop',8,2.5,4,3,2.2,1.6,'#96563D'],
   ['records',4,12,4,3,2,1.2,'#5E6E55'],
   ['dispatch',10.5,9.5,4,3,2.2,1.7,'#96563D'],
-  ['clinic',11.5,4.7,3,2.5,1.8,1.3,'#5E6E55']
+  ['clinic',11.5,4.7,3,2.5,1.8,1.3,'#A94338']
 ];
 const ANCH={};HS.forEach(h=>{ANCH[h[0]]=pt(h[1]+h[3]/2,h[2]+h[4]/2,h[5]+h[6]*.6)});
 let SCENE='';
@@ -234,7 +234,7 @@ function scene(){
   {const[a,b]=pt(8.9,8.1,0).map(Math.round);s+=`<g><ellipse cx="${a}" cy="${b-4}" rx="15" ry="7" fill="#6e7060" stroke="#34382d"/><ellipse cx="${a}" cy="${b-7}" rx="11" ry="4.5" fill="#3e514d" stroke="#9b947b"/><path d="M${a-14} ${b-5} v8 q14 7 28 0 v-8" fill="#777766" stroke="#34382d"/><path d="M${a-9} ${b-15} v-15 M${a+9} ${b-15} v-15 M${a-10} ${b-30} h20" stroke="#493827" stroke-width="2"/></g>`}
   for(const [x,y] of [[6.2,10.8],[9.8,7.2],[6.3,5.8],[11,12.2]]){const[a,b]=pt(x,y,.05).map(Math.round);s+=`<ellipse cx="${a}" cy="${b}" rx="2.8" ry="1.5" fill="#c1b18a" opacity=".8"/>`}
   const it=HS.map(h=>[h[1]+h[3]/2+h[2]+h[4]/2,house(...h)]);
-  {const h=HS.find(x=>x[0]==='clinic'),p=pt(h[1]+h[3]*.5,h[2]+h[4],h[5]*.72);it.push([h[1]+h[2]+h[3]+h[4]+.1,`<g><rect x="${Math.round(p[0]-5)}" y="${Math.round(p[1]-17)}" width="10" height="24" fill="#9b3a32" stroke="#2a1d14"/><rect x="${Math.round(p[0]-12)}" y="${Math.round(p[1]-10)}" width="24" height="10" fill="#9b3a32" stroke="#2a1d14"/></g>`])}
+
   it.push([4,tree(1.5,2.5)],[20,tree(14.5,6.5)],[27,tree(14.5,15)],[16,bush(2.4,6.2)],[22,bush(13.5,10.5)],[18,bush(5.1,14.4)],[16,lamp(5.4,8.2)],[23,lamp(11.9,12.8)],[16,barrel(9.4,7.6)],[19,barrel(4.9,11.3)],[16,fg(7,8,'#3f5a7a')],[17,fg(8.8,9.8,'#7a4a3a')]);
   const[wa,wb]=pt(7.6,9,0).map(Math.round);
   it.push([17.5,`<g><rect x="${wa-16}" y="${wb-14}" width="32" height="14" fill="#9a9684" stroke="#3a3a2c"/><ellipse cx="${wa}" cy="${wb-14}" rx="16" ry="8" fill="#8b887a" stroke="#3a3a2c"/><ellipse cx="${wa}" cy="${wb-14}" rx="10" ry="5" fill="#2f3a3a"/></g>`]);
@@ -420,7 +420,7 @@ function wsBody(b,t){
     }
   }else if(b==='personnel'){
     if(t==='staff'){
-      h=`<div class="staff-roster-head"><div><b>Employees · ${S.crew.length}/${MAXC()}</b><small>Select a file to inspect skills, condition and history.</small></div><button class="b staff-hire" data-action="hq-tab" data-value="recruit" ${S.crew.length>=MAXC()?"disabled":""}>Hire staff <span>＋</span></button></div><div class="roster staff-roster">${S.crew.map(staffQuarterCard).join('')}</div>`;
+      h=`<div class="staff-roster-head"><div><b>Employees · ${S.crew.length}/${MAXC()}</b><small>Select a file to inspect skills, condition and history.</small></div><button class="b staff-hire" data-action="hq-tab" data-value="recruit" ${S.crew.length>=MAXC()?"disabled":""}>Hire staff <span>＋</span></button></div><div class="roster staff-roster">${S.crew.map(staffQuarterCard).join('')}</div>${personnelDepartmentPanel('relationships')}`
       take('staff-issued equipment');
     }else if(t==='recruit'){h=recruitmentShop();}
     else{h=personnelDepartmentPanel(t);}
