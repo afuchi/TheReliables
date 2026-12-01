@@ -66,7 +66,7 @@ const amb=T=>{
  const P=party();
  const quickBonus=P.some(w=>hasSpec(w,"quick_escape"))?.12:0;
  const scoutRet=(S.retired||[]).some(r=>r.role==="scout")?.06:0;
- return Math.max(.03,Math.min(.6,.06*T.depth-.03*S.lamp+(T.oil<=0?.25:0)-quickBonus-scoutRet-(T.gv&&T.gv.lamp?.05:0)+ambExtra(T)));
+ return Math.max(.03,Math.min(.6,.06*T.depth-.03*S.lamp-.025*(S.maps||0)+(T.oil<=0?.25:0)-quickBonus-scoutRet-(T.gv&&T.gv.lamp?.05:0)+ambExtra(T)));
 };
 const xc=T=>Math.round((6*T.depth+2*T.crates)*(gS()>=3?.8:gS()<=-2?1.25:1)*((QUIRK[(T.contract||{}).id]||{}).xc||1));
 
