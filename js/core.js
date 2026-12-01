@@ -92,9 +92,9 @@ function caveDrip(){
 function syncExpeditionAmbience(enabled){
  enabled=!!enabled&&!mute;
  if(enabled===caveAmbienceOn)return;
- caveAmbienceOn=enabled;
  if(enabled){
   const ctx=ensureAudio();if(!ctx)return;
+  caveAmbienceOn=true;
   const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
   src.buffer=getNoise();src.loop=true;
   filter.type="lowpass";filter.frequency.value=380;filter.Q.value=0.55;
@@ -107,6 +107,7 @@ function syncExpeditionAmbience(enabled){
   if(caveDripTimer)clearTimeout(caveDripTimer);
   caveDripTimer=setTimeout(caveDrip,2600+Math.random()*2500);
  }else{
+  caveAmbienceOn=false;
   if(caveDripTimer)clearTimeout(caveDripTimer);caveDripTimer=null;
   if(caveAmbience&&ac){
    const a=caveAmbience,t=ac.currentTime;
