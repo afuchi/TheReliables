@@ -72,6 +72,7 @@ document.addEventListener('click',e=>{
     case 'continue-collections': continueCollections();break;
     case 'bank': bank(el.dataset.value);break;
     case 'return-company': S.screen='base';sfx('paperClick');render();break;
+    case 'open-department': window.openDeptWin(el.dataset.value);break;
     case 'toggle-favours': toggleFavours();break;
     case 'toggle-recruitment': toggleRecruitment();break;
     case 'go-deeper': deeper();break;
