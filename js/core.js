@@ -79,6 +79,44 @@ function burst(dur,vol=0.06,hp=400,lp=3200,delay=0){
  src.onended=()=>{activeVoices=Math.max(0,activeVoices-1)};
  src.start(t0,Math.random());src.stop(t0+d+0.02);
 }
+let caveAmbience=null,caveDripTimer=null,caveAmbienceOn=false;
+function caveDrip(){
+ if(!caveAmbienceOn||mute||!ac||!masterBus)return;
+ const t=ac.currentTime+0.02,o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();
+ o.type="sine";o.frequency.setValueAtTime(780+Math.random()*420,t);o.frequency.exponentialRampToValueAtTime(360+Math.random()*180,t+0.2);
+ f.type="lowpass";f.frequency.value=1500;
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.009,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+0.24);
+ o.connect(f);f.connect(g);g.connect(masterBus);o.start(t);o.stop(t+0.27);
+ caveDripTimer=setTimeout(caveDrip,5200+Math.random()*6200);
+}
+function syncExpeditionAmbience(enabled){
+ enabled=!!enabled&&!mute;
+ if(enabled===caveAmbienceOn)return;
+ caveAmbienceOn=enabled;
+ if(enabled){
+  const ctx=ensureAudio();if(!ctx)return;
+  const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+  src.buffer=getNoise();src.loop=true;
+  filter.type="lowpass";filter.frequency.value=380;filter.Q.value=0.55;
+  gain.gain.setValueAtTime(0.0001,ctx.currentTime);gain.gain.setTargetAtTime(0.012,ctx.currentTime,1.8);
+  src.connect(filter);filter.connect(gain);gain.connect(masterBus);src.start();
+  const rumble=ctx.createOscillator(),rg=ctx.createGain();
+  rumble.type="sine";rumble.frequency.value=48;rg.gain.setValueAtTime(0.0001,ctx.currentTime);rg.gain.setTargetAtTime(0.0045,ctx.currentTime,2.4);
+  rumble.connect(rg);rg.connect(masterBus);rumble.start();
+  caveAmbience={src,gain,rumble,rg};
+  if(caveDripTimer)clearTimeout(caveDripTimer);
+  caveDripTimer=setTimeout(caveDrip,2600+Math.random()*2500);
+ }else{
+  if(caveDripTimer)clearTimeout(caveDripTimer);caveDripTimer=null;
+  if(caveAmbience&&ac){
+   const a=caveAmbience,t=ac.currentTime;
+   a.gain.gain.cancelScheduledValues(t);a.gain.gain.setTargetAtTime(0.0001,t,0.18);
+   a.rg.gain.cancelScheduledValues(t);a.rg.gain.setTargetAtTime(0.0001,t,0.18);
+   try{a.src.stop(t+1);a.rumble.stop(t+1)}catch(e){}
+   caveAmbience=null;
+  }
+ }
+}
 function snd(f,d){tone(f,d||0.15,"triangle",0.06)}
 function setAudioVolume(value){
  audioVolume=Math.max(0,Math.min(1,Number(value)||0));
