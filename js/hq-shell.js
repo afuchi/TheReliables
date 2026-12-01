@@ -362,11 +362,6 @@ function partySummary(c){
   <div class="tgs">${tag('Talk',cov.talk,'Talk')}${tag('Fight',cov.fight,'Fight')}${tag('Sneak',cov.sneak,'Sneak')}${tag('Heal',cov.heal,'Heal')}<span class="tgn">Role and trait coverage. Hover a tag to see who provides it.</span></div>
   ${warn.length?`<ul class="warns">${warn.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>`;
 }
-function quickFill(c){
-  const btn=(k,label,tip,ids)=>`<button class="qb${ids&&ids.length&&sameSel(ids)?' on':''}" data-action="quick-fill" data-value="${k}" title="${esc(tip)}" ${k!=='clear'&&!(ids&&ids.length)?'disabled':''}>${label}</button>`;
-  const last=quickIds('last',c);
-  return `<div class="qf"><span class="qlabel">Quick fill</span>${btn('last','Last party','The crew you sent last time (those still fit to go)',last)}${btn('haul','Best haul','The three biggest carriers, healthiest first',quickIds('haul',c))}${btn('safe','Safest','Lowest stress and best health',quickIds('safe',c))}${btn('fit','Suggested for this contract','Best mix of capacity, healer, sneak, talk/fight cover and low danger for this contract',quickIds('fit',c))}${btn('clear','Clear','',[])}</div><p class="qnote">You can still pick by hand below. Suggested weighs the ${c.quota}-crate quota, a healer, someone who can sneak${(FOCUS[c.id]||{}).talk?', talkers':''}${(FOCUS[c.id]||{}).fight?', fighters':''} and danger reduction, and avoids strained or hurt crew.</p>`;
-}
 function contracts(){
   const av=avail(),base=av.find(x=>x.id===S.selectedContract)||av[0];
   if(!base)return '<p class="tag">No contracts are on the board.</p>';
