@@ -111,50 +111,29 @@ function render0(){
  const T=S.trip,P=party(),lf=Math.max(0,Math.min(1,T.oil/(8+2*S.lamp))),on=T.oil>0;
  const depthBand=T.depth>=10?"deep":T.depth>=5?"lower":"upper";
  const en=T.ev&&EN.test(T.ev.n)?(/rat|cultist|mannequin|choir|representatives/i.test(T.ev.n)?[520,560]:[540]).map(x=>foe(T.ev.n,x)).join(""):"";
- const walkers=P.map((w,i)=>`<div class="expedition-walker" style="--walker-i:${i}"><div class="expedition-walker-figure">${fig(w)}</div><span>${esc(w.name)}</span></div>`).join("");
- const sceneHtml=`<section class="expedition-scene ${T.ev?"has-encounter":""}" data-depth-band="${depthBand}" aria-label="The crew advancing through the underground cellars">
+ const partyArt=P.map((w,i)=>`<g transform="translate(${16+i*64},77) scale(1.3)"><g class="pidle${w.st>=6?" pj":""}" style="animation-delay:-${i*.45}s"><g>${fig(w).replace(/<svg[^>]*>|<\\/svg>/g,"")}</g></g></g>`).join("");
+ const sceneHtml=`<section class="expedition-scene" data-depth-band="${depthBand}" aria-label="The crew exploring the underground cellars">
   <div class="expedition-scene-heading"><span>THE CELLARS</span><b>DESCENT · ${String(T.depth).padStart(2,"0")}</b><span class="expedition-oil">LANTERN <i>${oil1(T.oil)}</i></span></div>
   <div class="expedition-art">
-   <svg class="expedition-cavern" viewBox="0 0 1000 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <svg class="stage expedition-stage" viewBox="0 0 600 170" role="img" aria-label="Crew exploring a cave">
     <defs>
-     <linearGradient id="caveSky" x2="0" y2="1"><stop stop-color="#151d1b"/><stop offset=".58" stop-color="#29332b"/><stop offset="1" stop-color="#4a4937"/></linearGradient>
-     <linearGradient id="caveFloor" x2="0" y2="1"><stop stop-color="#62543c"/><stop offset=".22" stop-color="#39382c"/><stop offset="1" stop-color="#171e1b"/></linearGradient>
-     <linearGradient id="caveLight" x2="0" y2="1"><stop stop-color="#f0b65a" stop-opacity=".08"/><stop offset="1" stop-color="#f0b65a" stop-opacity="0"/></linearGradient>
-     <radialGradient id="caveVignette"><stop offset=".42" stop-color="#080d0c" stop-opacity="0"/><stop offset="1" stop-color="#080d0c" stop-opacity=".78"/></radialGradient>
-     <pattern id="caveGrain" width="46" height="38" patternUnits="userSpaceOnUse"><path d="M4 8l9-3m15 19 8-2M9 33l5-2" stroke="#b3a17a" stroke-opacity=".12" stroke-width="1"/><circle cx="34" cy="7" r="1" fill="#d2c49c" opacity=".12"/></pattern>
+     <linearGradient id="expCave" x2="0" y2="1"><stop stop-color="#17201d"/><stop offset=".68" stop-color="#354035"/><stop offset="1" stop-color="#66553b"/></linearGradient>
+     <linearGradient id="expFloor" x2="0" y2="1"><stop stop-color="#756044"/><stop offset="1" stop-color="#292b23"/></linearGradient>
+     <radialGradient id="expLamp"><stop stop-color="#f8c56b" stop-opacity="${(.12+lf*.42).toFixed(2)}"/><stop offset="1" stop-color="#f8c56b" stop-opacity="0"/></radialGradient>
     </defs>
-    <rect width="1000" height="340" fill="url(#caveSky)"/>
-    <g class="cave-far"><path d="M0 0h1000v176l-62-23-54 25-74-35-71 34-88-46-70 44-87-33-83 41-84-30-82 32-76-24-69 27z" fill="#202a25"/>
-     <path d="M0 88l58 24 31-52 37 75 58-26 36 42 57-68 38 68 65-48 38 53 60-80 42 78 67-47 34 48 52-67 42 58 54-41 47 43 47-61 54 68 48-40 54 30v-95z" fill="#30382d" opacity=".76"/>
-     <g fill="#111a18" opacity=".68"><path d="M85 0h24l-8 78-8 30-7-31zM245 0h18l-7 54-6 28-7-29zM436 0h28l-8 72-7 22-7-24zM690 0h18l-4 60-8 30-8-28zM884 0h27l-8 66-8 23-8-28z"/></g>
-    </g>
-    <g class="cave-mid" fill="#3c4232" stroke="#202a23" stroke-width="5">
-     <path d="M0 0h1000v34q-80-16-120 44l-35 88-38-79q-31-68-104-55-64 8-91 88l-31 63-35-71q-29-58-92-51-70 9-91 86l-25 57-34-72q-26-57-89-48-61 9-82 74L0 202z"/>
-     <path d="M0 0h1000v22q-150 9-201 107l-28 67-29-77q-35-75-113-65-78 10-105 97l-20 53-30-75q-32-66-102-57-75 9-102 91l-25 60-31-72q-29-61-96-52-68 9-96 84L0 222z" fill="#2b342a" opacity=".65" stroke="none"/>
-    </g>
-    <g class="cave-ruins" fill="none" stroke="#74694b" stroke-width="8" opacity=".52">
-     <path d="M115 235v-70q0-80 68-80t68 80v70M126 235v-68q0-67 57-67t57 67v68" />
-     <path d="M690 222v-92q0-71 62-71t62 71v92M702 222v-91q0-57 50-57t50 57v91"/>
-     <path d="M0 239h1000" stroke-width="3" opacity=".45"/>
-    </g>
-    <g class="cave-stalactites" fill="#111a17"><path d="M160 0h20l-5 36-6 20-5-21zM300 0h15l-4 29-5 17-5-18zM560 0h24l-6 39-6 18-6-20zM790 0h17l-5 35-4 13-4-15zM950 0h22l-5 34-6 19-5-20z"/></g>
-    <path d="M0 236q105-24 202-6t190 0 196 8 205-7 207 6v103H0z" fill="url(#caveFloor)"/>
-    <path d="M0 264q160-25 300-5t290 4 410-8" fill="none" stroke="#9a8151" stroke-opacity=".38" stroke-width="3"/>
-    <g fill="#171f1b" stroke="#74694b" stroke-width="3"><path d="M0 286l46-32 28 11 19 35H0zM830 284l40-42 25 12 23 37zM930 291l30-26 40 14v27z"/><path d="M330 285l22-18 25 5 18 21zM610 293l28-20 25 4 18 20z"/></g>
-    <g fill="#9b8759" opacity=".35"><path d="M70 282q55-13 110 0-48 7-110 0zM420 300q62-18 128 0-64 8-128 0zM740 276q52-14 102 0-50 7-102 0z"/></g>
-    <g class="cave-props" stroke="#211f19" stroke-width="4" fill="#655238"><path d="M770 240v-48h72v48zM766 193h80l-8-10h-65zM777 204h58v28h-58z" /><path d="M790 204v28m15-28v28m15-28v28" stroke="#3b3021" stroke-width="3"/><path d="M90 251v-48h8v48m-15-43h22" fill="none" stroke="#5b5038" stroke-width="6"/></g>
-    <g class="cave-water" fill="#9baf9a" opacity=".28"><path d="M220 306q35-9 71 0-36 8-71 0zM540 280q28-7 55 0-27 7-55 0zM895 312q24-6 48 0-24 6-48 0z"/></g>
-    <rect width="1000" height="340" fill="url(#caveGrain)"/><rect width="1000" height="340" fill="url(#caveLight)"/><rect width="1000" height="340" fill="url(#caveVignette)"/>
+    <rect width="600" height="170" fill="url(#expCave)"/>
+    <path d="M0 0H600V27L574 18 550 34 525 21 500 37 472 17 450 31 422 14 398 36 370 17 344 31 318 13 292 34 264 16 238 33 210 14 185 30 157 12 130 34 104 17 80 31 54 13 28 30 0 18Z" fill="#101815" opacity=".92"/>
+    <path d="M0 112Q80 98 150 112T300 109T450 111T600 105V170H0Z" fill="url(#expFloor)"/>
+    <path d="M0 146H600" stroke="#9b8356" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M70 111L88 49 103 111M455 109L474 43 493 108" fill="none" stroke="#111a16" stroke-width="13" opacity=".75"/>
+    <ellipse cx="145" cy="104" rx="190" ry="115" fill="url(#expLamp)"/>
+    <g class="expedition-party">${partyArt}</g>
+    <path d="M0 160Q140 151 270 162T600 157" fill="none" stroke="#171e19" stroke-width="7" opacity=".8"/>
    </svg>
-   <div class="expedition-parallax expedition-parallax-back"></div><div class="expedition-haze"></div><div class="expedition-light-pool" style="--lamp-power:${lf}"></div>
-   <div class="expedition-walkers">${walkers}</div>
    <div class="expedition-lantern ${on?"lit":"unlit"}" style="--lamp-power:${lf}"><span></span></div>
-   ${en?`<svg class="expedition-foe" viewBox="490 0 120 60" preserveAspectRatio="none" aria-hidden="true">${en}</svg>`:""}
-   <div class="expedition-grain"></div>
   </div>
   <div class="expedition-scene-footer"><span>DEPTH ${T.depth}</span><div class="expedition-depth-track"><i style="width:${Math.max(3,Math.min(100,T.depth/maxD()*100))}%"></i></div><span>${Math.round(T.depth/maxD()*100)}% OF KNOWN DESCENT</span></div>
  </section>`;
-
 
  let body;
  if(T.cb){body=""}
