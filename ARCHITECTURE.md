@@ -70,6 +70,10 @@ The CSS files are linked in this order in `index.html`. Keep the order intact be
 `world.js` creates a persistent personality profile for every new hire. `company.js` backfills profiles for existing saves without replacing profiles already stored. `personnel-dept.js` defines six temperaments, preferred and disliked expedition approaches, and preferred headquarters duties. Steady employees recover stress faster and slip less often; ambitious employees gain more morale from preferred successes; gregarious employees build stronger bonds with like-minded colleagues; reserved employees react more sharply to disliked approaches; proud employees suffer more morale loss on failure and hold stronger grudges; adaptable employees have no disliked approach. Matching an employee to their preferred HQ duty improves daily morale, while a poor fit lowers it. `journey.js` applies morale and stress reactions to successful and failed choices, and uses shared preferences and temperament when building relationships. `crew.js` adjusts stress-slip likelihood by temperament. The existing role, role trait, quirk, speciality and XP systems remain separate. Personality data is stored on each crew member in the normal campaign save.
 
 
+## Village Clinic
+
+The Village Clinic is a separate yard building with one starting bed and three paid upgrades, increasing capacity to four beds. Patients are removed from expedition selection while admitted. Each completed expedition advances clinic treatment by one day; a clinic attendant adds +1 HP per day, while the Medical Infirmary project improves treatment further. Patients automatically leave when fully healed. Clinic state is stored in the campaign save.
+
 ## Personnel events
 
 `personnel-dept.js` maintains a persistent event queue and resolved-event history. Daily leave can generate transfer requests, promotion requests, formal recognition requests, workplace disputes, and friendship requests based on crew morale, seniority, service, and relationship scores. Management choices alter assignments, XP, morale, bonds, company costs, or deployment restrictions. Employees assigned to separate crews cannot be deployed together.
