@@ -108,13 +108,53 @@ function render0(){
   return;
  }
 
- const T=S.trip,P=party(),M=10,base=Math.max(0,T.depth-6),xs=i=>40+i*520/M;
- const lf=Math.max(0,Math.min(1,T.oil/(8+2*S.lamp))),on=T.oil>0;
- const lan=`<g transform="translate(6,2)"><circle cx="17" cy="30" r="${12+22*lf}" fill="#ffd36b" opacity="${on?.1+.22*lf:0}"/><path d="M11 14q6-10 12 0" stroke="var(--line)" stroke-width="2.5" fill="none"/><rect x="9" y="13" width="16" height="4" rx="1" fill="var(--line)"/><rect x="10" y="17" width="14" height="22" rx="3" fill="${on?"#3a2f1a":"#222"}" stroke="var(--line)" stroke-width="2"/>${on?`<ellipse cx="17" cy="${36-4*lf}" rx="${2+3*lf}" ry="${2+7*lf}" fill="#ffb43a"/><ellipse cx="17" cy="${37-3*lf}" rx="1.5" ry="${1+4*lf}" fill="#fff3b0"/>`:`<path d="M17 15q-4-6 0-10" stroke="#888" stroke-width="1.5" fill="none" opacity=".7"/>`}<rect x="9" y="39" width="16" height="3" rx="1" fill="var(--line)"/><text x="17" y="56" text-anchor="middle" font-size="12" fill="var(--gold)">${oil1(T.oil)}</text></g>`;
- const en=T.ev&&EN.test(T.ev.n)?(/\brat\b|cultist|mannequin|choir|representatives/i.test(T.ev.n)?[520,560]:[540]).map(x=>foe(T.ev.n,x)).join(""):"";
- let sv=`<svg class="track" viewBox="0 0 600 120" role="img" aria-label="Expedition depth ${T.depth}"><path d="M40 70H${xs(M)}" stroke="var(--line)" stroke-width="6"/>`;
- for(let i=0;i<=M;i++){sv+=`<circle cx="${xs(i)}" cy="70" r="11" fill="${base+i<=T.depth?"var(--gold)":"var(--card)"}" stroke="var(--line)" stroke-width="3" opacity="${Math.max(.3,1-i*.7/M)}"/><text x="${xs(i)}" y="108" text-anchor="middle" font-size="13" fill="var(--ink)" opacity="${Math.max(.3,1-i*.7/M)}">${base+i||"Top"}</text>`}
- sv+=`<g transform="translate(${xs(T.depth-base)-18},0) scale(.9)">${P.map((w,i)=>`<g transform="translate(${i*14-6},${i*2})">${fig(w).replace("<svg",'<svg x="0" y="0" width="40" height="56"').replace(/<svg[^>]*>|<\/svg>/g,"")}</g>`).join("")}</g>${en}<defs><radialGradient id="wg" gradientUnits="userSpaceOnUse" cx="${xs(T.depth-base)}" cy="60" r="${30+70*lf}"><stop offset="0" stop-color="#ffb43a" stop-opacity="${on?.28:0}"/><stop offset="1" stop-color="#ffb43a" stop-opacity="0"/></radialGradient><radialGradient id="lg" gradientUnits="userSpaceOnUse" cx="${xs(T.depth-base)}" cy="60" r="${60+190*lf}"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".93"/></radialGradient></defs><rect width="600" height="120" fill="url(#wg)"/>${[...Array(8)].map((_,i)=>`<circle class="dust" cx="${40+i*72}" cy="${20+(i*37)%80}" r="1.6" fill="#d8d2be" opacity=".4" style="animation-delay:-${i}s"/>`).join("")}<rect width="600" height="120" fill="url(#lg)"/>${lan}</svg>`;
+ const T=S.trip,P=party(),lf=Math.max(0,Math.min(1,T.oil/(8+2*S.lamp))),on=T.oil>0;
+ const depthBand=T.depth>=10?"deep":T.depth>=5?"lower":"upper";
+ const en=T.ev&&EN.test(T.ev.n)?(/rat|cultist|mannequin|choir|representatives/i.test(T.ev.n)?[520,560]:[540]).map(x=>foe(T.ev.n,x)).join(""):"";
+ const walkers=P.map((w,i)=>`<div class="expedition-walker" style="--walker-i:${i}"><div class="expedition-walker-figure">${fig(w)}</div><span>${esc(w.name)}</span></div>`).join("");
+ const sceneHtml=`<section class="expedition-scene ${T.ev?"has-encounter":""}" data-depth-band="${depthBand}" aria-label="The crew advancing through the underground cellars">
+  <div class="expedition-scene-heading"><span>THE CELLARS</span><b>DESCENT · ${String(T.depth).padStart(2,"0")}</b><span class="expedition-oil">LANTERN <i>${oil1(T.oil)}</i></span></div>
+  <div class="expedition-art">
+   <svg class="expedition-cavern" viewBox="0 0 1000 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+     <linearGradient id="caveSky" x2="0" y2="1"><stop stop-color="#151d1b"/><stop offset=".58" stop-color="#29332b"/><stop offset="1" stop-color="#4a4937"/></linearGradient>
+     <linearGradient id="caveFloor" x2="0" y2="1"><stop stop-color="#62543c"/><stop offset=".22" stop-color="#39382c"/><stop offset="1" stop-color="#171e1b"/></linearGradient>
+     <linearGradient id="caveLight" x2="0" y2="1"><stop stop-color="#f0b65a" stop-opacity=".08"/><stop offset="1" stop-color="#f0b65a" stop-opacity="0"/></linearGradient>
+     <radialGradient id="caveVignette"><stop offset=".42" stop-color="#080d0c" stop-opacity="0"/><stop offset="1" stop-color="#080d0c" stop-opacity=".78"/></radialGradient>
+     <pattern id="caveGrain" width="46" height="38" patternUnits="userSpaceOnUse"><path d="M4 8l9-3m15 19 8-2M9 33l5-2" stroke="#b3a17a" stroke-opacity=".12" stroke-width="1"/><circle cx="34" cy="7" r="1" fill="#d2c49c" opacity=".12"/></pattern>
+    </defs>
+    <rect width="1000" height="340" fill="url(#caveSky)"/>
+    <g class="cave-far"><path d="M0 0h1000v176l-62-23-54 25-74-35-71 34-88-46-70 44-87-33-83 41-84-30-82 32-76-24-69 27z" fill="#202a25"/>
+     <path d="M0 88l58 24 31-52 37 75 58-26 36 42 57-68 38 68 65-48 38 53 60-80 42 78 67-47 34 48 52-67 42 58 54-41 47 43 47-61 54 68 48-40 54 30v-95z" fill="#30382d" opacity=".76"/>
+     <g fill="#111a18" opacity=".68"><path d="M85 0h24l-8 78-8 30-7-31zM245 0h18l-7 54-6 28-7-29zM436 0h28l-8 72-7 22-7-24zM690 0h18l-4 60-8 30-8-28zM884 0h27l-8 66-8 23-8-28z"/></g>
+    </g>
+    <g class="cave-mid" fill="#3c4232" stroke="#202a23" stroke-width="5">
+     <path d="M0 0h1000v34q-80-16-120 44l-35 88-38-79q-31-68-104-55-64 8-91 88l-31 63-35-71q-29-58-92-51-70 9-91 86l-25 57-34-72q-26-57-89-48-61 9-82 74L0 202z"/>
+     <path d="M0 0h1000v22q-150 9-201 107l-28 67-29-77q-35-75-113-65-78 10-105 97l-20 53-30-75q-32-66-102-57-75 9-102 91l-25 60-31-72q-29-61-96-52-68 9-96 84L0 222z" fill="#2b342a" opacity=".65" stroke="none"/>
+    </g>
+    <g class="cave-ruins" fill="none" stroke="#74694b" stroke-width="8" opacity=".52">
+     <path d="M115 235v-70q0-80 68-80t68 80v70M126 235v-68q0-67 57-67t57 67v68" />
+     <path d="M690 222v-92q0-71 62-71t62 71v92M702 222v-91q0-57 50-57t50 57v91"/>
+     <path d="M0 239h1000" stroke-width="3" opacity=".45"/>
+    </g>
+    <g class="cave-stalactites" fill="#111a17"><path d="M160 0h20l-5 36-6 20-5-21zM300 0h15l-4 29-5 17-5-18zM560 0h24l-6 39-6 18-6-20zM790 0h17l-5 35-4 13-4-15zM950 0h22l-5 34-6 19-5-20z"/></g>
+    <path d="M0 236q105-24 202-6t190 0 196 8 205-7 207 6v103H0z" fill="url(#caveFloor)"/>
+    <path d="M0 264q160-25 300-5t290 4 410-8" fill="none" stroke="#9a8151" stroke-opacity=".38" stroke-width="3"/>
+    <g fill="#171f1b" stroke="#74694b" stroke-width="3"><path d="M0 286l46-32 28 11 19 35H0zM830 284l40-42 25 12 23 37zM930 291l30-26 40 14v27z"/><path d="M330 285l22-18 25 5 18 21zM610 293l28-20 25 4 18 20z"/></g>
+    <g fill="#9b8759" opacity=".35"><path d="M70 282q55-13 110 0-48 7-110 0zM420 300q62-18 128 0-64 8-128 0zM740 276q52-14 102 0-50 7-102 0z"/></g>
+    <g class="cave-props" stroke="#211f19" stroke-width="4" fill="#655238"><path d="M770 240v-48h72v48zM766 193h80l-8-10h-65zM777 204h58v28h-58z" /><path d="M790 204v28m15-28v28m15-28v28" stroke="#3b3021" stroke-width="3"/><path d="M90 251v-48h8v48m-15-43h22" fill="none" stroke="#5b5038" stroke-width="6"/></g>
+    <g class="cave-water" fill="#9baf9a" opacity=".28"><path d="M220 306q35-9 71 0-36 8-71 0zM540 280q28-7 55 0-27 7-55 0zM895 312q24-6 48 0-24 6-48 0z"/></g>
+    <rect width="1000" height="340" fill="url(#caveGrain)"/><rect width="1000" height="340" fill="url(#caveLight)"/><rect width="1000" height="340" fill="url(#caveVignette)"/>
+   </svg>
+   <div class="expedition-parallax expedition-parallax-back"></div><div class="expedition-haze"></div>
+   <div class="expedition-walkers">${walkers}</div>
+   <div class="expedition-lantern ${on?"lit":"unlit"}" style="--lamp-power:${lf}"><span></span></div>
+   ${en?`<svg class="expedition-foe" viewBox="0 0 600 100" aria-hidden="true">${en}</svg>`:""}
+   <div class="expedition-grain"></div>
+  </div>
+  <div class="expedition-scene-footer"><span>DEPTH ${T.depth}</span><div class="expedition-depth-track"><i style="width:${Math.max(3,Math.min(100,T.depth/maxD()*100))}%"></i></div><span>${Math.round(T.depth/maxD()*100)}% OF KNOWN DESCENT</span></div>
+ </section>`;
+
 
  let body;
  if(T.cb){body=""}
@@ -128,7 +168,7 @@ function render0(){
  const zinfo=`<p class="tag" style="margin:4px 0">Depth ${T.depth}${hz?" · hazard +"+Math.round(hz*100)+"% danger":""}${T.depth>=8?" · cargo draws ambushes":""}${qk?" · "+esc(qk.txt):""}</p>`;
  const nt=T.dlg?NPC_TEMPER[T.dlg.id]:null,reader=nt&&P.find(w=>w.role==="scout"||w.role==="auditor"||w.k==="sharp");
  const fieldRead=reader?`<p class="tag" style="margin:3px 0 7px"><b>Field note · ${esc(reader.name)}:</b> ${esc(nt.read)}</p>`:"";
- a.innerHTML=`<div class="opsgrid expedition-opsgrid">${P.map(opsCard).join("")}</div>`+zinfo+fieldRead+(unease?`<div class="field-warning"><b>Crew unease</b><br>${unease}</div>`:"")+sv+body;
+ a.innerHTML=`<div class="opsgrid expedition-opsgrid">${P.map(opsCard).join("")}</div>`+zinfo+fieldRead+(unease?`<div class="field-warning"><b>Crew unease</b><br>${unease}</div>`:"")+sceneHtml+body;
 
  if(T.cb){
   const B=T.cb;
