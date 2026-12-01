@@ -226,7 +226,8 @@ function personnelDepartmentPanel(tab){
   }).join('');
   return '<p class="pd-intro">Posts are permanent Headquarters jobs, not training sessions. Each post has one holder. For example, one employee can remain Quartermaster while another becomes Training Officer. Choose an employee, review the appointment shown on that post, then confirm it. Existing holders of other posts stay in place. Post-holders leave the expedition roster until released.</p><h3>Headquarters posts</h3><div class="pd-list">'+posts+'</div>'+training();
  }
- if(tab==="welfare")return care()+bonds();
+ if(tab==="relationships")return bonds();
+ if(tab==="welfare")return '<p class="pd-intro">Employee treatment and injury care are handled by the Village Clinic.</p>';
  if(tab==="records")return pdEventsPanel()+'<h3>Employment history</h3><p class="pd-intro">Service records, notable incidents, injuries and retirement status.</p><div class="pd-list">'+crew.map(w=>'<section class="pd-card">'+worker(w)+'<p class="pd-stats">'+(w.trips||0)+' expeditions · '+(w.earn||0)+'g · deepest '+(w.best||0)+' · '+(w.injuries||0)+' injuries</p>'+(w.bio||[]).slice(-4).reverse().map(x=>'<small class="pd-history">'+esc(x)+'</small>').join('')+(w.history||[]).slice(-3).reverse().map(x=>'<small>Day '+x.day+' · depth '+x.depth+' · '+x.crates+' crates · +'+x.earned+'g</small>').join('')+'</section>').join('')+'</div>'+(ret.length?'<h3>Retired staff</h3><div class="pd-list">'+ret.map(r=>'<section class="pd-card"><b>'+esc(r.name)+'</b><small>Retired '+esc(r.role)+' · Lv.'+r.level+' · '+(r.trips||0)+' expeditions</small><p>'+esc(r.benefitText||"Headquarters staff")+'</p></section>').join('')+'</div>':'<p>No retired employees yet. Retirement is available from Level 5 in their personnel file.');
  return "";
 }
