@@ -73,3 +73,8 @@ The CSS files are linked in this order in `index.html`. Keep the order intact be
 ## Personnel events
 
 `personnel-dept.js` maintains a persistent event queue and resolved-event history. Daily leave can generate transfer requests, promotion requests, formal recognition requests, workplace disputes, and friendship requests based on crew morale, seniority, service, and relationship scores. Management choices alter assignments, XP, morale, bonds, company costs, or deployment restrictions. Employees assigned to separate crews cannot be deployed together.
+
+ 
+## Management memory
+
+Personnel decisions are remembered by individual employees. Refused transfers, promotions and recognition can create temporary resentment that lowers morale during subsequent leave. Approved requests, mediation and supported friendships build temporary confidence in management. Formal recognition of a long-serving employee makes them a permanent company backbone, while their existing loyalty continues to support morale. The current standing and decision history are visible in each employee's personnel file.
