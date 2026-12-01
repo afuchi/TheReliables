@@ -1,11 +1,11 @@
 const OFFICIAL=["recovery","gov_sponsored","ch_commission"];
 const offLock=c=>{if(gS()>-2)S.reinstated=0;return rivalLocked(c)||(OFFICIAL.includes(c.id)&&gS()<=-2&&!S.reinstated)};
-const gS=()=>(S.rep&&S.rep.guildStanding)||0;
+const gS=()=>{const n=Number(S.rep&&S.rep.guildStanding);return Number.isFinite(n)?n:0};
 const gTier=n=>n>=4?"Board Fellow":n>=3?"Accredited":n>=2?"In Good Standing":n>=1?"Registered":n>=0?"Unregistered":n>=-1?"Warned":"Censured";
 const gMed=()=>gS()>=2?.85:1,cSur=()=>Math.round(45*gMed()),duesCost=()=>20+10*Math.max(0,gS());
 function guildAdvance(how){
  ensureRep();if(S.guildDay===S.day||gS()>=5)return;
- if(how==="gold"){const c=duesCost();if(S.gold<c)return;S.gold-=c;S.sp=(S.sp||0)+c}
+ if(how==="gold"){const c=duesCost();if(!Number.isFinite(c)||!Number.isFinite(Number(S.gold))||Number(S.gold)<c)return;S.gold=Number(S.gold)-c;S.sp=(Number(S.sp)||0)+c}
  else{if((S.r19Forms||0)<2)return;S.r19Forms-=2}
  S.guildDay=S.day;modRep("guildStanding",1);sfx("stamp");
  S.msg='<span class="stamp">GUILD</span> '+(how==="gold"?"Dues paid":"Two copies of Form R-19 filed")+'. Standing is now '+(gS()>0?"+":"")+gS()+' ('+gTier(gS())+').';render();
