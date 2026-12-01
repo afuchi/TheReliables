@@ -76,6 +76,7 @@ function rest(){
  S.gold=Math.max(0,S.gold-maint);
  S.sp=(S.sp||0)+maint;
  S.day++;
+ pdEventTick();
  if(S.day%2===0)generateRivalReport();
  computeStanding();
  S.msg=`The crew took a day of leave (paid ${maint}g daily upkeep).`;
