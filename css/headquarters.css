@@ -4637,12 +4637,3 @@ body.hq .expedition-log-effects span {
 .crew-notice .notice-icon{color:#963d32;border-color:#b77c6d;background:#f0d7ca}
 @media(max-width:650px){.company-notices{margin:10px 0 14px;padding:10px}.notices-heading{display:flex;flex-direction:column;gap:2px}.notices-grid{grid-template-columns:1fr}.notice-card{padding:9px}}
 
-
-/* Compact office shortcuts keep company systems inside their owning department. */
-#hqnav .office-nav-group{display:block;border-bottom:1px solid #3b4237}
-#hqnav .office-nav-group>.office-nav-main{width:100%;border-bottom:0!important}
-#hqnav .office-nav-shortcuts{display:flex;gap:6px;padding:0 10px 10px 14px}
-#hqnav .office-nav-shortcuts>button{flex:1;min-width:0;padding:6px 7px!important;border:1px solid #62583d!important;border-radius:3px!important;background:#292d24!important;color:#efe5c6!important}
-#hqnav .office-nav-shortcuts>button:hover{background:#3a3d2e!important;box-shadow:inset 0 0 0 1px var(--brass)}
-#hqnav .office-nav-shortcuts>button b{font:400 .9rem "Pirata One",Georgia,serif!important;white-space:nowrap}
-#hqnav .office-nav-shortcuts>button small{font-size:.67rem!important;line-height:1.2;color:#cfc4a0!important}
