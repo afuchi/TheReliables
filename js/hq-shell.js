@@ -1396,14 +1396,15 @@
       const favourAvailable = ITEMS.some(d => (S.pres || 0) >= d.rank);
       const activeProject = S.activeProject && MAJOR_PROJECTS.find(x => x.id === S.activeProject.id);
       const projectCount = MAJOR_PROJECTS.filter(p => S.projects && S.projects[p.id]).length;
+      const workshopInfo = [
+        activeProject ? `${activeProject.name} · ${dayWord(S.activeProject.daysLeft)} left` : `Projects ${projectCount}/${MAJOR_PROJECTS.length}`,
+        heldFavour ? "Favour ready" : favourAvailable ? "Favour available" : ""
+      ].filter(Boolean).join(" · ");
       q("#hqnav").innerHTML =
         '<div class="navhead">Departments</div>' +
-        B.map(b => {
-          const main = `<button class="office-nav-main ${W.b === b[0] ? "on" : ""}" data-action="nav-go" data-value="${b[0]}"><b>${b[2]}${b[0] === "personnel" && hotN ? `<em class="nbadge">${hotN}</em>` : ""}</b><small>${NI[b[0]]}</small></button>`;
-          if (b[0] !== "workshop") return main;
-          const links = `<div class="office-nav-shortcuts"><button data-action="hq-open-projects"><b>Projects</b><small>${activeProject ? `${esc(activeProject.name)} · ${dayWord(S.activeProject.daysLeft)} left` : `${projectCount}/${MAJOR_PROJECTS.length} completed`}</small></button>${heldFavour || favourAvailable ? `<button data-action="hq-open-favours"><b>"Staff favours"</b><small>${heldFavour ? "One favour ready" : "Choose one for next expedition"}</small></button>` : ""}</div>`;
-          return `<div class="office-nav-group">${main}${links}</div>`;
-        }).join("");
+        B.map(b =>
+          `<button class="${W.b === b[0] ? "on" : ""}" data-action="nav-go" data-value="${b[0]}"><b>${b[2]}${b[0] === "personnel" && hotN ? `<em class="nbadge">${hotN}</em>` : ""}</b><small>${b[0] === "workshop" ? workshopInfo : NI[b[0]]}</small></button>`
+        ).join("");
       let nt = q("#navtab");
       if (!nt) {
         nt = document.createElement("button");
