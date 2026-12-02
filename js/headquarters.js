@@ -259,7 +259,9 @@ function render0() {
   const crewHp = P.length
     ? Math.round((P.reduce((n, w) => n + Math.max(0, w.hp) / w.max, 0) / P.length) * 100)
     : 0;
-  const sceneHtml = `<div class="enemy-status expedition-status"><div class="enemy-status-top"><span>CREW CONDITION</span><strong>${crewHp}% · ${P.length} ON THE DESCENT</strong></div><div class="enemy-hp"><i style="width:${crewHp}%"></i></div></div>${stage({})}<div class="fight-crew">${P.map(w => `<div class="${w.hp <= 0 ? "down" : ""}"><b>${esc(w.name)}</b><div class="bar" title="HP"><i style="width:${(Math.max(0, w.hp) / w.max) * 100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100, w.st * 10)}%;background:#8a6ab8"></i></div><small>${Math.max(0, w.hp)}/${w.max} · stress ${w.st}/10</small></div>`).join("")}</div>`;
+  const field = expeditionFieldText(T),
+    remark = T.fieldRemark;
+  const sceneHtml = `<div class="enemy-status expedition-status"><div class="enemy-status-top"><span>CREW CONDITION</span><strong>${crewHp}% · ${P.length} ON THE DESCENT</strong></div><div class="enemy-hp"><i style="width:${crewHp}%"></i></div></div>${stage({})}<div class="expedition-atmosphere"><div class="expedition-place"><span>FIELD NOTES · ${esc(field.name)}</span><b>Depth ${T.depth}</b></div><p>${esc(field.detail)}</p>${remark ? `<blockquote><b>${esc(remark.name)}:</b> “${esc(remark.text)}”</blockquote>` : ""}</div><div class="fight-crew">${P.map(w => `<div class="${w.hp <= 0 ? "down" : ""}"><b>${esc(w.name)}</b><div class="bar" title="HP"><i style="width:${(Math.max(0, w.hp) / w.max) * 100}%;background:var(--blood)"></i></div><div class="bar" title="Stress"><i style="width:${Math.min(100, w.st * 10)}%;background:#8a6ab8"></i></div><small>${Math.max(0, w.hp)}/${w.max} · stress ${w.st}/10</small></div>`).join("")}</div>`;
 
   let body;
   if (T.cb) {
