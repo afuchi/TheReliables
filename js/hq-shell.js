@@ -163,6 +163,7 @@
         window.hqClose();
         break;
       case "hq-open-projects":
+        document.body.classList.remove("navopen");
         clr();
         W.b = "workshop";
         W.t.workshop = "projects";
@@ -171,6 +172,7 @@
         render();
         break;
       case "hq-open-favours":
+        document.body.classList.remove("navopen");
         clr();
         W.b = "workshop";
         W.t.workshop = "favours";
@@ -1400,7 +1402,7 @@
           n.remove();
       });
       q("#scene").innerHTML =
-        `<div class="eyebrow">Company grounds</div><h2>Headquarters</h2><p>${flavour()}</p>${companyNotices()}${yard()}<div class="yhint"><span class="hh">Hover a building to see its name. Click to enter.</span><span class="ht">Tap a building to enter, or open Offices on the left edge.</span></div>`;
+        `<div class="eyebrow">Company grounds</div><h2>Headquarters</h2><p>${flavour()}</p>${yard()}<div class="yhint"><span class="hh">Hover a building to see its name. Click to enter.</span><span class="ht">Tap a building to enter, or open Offices on the left edge.</span></div>`;
       applyYard();
       q("#ledger").innerHTML = desk();
       const NI = info(),
@@ -1410,7 +1412,7 @@
         B.map(
           b =>
             `<button class="${W.b === b[0] ? "on" : ""}" data-action="nav-go" data-value="${b[0]}"><b>${b[2]}${b[0] === "personnel" && hotN ? `<em class="nbadge">${hotN}</em>` : ""}</b><small>${NI[b[0]]}</small></button>`,
-        ).join("");
+        ).join("") + companyNotices();
       let nt = q("#navtab");
       if (!nt) {
         nt = document.createElement("button");
