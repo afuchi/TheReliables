@@ -1,13 +1,12 @@
 const JSEC = [
-  ["all", "Overview"],
-  ["clues", "Story Records"],
-  ["dlg", "Negotiation Minutes"],
-  ["rep", "Relations"],
-  ["rivals", "Rival Reports"],
-  ["retired", "Retired Staff"],
+  ["overview", "Overview"],
+  ["field", "Field reports"],
+  ["people", "People"],
   ["legacy", "Legacy"],
-  ["ach", "Commendations"],
 ];
+const JGROUP = {overview:["all"],field:["clues","dlg","rivals"],people:["rep","retired"],legacy:["legacy","ach"]};
+const JSUB = {clues:"Story records",dlg:"Negotiations",rivals:"Rival reports",rep:"Relationships",retired:"Retired staff",legacy:"Company history",ach:"Commendations"};
+const JDEFAULT = {overview:"all",field:"clues",people:"rep",legacy:"legacy"};
 const clueType = n => {
   const m = /^\[([^\]]+)\]/.exec(n || "");
   return m ? m[1].replace(/ Record$/, "").replace(/^Rival Company Report$/, "Rival") : "Story";
@@ -85,44 +84,38 @@ const dispatchPanel = () => {
 const journal = () => {
   ensureRep();
   const st = computeStanding();
-  let f = S.jFilter || "all";
-  if (!JSEC.some(x => x[0] === f)) f = "all";
+  let f = S.jFilter || "overview";
+  const groupOf = key => JSEC.some(([group]) => group === key) ? key : Object.keys(JGROUP).find(group => JGROUP[group].includes(key)) || "overview";
+  const group = groupOf(f);
+  const view = JGROUP[group].includes(f) ? f : JDEFAULT[group];
   const clues = (S.clues || []).slice().reverse();
   const dlgs = S.dialogueLog || [];
   const rivals = S.rivalReports || [];
   const retired = S.retired || [];
-  const counts = {
-    all: "",
-    clues: clues.length,
-    dlg: dlgs.length,
-    rep: "",
-    rivals: rivals.length,
-    retired: retired.length,
-    legacy: S.charter ? "" : "locked",
-    ach: Object.keys(ACH).filter(k => LIFE[k]).length + "/" + Object.keys(ACH).length,
-  };
-  const tabs = `<div class="jtabs">${JSEC.map(([k, n]) => `<button class="b filebtn ${f === k ? "on" : ""}" data-action="journal-tab" data-value="${k}">${n}${counts[k] !== "" ? " (" + counts[k] + ")" : ""}</button>`).join("")}</div>`;
+  const counts = {all:"",clues:clues.length,dlg:dlgs.length,rep:"",rivals:rivals.length,retired:retired.length,legacy:S.charter ? "" : "locked",ach:Object.keys(ACH).filter(k => LIFE[k]).length + "/" + Object.keys(ACH).length};
+  const tabs = `<div class="jtabs">${JSEC.map(([k,n]) => `<button class="b filebtn ${group === k ? "on" : ""}" data-action="journal-tab" data-value="${k}">${n}</button>`).join("")}</div>`;
+  const subTabs = group === "overview" ? "" : `<div class="archive-subtabs">${JGROUP[group].map(k => `<button class="b filebtn ${view === k ? "on" : ""}" data-action="journal-tab" data-value="${k}">${JSUB[k]}${counts[k] !== "" && counts[k] !== undefined ? " · " + counts[k] : ""}</button>`).join("")}</div>`;
   let body = "";
-  if (f === "all") {
+  if (view === "all") {
     const tile = (k, n, sub) =>
       `<button data-action="journal-tab" data-value="${k}"><small>${n}</small><b>${sub}</b></button>`;
     body =
       `<div class="jstat">${tile("clues", "Story Records", clues.length)}${tile("dlg", "Negotiation Minutes", dlgs.length)}${tile("rep", "Relations", REP_META.filter(m => (S.rep[m.k] || 0) !== 0).length + " active")}${tile("rivals", "Rival Reports", rivals.length)}${tile("retired", "Retired Staff", retired.length)}${tile("ach", "Commendations", counts.ach)}</div>` +
       `<h3 class="s">Latest story records</h3>${clues.length ? clues.slice(0, 3).map(storyEntry).join("") + (clues.length > 3 ? `<p style="text-align:center"><button class="b filebtn" data-action="journal-tab" data-value="clues">All ${clues.length} story records ›</button></p>` : "") : `<p>No story records recovered yet. The hole is keeping its own minutes.</p>`}` +
       `<h3 class="s">Latest negotiations</h3>${dlgs.length ? dlgs.slice(0, 3).map(dlgEntry).join("") + (dlgs.length > 3 ? `<p style="text-align:center"><button class="b filebtn" data-action="journal-tab" data-value="dlg">All ${dlgs.length} negotiation minutes ›</button></p>` : "") : `<p>No negotiations logged yet. Use Talk during an encounter to open dialogue.</p>`}`;
-  } else if (f === "clues") {
+  } else if (view === "clues") {
     body = `<div class="box" style="text-align:left"><h3>Recovered Story Records</h3>${clues.length ? jPaged("clues", clues, 8, storyEntry, x => clueType(x.n)) : `<p>No story records recovered yet. The hole is keeping its own minutes.</p>`}</div>`;
-  } else if (f === "dlg") {
+  } else if (view === "dlg") {
     body = `<div class="box" style="text-align:left"><h3>Dialogue &amp; Negotiation Minutes</h3>${dlgs.length ? jPaged("dlg", dlgs, 6, dlgEntry, d => d.tier || "Other") : `<p>No negotiations logged yet. Use Talk during an encounter to open dialogue.</p>`}</div>`;
-  } else if (f === "rep") {
+  } else if (view === "rep") {
     body = repBlock();
-  } else if (f === "rivals") {
+  } else if (view === "rivals") {
     body = `<div class="box" style="text-align:left"><h3>Rival Company Reports</h3>${rivals.length ? rivals.map(r => `<div class="rival-note"><b>${esc(r.outfit)}</b> <small>(Day ${r.day} · ${esc(r.zone)})</small><p style="margin:4px 0">${esc(r.text)}</p></div>`).join("") : `<p>No rival company dispatches filed yet. Rival outfits appear as expeditions and standing progress.</p>`}</div>`;
-  } else if (f === "retired") {
+  } else if (view === "retired") {
     body = `<div class="box" style="text-align:left"><h3>Retired Headquarters Staff</h3>${retired.length ? retired.map((r, idx) => `<div class="note"><b>${esc(r.name)}</b> — ${esc(r.role)} (Lv.${r.level}, ${r.trips} trips)<br><small>${esc(r.benefitText)}</small><div style="margin-top:6px"><button class="b filebtn" data-action="claim-retired-favour" data-index="${idx}" ${r.favourUsedDay === S.day ? "disabled" : ""}>${r.favourUsedDay === S.day ? "Favour claimed today" : "Request HQ favour"}</button></div></div>`).join("") : `<p>No crew members have retired to Headquarters yet. Level 5+ veterans may retire with 12g and 3 signed Form R-19 copies.</p>`}</div>`;
-  } else if (f === "legacy") {
+  } else if (view === "legacy") {
     body = legacyBlock();
-  } else if (f === "ach") {
+  } else if (view === "ach") {
     body = `<div class="box" style="text-align:left"><h3>Company commendations &amp; filed achievements</h3>${Object.keys(
       ACH,
     )
@@ -135,7 +128,7 @@ const journal = () => {
   }
   return `<div class="archive-display journal"><h2>Department of Records &amp; Correspondence</h2>
  <p class="tag">Company Standing: <b>Rank ${st.rank} — ${esc(st.title)}</b> (${esc(st.pressure)}) · Form R-19s: <b class="g">${S.r19Forms || 0}</b> · Daily Upkeep: <b class="d">${dailyMaintenanceCost()}g/day</b></p>
- ${tabs}${body}
+ ${tabs}${subTabs}${body}
  </div>`;
 };
 const recs = () => journal();
