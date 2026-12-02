@@ -445,11 +445,42 @@ function strangerChoice(kind) {
   T.ev = null;
   render();
 }
+function expeditionFieldText(T) {
+  const regions = [
+    ["The Leaky Cellar", "The brickwork sweats. Old shelving leans into the passage, and the air carries the smell of wet rope and something left too long in a cupboard."],
+    ["The Gut Mines", "The walls have been cut by tools much larger than the crew's. Rusted rails vanish beneath the rubble, and the stone keeps a low, hollow echo."],
+    ["The Bank’s Basement", "Bank fittings appear where no building should fit: numbered doors, brass labels and a service bell with no wire attached."],
+    ["The Original Works", "The masonry gives way to older stone. The marks here are not Bank issue, and several have been carefully chiselled out."],
+    ["The Unpaid City", "A street continues beyond the lantern's reach. Doorways stand open, windows glow faintly, and nobody seems to have paid the rent."],
+    ["The First Account", "The dark feels arranged rather than empty. Dust lies undisturbed except for a narrow path leading further in."],
+  ];
+  const region = regions[Math.max(0, Math.min(regions.length - 1, (S.round || 1) - 1))];
+  let detail = region[1];
+  if (T.depth >= 12) detail = "The dark seems to listen between each footstep. Familiar sounds return from the wrong direction.";
+  else if (T.depth >= 8) detail = "Water covers the floor and reflects the lantern in broken strips. Something moves beneath the surface, keeping pace.";
+  else if (T.depth >= 5) detail = "The ceiling presses low. The crew has to duck beneath old supports, and the lantern throws long, cramped shadows.";
+  return { name: region[0], detail };
+}
+function setExpeditionRemark(T, P) {
+  T.fieldRemark = "";
+  if (!P.length || Math.random() > 0.32) return;
+  const w = pick(P);
+  const lines = {
+    scout: ["Those marks are newer than the dust. Someone's been through here.", "There's a second passage. I'm not saying where it goes."],
+    hauler: ["If the ceiling comes down, I'm billing the company for the shovel.", "This place was built by someone who hated carrying things."],
+    lamplighter: ["Keep the lamp clear. The shadows are getting ideas.", "Oil's burning clean. The air isn't."],
+    medic: ["Nobody touch the water. I don't care how thirsty you are.", "If that noise starts following us, tell me before it gets close."],
+    accountant: ["The stonework predates the Bank. The Bank will dispute the invoice.", "I found a date on the wall. It is not a date the Bank recognises."],
+  };
+  const pool = lines[w.role] || ["I don't like how quiet it gets between the drips.", "Keep moving. Standing still makes this place feel smaller."];
+  T.fieldRemark = { name: w.name, text: pick(pool) };
+}
 function deeperStep() {
   const T = S.trip;
   if (T.depth >= maxD() || T.stopWorkDepth === T.depth) return;
   T.depth++;
   S.deep = Math.max(S.deep, T.depth);
+  setExpeditionRemark(T, party());
   if (T.depth >= 10) A("d10");
   if (T.depth >= 10 && T.oil <= 1) A("noturn");
   if (T.depth >= 20) A("d20");
