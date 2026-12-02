@@ -38,6 +38,7 @@
     guild: [["guild", "Standing & perks"]],
     records: [
       ["ledger", "Company ledger"],
+      ["memorial", "Memorial"],
       ["charter", "Permanent Charter"],
     ],
     clinic: [["clinic", "Welfare"]],
@@ -1293,7 +1294,7 @@
     } else if (b === "guild") {
       h = guildPanel();
     } else {
-      h = t === "charter" ? charterPanel() : journal() + grave();
+      h = t === "charter" ? charterPanel() : t === "memorial" ? grave() : journal();
     }
     return { h, N };
   }
@@ -1316,7 +1317,7 @@
       const aliases = {
         crew: "staff",
         recovery: "welfare",
-        relations: "welfare",
+        relations: "staff",
         training: "work",
         assign: "work",
         events: "records",
