@@ -112,7 +112,7 @@ const ARCH = {
     note: "Attacks if approached, but can be bought off or distracted.",
   },
   rival: { label: "Rival contractors", note: "They can bargain, compete or fight." },
-  lost: { label: "Lost expedition member", note: "Can be heard out for information and supplies." },
+  lost: { label: "Lost expedition member", note: "Can be heard out, escorted to safety, or robbed." },
   official: {
     label: "Underground officials",
     note: "Want documents, fees and proof of authorisation.",
@@ -239,6 +239,47 @@ function takeDeal() {
   sfx("paperwork");
   render();
 }
+function lostMemberChoice(kind) {
+  const T = S.trip;
+  if (!T || !T.ev || archetypeOf(T.ev.n) !== "lost") return;
+  const P = party();
+  let out = "";
+  if (kind === "rescue") {
+    if (T.oil < 1) return;
+    T.oil = oil1(T.oil - 1);
+    modRep("settlements", 2);
+    P.forEach(w => (w.st = Math.max(0, w.st - 1)));
+    out = "You spend an extra measure of lamp oil guiding the lost worker back towards the upper passage. They make it out safely. Word of the rescue reaches the settlement; the crew returns a little less burdened.";
+    sfx("stamp");
+  } else if (kind === "rob") {
+    let loot;
+    if (T.crates < cap()) {
+      T.crates++;
+      loot = "You take their salvage and secure +1 crate.";
+    } else {
+      const g = 8 + T.depth * 2;
+      S.gold += g;
+      S.total += g;
+      loot = "With no room for another crate, you take their coins instead: +" + g + "g.";
+    }
+    P.forEach(w => (w.st = Math.min(10, w.st + 1)));
+    modRep("settlements", -2);
+    out = loot + " The worker is left behind. The crew is quieter afterwards, though nobody suggests putting that in the report.";
+    sfx("paperClick");
+  } else {
+    return;
+  }
+  S.clues.push({
+    n: "[Field Record] " + T.ev.n,
+    detail: out,
+    day: S.day,
+    zone: ZONES[S.round - 1],
+  });
+  if (S.clues.length > 40) S.clues.shift();
+  T.ev = null;
+  T.res = out;
+  render();
+}
 const choiceBtn = (c, i) => {
   const T = S.trip,
     lk = T.lockedModes && T.lockedModes[c.y],
@@ -310,8 +351,9 @@ function encounterPanel(T, P) {
       : `<button class="b" data-action="take-deal" ${aff ? "" : "disabled"}><span>📜 ${esc(dl.t)}</span><small>Cost: ${buttonResources(dp.cost)}. Guaranteed passage, no combat.${dp.gain.length ? " Also: " + esc(dp.gain.join(", ")) + "." : ""}${aff ? "" : " You cannot afford this."}</small></button>`;
   const fight = `<button class="b" data-action="${fi >= 0 ? "encounter-choice" : "fight-event"}" ${fi >= 0 ? `data-index="${fi}"` : ""} ${lock("f") ? "disabled" : ""}><span>🗡️ Fight</span><small>${danger} danger. Usually 2 to 4 rounds. Cost: HP, stress, possible injury. Possible reward: salvage, supplies, intelligence, reputation.</small></button>`;
   const ret = `<button class="b" data-action="retreat-event"><span>↩️ Retreat</span><small>${esc(retreatText(T))}</small></button>`;
+  const lostActions = arch === "lost" ? `<button class="b" data-action="lost-member-choice" data-value="rescue" ${T.oil >= 1 ? "" : "disabled"}><span>🕯️ Escort them to safety</span><small>Costs 1 oil. +2 settlement standing and −1 stress for the crew.${T.oil >= 1 ? "" : " Not enough oil."}</small></button><button class="b" data-action="lost-member-choice" data-value="rob"><span>🪙 Rob them</span><small>Take +1 crate, or ${8 + T.depth * 2}g if cargo is full. −2 settlement standing and +1 crew stress.</small></button>` : "";
   const others = ev.c.map((c, i) => ({ c, i })).filter(x => x.i !== fi && x.i !== di);
-  return `<div class="box"><h2>${esc(ev.n)}</h2><p class="tag"><b>${esc(A.label)}.</b> ${esc(A.note)}</p><div class="row expedition-actions">${neg}${fight}${ret}</div>${others.length ? `<p class="tag">Other approaches</p>${others.map(x => choiceBtn(x.c, x.i)).join("")}` : ""}</div>`;
+  return `<div class="box"><h2>${esc(ev.n)}</h2><p class="tag"><b>${esc(A.label)}.</b> ${esc(A.note)}</p><div class="row expedition-actions">${neg}${lostActions}${fight}${ret}</div>${others.length ? `<p class="tag">Other approaches</p>${others.map(x => choiceBtn(x.c, x.i)).join("")}` : ""}</div>`;
 }
 
 /* Combat rewards: an opportunity, not a loot dispenser */
