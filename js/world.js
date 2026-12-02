@@ -273,6 +273,16 @@ const MEMO = [
   ],
   FIN =
     "At the bottom of the First Account you find Mr Gripe’s office, the First Receiver, and the Master Ledger. Its first entry predates the Bank. Its final entry is waiting for your signature. The loan is paid. The Bank now holds the deed to your name. The Reliables are promoted to Collections.";
+const bankStoryReply = () => {
+  const story = (S && S.story) || {};
+  if (story.final_account)
+    return "Supplemental instruction: Reports that the First Account has accepted a signature are not to be circulated. The Bank does not recognise the First Account's authority to accept signatures on its behalf. Please do not send a copy.";
+  if (story.gripe_office)
+    return "Supplemental instruction: Mr Gripe's office is not part of the current premises. The deed reportedly found there is an obsolete instrument and should not be copied. Mr Gripe remains classified as a historical cost.";
+  if (story.receiver_met)
+    return "Supplemental instruction: The First Receiver is not a current employee, department, or recognised point of contact. Staff are not to accept instructions from an empty chair.";
+  return "";
+};
 const finalText = () =>
   S.story && S.story.final_account
     ? FIN
