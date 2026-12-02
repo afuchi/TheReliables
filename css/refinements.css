@@ -1,138 +1,546 @@
 /* v3.8: keep the original palette; remove the nested-card look. */
 /* Main sections remain legible, but their contents should flow like a game page, not a dashboard. */
-.box{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:0!important;border-radius:0!important;box-shadow:none!important;padding:7px 2px!important;margin:9px 0!important}
-.box .box{border:0!important;padding:3px 0!important;margin:5px 0!important}
-.dispatch-panel{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:7px 2px!important}
-.dispatch-head{border-bottom:1px dashed var(--line)!important}
+.box {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  border-bottom: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 7px 2px !important;
+  margin: 9px 0 !important;
+}
+.box .box {
+  border: 0 !important;
+  padding: 3px 0 !important;
+  margin: 5px 0 !important;
+}
+.dispatch-panel {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 7px 2px !important;
+}
+.dispatch-head {
+  border-bottom: 1px dashed var(--line) !important;
+}
 /* Crew retain identity and portraits, but lose the little picture-frame around every person. */
-#crew .w{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px dashed var(--line)!important;border-radius:0!important;box-shadow:none!important}
-#crew .w.sel{border-top:2px solid var(--gold)!important;border-bottom:2px solid var(--gold)!important;box-shadow:none!important;background:color-mix(in srgb,var(--gold) 6%,transparent)!important}
+#crew .w {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  border-bottom: 1px dashed var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#crew .w.sel {
+  border-top: 2px solid var(--gold) !important;
+  border-bottom: 2px solid var(--gold) !important;
+  box-shadow: none !important;
+  background: color-mix(in srgb, var(--gold) 6%, transparent) !important;
+}
 /* Operations choices read as a roster, not a grid of tiles. */
-.opc{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px dashed var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:5px 3px!important}
-.opc.sel{background:color-mix(in srgb,var(--gold) 7%,transparent)!important;border-color:var(--gold)!important;box-shadow:none!important}
+.opc {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  border-bottom: 1px dashed var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 5px 3px !important;
+}
+.opc.sel {
+  background: color-mix(in srgb, var(--gold) 7%, transparent) !important;
+  border-color: var(--gold) !important;
+  box-shadow: none !important;
+}
 /* Secondary information is separated by typography and rules, not nested frames. */
-.spec-box,.proj-card,.recruit-card,.dlgbox,.jent,.jstat button{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important}
-.spec-box{border-top:1px dashed var(--gold)!important;padding:6px 2px!important}
-.proj-card,.recruit-card{padding:7px 2px!important}
-.dlgbox{border-left:0!important;border-bottom:1px dashed var(--line)!important;padding:7px 2px!important}
-.jent{border-bottom:1px dashed var(--line)!important;margin:5px 0!important}
-.jent .jbody{padding:2px 5px 8px!important}
-.jstat button{border-bottom:1px dashed var(--line)!important;padding:5px 3px!important}
+.spec-box,
+.proj-card,
+.recruit-card,
+.dlgbox,
+.jent,
+.jstat button {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.spec-box {
+  border-top: 1px dashed var(--gold) !important;
+  padding: 6px 2px !important;
+}
+.proj-card,
+.recruit-card {
+  padding: 7px 2px !important;
+}
+.dlgbox {
+  border-left: 0 !important;
+  border-bottom: 1px dashed var(--line) !important;
+  padding: 7px 2px !important;
+}
+.jent {
+  border-bottom: 1px dashed var(--line) !important;
+  margin: 5px 0 !important;
+}
+.jent .jbody {
+  padding: 2px 5px 8px !important;
+}
+.jstat button {
+  border-bottom: 1px dashed var(--line) !important;
+  padding: 5px 3px !important;
+}
 /* Keep actual choices and action buttons tactile and obvious. */
-button.b{border-radius:2px}
-.contract-opt.b{border-width:1px!important;border-radius:2px!important}
-.repcard{background:transparent!important;border:0!important;border-bottom:1px dashed var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:6px 2px!important}
+button.b {
+  border-radius: 2px;
+}
+.contract-opt.b {
+  border-width: 1px !important;
+  border-radius: 2px !important;
+}
+.repcard {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px dashed var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 6px 2px !important;
+}
 
 /* v4.6: bring the three Company Offices back onto one visual system. */
-.department-window .box{background:transparent!important;border:0!important;padding:4px 1px!important;margin:4px 0!important;box-shadow:none!important}
-.department-window .box>h3{color:var(--ink)!important;margin:5px 0 3px!important}
-.department-window .box p{margin:4px 0 7px}
-.department-window .row{display:flex;flex-wrap:wrap;gap:6px!important;margin:6px 0!important}
-.department-window .row>.b,
-.department-window .row>.b.up,
-.department-window .shop-option.b{flex:1 1 175px!important;min-width:0!important;min-height:54px!important;height:auto!important;padding:6px 8px!important;gap:3px!important;border:1px solid color-mix(in srgb,var(--ink) 72%,var(--gold))!important;border-bottom:2px solid color-mix(in srgb,var(--ink) 72%,var(--gold))!important;border-radius:2px!important;background:color-mix(in srgb,var(--card) 72%,transparent)!important;color:var(--ink)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)!important}
-.department-window .row>.b:hover:not(:disabled),
-.department-window .shop-option.b:hover:not(:disabled){background:var(--btn)!important;color:var(--btnink)!important}
-.department-window .row>.b:disabled,
-.department-window .shop-option.b:disabled{opacity:.48}
-.department-window .row>.b b,
-.department-window .shop-option.b b{font-size:.94rem;line-height:1.15}
-.department-window .row>.b small,
-.department-window .shop-option.b small{font-size:.75rem!important;line-height:1.18!important}
-.department-window .item-picture{font-size:1.45rem!important;line-height:1!important;margin:0 auto 2px!important}
-.department-window .recruit-grid{gap:7px!important;margin:6px 0!important}
-.department-window .recruit-card{display:flex;flex-direction:column;gap:5px!important;padding:6px 7px!important;margin:0!important;background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px dashed var(--line)!important;border-radius:0!important;box-shadow:none!important}
-.department-window .recruit-card .w{width:100%;flex:1 1 auto;background:transparent!important;border:0!important;box-shadow:none!important;padding:3px!important}
-.department-window .recruit-card .shop-option.b{flex:0 0 auto!important;width:100%!important;min-height:52px!important}
-.department-window .recruit-tier{font-size:.68rem!important}
-.department-window .guild-shortcut,.department-window .guild-shortcut *{color:inherit}
-.department-window .lg{margin:4px 0!important}
-@media(max-width:520px){.department-window .row>.b,.department-window .shop-option.b{flex-basis:145px!important;min-height:50px!important}}
+.department-window .box {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 4px 1px !important;
+  margin: 4px 0 !important;
+  box-shadow: none !important;
+}
+.department-window .box > h3 {
+  color: var(--ink) !important;
+  margin: 5px 0 3px !important;
+}
+.department-window .box p {
+  margin: 4px 0 7px;
+}
+.department-window .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px !important;
+  margin: 6px 0 !important;
+}
+.department-window .row > .b,
+.department-window .row > .b.up,
+.department-window .shop-option.b {
+  flex: 1 1 175px !important;
+  min-width: 0 !important;
+  min-height: 54px !important;
+  height: auto !important;
+  padding: 6px 8px !important;
+  gap: 3px !important;
+  border: 1px solid color-mix(in srgb, var(--ink) 72%, var(--gold)) !important;
+  border-bottom: 2px solid color-mix(in srgb, var(--ink) 72%, var(--gold)) !important;
+  border-radius: 2px !important;
+  background: color-mix(in srgb, var(--card) 72%, transparent) !important;
+  color: var(--ink) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+.department-window .row > .b:hover:not(:disabled),
+.department-window .shop-option.b:hover:not(:disabled) {
+  background: var(--btn) !important;
+  color: var(--btnink) !important;
+}
+.department-window .row > .b:disabled,
+.department-window .shop-option.b:disabled {
+  opacity: 0.48;
+}
+.department-window .row > .b b,
+.department-window .shop-option.b b {
+  font-size: 0.94rem;
+  line-height: 1.15;
+}
+.department-window .row > .b small,
+.department-window .shop-option.b small {
+  font-size: 0.75rem !important;
+  line-height: 1.18 !important;
+}
+.department-window .item-picture {
+  font-size: 1.45rem !important;
+  line-height: 1 !important;
+  margin: 0 auto 2px !important;
+}
+.department-window .recruit-grid {
+  gap: 7px !important;
+  margin: 6px 0 !important;
+}
+.department-window .recruit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px !important;
+  padding: 6px 7px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  border-bottom: 1px dashed var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.department-window .recruit-card .w {
+  width: 100%;
+  flex: 1 1 auto;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 3px !important;
+}
+.department-window .recruit-card .shop-option.b {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-height: 52px !important;
+}
+.department-window .recruit-tier {
+  font-size: 0.68rem !important;
+}
+.department-window .guild-shortcut,
+.department-window .guild-shortcut * {
+  color: inherit;
+}
+.department-window .lg {
+  margin: 4px 0 !important;
+}
+@media (max-width: 520px) {
+  .department-window .row > .b,
+  .department-window .shop-option.b {
+    flex-basis: 145px !important;
+    min-height: 50px !important;
+  }
+}
 
 /* v5.0: reclaim mobile height across the game; keep department identity inside its title bar. */
-.department-window>.department-header{gap:5px;padding:5px 9px!important}
-.department-identity-mark{flex-basis:48px;width:48px;height:42px;border:0;border-left:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 7%,transparent));}
-.department-identity-mark svg{width:39px;height:39px}
-@media(max-width:600px){
- body.game-active #game-title,body.game-active>main>.tag{display:none}
- main{padding-top:2px!important}
- #app>h2:first-child{margin-top:3px}
- /* Roster cards: identity and condition stay visible; detailed history belongs in the personnel file. */
- #crew{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
- #crew .person{gap:1px}
- #crew .w{padding:3px!important;line-height:1.12}
- #crew .w .pbd{height:43px!important;margin:0 0 2px!important}
- #crew .w .pbd svg{width:34px!important;height:42px!important}
- #crew .w .rl{font-size:.68rem;margin:0 0 2px}
- #crew .w .stamps{font-size:.6rem;line-height:1}
- #crew .w .bar{height:4px;margin:1px 0}
- #crew .w .qk{font-size:.65rem;line-height:1.1;margin-top:2px;padding-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
- #crew .w .meta{display:none!important}
- #crew .filebtn{min-height:26px!important;padding:2px 5px!important;font-size:.72rem!important}
- /* Reduce vertical gaps in every ordinary screen, not just modal windows. */
- .box{padding:5px 2px;margin:4px 0}
- .opsgrid{gap:3px;margin:3px 0}
- .opc{padding:3px 2px;gap:2px}
- .dispatch-panel{margin:4px 0 6px;padding:5px 6px}
- .dispatch-head{margin-bottom:3px;padding-bottom:2px}
- .dispatch-column h4{margin:1px 0 3px}
- .contract-grid,.dispatch-grid{gap:4px}
- .field-warning{margin:3px 0;padding:3px 5px;font-size:.76rem}
- .expedition-actions{gap:3px;margin:4px 0}
- .expedition-actions .b{min-height:42px;padding:3px 5px}
- .track{max-height:105px}
- .department-overlay{padding:env(safe-area-inset-top,0px) 2px env(safe-area-inset-bottom,0px)}
- .department-window{border-radius:0}
- .department-window>.department-header{min-height:40px;padding:2px 5px!important;gap:4px}
- .department-window>.department-header h2{font-size:1.05rem}
- .department-identity-mark{flex-basis:34px;width:34px;height:32px;background:none;border:0}
- .department-identity-mark svg{width:31px;height:31px}
- .dept-close{flex-basis:27px!important;width:27px;height:27px;min-height:27px!important}
- .department-window>.department-scroll{padding:4px 6px calc(5px + env(safe-area-inset-bottom,0px))!important}
- .department-window .row{gap:3px!important;margin:3px 0!important}
- .department-window .row>.b,.department-window .shop-option.b{min-height:38px!important;padding:3px 4px!important}
- .department-window .recruit-card{padding:3px!important;gap:2px}
- .department-window .recruit-grid{gap:3px!important;margin:3px 0!important}
- .department-window .recruit-intro{margin:2px 0 4px;font-size:.9rem}
- .department-window .personnel-top{grid-template-columns:64px minmax(0,1fr)!important;gap:5px!important}
- .department-window .personnel-portrait svg{max-width:42px;max-height:56px}
- .department-window .personnel-summary p{margin:1px 0}
- .department-window table{font-size:.72rem}
- .department-window td{padding:1px 2px}
- /* Fight, report and settings windows share the same tight mobile edges. */
- .fight-overlay{padding:2px!important}
- .fight-window{border-radius:0}
- .fight-window>header{min-height:36px;padding:3px 6px!important}
- .fight-window>.fight-scroll{padding:4px 6px 6px!important}
- .fight-window .enemy-status{padding:3px 5px;margin-bottom:2px}
- .fight-window .enemy-hp{height:9px;margin-top:3px}
- .fight-window .enemy-intent{padding:3px 5px;margin:2px 0 3px}
- .fight-window .fight-log{max-height:70px;margin:2px 0}
- .fight-window .fight-actions{gap:3px}
- .fight-window .fight-actions .b{min-height:35px;padding:3px!important}
- .fight-window .fight-actions .b small{font-size:.62rem}
- .fight-crew{gap:2px;margin:2px 0}
- .fight-crew>div{padding:1px 2px}
- #settings-panel .settings-sheet{padding:8px!important;margin:3px 0}
- #settings-panel .settings-row{padding:4px 0}
- .rpt .rstamp{margin:8px auto 5px}
- .rpt .box{padding:3px 0!important}
+.department-window > .department-header {
+  gap: 5px;
+  padding: 5px 9px !important;
 }
-@media(max-width:380px){
- #crew .w .pbd{height:38px!important}
- #crew .w .pbd svg{height:37px!important}
- .department-window>.department-header h2{font-size:.98rem}
- .department-identity-mark{flex-basis:30px;width:30px}
- .department-identity-mark svg{width:27px;height:27px}
+.department-identity-mark {
+  flex-basis: 48px;
+  width: 48px;
+  height: 42px;
+  border: 0;
+  border-left: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  border-radius: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 7%, transparent));
+}
+.department-identity-mark svg {
+  width: 39px;
+  height: 39px;
+}
+@media (max-width: 600px) {
+  body.game-active #game-title,
+  body.game-active > main > .tag {
+    display: none;
+  }
+  main {
+    padding-top: 2px !important;
+  }
+  #app > h2:first-child {
+    margin-top: 3px;
+  }
+  /* Roster cards: identity and condition stay visible; detailed history belongs in the personnel file. */
+  #crew {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  #crew .person {
+    gap: 1px;
+  }
+  #crew .w {
+    padding: 3px !important;
+    line-height: 1.12;
+  }
+  #crew .w .pbd {
+    height: 43px !important;
+    margin: 0 0 2px !important;
+  }
+  #crew .w .pbd svg {
+    width: 34px !important;
+    height: 42px !important;
+  }
+  #crew .w .rl {
+    font-size: 0.68rem;
+    margin: 0 0 2px;
+  }
+  #crew .w .stamps {
+    font-size: 0.6rem;
+    line-height: 1;
+  }
+  #crew .w .bar {
+    height: 4px;
+    margin: 1px 0;
+  }
+  #crew .w .qk {
+    font-size: 0.65rem;
+    line-height: 1.1;
+    margin-top: 2px;
+    padding-top: 2px;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  #crew .w .meta {
+    display: none !important;
+  }
+  #crew .filebtn {
+    min-height: 26px !important;
+    padding: 2px 5px !important;
+    font-size: 0.72rem !important;
+  }
+  /* Reduce vertical gaps in every ordinary screen, not just modal windows. */
+  .box {
+    padding: 5px 2px;
+    margin: 4px 0;
+  }
+  .opsgrid {
+    gap: 3px;
+    margin: 3px 0;
+  }
+  .opc {
+    padding: 3px 2px;
+    gap: 2px;
+  }
+  .dispatch-panel {
+    margin: 4px 0 6px;
+    padding: 5px 6px;
+  }
+  .dispatch-head {
+    margin-bottom: 3px;
+    padding-bottom: 2px;
+  }
+  .dispatch-column h4 {
+    margin: 1px 0 3px;
+  }
+  .contract-grid,
+  .dispatch-grid {
+    gap: 4px;
+  }
+  .field-warning {
+    margin: 3px 0;
+    padding: 3px 5px;
+    font-size: 0.76rem;
+  }
+  .expedition-actions {
+    gap: 3px;
+    margin: 4px 0;
+  }
+  .expedition-actions .b {
+    min-height: 42px;
+    padding: 3px 5px;
+  }
+  .track {
+    max-height: 105px;
+  }
+  .department-overlay {
+    padding: env(safe-area-inset-top, 0px) 2px env(safe-area-inset-bottom, 0px);
+  }
+  .department-window {
+    border-radius: 0;
+  }
+  .department-window > .department-header {
+    min-height: 40px;
+    padding: 2px 5px !important;
+    gap: 4px;
+  }
+  .department-window > .department-header h2 {
+    font-size: 1.05rem;
+  }
+  .department-identity-mark {
+    flex-basis: 34px;
+    width: 34px;
+    height: 32px;
+    background: none;
+    border: 0;
+  }
+  .department-identity-mark svg {
+    width: 31px;
+    height: 31px;
+  }
+  .dept-close {
+    flex-basis: 27px !important;
+    width: 27px;
+    height: 27px;
+    min-height: 27px !important;
+  }
+  .department-window > .department-scroll {
+    padding: 4px 6px calc(5px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .department-window .row {
+    gap: 3px !important;
+    margin: 3px 0 !important;
+  }
+  .department-window .row > .b,
+  .department-window .shop-option.b {
+    min-height: 38px !important;
+    padding: 3px 4px !important;
+  }
+  .department-window .recruit-card {
+    padding: 3px !important;
+    gap: 2px;
+  }
+  .department-window .recruit-grid {
+    gap: 3px !important;
+    margin: 3px 0 !important;
+  }
+  .department-window .recruit-intro {
+    margin: 2px 0 4px;
+    font-size: 0.9rem;
+  }
+  .department-window .personnel-top {
+    grid-template-columns: 64px minmax(0, 1fr) !important;
+    gap: 5px !important;
+  }
+  .department-window .personnel-portrait svg {
+    max-width: 42px;
+    max-height: 56px;
+  }
+  .department-window .personnel-summary p {
+    margin: 1px 0;
+  }
+  .department-window table {
+    font-size: 0.72rem;
+  }
+  .department-window td {
+    padding: 1px 2px;
+  }
+  /* Fight, report and settings windows share the same tight mobile edges. */
+  .fight-overlay {
+    padding: 2px !important;
+  }
+  .fight-window {
+    border-radius: 0;
+  }
+  .fight-window > header {
+    min-height: 36px;
+    padding: 3px 6px !important;
+  }
+  .fight-window > .fight-scroll {
+    padding: 4px 6px 6px !important;
+  }
+  .fight-window .enemy-status {
+    padding: 3px 5px;
+    margin-bottom: 2px;
+  }
+  .fight-window .enemy-hp {
+    height: 9px;
+    margin-top: 3px;
+  }
+  .fight-window .enemy-intent {
+    padding: 3px 5px;
+    margin: 2px 0 3px;
+  }
+  .fight-window .fight-log {
+    max-height: 70px;
+    margin: 2px 0;
+  }
+  .fight-window .fight-actions {
+    gap: 3px;
+  }
+  .fight-window .fight-actions .b {
+    min-height: 35px;
+    padding: 3px !important;
+  }
+  .fight-window .fight-actions .b small {
+    font-size: 0.62rem;
+  }
+  .fight-crew {
+    gap: 2px;
+    margin: 2px 0;
+  }
+  .fight-crew > div {
+    padding: 1px 2px;
+  }
+  #settings-panel .settings-sheet {
+    padding: 8px !important;
+    margin: 3px 0;
+  }
+  #settings-panel .settings-row {
+    padding: 4px 0;
+  }
+  .rpt .rstamp {
+    margin: 8px auto 5px;
+  }
+  .rpt .box {
+    padding: 3px 0 !important;
+  }
+}
+@media (max-width: 380px) {
+  #crew .w .pbd {
+    height: 38px !important;
+  }
+  #crew .w .pbd svg {
+    height: 37px !important;
+  }
+  .department-window > .department-header h2 {
+    font-size: 0.98rem;
+  }
+  .department-identity-mark {
+    flex-basis: 30px;
+    width: 30px;
+  }
+  .department-identity-mark svg {
+    width: 27px;
+    height: 27px;
+  }
 }
 
 /* Oil is a drop, not a barrel. */
-.oil-drop{display:inline-block;width:.56em;height:.76em;margin:0 .13em 0 .04em;vertical-align:-.08em;background:#171b19;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:inset -1px -1px 0 rgba(255,255,255,.16);position:relative}
-.top-stat.oil label::before{content:none}
-.risk-mark{color:var(--blood);filter:saturate(1.35);font-family:Arial,sans-serif}
-.dlg-risk{display:block;color:var(--blood);font-weight:700}
-.msglog-sheet{max-height:190px;overflow:hidden}
-#msglog-list{max-height:170px;overflow-y:auto}
-body.ticker-open main{padding-bottom:calc(30vh + 190px)}
-body.ticker-open .fight-overlay{bottom:calc(var(--dockH,110px) + 190px)}
-@media(max-width:600px){body.ticker-open main{padding-bottom:calc(30vh + 180px)}body.ticker-open .fight-overlay{bottom:calc(var(--dockH,110px) + 180px)}}
+.oil-drop {
+  display: inline-block;
+  width: 0.56em;
+  height: 0.76em;
+  margin: 0 0.13em 0 0.04em;
+  vertical-align: -0.08em;
+  background: #171b19;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: inset -1px -1px 0 rgba(255, 255, 255, 0.16);
+  position: relative;
+}
+.top-stat.oil label::before {
+  content: none;
+}
+.risk-mark {
+  color: var(--blood);
+  filter: saturate(1.35);
+  font-family: Arial, sans-serif;
+}
+.dlg-risk {
+  display: block;
+  color: var(--blood);
+  font-weight: 700;
+}
+.msglog-sheet {
+  max-height: 190px;
+  overflow: hidden;
+}
+#msglog-list {
+  max-height: 170px;
+  overflow-y: auto;
+}
+body.ticker-open main {
+  padding-bottom: calc(30vh + 190px);
+}
+body.ticker-open .fight-overlay {
+  bottom: calc(var(--dockH, 110px) + 190px);
+}
+@media (max-width: 600px) {
+  body.ticker-open main {
+    padding-bottom: calc(30vh + 180px);
+  }
+  body.ticker-open .fight-overlay {
+    bottom: calc(var(--dockH, 110px) + 180px);
+  }
+}

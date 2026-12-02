@@ -2,6 +2,74 @@
 
 The game is split into small files, but intentionally remains framework-free vanilla JavaScript.
 
+## Start here: how the game works in 60 seconds
+
+There is **one big object, `S`**, that holds the whole game (gold, debt, crew, the current expedition...). Everything follows the same loop:
+
+```mermaid
+flowchart LR
+    A["Page loads<br/>boot() in company.js"] --> B["render() in headquarters.js<br/>draws the screen from S<br/>and autosaves"]
+    B --> C["Player clicks a button<br/>data-action='...'"]
+    C --> D["The click handler in hq-shell.js<br/>runs a function"]
+    D --> E["That function changes S"]
+    E --> B
+```
+
+1. **Load:** `boot()` runs as the last line of `journey.js`. It restores `S` from `localStorage` (`rel_save`), or leaves `S` empty so the intro shows. Starting a company calls `init()`, which builds a fresh `S`.
+2. **Draw:** `render()` rebuilds the screen as HTML strings from `S`, then saves. It never edits the page piece by piece; it just redraws.
+3. **Click:** every button has `data-action="some-name"`. One click handler in `hq-shell.js` has a big `switch` that maps each name to a function.
+4. **Change state, then `render()` again.** That's the whole loop.
+
+### A day in the game
+
+```
+base screen ──"deploy"──> go()  ──> trip screen ──(choices, combat, retreat)──> end(ok)
+   ▲        (journey.js)  creates S.trip                                  (journey.js)
+   │                                                                         │
+   └──────── S.day++ and back to "base" ─────────────────────────────────────┘
+                              or to the "bank" screen once S.day >= S.due
+```
+
+- `go()` (journey.js) builds `S.trip`, the live expedition, and sets `S.screen = "trip"`.
+- During the trip the player picks options. `ev()` picks the next random event (`ensureEncounter()` supplies a fallback rubble encounter if none was set), combat lives in `expedition.js`, negotiations from the `dialogue*.js` files.
+- `end(ok)` (journey.js) clears `S.trip`, pays upkeep, advances the day, and returns to base. If it's the deadline day, the Bank arrives.
+
+### The most important fields on `S`
+
+| Field | Meaning |
+|---|---|
+| `screen` | What is showing: `"intro"`, `"base"` (village/HQ), `"trip"` (expedition), `"journal"`/`"rec"` (records), `"bank"` (deadline) |
+| `over` | `null` normally. Set when the game ends and holds the game-over summary |
+| `day`, `due` | Current day, and the day the Bank arrives |
+| `gold`, `debt` | Money you have, and money you owe |
+| `oil` | Lantern oil in stock. The expedition has its own `S.trip.oil` |
+| `crew`, `dead`, `retired` | Living workers, the fallen, and those retired to HQ |
+| `sel` | Ids of the workers chosen for the next expedition |
+| `trip` | The live expedition, or `null`. Holds `depth`, `crates`, `oil`, `party`, `contract`, `dlg` (current negotiation)... |
+| `projects`, `sacks`, `lamp`, `mkt`, `dorm` | Built projects and upgrade tiers |
+| `rep`, `npcMem`, `docs` | Faction standing, what NPCs remember, documents held |
+| `charter` | Set once the Permanent Charter (endgame) is granted |
+| `msg` | HTML banner message shown to the player |
+
+A worker (`S.crew[i]`) has, among others: `id`, `name`, `role`, `hp`, `max`, `st` (stress, 0 to 10), `xp`, `level`, `k` (trait key), `inj` (injuries), `assignment` (HQ post).
+
+Fields are added to `S` over time, so older saves may lack newer ones. `boot()` back-fills what's missing.
+
+### "Where do I...?"
+
+| I want to... | Look in |
+|---|---|
+| Add or change a worker role | `ROLES` and `ROLE_SPECIALITIES` in `data.js` |
+| Add an expedition event | the `EV` array in `world.js` (more events are added with `EV.push` in `journey.js` and `dialogue.js`) |
+| Add a negotiation | `NEGOTIATIONS` in `negotiation-data.js` |
+| Add a company project | `MAJOR_PROJECTS` in `data.js` |
+| Add a button | put `data-action="..."` in the HTML, then add a `case` in the click handler in `hq-shell.js` |
+| Change what starts in a new game | `init()` in `company.js` |
+| Change how stress/breakdowns work | `crew.js` |
+| Change combat | `expedition.js` |
+| Add a sound | `sfx()` in `core.js` |
+
+
 ## Load order
 
 The scripts are classic browser scripts, loaded in order at the end of `index.html`. Keep that order intact.
@@ -35,7 +103,7 @@ The CSS files are linked in this order in `index.html`. Keep the order intact be
 
 | File | Responsibility |
 |---|---|
-| `core.js` | DOM helpers, audio and shared primitives |
+| `core.js` | DOM helpers, the Web Audio sound engine (`sfx`), and the shared `S` / `uid` / `LIFE` declarations |
 | `data.js` | Roles, specialities, upgrades and shared game data |
 | `charter.js` | Permanent Charter, legacy and endgame systems |
 | `crew.js` | Stress, incidents and breakdowns |
@@ -46,15 +114,15 @@ The CSS files are linked in this order in `index.html`. Keep the order intact be
 | `dialogue-flow.js` | Speaker selection and dialogue setup |
 | `dialogue-resolution.js` | Resolving dialogue choices |
 | `records.js` | Records, reports and dispatch panels |
-| `expedition.js` | Encounters, retreat, combat and rewards |
+| `expedition.js` | Encounter deals, retreat, and turn-based combat (`startClash`, `clash`, `enemyTurn`, `winClash`) |
 | `company.js` | Save/load, boot, economy and company state |
-| `personnel.js` | Crew portraits, cards and personnel files |
+| `personnel.js` | Drawing crew: SVG portraits, roster cards and personnel files |
 | `personnel-dept.js` | Headquarters assignments, individual recovery, training, mentoring, morale and crew bonds |
-| `guild.js` | Guild services and department windows |
-| `headquarters.js` | Headquarters screens, upgrades and rendering |
-| `journey.js` | Expedition flow and resolution |
-| `hq-shell.js` | Headquarters drawer and navigation shell |
-| `fight-log.js` | Fight-log auto-scroll behavior |
+| `guild.js` | Guild services, department windows, and the settings panel (`settingsMarkup`, `toggleTheme`) |
+| `headquarters.js` | `render()` / `render0()` (the main screen drawing), plus the shop, obligations and favours |
+| `journey.js` | Expedition lifecycle: `go()` starts a trip, `end()` finishes it and advances the day. Also picks encounters (`ev`, `ensureEncounter`) and handles the player's choices (`choose`) |
+| `hq-shell.js` | **The click handler** (maps every `data-action` to a function) and the headquarters yard/navigation shell |
+| `fight-log.js` | Keeps the fight log scrolled to the newest line |
 
 ## Refactor rules
 
@@ -63,6 +131,7 @@ The CSS files are linked in this order in `index.html`. Keep the order intact be
 3. Keep this branch behavior-preserving until browser smoke tests pass.
 4. Migrate inline handlers to explicit event listeners before converting the game to ES modules.
 5. Make feature changes separately from structural changes so regressions are easier to locate.
+6. Keep the code formatted. The repo has a `.prettierrc.json`; run `npx prettier --write js css` before committing so lines stay short and diffs stay readable.
 
 
 ## Crew personality system

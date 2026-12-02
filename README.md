@@ -2,7 +2,7 @@
 
 > *Dependable crews for undependable holes in the ground. Insurance not included.*
 
-**The Reliables** is a single-file, dark-humored bureaucratic dungeon-crawling and company-management browser game. As a newly chartered subsidiary of the **Bank of Mild Threats**, you have been advanced **350g** and given **eight days** to repay the principal by sending under-equipped workers into a series of increasingly hostile cellars.
+**The Reliables** is a dark-humored bureaucratic dungeon-crawling and company-management browser game. As a newly chartered subsidiary of the **Bank of Mild Threats**, you have been advanced **350g** and given **eight days** to repay the principal by sending under-equipped workers into a series of increasingly hostile cellars.
 
 ---
 
@@ -19,7 +19,7 @@
 
 ## Tech Stack & Architecture
 
-- **Zero-Dependency Vanilla Web:** Built entirely in a single self-contained HTML file (`index.html`) using semantic HTML, CSS custom properties (with automatic dark/light theme support and zone-specific palettes), and vanilla ES6+ JavaScript.
+- **Zero-Dependency Vanilla Web:** Plain HTML, CSS and JavaScript with no framework, bundler or package manager. `index.html` loads 4 stylesheets and 20 classic scripts (see [ARCHITECTURE.md](ARCHITECTURE.md) for the map). CSS custom properties provide dark/light theming and zone-specific palettes.
 - **Procedural Vector Graphics:** All character portraits, equipment indicators, injury bandages, stress animations, enemy sprites, and expedition depth tracks are rendered dynamically via inline SVG.
 - **Synthesized Web Audio Engine:** Features a built-in procedural sound effects engine powered by the Web Audio API (`AudioContext`, oscillators, and filtered noise buffers) with zero external audio assets.
 - **Client-Side Persistence:** Automatically saves active runs, lifetime commendations, and prestige perks to `localStorage`.
@@ -28,8 +28,47 @@
 
 ## Running Locally
 
-No build step, package manager, or backend server is required.
+No build step, package manager, or backend is required.
 
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/afuchi/](https://github.com/afuchi/)<your-repo-name>.git
+```bash
+git clone https://github.com/afuchi/TheReliables.git
+cd TheReliables
+```
+
+Then either:
+
+- **Open `index.html` directly** in a browser, or
+- **Serve it locally** (recommended, avoids any browser file-access quirks):
+  ```bash
+  python3 -m http.server 8000
+  ```
+  and visit <http://localhost:8000>.
+
+An internet connection is only needed for the two Google Fonts (Alegreya and Pirata One). Without it the game falls back to system serif fonts.
+
+Progress is stored in your browser's `localStorage` (keys `rel_save`, `rel_ach`, `rel_mute`, `rel_volume`, `rel_theme`). Clear site data to start over.
+
+---
+
+## Quick Start (for new players)
+
+1. Read the Bank's letter and press **Start company**. You begin with two workers and 350g of debt to repay.
+2. Pick a **contract** and up to **three workers**, then send them down.
+3. Each descent, choose how to handle what you meet. Going deeper pays more crates but costs more oil and stress.
+4. Retreat when the lantern runs low or stress climbs, and sell the salvage.
+5. Spend gold on hiring, upgrades and projects before the eight days run out.
+
+You don't need to understand every system at once. Stress, factions, negotiations and the Charter all introduce themselves as you go.
+
+---
+
+## Project Layout
+
+```
+index.html        page shell + script/stylesheet load order (order matters)
+css/              4 stylesheets, later files override earlier ones
+js/               20 scripts sharing one global state object `S`
+ARCHITECTURE.md   how the code fits together, and how to add things
+```
+
+New to the code? Start with [ARCHITECTURE.md](ARCHITECTURE.md).
