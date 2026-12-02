@@ -888,22 +888,7 @@
           ? "The ledger is open on the desk. It has been open a while."
           : "A fair morning. The roof still leaks.";
   };
-  function companyNotices() {
-    const held = (S.items || []).map(x => itd(x.n)).filter(Boolean).some(x => ITEMS.some(d => d.n === x.n));
-    const favourEligible = ITEMS.some(d => (S.pres || 0) >= d.rank);
-    const hot = S.crew.filter(w => w.st >= 7 || w.inj || w.hp < w.max * 0.5).length;
-    const project = S.activeProject && MAJOR_PROJECTS.find(x => x.id === S.activeProject.id);
-    const cards = [
-      `<button class="notice-card project-notice" data-action="hq-open-projects"><span class="notice-icon">▤</span><span class="notice-copy"><b>Company Projects</b><small>${project ? `${esc(project.name)} is underway · ${dayWord(S.activeProject.daysLeft)} left` : "Plan permanent improvements to the company."}</small></span><span class="notice-link">${project ? "VIEW" : "BROWSE"} ›</span></button>`
-    ];
-    if (favourEligible || held) cards.push(
-      `<button class="notice-card favour-notice" data-action="hq-open-favours"><span class="notice-icon">✦</span><span class="notice-copy"><b>Staff favours</b><small>${held ? "A favour is ready for its first eligible opportunity." : "Choose one departmental favour to take on your next expedition."}</small></span><span class="notice-link">${held ? "REVIEW" : "EXPLORE"} ›</span></button>`
-    );
-    if (hot) cards.push(
-      `<button class="notice-card crew-notice" data-action="hq-go" data-value="personnel"><span class="notice-icon">!</span><span class="notice-copy"><b>Crew needs attention</b><small>${hot} employee${hot === 1 ? "" : "s"} need care or recovery.</small></span><span class="notice-link">STAFF ›</span></button>`
-    );
-    return `<section class="company-notices"><div class="notices-heading"><b>Company notices</b><small>Things worth knowing before the next expedition</small></div><div class="notices-grid">${cards.join("")}</div></section>`;
-  }
+
   function yard() {
     const I = info();
     return `<div id="yard">${scene()}${B.map(b => {
@@ -1407,12 +1392,18 @@
       q("#ledger").innerHTML = desk();
       const NI = info(),
         hotN = S.crew.filter(w => w.st >= 7 || w.inj || w.hp < w.max * 0.5).length;
+      const heldFavour = (S.items || []).some(x => ITEMS.some(d => d.n === (itd(x.n) || {}).n));
+      const favourAvailable = ITEMS.some(d => (S.pres || 0) >= d.rank);
+      const activeProject = S.activeProject && MAJOR_PROJECTS.find(x => x.id === S.activeProject.id);
+      const projectCount = MAJOR_PROJECTS.filter(p => S.projects && S.projects[p.id]).length;
       q("#hqnav").innerHTML =
         '<div class="navhead">Departments</div>' +
-        B.map(
-          b =>
-            `<button class="${W.b === b[0] ? "on" : ""}" data-action="nav-go" data-value="${b[0]}"><b>${b[2]}${b[0] === "personnel" && hotN ? `<em class="nbadge">${hotN}</em>` : ""}</b><small>${NI[b[0]]}</small></button>`,
-        ).join("") + companyNotices();
+        B.map(b => {
+          const main = `<button class="office-nav-main ${W.b === b[0] ? "on" : ""}" data-action="nav-go" data-value="${b[0]}"><b>${b[2]}${b[0] === "personnel" && hotN ? `<em class="nbadge">${hotN}</em>` : ""}</b><small>${NI[b[0]]}</small></button>`;
+          if (b[0] !== "workshop") return main;
+          const links = `<div class="office-nav-shortcuts"><button data-action="hq-open-projects"><b>Projects</b><small>${activeProject ? `${esc(activeProject.name)} · ${dayWord(S.activeProject.daysLeft)} left` : `${projectCount}/${MAJOR_PROJECTS.length} completed`}</small></button>${heldFavour || favourAvailable ? `<button data-action="hq-open-favours"><b>"Staff favours"</b><small>${heldFavour ? "One favour ready" : "Choose one for next expedition"}</small></button>` : ""}</div>`;
+          return `<div class="office-nav-group">${main}${links}</div>`;
+        }).join("");
       let nt = q("#navtab");
       if (!nt) {
         nt = document.createElement("button");
