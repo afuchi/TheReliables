@@ -372,6 +372,9 @@
       case "take-deal":
         takeDeal();
         break;
+      case "lost-member-choice":
+        lostMemberChoice(el.dataset.value);
+        break;
       case "fight-event":
         fightEvent();
         break;
