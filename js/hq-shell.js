@@ -949,6 +949,17 @@
     const rescue = advance
       ? `<div class="note bank-advance"><b>Emergency personnel advance</b><p>No employee is currently fit for deployment, and the recruitment office has applicants from 35g. The Bank will release 50g now. The debt increases by 65g, and Bank standing falls by 1. Once per debt period.</p><button class="b" data-action="bank-advance">Request 50g advance · debt +65g</button></div>`
       : "";
+    const ready = readyCrew().length;
+    const project = S.activeProject && MAJOR_PROJECTS.find(p => p.id === S.activeProject.id);
+    const built = MAJOR_PROJECTS.filter(p => S.projects && S.projects[p.id]).length;
+    const overview = `<section class="desk-overview" aria-label="Company at a glance">
+      <div class="desk-overview-head">Company at a glance</div>
+      <div class="desk-overview-grid">
+        <div class="desk-metric"><span>READY CREW</span><b>${ready}<i>/${S.crew.length}</i></b><small>Available for dispatch</small></div>
+        <div class="desk-metric ${hurt ? "attention" : ""}"><span>NEEDS CARE</span><b>${hurt}</b><small>${hurt ? "Clinic attention" : "No urgent treatment"}</small></div>
+        <div class="desk-metric ${project ? "working" : ""}"><span>PROJECTS</span><b>${project ? esc(project.name) : `${built}/${MAJOR_PROJECTS.length}`}</b><small>${project ? `${dayWord(S.activeProject.daysLeft)} remaining` : "Improvements completed"}</small></div>
+      </div>
+    </section>`;
     const todo = tasks.length
       ? `<section class="desk-todos"><div class="desk-todos-head"><b>Needs attention</b><span>${tasks.length} item${tasks.length === 1 ? "" : "s"}</span></div>${tasks.map(t => {
           const content = `<span class="desk-task-label">${t.label}</span><b>${t.title}</b><small>${t.detail}</small>${t.action ? '<em>Open ›</em>' : ""}`;
@@ -957,7 +968,7 @@
             : `<div class="desk-task ${t.level}">${content}</div>`;
         }).join("")}</section>`
       : `<section class="desk-todos desk-clear"><div class="desk-todos-head"><b>Needs attention</b><span>Clear</span></div><p>Nothing urgent is demanding attention. The company is, for once, in tolerable order.</p></section>`;
-    return `<div class="tag">The company ledger · Day ${S.day}</div><h3>On your desk</h3><p class="sub">A little work before the road.</p>${warning}${rescue}${todo}<div class="ledfoot"><span>${need ? "Debt outstanding" : "All accounts in order"}</span><em>${need ? need + "g short of the Bank." : "For the time being."}</em></div>`;
+    return `<div class="tag">The company ledger · Day ${S.day}</div><h3>On your desk</h3><p class="sub">A little work before the road.</p>${warning}${rescue}${overview}${todo}<div class="ledfoot"><span>${need ? "Debt outstanding" : "All accounts in order"}</span><em>${need ? need + "g short of the Bank." : "For the time being."}</em></div>`;
   }
 
   /* ---------- Top Ledger Strip ---------- */
