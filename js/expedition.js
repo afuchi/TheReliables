@@ -112,7 +112,7 @@ const ARCH = {
     note: "Attacks if approached, but can be bought off or distracted.",
   },
   rival: { label: "Rival contractors", note: "They can bargain, compete or fight." },
-  lost: { label: "Lost expedition member", note: "Might be listened to, rescued or robbed." },
+  lost: { label: "Lost expedition member", note: "Can be heard out for information and supplies." },
   official: {
     label: "Underground officials",
     note: "Want documents, fees and proof of authorisation.",
