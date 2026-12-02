@@ -4781,3 +4781,29 @@ body.hq .archive-display .jstat{margin:10px 0 14px}
     width: min(100%, 1240px, calc((100vh - var(--topH, 70px) - var(--dockH, 46px) - 140px) * 1.54));
   }
 }
+
+
+/* Settings: a proper office panel with distinct audio and administration sections */
+body.hq #settings-panel { align-items:center; padding:clamp(16px,5vh,48px) 16px; }
+body.hq #settings-panel .settings-sheet { width:min(100%,650px); padding:clamp(20px,3vw,32px) !important; border:1px solid #8e805e; border-radius:3px; background:linear-gradient(135deg,rgba(255,255,255,.17),transparent 42%),#e8ddc1; box-shadow:0 22px 70px rgba(0,0,0,.52),inset 0 0 0 4px rgba(132,112,72,.09); }
+body.hq .settings-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 0 18px; border-bottom:2px solid #aa9a73; }
+body.hq .settings-kicker { display:block; margin-bottom:4px; color:#766849; font:700 .68rem var(--sans,Arial,sans-serif); letter-spacing:.13em; text-transform:uppercase; }
+body.hq .settings-sheet .settings-heading h2 { margin:0; color:#302d23; text-align:left; font:400 clamp(1.7rem,4vw,2.25rem) var(--serif); }
+body.hq .settings-heading .settings-close { min-width:76px; margin:0; }
+body.hq .settings-group { padding:18px 0; border-bottom:1px solid rgba(126,108,73,.42); }
+body.hq .settings-group-head { display:flex; align-items:flex-start; gap:12px; margin-bottom:10px; }
+body.hq .settings-group-head > span { display:grid; place-items:center; flex:0 0 28px; width:28px; height:28px; border:1px solid #a99870; color:#756342; font:700 .72rem var(--sans,Arial,sans-serif); }
+body.hq .settings-group-head b { display:block; color:#393528; font:700 1.05rem var(--serif); }
+body.hq .settings-group-head p, body.hq .settings-row p { margin:3px 0 0; color:#70664f; font:400 .82rem var(--sans,Arial,sans-serif); line-height:1.4; }
+body.hq .settings-audio-controls { margin-left:40px; padding:0 12px; background:rgba(255,255,255,.25); border-left:2px solid #b4a47d; }
+body.hq .settings-audio-controls .settings-row { min-height:56px; padding:9px 0; border-top:0; border-bottom:1px solid rgba(126,108,73,.24); }
+body.hq .settings-audio-controls .settings-row:last-child { border-bottom:0; }
+body.hq .settings-row b { color:#393528; font:700 .92rem var(--serif); }
+body.hq .settings-audio-controls .settings-choice { min-width:108px; margin:0; }
+body.hq .settings-audio-controls input[type=range] { width:min(46%,190px) !important; accent-color:#596047; }
+body.hq .settings-admin { border-bottom:0; padding-bottom:8px; }
+body.hq .settings-admin .settings-group-head > span { border-color:#b68b7d; color:#96594c; }
+body.hq .settings-admin .settings-actions { margin:12px 0 0 40px; }
+body.hq .settings-admin .settings-danger { flex:0 1 auto; min-height:38px; padding:7px 14px; background:rgba(148,68,55,.07) !important; border:1px solid #a45e50 !important; color:#8a4035 !important; }
+body.hq .settings-version { margin:14px 0 0; padding-top:10px; border-top:1px solid rgba(126,108,73,.35); color:#8b7b59; font:400 .72rem var(--sans,Arial,sans-serif); letter-spacing:.04em; text-align:right; }
+@media(max-width:600px) { body.hq #settings-panel { align-items:flex-start; padding:12px 9px; } body.hq #settings-panel .settings-sheet { padding:17px 14px !important; } body.hq .settings-group { padding:14px 0; } body.hq .settings-audio-controls { margin-left:0; padding:0 9px; } body.hq .settings-admin .settings-actions { margin-left:0; } body.hq .settings-admin .settings-danger { flex:1 1 100%; } }
