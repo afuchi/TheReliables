@@ -162,6 +162,20 @@
       case "hq-close":
         window.hqClose();
         break;
+      case "desk-supplies":
+        W.b = "workshop";
+        W.t.workshop = "upgrades";
+        S.screen = "base";
+        sfx("panelOpen");
+        render();
+        document.querySelector("#ws #supply-station")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        break;
+      case "desk-clinic":
+        window.hqGo("clinic");
+        break;
+      case "desk-personnel":
+        window.hqGo("personnel");
+        break;
       case "hq-open-projects":
         document.body.classList.remove("navopen");
         clr();
@@ -900,33 +914,31 @@
     const l = S.due - S.day,
       need = Math.max(0, S.debt - S.gold);
     const hot = S.crew.filter(w => w.st >= 7 || w.inj || w.hp < w.max * 0.5).length;
-    const ap = S.activeProject && MAJOR_PROJECTS.find(x => x.id === S.activeProject.id);
-    const it = [
-      [
-        avail().length
-          ? `${avail().length} contract${avail().length > 1 ? "s" : ""} on the board`
-          : "No contracts posted",
-        l <= 2
-          ? `The Bank calls on day ${S.due}. Choose a crew.`
-          : "Choose a job order and a crew.",
-        "Dispatch office",
-        "dispatch",
-      ],
-      [
-        hot ? `${hot} hand${hot > 1 ? "s" : ""} in poor shape` : "The crew is in good order",
-        hot ? "Stress, injuries or low spirits on the roll." : "Nobody is asking for leave. Yet.",
-        "Personnel quarters",
-        "personnel",
-      ],
-      [
-        ap ? "The work continues" : "Nothing on the bench",
-        ap
-          ? `${esc(ap.name)} · ${dayWord(S.activeProject.daysLeft)} left.`
-          : "No project underway.",
-        "Workshop",
-        "workshop",
-      ],
-    ];
+    const hurt = S.crew.filter(w => w.inj || w.hp < w.max * 0.5).length;
+    const strained = S.crew.filter(w => w.st >= 7).length;
+    const heldFavour = (S.items || []).some(x => ITEMS.some(d => d.n === (itd(x.n) || {}).n));
+    const favourAvailable = ITEMS.some(d => (S.pres || 0) >= d.rank);
+    const tasks = [];
+    if (l > 0 && l <= 3) tasks.push({
+      level: "urgent", label: "BANK DEADLINE", title: `Payment due in ${l} day${l === 1 ? "" : "s"}`,
+      detail: need ? `${need}g still needed to cover the ${S.debt}g account.` : `The ${S.debt}g account is covered. Payment is due on day ${S.due}.`
+    });
+    if (S.oil < 3) tasks.push({
+      level: "urgent", label: "LANTERN OIL", title: "Oil reserve is running low",
+      detail: `${oil1(S.oil)} oil remaining. Refill before sending the crew below.`, action: "desk-supplies"
+    });
+    if (hurt) tasks.push({
+      level: "warning", label: "VILLAGE CLINIC", title: `${hurt} crew member${hurt === 1 ? "" : "s"} need treatment`,
+      detail: "Check injuries and restore anyone who is badly hurt.", action: "desk-clinic"
+    });
+    if (strained) tasks.push({
+      level: "warning", label: "PERSONNEL", title: `${strained} crew member${strained === 1 ? "" : "s"} under strain`,
+      detail: "High stress can make the next expedition harder.", action: "desk-personnel"
+    });
+    if (favourAvailable && !heldFavour) tasks.push({
+      level: "notice", label: "STAFF FAVOURS", title: "Departmental help is available",
+      detail: "Choose one favour to accompany the next expedition.", action: "hq-open-favours"
+    });
     const noReady = !readyCrew().length,
       room = S.crew.length < MAXC(),
       advance = noReady && S.gold < 35 && room && !S.advanceUsed && !S.trip;
@@ -937,7 +949,15 @@
     const rescue = advance
       ? `<div class="note bank-advance"><b>Emergency personnel advance</b><p>No employee is currently fit for deployment, and the recruitment office has applicants from 35g. The Bank will release 50g now. The debt increases by 65g, and Bank standing falls by 1. Once per debt period.</p><button class="b" data-action="bank-advance">Request 50g advance · debt +65g</button></div>`
       : "";
-    return `<div class="tag">The company ledger · Day ${S.day}</div><h3>On your desk</h3><p class="sub">A little work before the road.</p>${warning}${rescue}${it.map((x, i) => `<button class="dk" title="Open ${x[2]}" data-action="hq-go" data-value="${x[3]}"><i>${x[2]}</i><b>${x[0]}</b><p>${x[1]}</p></button>`).join("")}<div class="ledfoot"><span>${need ? "Debt outstanding" : "All accounts in order"}</span><em>${need ? need + "g short of the Bank." : "For the time being."}</em></div>`;
+    const todo = tasks.length
+      ? `<section class="desk-todos"><div class="desk-todos-head"><b>Needs attention</b><span>${tasks.length} item${tasks.length === 1 ? "" : "s"}</span></div>${tasks.map(t => {
+          const content = `<span class="desk-task-label">${t.label}</span><b>${t.title}</b><small>${t.detail}</small>${t.action ? '<em>Open ›</em>' : ""}`;
+          return t.action
+            ? `<button class="desk-task ${t.level}" data-action="${t.action}">${content}</button>`
+            : `<div class="desk-task ${t.level}">${content}</div>`;
+        }).join("")}</section>`
+      : `<section class="desk-todos desk-clear"><div class="desk-todos-head"><b>Needs attention</b><span>Clear</span></div><p>Nothing urgent is demanding attention. The company is, for once, in tolerable order.</p></section>`;
+    return `<div class="tag">The company ledger · Day ${S.day}</div><h3>On your desk</h3><p class="sub">A little work before the road.</p>${warning}${rescue}${todo}<div class="ledfoot"><span>${need ? "Debt outstanding" : "All accounts in order"}</span><em>${need ? need + "g short of the Bank." : "For the time being."}</em></div>`;
   }
 
   /* ---------- Top Ledger Strip ---------- */
@@ -1392,18 +1412,10 @@
       q("#ledger").innerHTML = desk();
       const NI = info(),
         hotN = S.crew.filter(w => w.st >= 7 || w.inj || w.hp < w.max * 0.5).length;
-      const heldFavour = (S.items || []).some(x => ITEMS.some(d => d.n === (itd(x.n) || {}).n));
-      const favourAvailable = ITEMS.some(d => (S.pres || 0) >= d.rank);
-      const activeProject = S.activeProject && MAJOR_PROJECTS.find(x => x.id === S.activeProject.id);
-      const projectCount = MAJOR_PROJECTS.filter(p => S.projects && S.projects[p.id]).length;
-      const workshopInfo = [
-        activeProject ? `${activeProject.name} · ${dayWord(S.activeProject.daysLeft)} left` : `Projects ${projectCount}/${MAJOR_PROJECTS.length}`,
-        heldFavour ? "Favour ready" : favourAvailable ? "Favour available" : ""
-      ].filter(Boolean).join(" · ");
       q("#hqnav").innerHTML =
         '<div class="navhead">Departments</div>' +
         B.map(b =>
-          `<button class="${W.b === b[0] ? "on" : ""}" data-action="nav-go" data-value="${b[0]}"><b>${b[2]}${b[0] === "personnel" && hotN ? `<em class="nbadge">${hotN}</em>` : ""}</b><small>${b[0] === "workshop" ? workshopInfo : NI[b[0]]}</small></button>`
+          `<button class="${W.b === b[0] ? "on" : ""}" data-action="nav-go" data-value="${b[0]}"><b>${b[2]}${b[0] === "personnel" && hotN ? `<em class="nbadge">${hotN}</em>` : ""}</b><small>${NI[b[0]]}</small></button>`
         ).join("");
       let nt = q("#navtab");
       if (!nt) {
