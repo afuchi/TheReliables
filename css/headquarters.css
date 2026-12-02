@@ -4656,3 +4656,17 @@ button.desk-task:hover{background:#e5d8b8}
 .desk-task>small{display:block;margin-top:3px;font:400 .86rem/1.25 var(--serif);color:#5a5039}
 .desk-task>em{display:block;margin-top:4px;font:400 .65rem var(--mono);font-style:normal;letter-spacing:.06em;color:#785b2b;text-transform:uppercase}
 .desk-clear p{margin:5px 2px 8px;font:italic .92rem/1.3 var(--serif);color:#62583f}
+
+
+/* Compact company status on the ledger */
+.desk-overview{margin:12px 0 4px;padding:10px 0 8px;border-top:1px solid #8c7f5b;border-bottom:1px solid #8c7f5b}
+.desk-overview-head{margin:0 2px 7px;font:400 1.05rem "Pirata One",Georgia,serif;color:#4a4733}
+.desk-overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.desk-metric{min-width:0;padding:7px 5px;background:rgba(140,127,91,.12);border:1px solid rgba(140,127,91,.42);text-align:center}
+.desk-metric>span{display:block;font:400 .55rem var(--mono);letter-spacing:.055em;color:#746747}
+.desk-metric>b{display:block;margin:3px 0;font:700 1.25rem var(--serif);line-height:1.1;overflow-wrap:anywhere}
+.desk-metric>b i{font-size:.8rem;font-style:normal;color:#776846}
+.desk-metric>small{display:block;font:400 .68rem/1.2 var(--serif);color:#62583f}
+.desk-metric.attention{border-color:#ad8740;background:rgba(173,135,64,.1)}
+.desk-metric.working{border-color:#71805a;background:rgba(113,128,90,.1)}
+@media(max-width:520px){.desk-overview-grid{gap:3px}.desk-metric{padding:6px 3px}.desk-metric>span{font-size:.49rem}.desk-metric>small{font-size:.62rem}.desk-metric>b{font-size:1.05rem}}
