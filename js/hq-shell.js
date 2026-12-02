@@ -1499,7 +1499,7 @@
       if (/Display/.test(r.textContent)) r.remove();
     });
     const v = q(".settings-version");
-    if (v) v.textContent = "The Reliables · v7.1 · Direction C headquarters build";
+    if (v) v.textContent = "The Reliables · v8.0";
     syncDrawers();
   }
 
