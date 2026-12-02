@@ -157,7 +157,16 @@ function bank(k) {
       S.due += 8;
       S.ext = 0;
       S.advanceUsed = 0;
-      S.msg = `<span class="stamp">PAID</span> Debt paid! You are promoted to ${RANKS[Math.min(S.pres, 5)]}. Promotion bonus: +${50 * S.pres}g, and the crew is rested and fully patched up. The bank lends you more. Welcome to ${ZONES[S.round - 1]}. ${MEMO[S.round - 1]}`;
+      const circular = [MEMO[S.round - 1], bankStoryReply()].filter(Boolean).join(" ");
+      S.clues = S.clues || [];
+      S.clues.push({
+        n: `[Bank Circular] Account ${S.round} · ${ZONES[S.round - 1]}`,
+        detail: circular,
+        day: S.day,
+        zone: ZONES[S.round - 1],
+      });
+      if (S.clues.length > 40) S.clues.shift();
+      S.msg = `<span class="stamp">PAID</span> Debt paid! You are promoted to ${RANKS[Math.min(S.pres, 5)]}. Promotion bonus: +${50 * S.pres}g, and the crew is rested and fully patched up. The bank lends you more. Welcome to ${ZONES[S.round - 1]}. ${circular}`;
     }
   }
   if (k == "ext" && !S.ext) {
