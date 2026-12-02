@@ -67,8 +67,8 @@ function render() {
         '<div><b>Sound volume</b><p>Effects and interface sounds</p></div><input id="audio-volume" type="range" min="0" max="100" step="1" value="' +
         Math.round(audioVolume * 100) +
         '" aria-label="Sound volume" style="width:min(46%,190px)">';
-      const version = sheet.querySelector(".settings-version");
-      sheet.insertBefore(row, version || null);
+      const controls = sheet.querySelector(".settings-audio-controls");
+      if (controls) controls.appendChild(row);
       row
         .querySelector("input")
         .addEventListener("input", e => setAudioVolume(Number(e.target.value) / 100));
