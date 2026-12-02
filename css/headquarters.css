@@ -4637,3 +4637,22 @@ body.hq .expedition-log-effects span {
 .crew-notice .notice-icon{color:#963d32;border-color:#b77c6d;background:#f0d7ca}
 @media(max-width:650px){.company-notices{margin:10px 0 14px;padding:10px}.notices-heading{display:flex;flex-direction:column;gap:2px}.notices-grid{grid-template-columns:1fr}.notice-card{padding:9px}}
 
+
+/* Actionable work list on the company ledger */
+#ledger{text-align:left}
+#ledger>.tag,#ledger>h3,#ledger>.sub{text-align:center}
+.desk-todos{margin:14px 0 8px;padding:10px 0 0;border-top:1px solid #8c7f5b}
+.desk-todos-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 6px;color:#4a4733}
+.desk-todos-head>b{font:400 1.15rem "Pirata One",Georgia,serif}
+.desk-todos-head>span{font:400 .62rem var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#746747}
+.desk-task{position:relative;display:block;width:100%;margin:0;padding:9px 10px 10px 13px;border:0;border-top:1px solid #b2a47d;border-left:3px solid #9a895f;border-radius:0;background:transparent;color:#332d21;text-align:left;font:inherit}
+button.desk-task{cursor:pointer}
+button.desk-task:hover{background:#e5d8b8}
+.desk-task.urgent{border-left-color:#a34436;background:rgba(163,68,54,.07)}
+.desk-task.warning{border-left-color:#ad8740}
+.desk-task.notice{border-left-color:#71805a}
+.desk-task-label{display:block;margin-bottom:2px;font:400 .58rem var(--mono);letter-spacing:.09em;color:#776846}
+.desk-task>b{display:block;font:700 1rem var(--serif);line-height:1.15}
+.desk-task>small{display:block;margin-top:3px;font:400 .86rem/1.25 var(--serif);color:#5a5039}
+.desk-task>em{display:block;margin-top:4px;font:400 .65rem var(--mono);font-style:normal;letter-spacing:.06em;color:#785b2b;text-transform:uppercase}
+.desk-clear p{margin:5px 2px 8px;font:italic .92rem/1.3 var(--serif);color:#62583f}
