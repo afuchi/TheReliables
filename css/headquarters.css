@@ -4862,3 +4862,93 @@ body.hq .expedition-atmosphere blockquote b {
   body.hq .expedition-atmosphere { margin: 8px 0 10px; padding: 9px 10px; }
   body.hq .expedition-atmosphere > p { font-size: .92rem; }
 }
+
+
+/* v8 desktop log dock: compact, right-aligned and out of the main play area. */
+@media (min-width: 1100px) {
+  body.hq #dock {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: none;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    pointer-events: none;
+  }
+  body.hq #dock .dock-topline {
+    position: absolute;
+    left: auto;
+    right: 18px;
+    bottom: 16px;
+    width: min(430px, 40vw);
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 8px;
+    z-index: 25;
+    pointer-events: auto;
+  }
+  body.hq #dock .dock-message {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 9px;
+    width: auto;
+    min-width: 0;
+    min-height: 40px;
+    max-height: 40px;
+    overflow: hidden;
+    white-space: nowrap;
+    margin: 0;
+    padding: 7px 11px;
+    background: #d7c9a5 !important;
+    color: #2a2a20 !important;
+    border: 1px solid var(--brass) !important;
+    border-left: 4px solid var(--gold) !important;
+    border-radius: 2px !important;
+    text-align: left;
+    font: 400 .86rem/1.2 var(--serif) !important;
+    letter-spacing: 0;
+    box-shadow: 0 3px 12px #0004;
+  }
+  body.hq #dock .dock-message .logtag {
+    display: inline;
+    flex: 0 0 auto;
+    margin: 0;
+    color: #7c5f1e !important;
+    font: 400 .72rem var(--mono) !important;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  body.hq #dock .dock-last {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  body.hq #dock .dock-deploy {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 40px;
+    margin: 0;
+    padding: 7px 12px;
+    white-space: nowrap;
+  }
+  body.hq .msglog-sheet {
+    left: auto;
+    right: 18px;
+    bottom: 66px;
+    width: min(390px, 38vw);
+    max-height: 48vh;
+    z-index: 70;
+    transform: none;
+    box-shadow: 0 8px 28px #0006;
+  }
+  body.hq #msglog-list {
+    max-height: calc(48vh - 45px);
+  }
+}
