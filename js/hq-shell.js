@@ -1407,8 +1407,8 @@
         kicker: "COMPANY QUARTERS · PERSONNEL",
         title: "The Personnel House",
         note: "Beds are narrow. The employment terms are narrower.",
-        stat: S.crew.length + " EMPLOYEES REGISTERED",
-        props: '<div class="house-prop personnel-bunks"><span>REST QUARTERS</span><i></i><i></i><small>ASSIGNED BUNKS</small></div><div class="house-prop personnel-lockers"><b>01</b><b>02</b><b>03</b><small>PERSONAL EFFECTS</small></div><div class="house-prop personnel-notice"><span>STAFF NOTICE</span><i></i><i></i><small>ROTA · DUTIES · NOTICES</small></div>'
+        stat: "DORMITORY TIER " + (S.dorm || 0) + " · " + S.crew.length + " EMPLOYEES",
+        props: '<div class="house-prop personnel-bunks"><span>REST QUARTERS</span><div class="personnel-bunk"><i></i><b></b></div><div class="personnel-bunk"><i></i><b></b></div><small>' + (S.dorm >= 4 ? 'COMMON ROOM FITTED' : 'COMPANY BUNKS') + '</small></div><div class="house-prop personnel-lockers"><span>LOCKERS</span><b>01</b><b>02</b><b>03</b><small>PERSONAL EFFECTS</small></div><div class="house-prop personnel-notice"><span>STAFF NOTICE</span><i></i><i></i><small>ROTA · DUTIES · NOTICES</small></div>'
       },
       workshop: {
         kicker: "MAINTENANCE & CONSTRUCTION",
