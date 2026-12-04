@@ -33,7 +33,8 @@ function projectsPanel() {
       ...(p.reqRetired ? [`${p.reqRetired} retired staff`] : []),
       ...(p.reqClinicLevel ? [`Clinic Level ${p.reqClinicLevel}`] : []),
     ].join(" · ");
-    return `<div class="proj-card"><div class="proj-head"><div class="proj-body"><b>${esc(p.name)}</b><small>${esc(p.desc)}</small><small class="meta">${p.goldCost}g · ${esc(reqs)} · ${dayWord(p.buildDays)} to build</small></div><button class="b filebtn" data-action="build-project" data-value="${p.id}" ${done || !ok ? "disabled" : ""}>${done ? "Built" : building ? "Building · " + dayWord(act.daysLeft) + " left" : busy ? "Slot busy" : "Commission"}</button></div></div>`;
+    const emblems = { hq: "⌂", infirmary: "✚", training: "⚒", archive: "▤", depot: "▣", memorial: "✦", legal: "§", pension: "♜", clinic2: "✚" };
+    return `<div class="proj-card ${done ? "is-built" : building ? "is-building" : ""}"><div class="proj-head"><span class="project-emblem project-emblem-${p.id}" aria-hidden="true">${emblems[p.id] || "⚒"}</span><div class="proj-body"><b>${esc(p.name)}</b><small>${esc(p.desc)}</small><small class="meta">${p.goldCost}g · ${esc(reqs)} · ${dayWord(p.buildDays)} to build</small></div><button class="b filebtn" data-action="build-project" data-value="${p.id}" ${done || !ok ? "disabled" : ""}>${done ? "Built" : building ? "Building · " + dayWord(act.daysLeft) + " left" : busy ? "Slot busy" : "Commission"}</button></div></div>`;
   }).join("")}`;
 }
 
