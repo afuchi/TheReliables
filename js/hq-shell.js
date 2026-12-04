@@ -865,6 +865,40 @@
       17.5,
       `<g><rect x="${wa - 16}" y="${wb - 14}" width="32" height="14" fill="#9a9684" stroke="#3a3a2c"/><ellipse cx="${wa}" cy="${wb - 14}" rx="16" ry="8" fill="#8b887a" stroke="#3a3a2c"/><ellipse cx="${wa}" cy="${wb - 14}" rx="10" ry="5" fill="#2f3a3a"/></g>`,
     ]);
+    // Small signs of life make the yard feel occupied, not like a static board.
+    {
+      const [sx, sy] = pt(10.9, 2.9, 5.1).map(Math.round);
+      it.push([14, `<g class="yard-smoke" aria-hidden="true">
+        <path d="M${sx} ${sy} C${sx - 13} ${sy - 17} ${sx + 11} ${sy - 25} ${sx - 2} ${sy - 39}
+          C${sx - 14} ${sy - 51} ${sx + 15} ${sy - 59} ${sx + 6} ${sy - 72}"
+          fill="none" stroke="#c6c0a5" stroke-width="7" stroke-linecap="round" opacity=".22"/>
+        <path d="M${sx + 4} ${sy - 5} C${sx - 5} ${sy - 19} ${sx + 20} ${sy - 28} ${sx + 10} ${sy - 43}"
+          fill="none" stroke="#e0d8bd" stroke-width="3" stroke-linecap="round" opacity=".34"/>
+      </g>`]);
+    }
+    {
+      const [fx, fy] = pt(8.1, 8.6, 0).map(Math.round);
+      it.push([17.2, `<g aria-hidden="true">
+        <path d="M${fx} ${fy} v-43" stroke="#493827" stroke-width="2.5"/>
+        <path d="M${fx + 1} ${fy - 42} l21 5 -19 10z" fill="#9c4938" stroke="#402a20" stroke-width="1"/>
+        <path d="M${fx - 10} ${fy - 2} h23 l-3 10 h-17z" fill="#765238" stroke="#35281d" stroke-width="1.2"/>
+        <path d="M${fx - 7} ${fy + 1} h17 M${fx - 4} ${fy + 5} h12" stroke="#c29a5e" stroke-width="1"/>
+      </g>`]);
+    }
+    {
+      const [cx, cy] = pt(5.1, 10.1, 0).map(Math.round);
+      it.push([18.2, `<g aria-hidden="true" stroke="#382a20" stroke-width="1.2">
+        <path d="M${cx - 15} ${cy} l13 -7 15 7 -14 8z" fill="#9b7147"/>
+        <path d="M${cx - 15} ${cy} v12 l14 8 v-12z" fill="#765238"/>
+        <path d="M${cx - 1} ${cy + 8} l14 -8 v12 l-14 8z" fill="#a17a4e"/>
+        <path d="M${cx - 10} ${cy + 2} l14 8 M${cx - 8} ${cy - 2} l14 8" stroke="#d0aa70" opacity=".7"/>
+      </g>`]);
+    }
+    // A rough timber fence marks the edge of the company grounds.
+    for (const [x, y] of [[1, 1.2], [3, .7], [5, .5], [7, .5], [9, .5], [11, .7], [13, 1.1]]) {
+      const [px, py] = pt(x, y, 0).map(Math.round);
+      s += `<g aria-hidden="true"><path d="M${px} ${py} v-18 M${px - 3} ${py - 18} h6 M${px - 2} ${py - 10} h4" stroke="#493827" stroke-width="2.4" stroke-linecap="round"/></g>`;
+    }
     it.sort((a, b) => a[0] - b[0]);
     return (SCENE = s + it.map(i => i[1]).join("") + "</svg>");
   }
