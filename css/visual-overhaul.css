@@ -363,3 +363,191 @@ body.hq[data-mode="field"] .expedition-actions .b {
 body.hq[data-mode="field"] .expedition-actions .b:disabled {
   filter: saturate(.55);
 }
+
+
+/* Headquarters command surfaces: make the ledger, HUD and department rail feel like one place. */
+body.hq[data-mode="yard"] #hqtop {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.035), transparent 55%),
+    linear-gradient(90deg, #171d18, #252b22 48%, #171d18);
+  border-bottom: 1px solid #9c8049;
+  box-shadow: 0 5px 18px rgba(0,0,0,.28);
+}
+body.hq[data-mode="yard"] #hqtop .mast {
+  letter-spacing: .015em;
+  text-shadow: 0 2px 0 #090c09, 0 0 18px rgba(184,154,89,.14);
+}
+body.hq[data-mode="yard"] #hqtop .ts {
+  position: relative;
+  padding: 5px 18px;
+  border-left: 1px solid rgba(184,154,89,.28);
+}
+body.hq[data-mode="yard"] #hqtop .ts::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 9px;
+  bottom: 9px;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, rgba(184,154,89,.65), transparent);
+}
+body.hq[data-mode="yard"] #hqtop .ts label {
+  color: #b89a59;
+  font-size: .58rem;
+  letter-spacing: .17em;
+}
+body.hq[data-mode="yard"] #hqtop .ts strong {
+  text-shadow: 0 1px 5px rgba(0,0,0,.45);
+}
+body.hq[data-mode="yard"] #hqtop .cog {
+  border-color: rgba(184,154,89,.5);
+  background: rgba(0,0,0,.12);
+}
+body.hq[data-mode="yard"] #stage {
+  grid-template-columns: minmax(230px, 290px) minmax(0, 1fr);
+  gap: clamp(16px, 2.2vw, 30px);
+  padding-top: 20px;
+}
+body.hq[data-mode="yard"] #ledger {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #97865d;
+  border-top: 4px solid #8c7443;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(255,255,255,.28), transparent 65%),
+    repeating-linear-gradient(0deg, rgba(74,58,31,.04) 0 1px, transparent 1px 5px),
+    linear-gradient(145deg, #dfd1ad, #c8b991);
+  box-shadow: 0 12px 25px rgba(0,0,0,.3), inset 0 0 0 4px rgba(255,255,255,.12);
+}
+body.hq[data-mode="yard"] #ledger::before {
+  content: "DAILY COMPANY REGISTER";
+  display: block;
+  margin: -20px -22px 13px;
+  padding: 7px 10px 6px;
+  border-bottom: 1px solid rgba(112,91,52,.35);
+  background: linear-gradient(90deg, rgba(92,75,43,.12), rgba(255,255,255,.18), rgba(92,75,43,.12));
+  color: #77633c;
+  font: 600 .58rem/1.2 var(--mono, ui-monospace, monospace);
+  letter-spacing: .2em;
+}
+body.hq[data-mode="yard"] #ledger h3 {
+  color: #332c20;
+  text-shadow: 0 1px rgba(255,255,255,.5);
+}
+body.hq[data-mode="yard"] #ledger .dk {
+  position: relative;
+  padding: 12px 9px;
+  transition: background .15s, padding .15s;
+}
+body.hq[data-mode="yard"] #ledger .dk:hover {
+  padding-left: 13px;
+  background: rgba(91,75,43,.1);
+}
+body.hq[data-mode="yard"] #ledger .dk b {
+  color: #342d21;
+  font-variant-numeric: tabular-nums;
+}
+body.hq[data-mode="yard"] #ledger .ledfoot {
+  border-color: rgba(112,91,52,.55);
+  background:
+    repeating-linear-gradient(135deg, rgba(112,91,52,.045) 0 4px, transparent 4px 8px),
+    #c4b58e;
+  box-shadow: inset 0 1px rgba(255,255,255,.35);
+}
+body.hq[data-mode="yard"] #hqnav {
+  overflow: hidden;
+  border: 1px solid rgba(184,154,89,.55);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.045), transparent 45%),
+    #1b211b;
+  box-shadow: 0 5px 16px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.06);
+}
+body.hq[data-mode="yard"] #hqnav .navhead {
+  grid-column: 1 / -1;
+  padding: 5px 12px;
+  border-bottom: 1px solid rgba(184,154,89,.28);
+  color: #a88c52;
+  text-align: left;
+  font: 600 .58rem/1.2 var(--mono, ui-monospace, monospace);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+body.hq[data-mode="yard"] #hqnav button {
+  min-width: 0;
+  padding: 10px 8px 12px;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,.08));
+  transition: background .15s, box-shadow .15s, color .15s;
+}
+body.hq[data-mode="yard"] #hqnav button b {
+  color: #e7dcc0;
+  font: 400 1.16rem "Pirata One", Georgia, serif;
+}
+body.hq[data-mode="yard"] #hqnav button small {
+  display: block;
+  margin-top: 3px;
+  color: #b5a77f;
+  font: 400 .62rem/1.25 var(--mono, ui-monospace, monospace);
+}
+body.hq[data-mode="yard"] #hqnav button:hover,
+body.hq[data-mode="yard"] #hqnav button.on {
+  color: #f3e5bf;
+  background: linear-gradient(180deg, rgba(184,154,89,.16), rgba(184,154,89,.04));
+  box-shadow: inset 0 -3px 0 #c6a45e, inset 0 1px rgba(255,255,255,.07);
+}
+body.hq[data-mode="yard"] #navtab,
+body.hq[data-mode="yard"] #sidetab {
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.45), transparent 48%),
+    #cdbb8e;
+  box-shadow: 0 5px 16px rgba(0,0,0,.35), 0 0 0 1px #b89a59;
+}
+body.hq[data-mode="yard"] #sidedrawer {
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(184,154,89,.12), transparent 50%),
+    #191e19;
+  border-left-color: #b89a59;
+  box-shadow: -12px 0 30px rgba(0,0,0,.5);
+}
+@media (max-width: 900px) {
+  body.hq[data-mode="yard"] #stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  body.hq[data-mode="yard"] #ledger {
+    width: min(100%, 560px);
+    justify-self: center;
+    order: 2;
+    padding: 16px 18px;
+  }
+  body.hq[data-mode="yard"] #ledger::before {
+    margin: -16px -18px 10px;
+  }
+  body.hq[data-mode="yard"] #hqnav {
+    margin: 0 12px 10px;
+  }
+}
+@media (max-width: 560px) {
+  body.hq[data-mode="yard"] #hqtop .mast {
+    font-size: 1.8rem;
+  }
+  body.hq[data-mode="yard"] #hqtop .ts {
+    min-width: 0;
+    padding: 4px 9px;
+  }
+  body.hq[data-mode="yard"] #hqnav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.hq[data-mode="yard"] #hqnav .navhead {
+    grid-column: 1 / -1;
+  }
+  body.hq[data-mode="yard"] #hqnav button {
+    border-left: 0;
+    border-top: 1px solid rgba(184,154,89,.16);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.hq[data-mode="yard"] #ledger .dk,
+  body.hq[data-mode="yard"] #hqnav button {
+    transition: none;
+  }
+}
