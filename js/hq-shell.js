@@ -1335,6 +1335,49 @@
     }
     return { h, N };
   }
+  function departmentInterior(b) {
+    const data = {
+      dispatch: {
+        kicker: "EXPEDITION DISPATCH · FIELD OFFICE",
+        title: "The Dispatch Office",
+        note: "Contracts in. Crews out. Receipts expected.",
+        stat: avail().length + " CONTRACTS ON FILE",
+        props: '<div class="house-prop dispatch-map"><span>FIELD ROUTES</span><i></i><b></b><em></em><small>LOWER DISTRICT</small></div><div class="house-prop dispatch-board"><span>CONTRACT BOARD</span><i></i><i></i><i></i><small>ORDERS · QUOTAS · SEALS</small></div><div class="house-prop dispatch-desk"><b>✉</b><i></i><i></i><small>INCOMING POST</small></div>'
+      },
+      personnel: {
+        kicker: "COMPANY QUARTERS · PERSONNEL",
+        title: "The Personnel House",
+        note: "Beds are narrow. The employment terms are narrower.",
+        stat: S.crew.length + " EMPLOYEES REGISTERED",
+        props: '<div class="house-prop personnel-bunks"><span>REST QUARTERS</span><i></i><i></i><small>ASSIGNED BUNKS</small></div><div class="house-prop personnel-lockers"><b>01</b><b>02</b><b>03</b><small>PERSONAL EFFECTS</small></div><div class="house-prop personnel-notice"><span>STAFF NOTICE</span><i></i><i></i><small>ROTA · DUTIES · NOTICES</small></div>'
+      },
+      workshop: {
+        kicker: "MAINTENANCE & CONSTRUCTION",
+        title: "The Workshop",
+        note: "Everything can be repaired. Eventually. At a cost.",
+        stat: Object.values(S.projects || {}).filter(Boolean).length + " PROJECTS COMPLETED",
+        props: '<div class="house-prop workshop-forge"><span>THE FORGE</span><i></i><b></b><small>COAL &amp; IRON</small></div><div class="house-prop workshop-bench"><span>WORKBENCH</span><b>⚒</b><i></i><small>TOOLS &amp; PARTS</small></div><div class="house-prop workshop-rack"><b>╱</b><b>╲</b><b>╱</b><small>TOOL RACK</small></div>'
+      },
+      guild: {
+        kicker: "CHARTERED GUILD · MEMBER SERVICES",
+        title: "The Guild Hall",
+        note: "Certification, protection and professionally witnessed paperwork.",
+        stat: "STANDING " + (gS() > 0 ? "+" : "") + gS() + " · " + (S.r19Forms || 0) + " FORMS HELD",
+        props: '<div class="house-prop guild-window"><span>GUILD CREST</span><b>✦</b><i></i><small>CHARTERED AUTHORITY</small></div><div class="house-prop guild-counter"><span>MEMBERS’ COUNTER</span><b>✚</b><i></i><small>DUES &amp; INSURANCE</small></div><div class="house-prop guild-seals"><b>✥</b><b>✥</b><small>OFFICIAL SEALS</small></div>'
+      },
+      records: {
+        kicker: "DEPARTMENT OF RECORDS & CORRESPONDENCE",
+        title: "The Records Archive",
+        note: "Nothing is lost. Some things are merely misfiled.",
+        stat: (S.clues || []).length + " STORY RECORDS FILED",
+        props: '<div class="house-prop records-shelves"><span>ARCHIVE STACKS</span><i></i><i></i><i></i><small>CASE FILES &amp; LEDGERS</small></div><div class="house-prop records-ladder"><b></b><i></i><i></i><small>ROLLING LADDER</small></div><div class="house-prop records-desk"><span>REGISTER DESK</span><b>▤</b><i></i><small>INCOMING DOCUMENTS</small></div>'
+      }
+    };
+    const d = data[b];
+    if (!d) return "";
+    return '<section class="house-interior-scene house-scene-' + b + '" aria-label="' + d.title + ' interior"><div class="house-scene-copy"><span>' + d.kicker + '</span><h3>' + d.title + '</h3><p>' + d.note + '</p><b>' + d.stat + '</b></div><div class="house-scene-props" aria-hidden="true">' + d.props + '</div><div class="house-scene-floor"></div></section>';
+  }
+
   function wsMount() {
     const el = q("#ws");
     if (!W.b) {
@@ -1369,7 +1412,7 @@
     el.className = "on";
     el.dataset.department = b;
     el.dataset.section = t;
-    el.innerHTML = `<div class="wsh"><div><h2>${m[2]}</h2><small>${esc(m[3])}</small></div><button class="wsx" aria-label="Close" data-action="hq-close">×</button></div>${MENU[b].length > 1 ? `<div class="wst">${MENU[b].map(x => `<button class="${x[0] === t ? "on" : ""}" data-action="hq-tab" data-value="${x[0]}" >${x[1]}${x[0] === "events" && S.pdEvents?.pending?.length ? " · " + S.pdEvents.pending.length : ""}</button>`).join("")}</div>` : ""}<div class="wsb">${body.h}</div>${foot ? `<div class="wsf">${foot}</div>` : ""}`;
+    el.innerHTML = `<div class="wsh"><div><h2>${m[2]}</h2><small>${esc(m[3])}</small></div><button class="wsx" aria-label="Close" data-action="hq-close">×</button></div>${MENU[b].length > 1 ? `<div class="wst">${MENU[b].map(x => `<button class="${x[0] === t ? "on" : ""}" data-action="hq-tab" data-value="${x[0]}" >${x[1]}${x[0] === "events" && S.pdEvents?.pending?.length ? " · " + S.pdEvents.pending.length : ""}</button>`).join("")}</div>` : ""}<div class="wsb">${departmentInterior(b)}<div class="house-department-content">${body.h}</div></div>${foot ? `<div class="wsf">${foot}</div>` : ""}`;
     const wb = el.querySelector(".wsb");
     if (keep) wb.scrollTop = keep;
     body.N.forEach(n => wb.appendChild(n));
