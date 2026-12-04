@@ -478,8 +478,9 @@ function upBtn(k, desc) {
     U = UP[k],
     m = lv >= U.max,
     c = m ? 0 : upCost(k),
-    used = S.upDay === S.day;
-  return `<button class="b up${m ? " maxed" : ""}" data-action="buy" data-value="${k}" ${m || used || S.gold < c ? "disabled" : ""}><b>${m ? U.nm[U.max - 1] : U.nm[lv]} <span class="lv">(${lv}/${U.max})</span></b><small>${buttonResources(desc)}${m ? " Fully upgraded." : " Cost: " + c + "g." + (used ? " One gear upgrade per day, resets tomorrow." : "")}</small></button>`;
+    used = S.upDay === S.day,
+    glyph = { sack: "", lamp: "☼", mkt: "⚖", dorm: "⌂", provisions: "✚", maps: "⌖" }[k] || "⚒";
+  return `<button class="b up upgrade-tile upgrade-tile-${k}${m ? " maxed" : ""}" data-action="buy" data-value="${k}" ${m || used || S.gold < c ? "disabled" : ""}><span class="upgrade-art upgrade-art-${k}" aria-hidden="true"><i></i><b>${glyph}</b></span><span class="upgrade-copy"><b>${m ? U.nm[U.max - 1] : U.nm[lv]} <span class="lv">(${lv}/${U.max})</span></b><small>${buttonResources(desc)}${m ? " Fully upgraded." : " Cost: " + c + "g." + (used ? " One gear upgrade per day, resets tomorrow." : "")}</small><em class="upgrade-level"><i style="width:${(lv / U.max) * 100}%"></i></em></span></button>`;
 }
 function stBtn(id, title, desc, dis, fn) {
   let action;
