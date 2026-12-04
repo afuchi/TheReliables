@@ -1147,3 +1147,379 @@ body.hq #ws[data-department="clinic"] .wsb .box {
     top: -17px;
   }
 }
+
+
+/* Clinic: turn the recovery interface into a small, state-driven infirmary. */
+body.hq #ws[data-department="clinic"] .clinic-room {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 18px;
+  border: 1px solid #71877d;
+  color: #e2dfc8;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(220,190,126,.13), transparent 58%),
+    repeating-linear-gradient(90deg, transparent 0 47px, rgba(224,220,192,.025) 48px 49px),
+    linear-gradient(155deg, #35463e, #202e29 62%, #18221e);
+  box-shadow: inset 0 0 0 3px rgba(0,0,0,.14), 0 6px 16px rgba(43,35,22,.18);
+}
+body.hq #ws[data-department="clinic"] .clinic-room-header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 100px;
+  padding: 17px 20px;
+  border-bottom: 1px solid rgba(190,190,157,.2);
+  background: linear-gradient(90deg, rgba(14,24,20,.52), transparent);
+}
+body.hq #ws[data-department="clinic"] .clinic-kicker {
+  display: block;
+  color: #b6b995;
+  font: 600 .58rem/1.4 var(--mono, monospace);
+  letter-spacing: .16em;
+}
+body.hq #ws[data-department="clinic"] .clinic-room-header h3,
+body.hq #ws[data-department="clinic"] .clinic-section-heading h3 {
+  margin: 3px 0;
+  color: #e5dfc5;
+  font: 400 1.65rem/1.1 "Pirata One", Georgia, serif;
+}
+body.hq #ws[data-department="clinic"] .clinic-room-header p {
+  margin: 4px 0 0;
+  color: #b9c1ad;
+  font-size: .78rem;
+}
+body.hq #ws[data-department="clinic"] .clinic-lamp {
+  position: relative;
+  width: 36px;
+  height: 49px;
+  margin: 0 18px;
+  border: 2px solid #9a895f;
+  border-radius: 48% 48% 42% 42%;
+  background: linear-gradient(180deg, #5c5140, #252b25);
+  box-shadow: 0 0 23px rgba(224,166,83,.15);
+}
+body.hq #ws[data-department="clinic"] .clinic-lamp::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: -9px;
+  width: 12px;
+  height: 8px;
+  border: 2px solid #9a895f;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+}
+body.hq #ws[data-department="clinic"] .clinic-lamp i {
+  position: absolute;
+  left: 11px;
+  top: 12px;
+  width: 10px;
+  height: 19px;
+  border-radius: 50% 50% 45% 45%;
+  background: #e7bd72;
+  box-shadow: 0 0 13px 5px rgba(229,178,98,.38);
+  animation: clinic-flame 2.8s ease-in-out infinite alternate;
+}
+@keyframes clinic-flame { from { transform: scale(.88); opacity: .78; } to { transform: scale(1.08); opacity: 1; } }
+body.hq #ws[data-department="clinic"] .clinic-room-scene {
+  position: relative;
+  min-height: 154px;
+  padding: 15px 18px 12px;
+  background:
+    linear-gradient(180deg, rgba(9,16,13,.1), rgba(8,15,12,.32)),
+    repeating-linear-gradient(0deg, transparent 0 30px, rgba(224,220,192,.035) 31px 32px);
+}
+body.hq #ws[data-department="clinic"] .clinic-wall-shelf {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid rgba(184,161,111,.55);
+  border-top: 5px solid #826e4a;
+  background: linear-gradient(180deg, #756345, #4a4534);
+  box-shadow: 0 5px 8px rgba(0,0,0,.25);
+}
+body.hq #ws[data-department="clinic"] .clinic-wall-shelf > span,
+body.hq #ws[data-department="clinic"] .clinic-wall-shelf > small {
+  color: #e0d1aa;
+  font: 600 .53rem var(--mono, monospace);
+  letter-spacing: .08em;
+}
+body.hq #ws[data-department="clinic"] .clinic-wall-shelf > b {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 28px;
+  border: 1px solid rgba(229,211,164,.55);
+  border-radius: 5px 5px 8px 8px;
+  color: #e5d7b4;
+  background: linear-gradient(180deg, #a4a17b, #586c5d);
+  font-size: 1rem;
+}
+body.hq #ws[data-department="clinic"] .clinic-room-details {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 13px;
+}
+body.hq #ws[data-department="clinic"] .clinic-cabinet,
+body.hq #ws[data-department="clinic"] .clinic-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 100px;
+  padding: 8px 10px;
+  border: 1px solid rgba(190,177,137,.32);
+  background: rgba(11,20,16,.32);
+}
+body.hq #ws[data-department="clinic"] .clinic-cabinet span,
+body.hq #ws[data-department="clinic"] .clinic-ledger span,
+body.hq #ws[data-department="clinic"] .clinic-stove small {
+  color: #aeb99f;
+  font: 600 .5rem var(--mono, monospace);
+  letter-spacing: .12em;
+}
+body.hq #ws[data-department="clinic"] .clinic-cabinet b {
+  color: #d3c59c;
+  font-size: 1.5rem;
+}
+body.hq #ws[data-department="clinic"] .clinic-cabinet small,
+body.hq #ws[data-department="clinic"] .clinic-ledger small {
+  color: #b7c0ad;
+  font-size: .65rem;
+}
+body.hq #ws[data-department="clinic"] .clinic-stove {
+  position: relative;
+  width: 55px;
+  height: 43px;
+  border: 2px solid #71634c;
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(180deg, #645947, #2b3029);
+  box-shadow: 0 0 16px rgba(222,144,65,.1);
+}
+body.hq #ws[data-department="clinic"] .clinic-stove i {
+  position: absolute;
+  left: 19px;
+  top: -12px;
+  width: 14px;
+  height: 15px;
+  border-radius: 50% 50% 20% 20%;
+  background: #d99b50;
+  filter: blur(2px);
+}
+body.hq #ws[data-department="clinic"] .clinic-stove b {
+  position: absolute;
+  left: 17px;
+  top: 10px;
+  width: 17px;
+  height: 17px;
+  border: 1px solid #9c8a67;
+  border-radius: 50%;
+  background: #1d211d;
+}
+body.hq #ws[data-department="clinic"] .clinic-stove small {
+  position: absolute;
+  bottom: -16px;
+  left: 8px;
+}
+body.hq #ws[data-department="clinic"] .clinic-ledger b {
+  color: #e4d7b6;
+  font: 400 1.3rem "Pirata One", Georgia, serif;
+}
+body.hq #ws[data-department="clinic"] .clinic-ward-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 9px 16px;
+  border-top: 1px solid rgba(190,190,157,.2);
+  background: rgba(8,14,11,.34);
+  color: #b9c2ad;
+  font: 600 .58rem var(--mono, monospace);
+  letter-spacing: .06em;
+}
+body.hq #ws[data-department="clinic"] .clinic-ward-footer b { color: #e5d9b8; }
+body.hq #ws[data-department="clinic"] .clinic-attendant { margin-left: auto; color: #aebc8d; }
+body.hq #ws[data-department="clinic"] .clinic-operations { margin: 17px 0; }
+body.hq #ws[data-department="clinic"] .clinic-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 9px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(75,91,72,.25);
+}
+body.hq #ws[data-department="clinic"] .clinic-section-heading > b {
+  color: #647568;
+  font: 600 .62rem var(--mono, monospace);
+  white-space: nowrap;
+}
+body.hq #ws[data-department="clinic"] .clinic-bed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+body.hq #ws[data-department="clinic"] .clinic-bed {
+  position: relative;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(91,106,84,.34);
+  background:
+    repeating-linear-gradient(0deg, rgba(80,73,49,.025) 0 1px, transparent 1px 5px),
+    #d3d1b6;
+  box-shadow: inset 0 1px rgba(255,255,255,.3), 0 3px 8px rgba(43,35,22,.08);
+}
+body.hq #ws[data-department="clinic"] .clinic-bed-no {
+  display: block;
+  margin-bottom: 7px;
+  color: #697667;
+  font: 600 .52rem var(--mono, monospace);
+  letter-spacing: .13em;
+}
+body.hq #ws[data-department="clinic"] .clinic-bed-frame {
+  position: relative;
+  height: 48px;
+  margin-bottom: 8px;
+  border: 1px solid #93856a;
+  border-bottom: 5px solid #78694f;
+  background: linear-gradient(180deg, #e3dec8 0 66%, #b8b49c 67%);
+  box-shadow: inset 0 -3px rgba(90,76,51,.1);
+}
+body.hq #ws[data-department="clinic"] .clinic-bed-frame::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 5px;
+  width: 29px;
+  height: 17px;
+  border: 1px solid #b1aa91;
+  border-radius: 5px;
+  background: #eee8d5;
+}
+body.hq #ws[data-department="clinic"] .clinic-bed-frame::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 4px;
+  background: #514a3b;
+}
+body.hq #ws[data-department="clinic"] .clinic-bed.occupied .clinic-bed-frame {
+  background: linear-gradient(180deg, #d5d5c1 0 66%, #9da38f 67%);
+}
+body.hq #ws[data-department="clinic"] .clinic-patient-mark {
+  position: absolute;
+  right: 10px;
+  top: 7px;
+  color: #a14e43;
+  font-size: 1.35rem;
+  text-shadow: 0 1px rgba(255,255,255,.6);
+}
+body.hq #ws[data-department="clinic"] .clinic-bed.vacant { opacity: .78; border-style: dashed; }
+body.hq #ws[data-department="clinic"] .clinic-bed.locked { opacity: .42; filter: grayscale(.6); }
+body.hq #ws[data-department="clinic"] .clinic-bed.locked .clinic-bed-frame { background: repeating-linear-gradient(135deg,#aaa58e 0 5px,#c9c4aa 5px 10px); }
+body.hq #ws[data-department="clinic"] .clinic-bed > small {
+  display: block;
+  color: #77745f;
+  font-size: .65rem;
+}
+body.hq #ws[data-department="clinic"] .clinic-bed-patient {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 5px 0 9px;
+}
+body.hq #ws[data-department="clinic"] .clinic-bed-face {
+  display: grid;
+  place-items: center;
+  flex: 0 0 35px;
+  width: 35px;
+  height: 35px;
+  overflow: hidden;
+  border: 1px solid #8e896e;
+  background: #b9b69b;
+}
+body.hq #ws[data-department="clinic"] .clinic-bed-face > * { max-width: 100%; max-height: 100%; }
+body.hq #ws[data-department="clinic"] .clinic-bed-patient > div:last-child { min-width: 0; }
+body.hq #ws[data-department="clinic"] .clinic-bed-patient b {
+  display: block;
+  overflow: hidden;
+  color: #373c30;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: .84rem;
+}
+body.hq #ws[data-department="clinic"] .clinic-bed-patient small { color: #72745e; font-size: .64rem; }
+body.hq #ws[data-department="clinic"] .clinic-vital {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  color: #73745f;
+  font: 600 .54rem var(--mono, monospace);
+}
+body.hq #ws[data-department="clinic"] .clinic-vital b { color: #46594d; }
+body.hq #ws[data-department="clinic"] .clinic-vital-bar,
+body.hq #ws[data-department="clinic"] .clinic-admit-vitals i {
+  display: block;
+  height: 6px;
+  margin: 4px 0 7px;
+  overflow: hidden;
+  border: 1px solid rgba(65,77,59,.25);
+  background: rgba(65,77,59,.14);
+}
+body.hq #ws[data-department="clinic"] .clinic-vital-bar i,
+body.hq #ws[data-department="clinic"] .clinic-admit-vitals em {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #a64e43, #788b68);
+}
+body.hq #ws[data-department="clinic"] .clinic-bed .pd-action {
+  width: 100%;
+  margin-top: 9px;
+  padding: 6px 8px;
+  font-size: .72rem;
+}
+body.hq #ws[data-department="clinic"] .clinic-capacity-note {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 12px 0 18px;
+  padding: 11px 13px;
+  border-left: 3px solid #78918a;
+  background: rgba(120,145,138,.12);
+  color: #4b594b;
+}
+body.hq #ws[data-department="clinic"] .clinic-capacity-note b { color: #3d5147; font: 400 1.05rem "Pirata One", Georgia, serif; }
+body.hq #ws[data-department="clinic"] .clinic-capacity-note span,
+body.hq #ws[data-department="clinic"] .clinic-capacity-note small { font-size: .72rem; }
+body.hq #ws[data-department="clinic"] .clinic-admit-card { border-left: 3px solid #78918a; }
+body.hq #ws[data-department="clinic"] .clinic-admit-vitals {
+  margin: 8px 0;
+  color: #667466;
+  font: 600 .58rem var(--mono, monospace);
+}
+body.hq #ws[data-department="clinic"] .clinic-admit-vitals i { height: 5px; margin-bottom: 0; }
+body.hq #ws[data-department="clinic"] .clinic-empty-note {
+  padding: 13px;
+  border: 1px dashed rgba(92,105,82,.35);
+  color: #72745f;
+  background: rgba(255,255,255,.12);
+  font-size: .78rem;
+}
+body.hq #ws[data-department="clinic"] .clinic-operations .pd-list { gap: 9px; }
+@media (max-width: 520px) {
+  body.hq #ws[data-department="clinic"] .clinic-bed-grid { grid-template-columns: 1fr; }
+  body.hq #ws[data-department="clinic"] .clinic-room-header { padding: 14px; }
+  body.hq #ws[data-department="clinic"] .clinic-wall-shelf { gap: 6px; padding: 7px; }
+  body.hq #ws[data-department="clinic"] .clinic-wall-shelf > small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.hq #ws[data-department="clinic"] .clinic-lamp i { animation: none; }
+}
