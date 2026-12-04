@@ -563,6 +563,7 @@
   };
 
   function house(id, x, y, w, d, h, r, rf) {
+    const glass = ({ dispatch: "#b7c8c0", personnel: "#d0d0b4", workshop: "#d78a4c", guild: "#d9bd79", records: "#a9b79a", clinic: "#d9c8b0" })[id] || "#E0A93C";
     const m = y + d / 2,
       e = x + w,
       f = y + d;
@@ -575,7 +576,7 @@
               [b, f, z1],
               [a, f, z1],
             ],
-            "#E0A93C",
+            glass,
             "#3a2616",
             1.2,
           )
@@ -590,8 +591,15 @@
             "#3a2616",
             1.2,
           );
-    const frontWall = id === "workshop" ? "#282e2a" : "#E6DAB6",
-      sideWall = id === "workshop" ? "#353c36" : "#CDBE97";
+    const walls = {
+      dispatch: ["#b8c2b5", "#87978d"],
+      personnel: ["#c2bba5", "#928d7c"],
+      workshop: ["#282e2a", "#353c36"],
+      guild: ["#d0bd91", "#a9946c"],
+      records: ["#aeb69a", "#7f8c70"],
+      clinic: ["#e1d7c0", "#bcb39e"],
+    };
+    const [frontWall, sideWall] = walls[id] || ["#E6DAB6", "#CDBE97"];
     let s = `<g class="bd" data-b="${id}" data-action="hq-go" data-value="${id}" role="button" tabindex="0">`;
     s += P(
       [
@@ -701,10 +709,10 @@
     // A readable facade marker gives each department a distinct silhouette at village scale.
     const sx = x + w * 0.53, sz = h * 0.72;
     const sign = [
-      [sx - w * 0.13, f, sz - 0.2],
-      [sx + w * 0.13, f, sz - 0.2],
-      [sx + w * 0.13, f, sz + 0.28],
-      [sx - w * 0.13, f, sz + 0.28],
+      [sx - w * 0.065, f, sz - 0.2],
+      [sx + w * 0.065, f, sz - 0.2],
+      [sx + w * 0.065, f, sz + 0.28],
+      [sx - w * 0.065, f, sz + 0.28],
     ];
     const marker = pt(sx, f, sz + 0.04).map(Math.round);
     const marks = {
@@ -722,7 +730,7 @@
     // Department-specific exterior details, kept inside the existing clickable building group.
     if (id === "dispatch") {
       s += L([x + w * .08, f, h * .48], [x + w * .08, f, h * .9], "#6e5031", 1.5);
-      s += P([[x + w * .08, f, h * .88], [x + w * .27, f, h * .84], [x + w * .08, f, h * .69]], "#b64d3d", "#60382b", .8);
+      s += P([[x + w * .08, f, h * .52], [x + w * .27, f, h * .49], [x + w * .08, f, h * .35]], "#b64d3d", "#60382b", .8);
       s += L([x + w * .78, f, h * .12], [x + w * .94, f, h * .12], "#d3b77b", 2);
     } else if (id === "personnel") {
       s += L([x + w * .08, f, h * .42], [x + w * .29, f, h * .42], "#b9a887", 1.2);
@@ -735,7 +743,7 @@
       const glow = pt(x + w * .795, f, h * .3).map(Math.round);
       s += `<ellipse cx="${glow[0]}" cy="${glow[1]}" rx="5" ry="7" fill="#c66b3c" opacity=".8"/><ellipse cx="${glow[0]}" cy="${glow[1]}" rx="2.2" ry="3.5" fill="#f3c477"/>`;
     } else if (id === "guild") {
-      s += P([[x + w * .08, f, h * .88], [x + w * .25, f, h * .88], [x + w * .25, f, h * .55], [x + w * .165, f, h * .48], [x + w * .08, f, h * .55]], "#9a7541", "#4a3523", 1);
+      s += P([[x + w * .08, f, h * .45], [x + w * .25, f, h * .45], [x + w * .25, f, h * .2], [x + w * .165, f, h * .13], [x + w * .08, f, h * .2]], "#9a7541", "#4a3523", 1);
       s += L([x + w * .165, f, h * .78], [x + w * .165, f, h * .58], "#f1d58c", 1.1);
       s += L([x + w * .11, f, h * .68], [x + w * .22, f, h * .68], "#f1d58c", 1.1);
     } else if (id === "records") {
@@ -744,7 +752,7 @@
         s += L([x + w * .08, f, h * (.18 + (t - .12) * 1.4)], [x + w * .36, f, h * (.18 + (t - .12) * 1.4)], "#66745a", 1);
       }
     } else if (id === "clinic") {
-      const cross = pt(x + w * .13, f, h * .77).map(Math.round);
+      const cross = pt(x + w * .13, f, h * .35).map(Math.round);
       s += `<path d="M${cross[0] - 4} ${cross[1]} h8 M${cross[0]} ${cross[1] - 4} v8" stroke="#fff0dc" stroke-width="3.2" stroke-linecap="square"/>`;
       s += L([x + w * .77, f, h * .12], [x + w * .93, f, h * .12], "#d7c8a9", 1.5);
     }
