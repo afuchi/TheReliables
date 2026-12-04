@@ -322,3 +322,44 @@ body.hq[data-mode="yard"] #yard .yard-lamp:nth-of-type(2) .lamp-glow {
 @media (prefers-reduced-motion: reduce) {
   body.hq[data-mode="yard"] #yard .lamp-glow { animation: none; }
 }
+
+
+/* Expedition panels read as field equipment rather than generic web cards. */
+body.hq[data-mode="field"] .expedition-window {
+  border-color: #76503a;
+  box-shadow: 0 10px 28px rgba(0,0,0,.42), inset 0 0 0 2px rgba(255,230,174,.12);
+}
+body.hq[data-mode="field"] .expedition-window > header {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 38px, rgba(255,235,195,.035) 39px 40px),
+    linear-gradient(90deg, #6e3d2e, #a15d40 48%, #6e3d2e);
+}
+body.hq[data-mode="field"] .expedition-window .stage {
+  border-color: #58452f;
+  box-shadow: inset 0 0 0 3px rgba(0,0,0,.35), 0 4px 10px rgba(0,0,0,.24);
+}
+body.hq[data-mode="field"] .expedition-atmosphere {
+  position: relative;
+  overflow: hidden;
+  border-left-width: 4px;
+  background:
+    radial-gradient(ellipse at 92% 10%, rgba(166,112,62,.17), transparent 38%),
+    repeating-linear-gradient(0deg, rgba(74,58,31,.035) 0 1px, transparent 1px 4px),
+    linear-gradient(115deg, #d5c49c, #c9b88f);
+  box-shadow: inset 0 1px rgba(255,255,255,.28), 0 3px 8px rgba(0,0,0,.12);
+}
+body.hq[data-mode="field"] .expedition-place {
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(115,82,47,.26);
+}
+body.hq[data-mode="field"] .expedition-window .fight-crew > div {
+  box-shadow: inset 0 1px rgba(255,255,255,.32), 0 2px 4px rgba(60,43,22,.12);
+}
+body.hq[data-mode="field"] .expedition-actions .b {
+  min-height: 62px;
+  border-left: 3px solid #9a8050;
+  background-image: linear-gradient(110deg, rgba(255,255,255,.1), transparent 58%);
+}
+body.hq[data-mode="field"] .expedition-actions .b:disabled {
+  filter: saturate(.55);
+}
