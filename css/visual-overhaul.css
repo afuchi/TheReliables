@@ -1523,3 +1523,205 @@ body.hq #ws[data-department="clinic"] .clinic-operations .pd-list { gap: 9px; }
 @media (prefers-reduced-motion: reduce) {
   body.hq #ws[data-department="clinic"] .clinic-lamp i { animation: none; }
 }
+
+
+/* Village buildings: distinct illustrated interiors behind their existing systems. */
+body.hq #ws .house-interior-scene {
+  --house-wall: #34443c;
+  --house-trim: #b69a63;
+  --house-ink: #e8dfc7;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(150px, .82fr) minmax(230px, 1.18fr);
+  align-items: stretch;
+  min-height: 174px;
+  margin: 0 0 16px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(82,91,69,.65);
+  color: var(--house-ink);
+  background:
+    radial-gradient(ellipse at 70% 8%, rgba(231,190,115,.14), transparent 40%),
+    repeating-linear-gradient(90deg, transparent 0 48px, rgba(233,222,189,.035) 49px 50px),
+    linear-gradient(145deg, var(--house-wall), #202b25 72%);
+  box-shadow: inset 0 0 0 3px rgba(0,0,0,.13), 0 5px 13px rgba(42,34,23,.12);
+}
+body.hq #ws .house-interior-scene::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: .35;
+  background: repeating-linear-gradient(0deg, transparent 0 34px, rgba(222,207,167,.055) 35px 36px);
+}
+body.hq #ws .house-scene-copy {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  padding: 17px 5px 20px 19px;
+}
+body.hq #ws .house-scene-copy > span {
+  display: block;
+  color: var(--house-trim);
+  font: 600 .53rem/1.5 var(--mono, monospace);
+  letter-spacing: .13em;
+}
+body.hq #ws .house-scene-copy h3 {
+  margin: 5px 0;
+  color: var(--house-ink);
+  font: 400 clamp(1.25rem, 3vw, 1.8rem)/1.05 "Pirata One", Georgia, serif;
+}
+body.hq #ws .house-scene-copy p {
+  max-width: 220px;
+  margin: 5px 0 12px;
+  color: #c1c4ad;
+  font-size: .72rem;
+  line-height: 1.4;
+}
+body.hq #ws .house-scene-copy > b {
+  display: inline-block;
+  padding: 5px 7px;
+  border: 1px solid color-mix(in srgb, var(--house-trim) 55%, transparent);
+  color: #e6d7b4;
+  background: rgba(8,14,11,.3);
+  font: 600 .52rem var(--mono, monospace);
+  letter-spacing: .06em;
+}
+body.hq #ws .house-scene-props {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: clamp(5px, 1.4vw, 15px);
+  min-width: 0;
+  padding: 18px 13px 22px 4px;
+  perspective: 500px;
+}
+body.hq #ws .house-scene-floor {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 23px;
+  border-top: 2px solid rgba(195,169,116,.4);
+  background: repeating-linear-gradient(90deg, rgba(121,91,58,.38) 0 1px, transparent 1px 42px), linear-gradient(#574a35,#302c24);
+}
+body.hq #ws .house-prop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  height: 92px;
+  padding: 7px 8px;
+  border: 1px solid rgba(28,24,17,.75);
+  border-top: 4px solid var(--house-trim);
+  color: #e1d5b6;
+  background: linear-gradient(145deg, #806a49, #4b3d2c 72%);
+  box-shadow: 3px 5px 0 rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.13);
+  transform: skewY(-2deg);
+}
+body.hq #ws .house-prop > span,
+body.hq #ws .house-prop > small {
+  color: #e1d2aa;
+  font: 600 .45rem var(--mono, monospace);
+  letter-spacing: .08em;
+  text-align: center;
+}
+body.hq #ws .house-prop > small { opacity: .8; font-size: .4rem; }
+body.hq #ws .house-prop > b {
+  color: #e5c887;
+  font: 400 1.4rem "Pirata One", Georgia, serif;
+  text-shadow: 0 1px 3px rgba(0,0,0,.6);
+}
+body.hq #ws .house-prop > i {
+  display: block;
+  width: 75%;
+  height: 5px;
+  border: 1px solid rgba(25,23,17,.55);
+  background: #c3ad7d;
+  box-shadow: 0 1px rgba(255,255,255,.12);
+}
+body.hq #ws .house-prop > i:nth-of-type(2) { width: 58%; }
+body.hq #ws .house-prop > i:nth-of-type(3) { width: 66%; }
+body.hq #ws .house-scene-dispatch { --house-wall:#34434a; --house-trim:#c29b59; }
+body.hq #ws .dispatch-map {
+  width: 34%;
+  height: 105px;
+  align-self: center;
+  border: 5px solid #6c5134;
+  background:
+    linear-gradient(25deg, transparent 46%, #b8a678 47% 49%, transparent 50%),
+    linear-gradient(145deg, transparent 43%, #b8a678 44% 46%, transparent 47%),
+    repeating-linear-gradient(0deg, transparent 0 17px, rgba(224,211,172,.15) 18px 19px),
+    #66765c;
+  transform: rotate(-2deg);
+}
+body.hq #ws .dispatch-map > i,
+body.hq #ws .dispatch-map > b,
+body.hq #ws .dispatch-map > em {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #f1d28c;
+  border-radius: 50%;
+  background: #a74d3e;
+}
+body.hq #ws .dispatch-map > i { left: 24%; top: 36%; }
+body.hq #ws .dispatch-map > b { right: 20%; top: 55%; }
+body.hq #ws .dispatch-map > em { left: 55%; top: 22%; }
+body.hq #ws .dispatch-board {
+  width: 34%;
+  height: 112px;
+  border-top-width: 6px;
+  background: linear-gradient(145deg,#8b704b,#59442f);
+}
+body.hq #ws .dispatch-board > i { width: 80%; height: 13px; background: #d7c99f; }
+body.hq #ws .dispatch-board > i:nth-of-type(2) { background: #b9c1a0; }
+body.hq #ws .dispatch-board > i:nth-of-type(3) { background: #c9a28a; }
+body.hq #ws .dispatch-desk { width: 25%; height: 63px; align-self: end; background: linear-gradient(#876744,#4c3826); }
+body.hq #ws .house-scene-personnel { --house-wall:#39434a; --house-trim:#8ba3b4; }
+body.hq #ws .personnel-bunks { width: 42%; height: 100px; background: linear-gradient(180deg,#7a6248 0 25%,#d1c7a8 26% 47%,#6e5940 48% 58%,#b7b08e 59% 77%,#51402e 78%); }
+body.hq #ws .personnel-bunks > i { width: 78%; height: 7px; background: #e2d9bf; }
+body.hq #ws .personnel-lockers { width: 25%; height: 115px; flex-direction: row; flex-wrap: wrap; align-content: center; gap: 3px; background: linear-gradient(90deg,#4d5a5d,#28363a); }
+body.hq #ws .personnel-lockers > b { display:grid; place-items:center; width:25px; height:36px; border:1px solid #9a9b84; color:#d5c9a8; font: .6rem var(--mono,monospace); }
+body.hq #ws .personnel-notice { width: 28%; height: 77px; align-self: center; background: #806b4c; }
+body.hq #ws .personnel-notice > i { height: 12px; background: #d7c99f; }
+body.hq #ws .house-scene-workshop { --house-wall:#443832; --house-trim:#c17d4e; }
+body.hq #ws .workshop-forge { width: 32%; height: 102px; background: linear-gradient(180deg,#594739,#292725); }
+body.hq #ws .workshop-forge > i { width: 25px; height: 25px; border-radius: 50% 50% 35% 35%; background: radial-gradient(ellipse,#f3c06b 0 25%,#b95d36 50%,#34251e 75%); box-shadow: 0 0 16px #cf7947; }
+body.hq #ws .workshop-forge > b { width: 80%; height: 13px; border: 2px solid #272521; background: #74716a; }
+body.hq #ws .workshop-bench { width: 39%; height: 78px; align-self: end; background: linear-gradient(#9b724b 0 20%,#67472f 21% 70%,#3b3027 71%); }
+body.hq #ws .workshop-bench > b { font-size: 1.9rem; }
+body.hq #ws .workshop-rack { width: 22%; height: 114px; background: #57432f; }
+body.hq #ws .workshop-rack > b { display:inline-block; color:#c6b28b; font-size:1.3rem; }
+body.hq #ws .house-scene-guild { --house-wall:#4b4032; --house-trim:#d0ad60; }
+body.hq #ws .guild-window { width: 34%; height: 119px; border-radius: 48% 48% 0 0; background: linear-gradient(90deg,transparent 47%,#9a8052 48% 52%,transparent 53%),linear-gradient(180deg,#82928a,#4c635b); }
+body.hq #ws .guild-window > b { font-size:2.4rem; color:#e4c47d; }
+body.hq #ws .guild-counter { width: 37%; height: 72px; align-self:end; background: linear-gradient(#a27d50 0 25%,#684b31 26%); }
+body.hq #ws .guild-seals { width: 22%; height: 87px; background:#64513a; }
+body.hq #ws .guild-seals > b { color:#e1c276; font-size:1.1rem; }
+body.hq #ws .house-scene-records { --house-wall:#3b4638; --house-trim:#a6ad82; }
+body.hq #ws .records-shelves { width: 39%; height: 120px; background: repeating-linear-gradient(180deg,#6b5138 0 5px,#3e3025 6px 9px,#8c704d 10px 12px); }
+body.hq #ws .records-shelves > i { width: 82%; height: 4px; background:#b9a477; }
+body.hq #ws .records-ladder { width: 19%; height: 112px; border:0; background:transparent; box-shadow:none; }
+body.hq #ws .records-ladder > b { position:absolute; inset:5px 5px 3px; border-left:4px solid #b18b5d; border-right:4px solid #b18b5d; transform:skewY(-13deg); }
+body.hq #ws .records-ladder > i { z-index:1; width:80%; height:3px; background:#c7a979; }
+body.hq #ws .records-desk { width: 29%; height: 73px; align-self:end; background:linear-gradient(#a4865b 0 20%,#5a4935 21%); }
+body.hq #ws .records-desk > b { font-size:1.6rem; }
+body.hq #ws .house-department-content { min-width: 0; }
+@media (max-width: 620px) {
+  body.hq #ws .house-interior-scene { grid-template-columns: 1fr; min-height: 0; }
+  body.hq #ws .house-scene-copy { padding: 13px 14px 5px; }
+  body.hq #ws .house-scene-copy p { max-width: none; margin-bottom: 7px; }
+  body.hq #ws .house-scene-props { min-height: 112px; padding: 8px 12px 23px; }
+  body.hq #ws .house-prop { height: 82px; }
+  body.hq #ws .dispatch-map,.house-prop.dispatch-board { height: 88px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.hq #ws .workshop-forge > i { box-shadow: none; }
+}
