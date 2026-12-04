@@ -46,6 +46,14 @@ body.hq[data-mode="yard"] #app::after {
   pointer-events: none;
 }
 body.hq[data-mode="field"] #app::before {
+  content: "";
+  display: block;
+  height: clamp(84px, 13vw, 136px);
+  margin: 0;
+  border-bottom: 1px solid rgba(165,112,65,.72);
+  box-shadow: inset 0 -28px 34px rgba(0,0,0,.42), 0 8px 24px rgba(0,0,0,.22);
+  position: relative;
+  z-index: -1;
   background-color: #171715;
   background-image:
     radial-gradient(ellipse at 50% 100%, rgba(220,155,64,.28), transparent 22%),
@@ -55,7 +63,17 @@ body.hq[data-mode="field"] #app::before {
 }
 body.hq[data-mode="field"] #app::after {
   content: "FIELD OPERATIONS  ·  UNREGISTERED SUBTERRANEAN WORKSITE";
+  display: block;
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
   color: rgba(224,175,105,.78);
+  font: 10px/1.2 var(--mono, ui-monospace, monospace);
+  letter-spacing: .22em;
+  white-space: nowrap;
+  text-shadow: 0 2px 5px #000;
+  pointer-events: none;
 }
 body.hq .paper,
 body.hq #ws,
