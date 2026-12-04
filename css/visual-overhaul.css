@@ -995,3 +995,155 @@ body.hq #ws .contract-bar {
 body.hq #ws .contract-bar button {
   box-shadow: 0 2px 0 rgba(53,43,25,.18);
 }
+
+
+/* Department identities: the same headquarters, but each office has its own material language. */
+body.hq #ws {
+  --dept-accent: #9a7946;
+  --dept-deep: #55432e;
+  --dept-wash: rgba(154,121,70,.10);
+}
+body.hq #ws .wsh {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid color-mix(in srgb, var(--dept-accent) 58%, transparent);
+  background:
+    linear-gradient(105deg, var(--dept-wash), transparent 58%),
+    linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.04));
+}
+body.hq #ws .wsh::after {
+  content: "";
+  position: absolute;
+  right: 54px;
+  top: -25px;
+  width: 110px;
+  height: 110px;
+  border: 1px solid color-mix(in srgb, var(--dept-accent) 24%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--dept-accent) 5%, transparent),
+              0 0 0 22px color-mix(in srgb, var(--dept-accent) 4%, transparent);
+  pointer-events: none;
+}
+body.hq #ws .wsh h2 {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px rgba(255,255,255,.36);
+}
+body.hq #ws .wsh small {
+  position: relative;
+  z-index: 1;
+  letter-spacing: .045em;
+}
+body.hq #ws .wst {
+  border-bottom-color: color-mix(in srgb, var(--dept-accent) 32%, transparent);
+  background: linear-gradient(90deg, var(--dept-wash), transparent 82%);
+}
+body.hq #ws .wst button.on {
+  box-shadow: inset 0 -3px 0 var(--dept-accent);
+  color: var(--dept-deep);
+}
+body.hq #ws .wsb > .box,
+body.hq #ws .wsb > .rep-section,
+body.hq #ws .wsb > .staff-roster-head {
+  border-color: color-mix(in srgb, var(--dept-accent) 28%, #8a7959);
+}
+body.hq #ws[data-department="dispatch"] {
+  --dept-accent: #a65d3e;
+  --dept-deep: #603526;
+  --dept-wash: rgba(166,93,62,.13);
+}
+body.hq #ws[data-department="dispatch"] .wsh {
+  background:
+    linear-gradient(90deg, rgba(82,39,27,.10), transparent 72%),
+    repeating-linear-gradient(90deg, transparent 0 42px, rgba(92,53,35,.035) 43px 44px),
+    linear-gradient(180deg, #e4d3b1, #d5c29b);
+}
+body.hq #ws[data-department="dispatch"] .cl {
+  border-left: 3px solid rgba(166,93,62,.32);
+}
+body.hq #ws[data-department="dispatch"] .cl.on {
+  border-left-color: #a65d3e;
+  background: linear-gradient(90deg, rgba(166,93,62,.14), transparent);
+}
+body.hq #ws[data-department="personnel"] {
+  --dept-accent: #71845a;
+  --dept-deep: #35452d;
+  --dept-wash: rgba(113,132,90,.13);
+}
+body.hq #ws[data-department="personnel"] .wsh {
+  background:
+    radial-gradient(ellipse at 92% 10%, rgba(113,132,90,.18), transparent 40%),
+    linear-gradient(180deg, #e2d9bd, #d0c6a5);
+}
+body.hq #ws[data-department="personnel"] .staff-file {
+  border-left: 3px solid rgba(113,132,90,.55);
+  background-image: linear-gradient(100deg, rgba(113,132,90,.07), transparent 46%);
+}
+body.hq #ws[data-department="personnel"] .staff-file-face {
+  filter: drop-shadow(0 3px 2px rgba(34,40,27,.22));
+}
+body.hq #ws[data-department="workshop"] {
+  --dept-accent: #b07a42;
+  --dept-deep: #604324;
+  --dept-wash: rgba(176,122,66,.14);
+}
+body.hq #ws[data-department="workshop"] .wsh {
+  background:
+    repeating-linear-gradient(135deg, rgba(95,65,35,.035) 0 5px, transparent 5px 11px),
+    linear-gradient(180deg, #dfc79e, #cdb58a);
+}
+body.hq #ws[data-department="workshop"] .proj-card,
+body.hq #ws[data-department="workshop"] #supply-station {
+  border-top: 2px solid rgba(176,122,66,.56);
+}
+body.hq #ws[data-department="guild"] {
+  --dept-accent: #8e665c;
+  --dept-deep: #51332e;
+  --dept-wash: rgba(142,102,92,.14);
+}
+body.hq #ws[data-department="guild"] .wsh {
+  background:
+    radial-gradient(ellipse at 12% 0, rgba(142,102,92,.18), transparent 48%),
+    linear-gradient(180deg, #e1cfc0, #d1b9a7);
+}
+body.hq #ws[data-department="guild"] .wsb .box {
+  border-left: 3px solid rgba(142,102,92,.48);
+}
+body.hq #ws[data-department="records"] {
+  --dept-accent: #777b70;
+  --dept-deep: #3d443d;
+  --dept-wash: rgba(119,123,112,.14);
+}
+body.hq #ws[data-department="records"] .wsh {
+  background:
+    repeating-linear-gradient(0deg, rgba(68,76,65,.035) 0 1px, transparent 1px 5px),
+    linear-gradient(180deg, #ddd5bd, #c9c0a5);
+}
+body.hq #ws[data-department="records"] .wsb table {
+  border-color: rgba(82,88,74,.3);
+  background: rgba(255,255,255,.12);
+}
+body.hq #ws[data-department="records"] .wsb .note {
+  border-left: 3px solid rgba(119,123,112,.55);
+}
+body.hq #ws[data-department="clinic"] {
+  --dept-accent: #78918a;
+  --dept-deep: #38524c;
+  --dept-wash: rgba(120,145,138,.15);
+}
+body.hq #ws[data-department="clinic"] .wsh {
+  background:
+    radial-gradient(ellipse at 88% 0, rgba(120,145,138,.22), transparent 46%),
+    linear-gradient(180deg, #dce0ca, #c6d0b6);
+}
+body.hq #ws[data-department="clinic"] .wsb .box {
+  border-left: 3px solid rgba(120,145,138,.52);
+}
+@media (max-width: 700px) {
+  body.hq #ws .wsh::after {
+    right: 42px;
+    width: 78px;
+    height: 78px;
+    top: -17px;
+  }
+}
