@@ -827,3 +827,115 @@ body.hq[data-mode="yard"] #ledger .bank-warning {
 body.hq[data-mode="yard"] #ledger .bank-advance {
   background: linear-gradient(110deg, #d8d0a8, #c8c79b);
 }
+
+
+/* Crew cards become personnel dossiers, with role colour used as a restrained identifier. */
+body.hq #ws .opc {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(118,99,62,.48);
+  border-top: 3px solid color-mix(in srgb, var(--rc, #9b875c) 72%, #6f5630);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.32), transparent 48%),
+    repeating-linear-gradient(0deg, rgba(74,58,31,.025) 0 1px, transparent 1px 5px),
+    #d9cba8;
+  box-shadow: 0 4px 11px rgba(49,38,21,.14), inset 0 1px rgba(255,255,255,.35);
+}
+body.hq #ws .opc::after {
+  content: "PERSONNEL FILE";
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  color: rgba(91,74,45,.48);
+  font: 500 .48rem/1 var(--mono, ui-monospace, monospace);
+  letter-spacing: .12em;
+  pointer-events: none;
+}
+body.hq #ws .opc.sel {
+  border-color: #9c7b43;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.4), transparent 48%),
+    #e5d7b4;
+  box-shadow: 0 0 0 2px rgba(156,123,67,.2), 0 6px 15px rgba(49,38,21,.18);
+}
+body.hq #ws .opc.off {
+  filter: saturate(.62);
+}
+body.hq #ws .opc-face {
+  border: 2px solid rgba(112,91,52,.55);
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255,255,255,.32), transparent 68%),
+    #b9a982;
+  box-shadow: 0 2px 6px rgba(49,38,21,.2), inset 0 0 0 2px rgba(255,255,255,.16);
+}
+body.hq #ws .opc-id > b {
+  color: #332b20;
+  text-shadow: 0 1px rgba(255,255,255,.35);
+}
+body.hq #ws .opc-id > small {
+  color: #6a5839;
+}
+body.hq #ws .opc-t {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid rgba(112,91,52,.3);
+  background: rgba(112,91,52,.08);
+}
+body.hq #ws .opc-meter .bar {
+  overflow: hidden;
+  border: 1px solid rgba(65,53,35,.28);
+  background: rgba(57,48,34,.16);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.12);
+}
+body.hq #ws .opc-meter .bar > i {
+  box-shadow: inset 0 1px rgba(255,255,255,.25), 0 0 5px rgba(0,0,0,.12);
+}
+body.hq #ws .crew-record-link:hover,
+body.hq #ws .crew-record-link:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 17px rgba(49,38,21,.2);
+}
+body.hq #ws .repcard {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(118,99,62,.52);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.3), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(74,58,31,.025) 0 1px, transparent 1px 5px),
+    #d8caa7;
+  box-shadow: 0 3px 9px rgba(49,38,21,.12), inset 0 1px rgba(255,255,255,.32);
+  text-align: left;
+}
+body.hq #ws .repcard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: #8a805e;
+}
+body.hq #ws .repcard:hover {
+  border-color: #a78b50;
+  background-color: #e4d7b7;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 14px rgba(49,38,21,.17);
+}
+body.hq #ws .repcard .repval {
+  display: inline-block;
+  margin: 6px 0 4px;
+  padding: 3px 6px;
+  border: 1px solid rgba(112,91,52,.25);
+  background: rgba(255,255,255,.2);
+  font-variant-numeric: tabular-nums;
+}
+body.hq #ws .repcard .repgo {
+  color: #785b2b;
+  letter-spacing: .08em;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.hq #ws .crew-record-link,
+  body.hq #ws .repcard {
+    transition: none;
+  }
+}
