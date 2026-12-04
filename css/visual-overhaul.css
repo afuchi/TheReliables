@@ -2304,3 +2304,119 @@ body.hq #ws svg {
     transition: none;
   }
 }
+
+
+/* Expedition and combat scene treatment. */
+body.in-expedition .expedition-window {
+  border-color:#786443;
+  background:linear-gradient(180deg,rgba(20,25,20,.96),rgba(32,34,27,.98)),var(--card);
+  box-shadow:0 18px 48px rgba(0,0,0,.42),inset 0 1px rgba(235,211,157,.12);
+}
+body.in-expedition .expedition-window>header {
+  background:linear-gradient(90deg,#242c25,#3c382b 58%,#252a23);
+  border-bottom-color:#8d7449;
+}
+body.in-expedition .expedition-window>header h2 { color:#e4d3ad; letter-spacing:.025em; }
+.expedition-stage,.combat-arena {
+  position:relative; isolation:isolate; overflow:hidden; margin:7px 0 9px;
+  border:1px solid #8a7147; background:#101713;
+  box-shadow:inset 0 0 42px rgba(0,0,0,.65),0 5px 16px rgba(0,0,0,.25);
+}
+.expedition-stage .stage,.combat-arena .stage { position:relative; z-index:0; margin:0; border:0; border-radius:0; }
+.expedition-stage-vignette,.combat-arena-vignette {
+  position:absolute; z-index:1; inset:0; pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.3),transparent 22% 78%,rgba(0,0,0,.32)),linear-gradient(0deg,rgba(0,0,0,.3),transparent 28% 78%,rgba(0,0,0,.2));
+  box-shadow:inset 0 0 45px rgba(0,0,0,.5);
+}
+.expedition-stage::before,.combat-arena::before {
+  content:""; position:absolute; z-index:2; inset:-35% -15%; pointer-events:none;
+  background:linear-gradient(112deg,transparent 38%,rgba(230,190,112,.08) 49%,transparent 60%);
+  transform:translateX(-55%); animation:cellar-lantern-sweep 9s ease-in-out infinite alternate;
+}
+.expedition-stage::after,.combat-arena::after {
+  content:""; position:absolute; z-index:2; inset:0; pointer-events:none; opacity:.22;
+  background-image:radial-gradient(circle,rgba(225,202,150,.7) 0 1px,transparent 1.5px);
+  background-size:47px 39px; animation:cellar-dust-drift 16s linear infinite;
+  mask-image:linear-gradient(90deg,transparent,#000 18% 82%,transparent);
+}
+.stage-depth-mark {
+  position:absolute; z-index:3; right:9px; bottom:7px; padding:3px 6px;
+  border:1px solid rgba(194,161,99,.48); background:rgba(12,17,14,.78);
+  color:#c4a66c; font:400 .76rem "Pirata One",Georgia,serif; letter-spacing:.12em;
+}
+.expedition-atmosphere {
+  margin:8px 0; padding:11px 13px; border-left:3px solid #a68a55;
+  background:linear-gradient(100deg,rgba(109,89,55,.22),rgba(15,21,17,.62)); color:#d8c9a7;
+}
+.expedition-atmosphere p { color:#c4b99e; }
+.expedition-atmosphere blockquote {
+  margin:8px 0 0; padding:6px 10px; border-left:2px solid #7d8b6a;
+  color:#e0d1ad; background:rgba(0,0,0,.18);
+}
+.combat-arena { border-color:#a45b4b; box-shadow:inset 0 0 42px rgba(0,0,0,.75),0 0 18px rgba(118,30,24,.12); }
+.combat-arena::before { background:linear-gradient(112deg,transparent 34%,rgba(207,90,66,.12) 49%,transparent 62%); animation-duration:5.5s; }
+.combat-arena-caption {
+  position:relative; z-index:3; display:flex; justify-content:space-between; padding:5px 9px;
+  border-top:1px solid rgba(155,102,72,.5); background:rgba(10,14,12,.9);
+  color:#c4a66c; font:400 .76rem "Pirata One",Georgia,serif; letter-spacing:.12em;
+}
+.combat-arena-caption b { color:#e1c8a4; font:700 .72rem Alegreya,Georgia,serif; }
+.fight-window .enemy-intent {
+  display:flex; align-items:center; gap:10px; border:1px solid rgba(194,151,82,.6);
+  border-left:4px solid #c59a53;
+  background:linear-gradient(100deg,rgba(117,77,32,.28),rgba(34,30,24,.72));
+  box-shadow:inset 0 1px rgba(255,255,255,.06);
+}
+.intent-sigil {
+  display:grid; place-items:center; flex:0 0 34px; width:34px; height:34px;
+  border:1px solid #c49a57; border-radius:50%; color:#f2d18a;
+  background:radial-gradient(circle,rgba(191,143,62,.32),rgba(27,25,20,.8));
+  font:700 1.35rem Georgia,serif; animation:intent-warning 2.2s ease-in-out infinite;
+}
+.intent-copy { min-width:0; flex:1; }
+.intent-copy>b { color:#e4c78f; font:400 .94rem "Pirata One",Georgia,serif; letter-spacing:.06em; }
+.intent-copy>div { color:#d2c4a8; font-size:.9rem; }
+.intent-round {
+  align-self:flex-start; padding:2px 5px; border:1px solid rgba(194,151,82,.5);
+  color:#d8bd83; font:700 .62rem var(--mono,monospace); letter-spacing:.1em;
+}
+.fight-command-deck {
+  margin-top:10px; padding:9px; border:1px solid rgba(153,119,72,.58);
+  background:repeating-linear-gradient(0deg,rgba(223,193,137,.025) 0 1px,transparent 1px 4px),linear-gradient(145deg,rgba(70,58,42,.35),rgba(15,19,16,.88));
+  box-shadow:inset 0 1px rgba(255,255,255,.06);
+}
+.fight-command-heading {
+  display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+  margin:0 0 8px; padding-bottom:6px; border-bottom:1px solid rgba(171,140,88,.35);
+}
+.fight-command-heading>span { color:#c4a66c; font:400 .76rem "Pirata One",Georgia,serif; letter-spacing:.12em; }
+.fight-command-heading small { color:#bdb097; text-align:right; }
+.fight-window .fight-actions .b {
+  min-height:66px; padding:8px 9px; border:1px solid rgba(190,164,119,.65);
+  border-radius:3px; background:linear-gradient(145deg,rgba(91,75,53,.42),rgba(26,30,25,.94));
+  color:#e4d6b8; box-shadow:inset 0 1px rgba(255,255,255,.07),0 2px 0 rgba(0,0,0,.22);
+  transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease;
+}
+.fight-window .fight-actions .b:hover:not(:disabled),.fight-window .fight-actions .b:focus-visible {
+  transform:translateY(-2px); border-color:#e0bc73;
+  background:linear-gradient(145deg,rgba(133,99,53,.65),rgba(39,42,32,.98));
+  box-shadow:0 5px 12px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.1);
+}
+.fight-window .fight-actions .b.attack-action { border-left:4px solid #a95c4e; }
+.fight-window .fight-actions .b.guard-action { border-left:4px solid #87946d; }
+.fight-window .fight-actions .b.retreat-action { border-left:4px solid #8b8b7b; }
+.fight-window .fight-actions .b>span { color:#f0dfbd; }
+.fight-window .fight-actions .b>small { color:#c6b99f; }
+@keyframes cellar-lantern-sweep { from {transform:translateX(-55%);opacity:.25;} to {transform:translateX(55%);opacity:.8;} }
+@keyframes cellar-dust-drift { from {background-position:0 0;} to {background-position:94px -70px;} }
+@keyframes intent-warning { 0%,100% {box-shadow:0 0 0 rgba(214,157,75,0);} 50% {box-shadow:0 0 15px rgba(214,157,75,.28);} }
+@media(max-width:620px) {
+  .fight-command-heading { align-items:flex-start; flex-direction:column; gap:2px; }
+  .fight-command-heading small { text-align:left; }
+  .fight-window .fight-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:390px) { .fight-window .fight-actions { grid-template-columns:1fr; } .intent-round { display:none; } }
+@media(prefers-reduced-motion:reduce) {
+  .expedition-stage::before,.expedition-stage::after,.combat-arena::before,.combat-arena::after,.intent-sigil { animation:none!important; }
+  .fight-window .fight-actions .b { transition:none!important; }
+}
