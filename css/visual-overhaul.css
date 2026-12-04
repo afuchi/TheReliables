@@ -939,3 +939,59 @@ body.hq #ws .repcard .repgo {
     transition: none;
   }
 }
+
+
+/* Projects and contracts: filed plans with clear cost, progress and action hierarchy. */
+body.hq #ws .proj-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(118,99,62,.5);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.32), transparent 52%),
+    repeating-linear-gradient(0deg, rgba(74,58,31,.025) 0 1px, transparent 1px 5px),
+    #d8caa7;
+}
+body.hq #ws .proj-card::before {
+  content: "WORK ORDER";
+  position: absolute;
+  top: 7px;
+  right: 9px;
+  color: rgba(91,74,45,.48);
+  font: 500 .48rem/1 var(--mono, ui-monospace, monospace);
+  letter-spacing: .14em;
+}
+body.hq #ws .proj-head {
+  gap: 12px;
+  align-items: center;
+}
+body.hq #ws .proj-head > div > b {
+  color: #342d21;
+  font: 400 1.2rem "Pirata One", Georgia, serif;
+}
+body.hq #ws .proj-head > div > small {
+  color: #6a5839;
+}
+body.hq #ws .filebtn {
+  border: 1px solid #80683c;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.14), transparent),
+    #bda36c;
+  color: #28251d;
+  box-shadow: 0 2px 0 rgba(53,43,25,.2);
+}
+body.hq #ws .filebtn:hover:not(:disabled) {
+  background: #d0b477;
+}
+body.hq #ws .filebtn:disabled {
+  filter: grayscale(.45);
+  opacity: .68;
+}
+body.hq #ws .contract-bar {
+  border-left: 4px solid #8e7547;
+  background:
+    linear-gradient(90deg, rgba(142,117,71,.1), transparent 65%),
+    #d8caa7;
+}
+body.hq #ws .contract-bar button {
+  box-shadow: 0 2px 0 rgba(53,43,25,.18);
+}
