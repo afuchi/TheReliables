@@ -232,82 +232,49 @@ function clinicPanel() {
     lv = c.level,
     rate = clinicRate() + (S.crew.some(w => w.assignment === "clinic") ? 1 : 0),
     patients = c.patients.map(id => S.crew.find(w => w.id === id)).filter(Boolean),
-    available = S.crew.filter(w => !clinicHas(w.id) && !w.assignment && w.hp < w.max);
+    available = S.crew.filter(w => !clinicHas(w.id) && !w.assignment && w.hp < w.max),
+    capacity = clinicCapacity(),
+    occupied = patients.length;
+  const beds = Array.from({ length: 4 }, (_, i) => {
+    const w = patients[i],
+      locked = i >= capacity;
+    if (locked)
+      return '<div class="clinic-bed locked"><span class="clinic-bed-no">BED ' + (i + 1) + '</span><div class="clinic-bed-frame"><i></i><b></b></div><small>Not yet fitted</small></div>';
+    if (!w)
+      return '<div class="clinic-bed vacant"><span class="clinic-bed-no">BED ' + (i + 1) + '</span><div class="clinic-bed-frame"><i></i><b></b></div><small>Ready for a patient</small></div>';
+    const hp = Math.max(0, Math.min(100, (w.hp / w.max) * 100)),
+      days = Math.ceil((w.max - w.hp) / Math.max(1, rate));
+    return '<div class="clinic-bed occupied"><span class="clinic-bed-no">BED ' + (i + 1) + '</span><div class="clinic-bed-frame"><i></i><b></b><span class="clinic-patient-mark">✚</span></div><div class="clinic-bed-patient"><div class="clinic-bed-face">' + faceOf(w) + '</div><div><b>' + esc(w.name) + '</b><small>' + esc(w.role) + '</small></div></div><div class="clinic-vital"><span>CONDITION</span><b>' + w.hp + ' / ' + w.max + '</b></div><div class="clinic-vital-bar"><i style="width:' + hp + '%"></i></div><small class="clinic-recovery">Estimated recovery · ' + days + ' expedition day' + (days === 1 ? '' : 's') + '</small><button class="b pd-action" data-action="clinic-release" data-id="' + w.id + '">Release to roster</button></div>';
+  }).join("");
+  const patientsMarkup = patients.length
+    ? patients.map(w => '<span class="clinic-patient-chip">' + esc(w.name) + '</span>').join("")
+    : '<span class="clinic-empty-note">No one currently under care</span>';
   let h =
-    '<p class="pd-intro">The village infirmary takes injured employees off the active roster. They recover while the company is away. Patients cannot be deployed or assigned to Headquarters posts.</p><section class="pd-card"><b>Village Clinic · Level ' +
-    lv +
-    '</b><p class="pd-stats">' +
-    patients.length +
-    "/" +
-    clinicCapacity() +
-    " beds occupied · " +
-    rate +
-    " HP restored per expedition day" +
-    (S.crew.some(w => w.assignment === "clinic") ? " · Clinic attendant on duty" : "") +
-    "</p><small>" +
+    '<section class="clinic-room" aria-label="Village infirmary">' +
+      '<div class="clinic-room-header"><div><span class="clinic-kicker">VILLAGE INFIRMARY · DAY ' + S.day + '</span><h3>The treatment ward</h3><p>Clean sheets are in short supply. The doctor is not.</p></div><div class="clinic-lamp" aria-hidden="true"><i></i></div></div>' +
+      '<div class="clinic-room-scene"><div class="clinic-wall-shelf"><span>APOTHECARY</span><b>⚗</b><b>✚</b><b>⚱</b><b>✚</b><small>HERBS · LINIMENT · DRESSINGS</small></div><div class="clinic-room-details"><div class="clinic-cabinet"><span>SUPPLIES</span><b>▤</b><small>Bandages &amp; bottles</small></div><div class="clinic-stove"><i></i><b></b><small>STOVE</small></div><div class="clinic-ledger"><span>WARD REGISTER</span><b>' + occupied + ' / ' + capacity + '</b><small>Occupied beds</small></div></div></div>' +
+      '<div class="clinic-ward-footer"><span>RECOVERY RATE</span><b>' + rate + ' HP / expedition day</b><span class="clinic-attendant">' + (S.crew.some(w => w.assignment === "clinic") ? 'ATTENDANT ON DUTY' : 'NO ATTENDANT ASSIGNED') + '</span></div>' +
+    '</section>' +
+    '<section class="clinic-operations"><div class="clinic-section-heading"><div><span class="clinic-kicker">PATIENT REGISTER</span><h3>Recovery beds</h3></div><b>' + occupied + ' / ' + capacity + ' occupied</b></div><div class="clinic-bed-grid">' + beds + '</div></section>' +
+    '<section class="clinic-capacity-note"><b>Clinic · Level ' + lv + '</b><span>' +
     [
       "",
       "One narrow bed, a clean sheet and a doctor who accepts payment in advance.",
       "A second bed has been fitted beside the stove.",
       "A proper treatment room and better supplies improve recovery.",
-      "The clinic now has four beds and a respectable medical staff.",
+      "The clinic now has four beds and a respectable medical staff."
     ][lv] +
-    "</small>" +
-    (lv < 4
-      ? "<small>Further bed and treatment upgrades are commissioned through Workshop → Projects.</small>"
-      : "<small>Clinic fully upgraded.</small>") +
-    '</section><h3>Patients</h3><div class="pd-list">' +
-    (patients.length
-      ? patients
-          .map(
-            w =>
-              '<section class="pd-card"><b>' +
-              esc(w.name) +
-              "</b><small>" +
-              esc(w.role) +
-              " · HP " +
-              w.hp +
-              "/" +
-              w.max +
-              " · " +
-              (w.inj || 0) +
-              ' lasting injuries</small><p class="pd-stats">Estimated recovery: ' +
-              Math.ceil((w.max - w.hp) / Math.max(1, rate)) +
-              ' expedition days</p><button class="b pd-action" data-action="clinic-release" data-id="' +
-              w.id +
-              '">Release to roster</button></section>',
-          )
-          .join("")
-      : "<p>No patients. The doctor is polishing the same spoon for the fourth time.</p>") +
-    '</div><h3>Admit for treatment</h3><div class="pd-list">' +
-    (available.length && patients.length < clinicCapacity()
-      ? available
-          .map(
-            w =>
-              '<section class="pd-card"><b>' +
-              esc(w.name) +
-              "</b><small>" +
-              esc(w.role) +
-              " · HP " +
-              w.hp +
-              "/" +
-              w.max +
-              " · " +
-              (w.inj || 0) +
-              ' lasting injuries</small><button class="b pd-action" data-action="clinic-admit" data-id="' +
-              w.id +
-              '">Admit to clinic</button></section>',
-          )
-          .join("")
-      : "<p>" +
-        (patients.length >= clinicCapacity()
-          ? "All beds are occupied."
-          : "No available crew members need HP recovery.") +
-        "</p>") +
-    "</div>";
+    '</span><small>' + (lv < 4 ? 'Further bed and treatment upgrades are commissioned through Workshop → Projects.' : 'Clinic fully upgraded.') + '</small></section>' +
+    '<section class="clinic-operations"><div class="clinic-section-heading"><div><span class="clinic-kicker">ADMISSIONS</span><h3>Waiting for a bed</h3></div><b>' + available.length + ' require' + (available.length === 1 ? 's' : '') + ' care</b></div><div class="pd-list">' +
+    (available.length && patients.length < capacity
+      ? available.map(w => {
+          const hp = Math.max(0, Math.min(100, (w.hp / w.max) * 100));
+          return '<section class="pd-card clinic-admit-card"><div class="pd-worker"><div class="pd-face">' + faceOf(w) + '</div><div><b>' + esc(w.name) + '</b><small>' + esc(w.role) + ' · ' + (w.inj || 0) + ' lasting injuries</small></div></div><div class="clinic-admit-vitals"><span>HP ' + w.hp + ' / ' + w.max + '</span><i><em style="width:' + hp + '%"></em></i></div><button class="b pd-action" data-action="clinic-admit" data-id="' + w.id + '">Admit to clinic</button></section>';
+        }).join("")
+      : '<p class="clinic-empty-note">' + (patients.length >= capacity ? 'All beds are occupied. The doctor suggests a waiting list, but has misplaced the book.' : 'No available crew members need HP recovery.') + '</p>') +
+    '</div></section>';
   return h + clinicTreatmentPanel();
 }
-
 function pdChoiceReaction(P, c, success) {
   if (!P || !c) return;
   P.forEach(w => {
