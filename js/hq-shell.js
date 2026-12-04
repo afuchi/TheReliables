@@ -718,7 +718,7 @@
   };
   const lamp = (x, y) => {
     const [a, b] = pt(x, y, 0).map(Math.round);
-    return `<g><path d="M${a} ${b} V${b - 37}" stroke="#392b20" stroke-width="3"/><path d="M${a - 7} ${b - 37} h14 l-2 13 h-10z" fill="#4a3928" stroke="#211b15"/><path d="M${a - 4} ${b - 34} h8 l-1 7 h-6z" fill="#e9bd69" opacity=".9"/><path d="M${a - 10} ${b - 38} h20" stroke="#392b20" stroke-width="2"/><ellipse cx="${a}" cy="${b - 1}" rx="5" ry="2" fill="#263421" opacity=".45"/></g>`;
+    return `<g class="yard-lamp"><ellipse class="lamp-glow" cx="${a}" cy="${b - 30}" rx="14" ry="18" fill="#efb95e" opacity=".12"/><path d="M${a} ${b} V${b - 37}" stroke="#392b20" stroke-width="3"/><path d="M${a - 7} ${b - 37} h14 l-2 13 h-10z" fill="#4a3928" stroke="#211b15"/><path d="M${a - 4} ${b - 34} h8 l-1 7 h-6z" fill="#e9bd69" opacity=".9"/><path d="M${a - 10} ${b - 38} h20" stroke="#392b20" stroke-width="2"/><ellipse cx="${a}" cy="${b - 1}" rx="5" ry="2" fill="#263421" opacity=".45"/></g>`;
   };
   const HS = [
     ["guild", 3, 3.5, 4, 3, 2.4, 1.7, "#E2B83F"],
