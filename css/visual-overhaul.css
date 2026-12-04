@@ -2197,3 +2197,110 @@ body.hq #ws[data-department="workshop"] .upgrade-level {
     font-size: .94rem;
   }
 }
+
+
+/* Final visual consistency pass: shared material, hierarchy and interaction language. */
+body.hq {
+  --reliables-ink: #29251d;
+  --reliables-paper: #d8c9a5;
+  --reliables-paper-light: #e3d8bb;
+  --reliables-brass: #ad8b50;
+  --reliables-line: rgba(91,70,39,.38);
+  --reliables-shadow: 0 4px 12px rgba(0,0,0,.14);
+}
+body.hq #ws {
+  color: var(--reliables-ink);
+}
+body.hq #ws h2,
+body.hq #ws h3,
+body.hq #ws .s,
+body.hq #ws .section-title {
+  color: #493923;
+  text-wrap: balance;
+}
+body.hq #ws .box,
+body.hq #ws .note,
+body.hq #ws .proj-card,
+body.hq #ws .contract-bar,
+body.hq #ws .dispatch-panel,
+body.hq #ws .clinic-admit-card,
+body.hq #ws .staff-file {
+  border-color: var(--reliables-line);
+  border-radius: 4px;
+  box-shadow: var(--reliables-shadow), inset 0 1px rgba(255,255,255,.3);
+}
+body.hq #ws .box,
+body.hq #ws .note,
+body.hq #ws .proj-card,
+body.hq #ws .contract-bar,
+body.hq #ws .dispatch-panel {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(74,58,31,.022) 0 1px, transparent 1px 5px),
+    linear-gradient(135deg, rgba(255,255,255,.18), transparent 56%);
+}
+body.hq #ws .row {
+  align-items: stretch;
+}
+body.hq #ws button.b {
+  border-radius: 3px;
+  line-height: 1.25;
+}
+body.hq #ws button.b:focus-visible,
+body.hq #hqnav button:focus-visible,
+body.hq #yard .bd:focus-visible,
+body.hq #yard .lbl:focus-visible {
+  outline: 2px solid #e1bf72;
+  outline-offset: 3px;
+}
+body.hq #ws button.b:disabled {
+  cursor: not-allowed;
+  filter: saturate(.62);
+}
+body.hq #ws button.b small {
+  line-height: 1.35;
+}
+body.hq #ws .filebtn,
+body.hq #ws .pd-action {
+  min-height: 38px;
+  border-radius: 3px;
+}
+body.hq #ws .stamp,
+body.hq #ws .kicker,
+body.hq #ws .clinic-kicker,
+body.hq #ws .house-scene-copy > span {
+  letter-spacing: .12em;
+}
+body.hq #ws .meta,
+body.hq #ws .muted,
+body.hq #ws small {
+  overflow-wrap: anywhere;
+}
+body.hq #ws img,
+body.hq #ws svg {
+  max-width: 100%;
+}
+@media (max-width: 620px) {
+  body.hq #ws .row {
+    gap: 8px;
+  }
+  body.hq #ws .box,
+  body.hq #ws .note,
+  body.hq #ws .proj-card,
+  body.hq #ws .contract-bar,
+  body.hq #ws .dispatch-panel {
+    border-radius: 3px;
+  }
+  body.hq #ws button.b {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.hq #ws button.b,
+  body.hq #ws .w,
+  body.hq #ws .staff-file,
+  body.hq #yard .bd,
+  body.hq #yard .lbl {
+    transition: none;
+  }
+}
