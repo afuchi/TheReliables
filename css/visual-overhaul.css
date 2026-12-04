@@ -1725,3 +1725,367 @@ body.hq #ws .house-department-content { min-width: 0; }
 @media (prefers-reduced-motion: reduce) {
   body.hq #ws .workshop-forge > i { box-shadow: none; }
 }
+
+
+/* Workshop: equipment is presented as tangible kit, not a row of long text buttons. */
+body.hq #ws[data-department="workshop"] .row:has(> .upgrade-tile) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+body.hq #ws[data-department="workshop"] .upgrade-tile {
+  position: relative;
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 132px;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(89,65,37,.62);
+  border-top: 3px solid #a47743;
+  border-radius: 5px;
+  color: #33291e;
+  text-align: left;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.28), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(75,53,28,.035) 0 1px, transparent 1px 5px),
+    #d8c49c;
+  box-shadow: 0 3px 0 rgba(53,38,22,.18), inset 0 1px rgba(255,255,255,.4);
+  white-space: normal;
+}
+body.hq #ws[data-department="workshop"] .upgrade-tile:hover:not(:disabled),
+body.hq #ws[data-department="workshop"] .upgrade-tile:focus-visible {
+  transform: translateY(-2px);
+  border-color: #9a6d39;
+  box-shadow: 0 6px 12px rgba(36,25,14,.2), inset 0 1px rgba(255,255,255,.4);
+}
+body.hq #ws[data-department="workshop"] .upgrade-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 82px;
+  border: 1px solid rgba(78,57,34,.5);
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse at 50% 80%, rgba(205,158,88,.25), transparent 65%),
+    linear-gradient(145deg, #7a6749, #453a2c);
+  box-shadow: inset 0 1px rgba(255,255,255,.16), 2px 3px 0 rgba(46,34,21,.18);
+}
+body.hq #ws[data-department="workshop"] .upgrade-art > b {
+  position: relative;
+  z-index: 2;
+  color: #e5cc91;
+  font: 400 2.2rem/1 Georgia, serif;
+  text-shadow: 0 2px 3px #241b12;
+}
+body.hq #ws[data-department="workshop"] .upgrade-art-sack::before {
+  content: "";
+  position: absolute;
+  width: 39px;
+  height: 47px;
+  top: 24px;
+  left: 16px;
+  border: 2px solid #4d3924;
+  border-radius: 42% 42% 25% 25% / 25% 25% 18% 18%;
+  background:
+    repeating-linear-gradient(105deg, transparent 0 5px, rgba(74,54,33,.2) 6px 7px),
+    linear-gradient(90deg, #9d8257, #d0b27a 48%, #92764d);
+  box-shadow: inset 0 -5px rgba(65,46,26,.18), 0 3px 4px rgba(0,0,0,.25);
+  transform: rotate(-5deg);
+}
+body.hq #ws[data-department="workshop"] .upgrade-art-sack::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 26px;
+  width: 20px;
+  height: 12px;
+  border: 2px solid #4d3924;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0;
+  background: #b79a69;
+  transform: rotate(-5deg);
+}
+body.hq #ws[data-department="workshop"] .upgrade-art-sack > i {
+  position: absolute;
+  z-index: 3;
+  top: 32px;
+  left: 36px;
+  width: 1px;
+  height: 31px;
+  background: rgba(73,51,29,.65);
+  transform: rotate(-5deg);
+}
+body.hq #ws[data-department="workshop"] .upgrade-art-sack > b { display: none; }
+body.hq #ws[data-department="workshop"] .upgrade-art-lamp::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  width: 29px;
+  height: 42px;
+  border: 3px solid #392e20;
+  border-radius: 9px 9px 12px 12px;
+  background: linear-gradient(90deg, #a56d37, #e6c477 48%, #8d5a30);
+  box-shadow: 0 0 16px rgba(232,176,82,.35);
+}
+body.hq #ws[data-department="workshop"] .upgrade-art-mkt::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  width: 42px;
+  height: 30px;
+  border: 3px solid #b89a65;
+  border-top-width: 5px;
+  background: repeating-linear-gradient(90deg, #695137 0 9px, #c0a16c 10px 12px);
+  box-shadow: 0 4px 0 #392d20;
+}
+body.hq #ws[data-department="workshop"] .upgrade-art-dorm::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  width: 46px;
+  height: 39px;
+  border: 3px solid #443425;
+  background: linear-gradient(#e0d1ad 0 42%, #8d6948 43% 55%, #c3ad83 56%);
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,.12);
+}
+body.hq #ws[data-department="workshop"] .upgrade-art-provisions::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  width: 38px;
+  height: 39px;
+  border: 3px solid #4a3825;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #8b6a43, #d0b477, #8b6a43);
+}
+body.hq #ws[data-department="workshop"] .upgrade-art-maps::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  width: 46px;
+  height: 43px;
+  border: 2px solid #4d3b27;
+  background:
+    linear-gradient(30deg, transparent 46%, #8b6240 47% 50%, transparent 51%),
+    linear-gradient(145deg, transparent 46%, #8b6240 47% 50%, transparent 51%),
+    #d2c49b;
+  transform: rotate(-5deg);
+}
+body.hq #ws[data-department="workshop"] .upgrade-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+body.hq #ws[data-department="workshop"] .upgrade-copy > b {
+  color: #30271d;
+  font: 400 1.08rem/1.1 "Pirata One", Georgia, serif;
+}
+body.hq #ws[data-department="workshop"] .upgrade-copy .lv {
+  color: #755c39;
+  font: 600 .65rem var(--mono, monospace);
+  white-space: nowrap;
+}
+body.hq #ws[data-department="workshop"] .upgrade-copy > small {
+  color: #62513a;
+  font-size: .68rem;
+  line-height: 1.35;
+}
+body.hq #ws[data-department="workshop"] .upgrade-level {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin-top: 2px;
+  overflow: hidden;
+  border: 1px solid rgba(72,52,30,.35);
+  border-radius: 5px;
+  background: rgba(65,48,29,.18);
+}
+body.hq #ws[data-department="workshop"] .upgrade-level > i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #8a6538, #d0a85e);
+}
+body.hq #ws[data-department="workshop"] .upgrade-tile.maxed {
+  border-top-color: #65704d;
+  background-color: #c9c8a9;
+}
+body.hq #ws[data-department="workshop"] .upgrade-tile:disabled {
+  opacity: .8;
+}
+body.hq #ws[data-department="workshop"] .proj-head {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  gap: 13px;
+  align-items: center;
+  padding: 10px 12px;
+}
+body.hq #ws[data-department="workshop"] .project-emblem {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 58px;
+  border: 1px solid #846d47;
+  border-radius: 3px;
+  color: #e4ce9b;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(211,174,103,.22), transparent 60%),
+    linear-gradient(145deg, #63533a, #302a20);
+  box-shadow: inset 0 1px rgba(255,255,255,.16), 2px 3px 0 rgba(57,43,26,.18);
+  font: 400 1.9rem Georgia, serif;
+}
+body.hq #ws[data-department="workshop"] .proj-card.is-built .project-emblem {
+  color: #d6d5a5;
+  border-color: #78805a;
+  background: linear-gradient(145deg, #526044, #303b2b);
+}
+body.hq #ws[data-department="workshop"] .proj-card.is-building .project-emblem {
+  color: #f0c77a;
+  border-color: #ad7d42;
+  box-shadow: 0 0 13px rgba(206,151,72,.22), inset 0 1px rgba(255,255,255,.16);
+}
+body.hq #ws[data-department="workshop"] .proj-body {
+  min-width: 0;
+}
+body.hq #ws[data-department="workshop"] .proj-body > b {
+  display: block;
+  margin: 0 0 4px;
+}
+body.hq #ws[data-department="workshop"] .proj-body .meta {
+  display: block;
+  margin-top: 6px;
+  line-height: 1.45;
+}
+body.hq #ws[data-department="workshop"] .proj-head .filebtn {
+  min-width: 90px;
+  min-height: 42px;
+  padding: 7px 10px;
+  white-space: normal;
+}
+@media (max-width: 620px) {
+  body.hq #ws[data-department="workshop"] .row:has(> .upgrade-tile) {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  body.hq #ws[data-department="workshop"] .upgrade-tile {
+    min-height: 116px;
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+  body.hq #ws[data-department="workshop"] .upgrade-art {
+    width: 64px;
+    height: 76px;
+  }
+  body.hq #ws[data-department="workshop"] .proj-head {
+    grid-template-columns: 46px minmax(0, 1fr);
+  }
+  body.hq #ws[data-department="workshop"] .project-emblem {
+    width: 44px;
+    height: 48px;
+    grid-row: span 2;
+  }
+  body.hq #ws[data-department="workshop"] .proj-head .filebtn {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+/* Personnel quarters: visible sleeping arrangements, storage and staff-house character. */
+body.hq #ws .house-scene-personnel .personnel-bunks {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-evenly;
+  gap: 4px;
+  width: 38%;
+  height: 116px;
+  padding: 7px 8px;
+  background: linear-gradient(145deg, #71583e, #3e3025);
+}
+body.hq #ws .house-scene-personnel .personnel-bunk {
+  position: relative;
+  display: block;
+  height: 25px;
+  min-height: 25px;
+  border: 2px solid #34271c;
+  background: linear-gradient(180deg, #d5c7a6 0 60%, #8a6847 61%);
+  box-shadow: 0 2px 0 rgba(0,0,0,.24);
+}
+body.hq #ws .house-scene-personnel .personnel-bunk > i {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  width: 13px;
+  height: 8px;
+  border-radius: 4px;
+  background: #e6dcc0;
+}
+body.hq #ws .house-scene-personnel .personnel-bunk > b {
+  position: absolute;
+  top: 12px;
+  right: 3px;
+  left: 20px;
+  height: 7px;
+  background: #788b86;
+}
+body.hq #ws .house-scene-personnel .personnel-lockers {
+  width: 27%;
+  height: 116px;
+  padding: 6px 5px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 4px;
+  background: linear-gradient(90deg, #59615a, #303b38);
+}
+body.hq #ws .house-scene-personnel .personnel-lockers > span {
+  width: 100%;
+  color: #d4c7a4;
+  font: 600 .43rem var(--mono, monospace);
+  text-align: center;
+}
+body.hq #ws .house-scene-personnel .personnel-lockers > b {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 38px;
+  border: 1px solid #a69b7e;
+  color: #d8caa6;
+  background: linear-gradient(90deg, #47504b, #657067);
+  font: .58rem var(--mono, monospace);
+}
+body.hq #ws[data-department="personnel"] .staff-roster {
+  gap: 10px;
+}
+body.hq #ws[data-department="personnel"] .staff-file {
+  position: relative;
+  border: 1px solid rgba(105,91,64,.38);
+  border-left: 4px solid #7d8c70;
+  border-radius: 4px;
+  background:
+    linear-gradient(110deg, rgba(255,255,255,.3), transparent 48%),
+    repeating-linear-gradient(0deg, rgba(67,58,39,.025) 0 1px, transparent 1px 5px),
+    #ded4b8;
+  box-shadow: 0 3px 8px rgba(35,31,22,.1), inset 0 1px rgba(255,255,255,.45);
+}
+body.hq #ws[data-department="personnel"] .staff-file:hover,
+body.hq #ws[data-department="personnel"] .staff-file:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 13px rgba(35,31,22,.18);
+}
+@media (max-width: 620px) {
+  body.hq #ws .house-scene-personnel .personnel-bunks { width: 40%; }
+  body.hq #ws .house-scene-personnel .personnel-lockers { width: 25%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.hq #ws[data-department="workshop"] .upgrade-tile,
+  body.hq #ws[data-department="personnel"] .staff-file { transition: none; }
+}
