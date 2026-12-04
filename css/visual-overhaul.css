@@ -15,7 +15,7 @@ body.hq #app {
   position: relative;
   isolation: isolate;
 }
-body.hq #app::before {
+body.hq[data-mode="yard"] #app::before {
   content: "";
   display: block;
   height: clamp(112px, 19vw, 208px);
@@ -31,7 +31,7 @@ body.hq #app::before {
   position: relative;
   z-index: -1;
 }
-body.hq #app::after {
+body.hq[data-mode="yard"] #app::after {
   content: "THE BANK OF MILD THREATS  ·  HEADQUARTERS";
   display: block;
   position: absolute;
@@ -45,7 +45,7 @@ body.hq #app::after {
   text-shadow: 0 2px 5px #000;
   pointer-events: none;
 }
-body.hq.in-expedition #app::before {
+body.hq[data-mode="field"] #app::before {
   background-color: #171715;
   background-image:
     radial-gradient(ellipse at 50% 100%, rgba(220,155,64,.28), transparent 22%),
@@ -53,7 +53,7 @@ body.hq.in-expedition #app::before {
     repeating-linear-gradient(90deg, transparent 0 8%, rgba(0,0,0,.3) 8.2% 8.7%, transparent 9% 17%),
     linear-gradient(180deg, #33302a 0%, #211e1a 52%, #100f0e 100%);
 }
-body.hq.in-expedition #app::after {
+body.hq[data-mode="field"] #app::after {
   content: "FIELD OPERATIONS  ·  UNREGISTERED SUBTERRANEAN WORKSITE";
   color: rgba(224,175,105,.78);
 }
@@ -142,10 +142,10 @@ body.hq .dlgbox {
     repeating-linear-gradient(0deg, rgba(74,58,31,.025) 0 1px, transparent 1px 4px);
 }
 @media (max-width: 700px) {
-  body.hq #app::before {
+  body.hq[data-mode="yard"] #app::before {
     height: 112px;
   }
-  body.hq #app::after {
+  body.hq[data-mode="yard"] #app::after {
     top: 10px;
     font-size: 8px;
     letter-spacing: .13em;
@@ -252,4 +252,37 @@ body.hq[data-mode="yard"] #yard .lbl:focus-visible {
   body.hq[data-mode="yard"] #yard .yard-smoke path {
     animation: none;
   }
+}
+
+
+/* Field mode gets its own underground header instead of the village signboard. */
+body.hq[data-mode="field"] {
+  background-color: #121311;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(128,91,53,.22), transparent 38%),
+    repeating-linear-gradient(90deg, transparent 0 74px, rgba(0,0,0,.1) 75px 77px);
+}
+body.hq[data-mode="field"] #app {
+  position: relative;
+  background-image:
+    linear-gradient(180deg, rgba(39,34,27,.08), transparent 150px),
+    repeating-linear-gradient(0deg, rgba(74,58,31,.022) 0 1px, transparent 1px 5px);
+}
+body.hq[data-mode="field"] #app::before {
+  height: clamp(84px, 13vw, 136px);
+  border-bottom-color: rgba(165,112,65,.72);
+  background-image:
+    radial-gradient(ellipse at 50% 100%, rgba(225,159,75,.25), transparent 24%),
+    linear-gradient(90deg, transparent 0 8%, rgba(10,10,9,.5) 8.3% 9%, transparent 9.3% 91%, rgba(10,10,9,.5) 91.3% 92%, transparent 92.3%),
+    repeating-linear-gradient(90deg, transparent 0 64px, rgba(0,0,0,.24) 65px 69px),
+    linear-gradient(180deg, #332e27, #201d19 62%, #171512);
+}
+body.hq[data-mode="field"] #app::after {
+  top: 11px;
+  content: "FIELD OPERATIONS  ·  SUBTERRANEAN WORKSITE";
+  color: rgba(224,175,105,.78);
+}
+@media (max-width: 700px) {
+  body.hq[data-mode="field"] #app::before { height: 84px; }
+  body.hq[data-mode="field"] #app::after { font-size: 8px; letter-spacing: .12em; }
 }
