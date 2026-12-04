@@ -304,3 +304,21 @@ body.hq[data-mode="field"] #app::after {
   body.hq[data-mode="field"] #app::before { height: 84px; }
   body.hq[data-mode="field"] #app::after { font-size: 8px; letter-spacing: .12em; }
 }
+
+
+body.hq[data-mode="yard"] #yard .lamp-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: yard-lantern-flicker 2.9s ease-in-out infinite;
+}
+body.hq[data-mode="yard"] #yard .yard-lamp:nth-of-type(2) .lamp-glow {
+  animation-delay: -1.1s;
+}
+@keyframes yard-lantern-flicker {
+  0%, 100% { opacity: .09; transform: scale(.88); }
+  42% { opacity: .2; transform: scale(1.08); }
+  68% { opacity: .13; transform: scale(.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.hq[data-mode="yard"] #yard .lamp-glow { animation: none; }
+}
