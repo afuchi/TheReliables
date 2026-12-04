@@ -224,3 +224,32 @@ body.hq[data-mode="yard"] #scene > p {
     opacity: .12;
   }
 }
+
+
+/* The yard has small ambient motion, kept subtle and disabled for reduced-motion users. */
+body.hq[data-mode="yard"] #yard .yard-smoke path {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: yard-smoke-drift 5.8s ease-in-out infinite;
+}
+body.hq[data-mode="yard"] #yard .yard-smoke path:nth-child(2) {
+  animation-delay: -2.7s;
+  animation-duration: 7.2s;
+}
+@keyframes yard-smoke-drift {
+  0%, 100% { transform: translate(0, 0) scale(.92); opacity: .18; }
+  50% { transform: translate(5px, -7px) scale(1.08); opacity: .42; }
+}
+body.hq[data-mode="yard"] #yard .lbl {
+  box-shadow: 0 3px 8px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.12);
+}
+body.hq[data-mode="yard"] #yard .lbl:hover,
+body.hq[data-mode="yard"] #yard .lbl:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 14px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.18);
+}
+@media (prefers-reduced-motion: reduce) {
+  body.hq[data-mode="yard"] #yard .yard-smoke path {
+    animation: none;
+  }
+}
