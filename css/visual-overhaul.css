@@ -746,3 +746,84 @@ body.hq #ws .contract-bar {
 @media (prefers-reduced-motion: reduce) {
   body.hq #ws .wst button { transition: none; }
 }
+
+
+/* Desk details: a more legible dispatch board with clear urgency and working status. */
+body.hq[data-mode="yard"] #ledger .desk-overview {
+  margin: 13px -4px 5px;
+  padding: 10px 4px 9px;
+  border-top: 1px solid rgba(112,91,52,.42);
+  border-bottom: 1px solid rgba(112,91,52,.42);
+}
+body.hq[data-mode="yard"] #ledger .desk-overview-head {
+  color: #655333;
+  letter-spacing: .025em;
+}
+body.hq[data-mode="yard"] #ledger .desk-metric {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(112,91,52,.38);
+  background: linear-gradient(145deg, rgba(255,255,255,.25), rgba(112,91,52,.08));
+  box-shadow: inset 0 1px rgba(255,255,255,.38), 0 2px 4px rgba(70,53,28,.06);
+}
+body.hq[data-mode="yard"] #ledger .desk-metric::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(126,103,59,.42);
+}
+body.hq[data-mode="yard"] #ledger .desk-metric.attention::before {
+  background: #ad8740;
+}
+body.hq[data-mode="yard"] #ledger .desk-metric.working::before {
+  background: #71805a;
+}
+body.hq[data-mode="yard"] #ledger .desk-todos {
+  margin-top: 13px;
+  border-top-color: rgba(112,91,52,.42);
+}
+body.hq[data-mode="yard"] #ledger .desk-todos-head > b {
+  color: #4a3d28;
+}
+body.hq[data-mode="yard"] #ledger .desk-task {
+  margin-top: 4px;
+  padding: 10px 10px 10px 13px;
+  border: 1px solid rgba(112,91,52,.28);
+  border-left: 4px solid #9a895f;
+  background: rgba(255,255,255,.12);
+  box-shadow: inset 0 1px rgba(255,255,255,.22);
+}
+body.hq[data-mode="yard"] #ledger .desk-task.urgent {
+  border-left-color: #a34436;
+  background: linear-gradient(90deg, rgba(163,68,54,.12), rgba(255,255,255,.1));
+}
+body.hq[data-mode="yard"] #ledger .desk-task.warning {
+  border-left-color: #ad8740;
+}
+body.hq[data-mode="yard"] #ledger .desk-task.notice {
+  border-left-color: #71805a;
+}
+body.hq[data-mode="yard"] #ledger button.desk-task:hover {
+  background-color: rgba(255,255,255,.32);
+  box-shadow: 0 3px 8px rgba(70,53,28,.12), inset 0 1px rgba(255,255,255,.32);
+}
+body.hq[data-mode="yard"] #ledger .desk-task > em {
+  display: inline-block;
+  padding: 3px 7px;
+  border: 1px solid rgba(112,91,52,.35);
+  background: rgba(112,91,52,.08);
+}
+body.hq[data-mode="yard"] #ledger .bank-warning,
+body.hq[data-mode="yard"] #ledger .bank-advance {
+  border-color: rgba(112,91,52,.5);
+  box-shadow: 0 3px 9px rgba(70,53,28,.12), inset 0 1px rgba(255,255,255,.3);
+}
+body.hq[data-mode="yard"] #ledger .bank-warning {
+  background: linear-gradient(110deg, #e1c4a4, #d6bd9a);
+}
+body.hq[data-mode="yard"] #ledger .bank-advance {
+  background: linear-gradient(110deg, #d8d0a8, #c8c79b);
+}
