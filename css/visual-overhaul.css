@@ -2420,3 +2420,20 @@ body.in-expedition .expedition-window>header h2 { color:#e4d3ad; letter-spacing:
   .expedition-stage::before,.expedition-stage::after,.combat-arena::before,.combat-arena::after,.intent-sigil { animation:none!important; }
   .fight-window .fight-actions .b { transition:none!important; }
 }
+
+.expedition-progress {
+  display:flex; flex-direction:column; justify-content:center; gap:5px;
+  margin:0 0 8px; padding:7px 10px;
+  border:1px solid rgba(180,151,94,.42);
+  background:linear-gradient(90deg,rgba(110,88,53,.2),rgba(19,25,21,.75));
+  color:#d7c69f;
+}
+.expedition-progress>div:first-child { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+.expedition-progress span { color:#c4a66c; font:400 .72rem "Pirata One",Georgia,serif; letter-spacing:.12em; }
+.expedition-progress b { color:#f0dfb8; font:700 .82rem Alegreya,Georgia,serif; }
+.expedition-progress-track { height:6px; overflow:hidden; border:1px solid rgba(191,160,103,.45); background:#101511; }
+.expedition-progress-track i { display:block; height:100%; background:linear-gradient(90deg,#6e7c5a,#d0ad66); box-shadow:0 0 10px rgba(207,169,95,.32); transition:width .45s ease; }
+.combat-arena[data-enemy-state="wounded"] { border-color:#c18b53; }
+.combat-arena[data-enemy-state="critical"] { border-color:#d15e4e; box-shadow:inset 0 0 48px rgba(0,0,0,.8),0 0 22px rgba(190,48,36,.2); }
+.combat-arena[data-enemy-state="critical"] .combat-arena-caption { color:#e08a70; }
+@media(prefers-reduced-motion:reduce) { .expedition-progress-track i { transition:none; } }
