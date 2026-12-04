@@ -98,6 +98,7 @@ The CSS files are linked in this order in `index.html`. Keep the order intact be
 | `refinements.css` | Follow-up layout and component refinements |
 | `headquarters.css` | Main headquarters visual direction and workspace styling |
 | `fixes.css` | Final responsive and interaction fixes |
+| `visual-overhaul.css` | Illustrated scene backdrops, tactile paper surfaces, larger crew portraits and interaction polish |
 
 ## Game scripts
 
