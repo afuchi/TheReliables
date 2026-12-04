@@ -697,6 +697,57 @@
     );
     const knob = pt(x + w * 0.415, f, h * 0.25).map(Math.round);
     s += `<circle cx="${knob[0]}" cy="${knob[1]}" r="1.8" fill="#d6b66e"/>`;
+
+    // A readable facade marker gives each department a distinct silhouette at village scale.
+    const sx = x + w * 0.53, sz = h * 0.72;
+    const sign = [
+      [sx - w * 0.13, f, sz - 0.2],
+      [sx + w * 0.13, f, sz - 0.2],
+      [sx + w * 0.13, f, sz + 0.28],
+      [sx - w * 0.13, f, sz + 0.28],
+    ];
+    const marker = pt(sx, f, sz + 0.04).map(Math.round);
+    const marks = {
+      dispatch: ["✉", "#d9c99c", "#40565a"],
+      personnel: ["⌂", "#d4d8c8", "#43515a"],
+      workshop: ["⚒", "#f0b46b", "#382c25"],
+      guild: ["✦", "#f1d58c", "#51412e"],
+      records: ["▤", "#d5d9b8", "#3d4938"],
+      clinic: ["✚", "#fff0dc", "#a94338"],
+    };
+    const [glyph, ink, board] = marks[id];
+    s += P(sign, board, "#30251b", 1.1);
+    s += `<text x="${marker[0]}" y="${marker[1] + 4}" text-anchor="middle" font-family="Georgia,serif" font-size="${id === "workshop" ? 11 : 10}" font-weight="bold" fill="${ink}" stroke="#241d17" stroke-width=".35" paint-order="stroke">${glyph}</text>`;
+
+    // Department-specific exterior details, kept inside the existing clickable building group.
+    if (id === "dispatch") {
+      s += L([x + w * .08, f, h * .48], [x + w * .08, f, h * .9], "#6e5031", 1.5);
+      s += P([[x + w * .08, f, h * .88], [x + w * .27, f, h * .84], [x + w * .08, f, h * .69]], "#b64d3d", "#60382b", .8);
+      s += L([x + w * .78, f, h * .12], [x + w * .94, f, h * .12], "#d3b77b", 2);
+    } else if (id === "personnel") {
+      s += L([x + w * .08, f, h * .42], [x + w * .29, f, h * .42], "#b9a887", 1.2);
+      for (const t of [.12, .2, .28]) {
+        s += L([x + w * t, f, h * .42], [x + w * t, f, h * .29], "#d0c4a4", 1.1);
+      }
+      s += `<circle cx="${pt(x + w * .19, f, h * .24)[0]}" cy="${pt(x + w * .19, f, h * .24)[1]}" r="2" fill="#b9c5c6"/>`;
+    } else if (id === "workshop") {
+      s += P([[x + w * .69, f, h * .12], [x + w * .9, f, h * .12], [x + w * .9, f, h * .48], [x + w * .69, f, h * .48]], "#272522", "#171714", 1);
+      const glow = pt(x + w * .795, f, h * .3).map(Math.round);
+      s += `<ellipse cx="${glow[0]}" cy="${glow[1]}" rx="5" ry="7" fill="#c66b3c" opacity=".8"/><ellipse cx="${glow[0]}" cy="${glow[1]}" rx="2.2" ry="3.5" fill="#f3c477"/>`;
+    } else if (id === "guild") {
+      s += P([[x + w * .08, f, h * .88], [x + w * .25, f, h * .88], [x + w * .25, f, h * .55], [x + w * .165, f, h * .48], [x + w * .08, f, h * .55]], "#9a7541", "#4a3523", 1);
+      s += L([x + w * .165, f, h * .78], [x + w * .165, f, h * .58], "#f1d58c", 1.1);
+      s += L([x + w * .11, f, h * .68], [x + w * .22, f, h * .68], "#f1d58c", 1.1);
+    } else if (id === "records") {
+      for (const t of [.12, .22, .32]) {
+        s += L([x + w * t, f, h * .18], [x + w * t, f, h * .45], "#66745a", 1.2);
+        s += L([x + w * .08, f, h * (.18 + (t - .12) * 1.4)], [x + w * .36, f, h * (.18 + (t - .12) * 1.4)], "#66745a", 1);
+      }
+    } else if (id === "clinic") {
+      const cross = pt(x + w * .13, f, h * .77).map(Math.round);
+      s += `<path d="M${cross[0] - 4} ${cross[1]} h8 M${cross[0]} ${cross[1] - 4} v8" stroke="#fff0dc" stroke-width="3.2" stroke-linecap="square"/>`;
+      s += L([x + w * .77, f, h * .12], [x + w * .93, f, h * .12], "#d7c8a9", 1.5);
+    }
     return s + "</g>";
   }
   const tree = (x, y) => {
